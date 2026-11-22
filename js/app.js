@@ -12,7 +12,7 @@
  */
 
 import { PUBLICOS_ALVO, TIPOS_PROCESSOS, ESFERAS_INFO } from './data-direitos.js';
-import { UNIDADES_DEFENSORIA, DEFENSORIAS_POR_UF } from './data-defensorias.js';
+import { UNIDADES_DEFENSORIA, DEFENSORIAS_POR_UF, DPU_INSTITUCIONAL, obterLinksInstitucionaisUnidade } from './data-defensorias.js';
 import {
   calcularDistanciaKm,
   formatarDistancia,
@@ -754,16 +754,25 @@ function renderizarCardOrientacaoEstadual() {
 
   card.hidden = false;
   card.innerHTML = `
-    <h4>🌐 Atendimento Oficial para Qualquer Município ${nomeCidadeTexto}</h4>
-    <p style="margin:0;">
-      Mesmo que seu município não possua prédio físico próprio da Defensoria, <strong>todas as cidades de ${infoUf.estado}</strong> são atendidas remotamente (por WhatsApp, telefone <strong>${infoUf.dpeTelefone}</strong> ou agendamento online) e pelo Polo Regional mais próximo listado abaixo:
+    <h4>🌐 Portais Oficiais e Unidades do Interior ${nomeCidadeTexto}</h4>
+    <p style="margin:0 0 6px;">
+      As unidades do interior não possuem um domínio de site separado: elas ficam listadas dentro do <strong>Portal Oficial da ${infoUf.dpeSigla}</strong> (Estadual) e da <strong>DPU</strong> (Federal). Mesmo que seu município não tenha sede própria, todas as comarcas de <strong>${infoUf.estado}</strong> são atendidas pelo Polo Regional mais próximo ou remotamente (Disque <strong>${infoUf.dpeTelefone}</strong>):
     </p>
     <div class="uf-remote-links">
       <a href="${infoUf.dpeSite}" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-sm">
-        🏛️ Atendimento Online ${infoUf.dpeNome}
+        🏛️ Site Oficial ${infoUf.dpeSigla} (${infoUf.dpeSite.replace('https://', '')})
+      </a>
+      <a href="${infoUf.dpeAtendimentoOnline}" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-sm">
+        💻 Agendamento Online ${infoUf.dpeSigla}
+      </a>
+      <a href="${infoUf.dpeUnidadesInterior}" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-sm">
+        🏢 Lista de Comarcas / Interior (${infoUf.dpeSigla})
       </a>
       <a href="${infoUf.dpuSite}" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-sm">
-        🇧🇷 Atendimento Federal DPU em ${infoUf.uf}
+        🇧🇷 Unidades da DPU em ${infoUf.uf} (Federal)
+      </a>
+      <a href="${DPU_INSTITUCIONAL.atendimentoOnline}" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-sm">
+        📲 Atendimento Online DPU (SISDPU)
       </a>
     </div>
   `;
@@ -847,6 +856,10 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
       const rotaUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
         `${u.lat},${u.lng}`
       )}`;
+      const linksInst = obterLinksInstitucionaisUnidade(u);
+      const badgeLocalidade = linksInst.isCapital
+        ? `<span class="badge badge-neutral">🏙️ Capital (${u.cidade}/${u.uf})</span>`
+        : `<span class="badge badge-neutral">🏘️ Regional / Interior (${u.cidade}/${u.uf})</span>`;
 
       return `
         <article
@@ -856,6 +869,7 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
           <div class="unidade-card-top">
             <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
               <span class="badge ${isDPU ? 'badge-dpu' : 'badge-dpe'}">${sigla}</span>
+              ${badgeLocalidade}
               ${isMaisProxima ? '<span class="badge badge-urgente">⭐ Mais Próxima de Você</span>' : ''}
             </div>
             ${
@@ -866,6 +880,7 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
           </div>
 
           <h4 class="unidade-nome">${u.nome}</h4>
+          <p class="unidade-meta">🏛️ <strong>Instituição:</strong> ${linksInst.instituicaoNome} — <a href="${linksInst.siteInstituicao}" target="_blank" rel="noopener noreferrer"><strong>${linksInst.siteInstituicao.replace('https://', '')}</strong></a></p>
           <p class="unidade-meta">📍 <strong>Endereço:</strong> ${u.endereco}</p>
           <p class="unidade-meta">📞 <strong>Telefone / Disque:</strong> ${u.telefone} &nbsp;|&nbsp; 🕒 <strong>Horário:</strong> ${u.horario}</p>
 
@@ -890,12 +905,31 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
               🗺️ Traçar Rota (GPS)
             </a>
             <a
-              href="${u.site}"
+              href="${linksInst.siteInstituicao}"
               target="_blank"
               rel="noopener noreferrer"
               class="btn-secondary btn-sm"
+              title="Portal oficial da instituição"
             >
-              🌐 Site Oficial / Agendamento
+              🌐 Site da Instituição
+            </a>
+            <a
+              href="${linksInst.siteAtendimentoOnline}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secondary btn-sm"
+              title="Portal de agendamento e atendimento online"
+            >
+              💻 Atendimento Online
+            </a>
+            <a
+              href="${linksInst.siteOutrasUnidadesEstado}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secondary btn-sm"
+              title="Lista oficial de todas as unidades da capital e do interior em ${u.uf}"
+            >
+              🏢 Unidades Capital/Interior (${u.uf})
             </a>
             <button
               type="button"

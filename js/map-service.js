@@ -4,7 +4,7 @@
  * + Mapa Interativo Leaflet.
  */
 
-import { UNIDADES_DEFENSORIA, DEFENSORIAS_POR_UF } from './data-defensorias.js';
+import { UNIDADES_DEFENSORIA, DEFENSORIAS_POR_UF, obterLinksInstitucionaisUnidade } from './data-defensorias.js';
 
 /**
  * Fórmula de Haversine para distância em km entre duas coordenadas
@@ -285,22 +285,33 @@ export class GerenciadorMapa {
         `${u.lat},${u.lng}`
       )}`;
 
+      const linksInst = obterLinksInstitucionaisUnidade(u);
+
       const popupHtml = `
         <div class="map-popup-card">
           <span class="badge ${isDPU ? 'badge-dpu' : 'badge-dpe'}">${
         isDPU ? 'Justiça Federal (DPU)' : 'Justiça Estadual/DF (' + sigla + ')'
       }</span>
           <h4 class="popup-title">${u.nome}</h4>
+          <p class="popup-inst" style="margin:2px 0 6px; font-size:0.78rem; color:#334155;">
+            🏛️ <strong>Instituição:</strong> ${linksInst.instituicaoNome}
+          </p>
           ${distTexto}
           <p class="popup-address">📍 ${u.endereco}</p>
           <p class="popup-phone">📞 <strong>${u.telefone}</strong></p>
           <p class="popup-hours">🕒 ${u.horario}</p>
           <div class="popup-actions">
             <a href="${rotaUrl}" target="_blank" rel="noopener noreferrer" class="btn-popup-route">
-              🗺️ Abrir Rota no Mapa
+              🗺️ Rota GPS
             </a>
-            <a href="${u.site}" target="_blank" rel="noopener noreferrer" class="btn-popup-site">
-              🌐 Site / Atendimento Online
+            <a href="${linksInst.siteInstituicao}" target="_blank" rel="noopener noreferrer" class="btn-popup-site">
+              🌐 Site da Instituição (${linksInst.siteInstituicao.replace('https://', '')})
+            </a>
+            <a href="${linksInst.siteAtendimentoOnline}" target="_blank" rel="noopener noreferrer" class="btn-popup-site">
+              💻 Atendimento Online
+            </a>
+            <a href="${linksInst.siteOutrasUnidadesEstado}" target="_blank" rel="noopener noreferrer" class="btn-popup-site">
+              🏢 Unidades da Capital e Interior (${u.uf})
             </a>
           </div>
         </div>
