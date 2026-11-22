@@ -57,31 +57,31 @@
     </div>
   </aside>
 
-  <!-- Cabeçalho Principal -->
+  <!-- Cabeçalho Principal Limpo e Arejado -->
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand-area">
-        <img src="assets/icon.svg" alt="" class="brand-logo" width="48" height="48" />
+        <img src="assets/icon.svg" alt="" class="brand-logo" width="52" height="52" />
         <div>
           <h1 class="brand-title">Defensoras Populares</h1>
           <p class="brand-subtitle">
-            Guia popular de direitos, processos por público-alvo e mapa das Defensorias (Estaduais, DF e União) em todo o Brasil
+            Entenda seus direitos passo a passo e encontre a Defensoria Pública (Estadual, DF ou União) mais próxima
           </p>
         </div>
       </div>
 
       <!-- Seletor Rápido de Modo de Visualização -->
       <div class="mode-switcher-bar" role="region" aria-label="Modo de navegação atual">
-        <span class="mode-label" id="label-modo-atual">Modo:</span>
+        <span class="mode-label" id="label-modo-atual">Exibição:</span>
         <div class="mode-pills" role="group" aria-labelledby="label-modo-atual">
-          <button type="button" class="mode-pill" data-set-mode="web" title="Tela única com mapa e filtros (Ideal para Web/Computador)">
-            🖥️ Painel Web (Mapa + Filtros)
+          <button type="button" class="mode-pill" data-set-mode="web" title="Revela cada etapa progressivamente na mesma tela">
+            🖥️ Painel Web
           </button>
-          <button type="button" class="mode-pill" data-set-mode="wizard" title="Passo a passo: 1. Público -> 2. Processo -> 3. Defensoria e Mapa">
-            🧭 App: Fluxo Guiado
+          <button type="button" class="mode-pill" data-set-mode="wizard" title="Passo a passo: 1. Público - alvo -> 2. Tipos de Ações -> 3. Aonde resolver isto?">
+            🧭 Fluxo Guiado
           </button>
-          <button type="button" class="mode-pill" data-set-mode="tabs" title="Duas abas separadas: Guia de Direitos e Mapa de Unidades">
-            🗂️ App: Abas Separadas
+          <button type="button" class="mode-pill" data-set-mode="tabs" title="Três abas do mesmo nível: 1. Público - alvo | 2. Tipos de Ações | 3. Aonde resolver isto?">
+            🗂️ Abas Separadas
           </button>
         </div>
       </div>
@@ -90,148 +90,184 @@
 
   <!-- Conteúdo Principal -->
   <main id="conteudo-principal" class="container main-content">
-    <!-- Banner Explicativo Rápido DPE vs DPU -->
-    <section class="esferas-banner" aria-label="Entenda a diferença entre Defensoria Estadual e Federal">
-      <div class="esfera-card esfera-dpe">
-        <div class="esfera-header">
-          <span class="badge badge-dpe">DPE / DPDF</span>
-          <h2>Defensoria Pública Estadual ou do DF</h2>
-          <button type="button" class="btn-listen-inline" data-tts-text="Defensoria Pública Estadual ou do Distrito Federal. Atua na Justiça Estadual em causas de Família como pensão, divórcio e guarda, saúde municipal e estadual, vagas em creche, moradia, violência doméstica, consumidor e defesa criminal estadual." aria-label="Ouvir explicação sobre Defensoria Estadual">
-            🔊 Ouvir
-          </button>
-        </div>
-        <p>
-          <strong>Quando procurar:</strong> Pensão alimentícia, divórcio, guarda, violência doméstica (Maria da Penha), remédios/cirurgias do Município ou Estado, vaga em creche/escola, despejo/moradia, água/luz e defesa criminal estadual.
-        </p>
-      </div>
+    <!-- Guia Rápido Colapsável (Progressive Disclosure para manter a tela limpa) -->
+    <section class="intro-clean-bar" aria-label="Informações gerais sobre as Defensorias e o Cadastro Único">
+      <details class="clean-accordion">
+        <summary>
+          <span>🏛️ <strong>Entenda a diferença:</strong> Quando procurar a Defensoria Estadual (DPE/DF) ou a da União (DPU)?</span>
+          <span class="accordion-hint">Toque para ler ou ouvir</span>
+        </summary>
+        <div class="esferas-banner">
+          <div class="esfera-card esfera-dpe">
+            <div class="esfera-header">
+              <span class="badge badge-dpe">DPE / DPDF</span>
+              <h2>Defensoria Pública Estadual ou do DF</h2>
+              <button type="button" class="btn-listen-inline" data-tts-text="Defensoria Pública Estadual ou do Distrito Federal. Atua na Justiça Estadual em causas de Família como pensão, divórcio e guarda, saúde municipal e estadual, vagas em creche, moradia, violência doméstica, consumidor e defesa criminal estadual." aria-label="Ouvir explicação sobre Defensoria Estadual">
+                🔊 Ouvir
+              </button>
+            </div>
+            <p>
+              <strong>Quando procurar:</strong> Pensão alimentícia, divórcio, guarda, violência doméstica (Maria da Penha), remédios/cirurgias do Município ou Estado, vaga em creche/escola, despejo/moradia, água/luz e defesa criminal estadual.
+            </p>
+          </div>
 
-      <div class="esfera-card esfera-dpu">
-        <div class="esfera-header">
-          <span class="badge badge-dpu">DPU</span>
-          <h2>Defensoria Pública da União (Federal)</h2>
-          <button type="button" class="btn-listen-inline" data-tts-text="Defensoria Pública da União. Atua na Justiça Federal contra órgãos federais: INSS para aposentadoria, auxílio-doença e BPC LOAS de idoso ou pessoa com deficiência, Caixa Econômica Federal, Bolsa Família, FIES, ENEM e imigração." aria-label="Ouvir explicação sobre Defensoria da União">
-            🔊 Ouvir
-          </button>
+          <div class="esfera-card esfera-dpu">
+            <div class="esfera-header">
+              <span class="badge badge-dpu">DPU</span>
+              <h2>Defensoria Pública da União (Federal)</h2>
+              <button type="button" class="btn-listen-inline" data-tts-text="Defensoria Pública da União. Atua na Justiça Federal contra órgãos federais: INSS para aposentadoria, auxílio-doença e BPC LOAS de idoso ou pessoa com deficiência, Caixa Econômica Federal, Bolsa Família, FIES, ENEM e imigração." aria-label="Ouvir explicação sobre Defensoria da União">
+                🔊 Ouvir
+              </button>
+            </div>
+            <p>
+              <strong>Quando procurar:</strong> Benefícios negados pelo <strong>INSS</strong> (aposentadoria, auxílio-doença, <strong>BPC/LOAS</strong> para idoso ou pessoa com deficiência), <strong>Caixa Econômica Federal</strong>, Bolsa Família, FGTS, FIES/Universidades Federais e refúgio/imigração.
+            </p>
+          </div>
         </div>
-        <p>
-          <strong>Quando procurar:</strong> Benefícios negados pelo <strong>INSS</strong> (aposentadoria, auxílio-doença, <strong>BPC/LOAS</strong> para idoso ou pessoa com deficiência), <strong>Caixa Econômica Federal</strong>, Bolsa Família, FGTS, FIES/Universidades Federais e refúgio/imigração.
-        </p>
-      </div>
+      </details>
+
+      <!-- Seção Especial: Pessoas com Cadastro Único (CadÚnico) -->
+      <details class="clean-accordion cadunico-accordion">
+        <summary>
+          <span>🪪 <strong>Tem Cadastro Único (CadÚnico)?</strong> Veja a documentação básica e como ele agiliza seu atendimento</span>
+          <span class="accordion-hint">Ver documentos</span>
+        </summary>
+        <div id="box-cadunico-info" class="cadunico-box">
+          <!-- Preenchido via JS a partir de CADUNICO_DOCUMENTACAO_INFO -->
+        </div>
+      </details>
     </section>
 
     <!-- =====================================================================
-         NAVEGAÇÃO DO MODO FLUXO GUIADO (WIZARD: PASSOS 1, 2 e 3)
+         BARRA DE PROGRESSO + 3 BOTÕES DE MESMO NÍVEL E TIPO
+         ("1. Público - alvo" | "2. Tipos de Ações" | "3. Aonde resolver isto?")
          ===================================================================== -->
-    <nav id="wizard-stepper" class="wizard-stepper" aria-label="Passos do Fluxo Guiado" hidden>
-      <ol class="stepper-list">
-        <li>
-          <button type="button" class="step-btn active" data-wizard-step="1" aria-current="step">
-            <span class="step-num">1</span>
-            <span class="step-text">
-              <strong>Quem precisa de ajuda?</strong>
-              <small id="step1-summary">Escolha o público beneficiado</small>
-            </span>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="step-btn" data-wizard-step="2">
-            <span class="step-num">2</span>
-            <span class="step-text">
-              <strong>Qual é o caso / processo?</strong>
-              <small id="step2-summary">Veja qual Defensoria age</small>
-            </span>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="step-btn" data-wizard-step="3">
-            <span class="step-num">3</span>
-            <span class="step-text">
-              <strong>Onde ser atendido?</strong>
-              <small id="step3-summary">Mapa e unidade mais próxima</small>
-            </span>
-          </button>
-        </li>
-      </ol>
+    <nav class="journey-nav-card" aria-label="Progresso e Etapas da Consulta">
+      <div class="progress-header">
+        <span id="progress-status-text" class="progress-status-text">
+          Etapa 1 de 3: Escolha o público-alvo para desbloquear os tipos de ações
+        </span>
+        <span id="progress-percent-badge" class="progress-percent-badge">33%</span>
+      </div>
+
+      <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" id="journey-progressbar">
+        <div id="progress-fill" class="progress-fill" style="width: 33%;"></div>
+      </div>
+
+      <!-- Os 3 botões do mesmo nível e tipo para todos os modos (Fluxo Guiado, Abas e Painel Web) -->
+      <div class="unified-step-buttons" role="tablist" aria-label="Etapas do atendimento">
+        <button
+          type="button"
+          role="tab"
+          id="nav-btn-step-1"
+          class="unified-step-btn active"
+          data-step-target="1"
+          aria-selected="true"
+          aria-controls="secao-publico"
+        >
+          <span class="unified-step-number">1</span>
+          <span class="unified-step-content">
+            <span class="unified-step-title">1. Público - alvo</span>
+            <small id="step1-summary" class="unified-step-sub">Toque para escolher quem precisa de ajuda</small>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          id="nav-btn-step-2"
+          class="unified-step-btn locked"
+          data-step-target="2"
+          aria-selected="false"
+          aria-disabled="true"
+          aria-controls="secao-processos"
+          disabled
+        >
+          <span class="unified-step-number">2</span>
+          <span class="unified-step-content">
+            <span class="unified-step-title">2. Tipos de Ações</span>
+            <small id="step2-summary" class="unified-step-sub">🔒 Escolha o público no passo 1 primeiro</small>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          id="nav-btn-step-3"
+          class="unified-step-btn locked"
+          data-step-target="3"
+          aria-selected="false"
+          aria-disabled="true"
+          aria-controls="col-mapa-unidades"
+          disabled
+        >
+          <span class="unified-step-number">3</span>
+          <span class="unified-step-content">
+            <span class="unified-step-title">3. Aonde resolver isto?</span>
+            <small id="step3-summary" class="unified-step-sub">🔒 Escolha o tipo de ação no passo 2 primeiro</small>
+          </span>
+        </button>
+      </div>
     </nav>
 
     <!-- =====================================================================
-         NAVEGAÇÃO DO MODO ABAS SEPARADAS (ABA DIREITOS / ABA MAPA)
-         ===================================================================== -->
-    <div id="tabs-bar" class="tabs-bar" role="tablist" aria-label="Abas do Aplicativo" hidden>
-      <button
-        type="button"
-        role="tab"
-        id="tab-btn-direitos"
-        class="tab-btn active"
-        aria-selected="true"
-        aria-controls="col-guia-direitos"
-        data-tab-target="direitos"
-      >
-        ⚖️ 1. Público-Alvo e Tipos de Processos
-      </button>
-      <button
-        type="button"
-        role="tab"
-        id="tab-btn-mapa"
-        class="tab-btn"
-        aria-selected="false"
-        aria-controls="col-mapa-unidades"
-        data-tab-target="mapa"
-      >
-        🗺️ 2. Mapa e Endereços das Defensorias
-      </button>
-    </div>
-
-    <!-- =====================================================================
-         GRID PRINCIPAL (NO MODO WEB MOSTRA AS DUAS COLUNAS LADO A LADO;
-         NOS MODOS DO APP MOSTRA CONFORME O PASSO OU A ABA ATIVA)
+         CONTEÚDO DAS 3 ETAPAS (PROGRESSIVE DISCLOSURE:
+         Passo 2 fica oculto até Passo 1 ser escolhido;
+         Passo 3 fica oculto até Passo 2 ser escolhido)
          ===================================================================== -->
     <div id="workspace-grid" class="workspace-grid mode-web">
-      <!-- COLUNA ESQUERDA: PÚBLICO-ALVO E TIPOS DE PROCESSOS -->
-      <section id="col-guia-direitos" class="panel-column" aria-label="Guia de Público-Alvo e Tipos de Processos">
-        <!-- PASSO 1: SELEÇÃO DE PÚBLICO-ALVO -->
-        <div id="secao-publico" class="card-section">
+      <!-- COLUNA / ÁREA DE DIREITOS (PASSOS 1 E 2) -->
+      <div id="col-guia-direitos" class="panel-column">
+        <!-- PASSO 1: 1. PÚBLICO - ALVO -->
+        <section id="secao-publico" class="card-section step-panel" aria-labelledby="titulo-passo-1">
           <div class="section-header">
             <div>
-              <span class="section-kicker">Passo 1 • Quem será beneficiado?</span>
-              <h2 class="section-title">Selecione o Público-Alvo</h2>
+              <span class="section-kicker">Etapa 1 de 3</span>
+              <h2 id="titulo-passo-1" class="section-title">1. Público - alvo</h2>
             </div>
             <button type="button" id="btn-limpar-publico" class="btn-secondary btn-sm" hidden>
-              Mostrar todos os públicos
+              🔄 Trocar público / Reiniciar
             </button>
           </div>
           <p class="section-help">
-            Toque em quem precisa de orientação para filtrar automaticamente os <strong>tipos de processos</strong> e descobrir se o caso é da <strong>Defensoria Estadual (DPE/DF)</strong> ou da <strong>Defensoria da União (DPU)</strong>:
+            Quem será beneficiado pelo atendimento gratuito? Selecione uma opção abaixo para revelar os <strong>Tipos de Ações</strong> correspondentes:
           </p>
 
           <div id="grid-publicos" class="publicos-grid" role="listbox" aria-label="Lista de públicos atendidos pela Defensoria">
             <!-- Renderizado via JS -->
           </div>
-        </div>
+        </section>
 
-        <!-- PASSO 2: TIPOS DE PROCESSOS E ORIENTAÇÃO POR CASO -->
-        <div id="secao-processos" class="card-section">
+        <!-- PASSO 2: 2. TIPOS DE AÇÕES (Oculto até o Passo 1 estar determinado) -->
+        <section id="secao-processos" class="card-section step-panel" aria-labelledby="titulo-passo-2" hidden>
           <div class="section-header">
             <div>
-              <span class="section-kicker">Passo 2 • Em quais casos a Defensoria age?</span>
-              <h2 class="section-title">Tipos de Processos e Serviços Prestados</h2>
+              <span class="section-kicker">Etapa 2 de 3</span>
+              <h2 id="titulo-passo-2" class="section-title">2. Tipos de Ações</h2>
             </div>
+            <button type="button" class="btn-secondary btn-sm" data-step-go="1">
+              ← Alterar Público - alvo
+            </button>
           </div>
 
+          <p class="section-help">
+            Veja em quais casos a Defensoria Pública age para o público escolhido. Selecione o seu caso para desbloquear a etapa <strong>3. Aonde resolver isto?</strong>:
+          </p>
+
           <!-- Filtros de busca de processos e esfera -->
-          <div class="filters-toolbar" role="search" aria-label="Filtrar tipos de processos">
+          <div class="filters-toolbar" role="search" aria-label="Filtrar tipos de ações">
             <div class="filter-field filter-grow">
-              <label for="input-busca-processo">Buscar situação ou problema (ex.: pensão, BPC, remédio, despejo):</label>
+              <label for="input-busca-processo">Filtrar por palavra-chave (ex.: pensão, BPC, remédio, despejo):</label>
               <input
                 type="search"
                 id="input-busca-processo"
-                placeholder="Digite sua dúvida ou tipo de processo..."
+                placeholder="Digite para filtrar os tipos de ações..."
                 autocomplete="off"
               />
             </div>
 
             <div class="filter-field">
-              <label for="select-filtro-esfera">Tipo de Defensoria:</label>
+              <label for="select-filtro-esfera">Esfera da Defensoria:</label>
               <select id="select-filtro-esfera">
                 <option value="TODAS">Todas (Estadual/DF e Federal)</option>
                 <option value="DPE">DPE / DPDF (Justiça Estadual/DF)</option>
@@ -247,63 +283,86 @@
           <div id="lista-processos" class="processos-list">
             <!-- Renderizado via JS -->
           </div>
+        </section>
+      </div>
 
-          <!-- Botões de avanço no modo Fluxo Guiado -->
-          <div id="wizard-nav-step2" class="wizard-footer-nav" hidden>
-            <button type="button" class="btn-secondary" data-wizard-go="1">
-              ← Voltar para Público-Alvo
-            </button>
-            <button type="button" class="btn-primary" data-wizard-go="3">
-              Avançar para Mapa e Endereços →
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- COLUNA DIREITA: LOCALIZAÇÃO, BUSCA QUALQUER CIDADE (IBGE), MAPA E UNIDADES -->
-      <section id="col-mapa-unidades" class="panel-column" aria-label="Localização, Mapa e Endereços das Defensorias">
-        <div class="card-section">
+      <!-- PASSO 3: 3. AONDE RESOLVER ISTO? (Oculto até o Passo 2 estar determinado) -->
+      <section id="col-mapa-unidades" class="panel-column" aria-labelledby="titulo-passo-3" hidden>
+        <div class="card-section step-panel">
           <div class="section-header">
             <div>
-              <span class="section-kicker">Passo 3 • Onde fica a Defensoria mais próxima?</span>
-              <h2 class="section-title">Localizar por GPS ou por Qualquer Cidade do Brasil</h2>
+              <span class="section-kicker">Etapa 3 de 3</span>
+              <h2 id="titulo-passo-3" class="section-title">3. Aonde resolver isto?</h2>
             </div>
+            <button type="button" class="btn-secondary btn-sm" data-step-go="2">
+              ← Alterar Tipo de Ação
+            </button>
           </div>
 
-          <!-- Resumo do Caso Selecionado (quando o usuário clicou em um processo) -->
+          <!-- Resumo do Caso Selecionado + Lembrete CadÚnico -->
           <div id="banner-caso-selecionado" class="selected-case-banner" hidden>
             <!-- Preenchido via JS -->
           </div>
 
-          <!-- Painel de Geolocalização e Busca por Município (IBGE 5.570 cidades) -->
+          <!-- Painel de Localização: 1. GPS Automático | 2. Busca por CEP (com validação inline) | 3. Estado e Município (IBGE) -->
           <div class="location-search-box">
+            <h3 class="location-box-title">Encontre a unidade mais próxima de você</h3>
+            <p class="location-box-desc">
+              Use o GPS automático ou, caso a localização esteja desativada/negada, digite seu <strong>CEP</strong> ou escolha sua <strong>Cidade</strong>:
+            </p>
+
+            <!-- Opção A: GPS -->
             <div class="gps-row">
               <button type="button" id="btn-usar-gps" class="btn-primary btn-gps">
-                📍 Usar minha localização atual (GPS)
+                📍 Usar minha localização automática (GPS)
               </button>
               <span id="gps-status-msg" class="gps-status-msg" aria-live="polite"></span>
             </div>
 
             <div class="divider-or">
-              <span>ou escolha qualquer município do Brasil (Base IBGE)</span>
+              <span>ou informe seu CEP ou Município (se o GPS for negado ou indisponível)</span>
             </div>
 
-            <form id="form-busca-cidade" class="city-search-form">
+            <!-- Opção B: Busca por CEP com Validação Inline -->
+            <form id="form-busca-cep" class="cep-search-form" novalidate>
+              <div class="filter-field filter-grow">
+                <label for="input-cep">Buscar por CEP (8 dígitos):</label>
+                <div class="input-with-feedback">
+                  <input
+                    type="text"
+                    id="input-cep"
+                    inputmode="numeric"
+                    maxlength="9"
+                    placeholder="Ex.: 01014-000"
+                    aria-describedby="cep-feedback-msg"
+                    autocomplete="postal-code"
+                  />
+                  <button type="submit" id="btn-buscar-cep" class="btn-secondary">
+                    📮 Localizar por CEP
+                  </button>
+                </div>
+                <small id="cep-feedback-msg" class="field-feedback" aria-live="polite"></small>
+              </div>
+            </form>
+
+            <!-- Opção C: Busca por Estado e Cidade (IBGE 5.570 municípios) com Validação Inline -->
+            <form id="form-busca-cidade" class="city-search-form" novalidate>
               <div class="filter-field">
-                <label for="select-uf">1. Estado (UF):</label>
-                <select id="select-uf" required>
+                <label for="select-uf">Estado (UF):</label>
+                <select id="select-uf" aria-describedby="cidade-feedback-msg">
                   <option value="">Todos os Estados (Brasil)</option>
                   <!-- Preenchido via JS com as 27 UFs -->
                 </select>
               </div>
 
               <div class="filter-field filter-grow">
-                <label for="input-cidade">2. Cidade (digite ou escolha qualquer município):</label>
+                <label for="input-cidade">Município (5.570 cidades - IBGE):</label>
                 <input
                   type="text"
                   id="input-cidade"
                   list="datalist-municipios-ibge"
-                  placeholder="Selecione primeiro o Estado ou digite a cidade..."
+                  placeholder="Selecione o Estado ou digite o município..."
+                  aria-describedby="cidade-feedback-msg"
                   autocomplete="off"
                 />
                 <datalist id="datalist-municipios-ibge"></datalist>
@@ -314,10 +373,11 @@
                   🔍 Localizar Cidade
                 </button>
               </div>
+              <small id="cidade-feedback-msg" class="field-feedback full-width-feedback" aria-live="polite"></small>
             </form>
           </div>
 
-          <!-- Card Informativo Estadual / Atendimento Online para qualquer comarca do Estado selecionado -->
+          <!-- Card Informativo Estadual / Portais Oficiais -->
           <div id="card-orientacao-estadual" class="uf-remote-card" hidden>
             <!-- Preenchido via JS quando uma UF ou cidade é selecionada -->
           </div>
@@ -327,7 +387,7 @@
             <div class="map-legend" aria-label="Legenda do Mapa">
               <span class="legend-item"><i class="dot dot-dpe"></i> <strong>DPE / DPDF</strong> (Estadual / Distrital)</span>
               <span class="legend-item"><i class="dot dot-dpu"></i> <strong>DPU</strong> (Federal / União)</span>
-              <span class="legend-item"><i class="dot dot-user"></i> Sua localização / Cidade buscada</span>
+              <span class="legend-item"><i class="dot dot-user"></i> Sua localização / CEP / Cidade</span>
             </div>
             <div
               id="mapa-defensorias"
@@ -346,16 +406,49 @@
           <div id="lista-unidades" class="unidades-list" aria-live="polite">
             <!-- Renderizado via JS -->
           </div>
-
-          <!-- Botão de retorno no modo Fluxo Guiado -->
-          <div id="wizard-nav-step3" class="wizard-footer-nav" hidden>
-            <button type="button" class="btn-secondary" data-wizard-go="2">
-              ← Voltar para Tipos de Processos
-            </button>
-          </div>
         </div>
       </section>
     </div>
+
+    <!-- =====================================================================
+         SEÇÃO DE COMPARTILHAMENTO E ENGAJAMENTO CIDADÃO
+         ===================================================================== -->
+    <section class="share-citizen-section" aria-labelledby="titulo-compartilhar">
+      <div class="share-citizen-inner">
+        <div class="share-citizen-text">
+          <span class="section-kicker">Corrente de Cidadania e Acesso à Justiça</span>
+          <h2 id="titulo-compartilhar">🤝 Colabore com outras pessoas: envie esta página para quem precisa!</h2>
+          <p>
+            Muitas pessoas deixam de defender seus direitos — como pensão alimentícia, BPC/LOAS, remédios no SUS ou defesa contra despejo — por não saberem que a <strong>Defensoria Pública é 100% gratuita</strong>. Compartilhe este guia nas suas redes sociais e grupos de família ou comunidade:
+          </p>
+        </div>
+
+        <div class="share-buttons-grid" role="group" aria-label="Compartilhar nas redes sociais">
+          <button type="button" class="btn-share share-whatsapp" data-share-net="whatsapp">
+            💬 WhatsApp
+          </button>
+          <button type="button" class="btn-share share-instagram" data-share-net="instagram">
+            📸 Instagram
+          </button>
+          <button type="button" class="btn-share share-facebook" data-share-net="facebook">
+            📘 Facebook
+          </button>
+          <button type="button" class="btn-share share-telegram" data-share-net="telegram">
+            ✈️ Telegram
+          </button>
+          <button type="button" class="btn-share share-x" data-share-net="x">
+            ✖️ X (Twitter)
+          </button>
+          <button type="button" class="btn-share share-linkedin" data-share-net="linkedin">
+            💼 LinkedIn
+          </button>
+          <button type="button" class="btn-share share-native" id="btn-share-native">
+            📲 Mais Redes / Copiar Link
+          </button>
+        </div>
+        <p id="share-feedback-msg" class="share-feedback-msg" aria-live="polite" hidden></p>
+      </div>
+    </section>
   </main>
 
   <!-- Rodapé -->
@@ -392,32 +485,32 @@
       <div class="modal-body">
         <!-- Escolha do Modo do Aplicativo -->
         <fieldset class="settings-fieldset">
-          <legend>1. Experiência de Navegação no Aplicativo</legend>
+          <legend>1. Experiência de Navegação</legend>
           <p class="fieldset-help">
-            Na versão Web (computador), o padrão é a tela única com Mapa e Filtros lado a lado. Para o modo Aplicativo (ou celular), escolha como prefere navegar:
+            Em qualquer modo escolhido, as etapas são reveladas progressivamente (<strong>1. Público - alvo</strong> → <strong>2. Tipos de Ações</strong> → <strong>3. Aonde resolver isto?</strong>):
           </p>
 
           <label class="radio-card">
             <input type="radio" name="config-app-mode" value="wizard" />
             <div>
-              <strong>🧭 Opção 1: Fluxo Guiado Passo a Passo (Recomendado para consulta rápida)</strong>
-              <p>Guia você em 3 etapas simples: 1º Quem é o público beneficiado → 2º Qual é o processo e qual Defensoria age → 3º Mapa com a unidade mais próxima.</p>
+              <strong>🧭 Opção 1: Fluxo Guiado Passo a Passo</strong>
+              <p>Foca em uma única etapa por vez com avanço automático assim que você escolhe o público-alvo e o tipo de ação.</p>
             </div>
           </label>
 
           <label class="radio-card">
             <input type="radio" name="config-app-mode" value="tabs" />
             <div>
-              <strong>🗂️ Opção 3: Abas Separadas (Guia de Direitos / Mapa de Unidades)</strong>
-              <p>Divide o aplicativo em duas abas independentes no topo: uma aba para consultar públicos e processos e outra aba dedicada ao mapa e busca de cidades.</p>
+              <strong>🗂️ Opção 3: Abas Separadas</strong>
+              <p>Navegue pelas 3 abas superiores (1. Público - alvo, 2. Tipos de Ações e 3. Aonde resolver isto?) conforme cada etapa é desbloqueada.</p>
             </div>
           </label>
 
           <label class="radio-card">
             <input type="radio" name="config-app-mode" value="web" />
             <div>
-              <strong>🖥️ Opção 2: Painel Completo Web (Mapa + Filtros na mesma tela)</strong>
-              <p>Exibe todos os filtros de público, lista de processos e mapa interativo simultaneamente na mesma página.</p>
+              <strong>🖥️ Opção 2: Painel Web Progressivo</strong>
+              <p>Em telas grandes, mantém as etapas já concluídas visíveis lado a lado enquanto revela o próximo passo.</p>
             </div>
           </label>
         </fieldset>
@@ -442,12 +535,12 @@
 
           <label class="checkbox-row">
             <input type="checkbox" id="check-reduce-motion" />
-            <span><strong>Reduzir Animações e Movimentos</strong> (Evita transições bruscas no mapa e na tela)</span>
+            <span><strong>Reduzir Animações e Movimentos</strong> (Evita transições no mapa e na tela)</span>
           </label>
 
           <label class="checkbox-row">
             <input type="checkbox" id="check-auto-tts" />
-            <span><strong>Ler automaticamente em voz alta</strong> ao selecionar um tipo de processo (Usa o sintetizador de voz em Português do seu aparelho)</span>
+            <span><strong>Ler automaticamente em voz alta</strong> ao selecionar um tipo de ação (Usa o sintetizador de voz em Português do seu aparelho)</span>
           </label>
         </fieldset>
       </div>

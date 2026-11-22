@@ -153,6 +153,75 @@ export async function buscarCoordenadasEDefensoriasCidade(cidade, uf) {
 }
 
 /**
+ * Consulta um CEP brasileiro na API gratuita ViaCEP e obtém coordenadas geográficas
+ * via OpenStreetMap Nominatim (com fallback para a cidade/UF caso o logradouro não esteja geocodificado).
+ */
+export async function buscarLocalizacaoPorCEP(cepBruto) {
+  const cepLimpo = String(cepBruto || '').replace(/\D/g, '');
+  if (cepLimpo.length !== 8) {
+    throw new Error('Digite um CEP válido com 8 números (ex.: 01014-000).');
+  }
+
+  const respViaCep = await fetch(`https://viacep.com.br/ws/${cepLimpo}/json/`);
+  if (!respViaCep.ok) {
+    throw new Error('Não foi possível consultar o serviço de CEP no momento.');
+  }
+
+  const dadosCep = await respViaCep.json();
+  if (dadosCep.erro) {
+    throw new Error('CEP não encontrado. Verifique os 8 números digitados.');
+  }
+
+  const uf = dadosCep.uf;
+  const cidade = dadosCep.localidade;
+  const bairro = dadosCep.bairro || '';
+  const logradouro = dadosCep.logradouro || '';
+
+  // Tenta geocodificar o endereço completo ou a cidade no Nominatim
+  let coord = null;
+  const queries = [
+    logradouro ? `${logradouro}, ${cidade}, ${uf}, Brasil` : null,
+    `${cidade}, ${uf}, Brasil`
+  ].filter(Boolean);
+
+  for (const q of queries) {
+    try {
+      const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&q=${encodeURIComponent(
+        q
+      )}`;
+      const resp = await fetch(url, { headers: { 'Accept-Language': 'pt-BR' } });
+      if (resp.ok) {
+        const json = await resp.json();
+        if (json && json.length > 0) {
+          coord = {
+            lat: parseFloat(json[0].lat),
+            lng: parseFloat(json[0].lon)
+          };
+          break;
+        }
+      }
+    } catch (e) {
+      console.warn('Falha ao geocodificar query de CEP:', e);
+    }
+  }
+
+  const { coordCidade, unidadesDescobertasOSM } = await buscarCoordenadasEDefensoriasCidade(
+    cidade,
+    uf
+  );
+
+  return {
+    cepFormatado: `${cepLimpo.slice(0, 5)}-${cepLimpo.slice(5)}`,
+    uf,
+    cidade,
+    bairro,
+    logradouro,
+    coord: coord || coordCidade,
+    unidadesDescobertasOSM
+  };
+}
+
+/**
  * Obtém localização GPS do navegador do usuário
  */
 export function obterGeolocalizacaoUsuario() {
@@ -286,6 +355,7 @@ export class GerenciadorMapa {
       )}`;
 
       const linksInst = obterLinksInstitucionaisUnidade(u);
+      const urlSitePrincipal = u.site || linksInst.siteInstituicao;
 
       const popupHtml = `
         <div class="map-popup-card">
@@ -304,14 +374,8 @@ export class GerenciadorMapa {
             <a href="${rotaUrl}" target="_blank" rel="noopener noreferrer" class="btn-popup-route">
               🗺️ Rota GPS
             </a>
-            <a href="${linksInst.siteInstituicao}" target="_blank" rel="noopener noreferrer" class="btn-popup-site">
-              🌐 Site da Instituição (${linksInst.siteInstituicao.replace('https://', '')})
-            </a>
-            <a href="${linksInst.siteAtendimentoOnline}" target="_blank" rel="noopener noreferrer" class="btn-popup-site">
-              💻 Atendimento Online
-            </a>
-            <a href="${linksInst.siteOutrasUnidadesEstado}" target="_blank" rel="noopener noreferrer" class="btn-popup-site">
-              🏢 Unidades da Capital e Interior (${u.uf})
+            <a href="${urlSitePrincipal}" target="_blank" rel="noopener noreferrer" class="btn-popup-site">
+              🌐 Site
             </a>
           </div>
         </div>

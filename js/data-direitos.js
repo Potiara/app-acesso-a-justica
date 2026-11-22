@@ -7,6 +7,24 @@
  * 4. Documentos básicos necessários para o primeiro atendimento
  */
 
+export const CADUNICO_DOCUMENTACAO_INFO = {
+  titulo: 'Quem tem Cadastro Único (CadÚnico): Documentação Básica e Vantagens no Atendimento',
+  resumo:
+    'Estar inscrito no Cadastro Único para Programas Sociais do Governo Federal (CadÚnico) facilita e agiliza a comprovação de baixa renda (hipossuficiência econômica) tanto nas Defensorias Estaduais (DPE/DPDF) quanto na Defensoria da União (DPU).',
+  beneficios: [
+    'Dispensa ou simplifica a análise complexa de renda familiar na triagem da Defensoria.',
+    'É documento essencial para pedidos de BPC/LOAS (Idoso 65+ ou Pessoa com Deficiência), desbloqueio de Bolsa Família, Auxílio Gás e Tarifa Social de Energia/Água.',
+    'Garante isenção de taxas para emissão de 2ª via de documentos e certidões.'
+  ],
+  documentosParaLevar: [
+    'Folha Resumo do CadÚnico atualizada (com carimbo/assinatura do CRAS ou comprovante emitido pelo aplicativo/site Meu CadÚnico com o código familiar e NIS).',
+    'Número de Identificação Social (NIS) ou Cartão do Bolsa Família / Auxílio Brasil.',
+    'Documento de identificação com foto (RG, CNH ou Carteira de Trabalho) e CPF do titular e dos membros da família que constam na folha do CadÚnico.',
+    'Comprovante de residência recente (conta de água, luz ou declaração de residência assinada — pessoas em situação de rua são atendidas mesmo sem comprovante de endereço).',
+    'Importante: O CadÚnico deve estar atualizado há menos de 2 anos (24 meses) no CRAS do seu município, especialmente para ações contra o INSS (BPC/LOAS).'
+  ]
+};
+
 export const ESFERAS_INFO = {
   DPE: {
     sigla: 'DPE / DPDF',
