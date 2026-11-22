@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Descubra em quais processos as Defensorias Públicas (DPE, DPDF e DPU) atuam para cada público e encontre no mapa a unidade mais próxima em qualquer cidade do Brasil." />
+  <meta name="theme-color" content="#0f766e" />
+  <title>Defensoras Populares — Acesso à Justiça e Mapa das Defensorias no Brasil</title>
+
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+
+  <!-- Leaflet CSS (OpenStreetMap) -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Link de Pulo para Acessibilidade por Teclado -->
+  <a href="#conteudo-principal" class="skip-link">Pular direto para o conteúdo principal</a>
+
+  <!-- Região ARIA Live para leitores de tela -->
+  <div id="aria-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Barra de Acessibilidade Superior -->
+  <aside class="a11y-topbar" aria-label="Barra de Acessibilidade e Configurações Rápidas">
+    <div class="container a11y-topbar-inner">
+      <div class="a11y-emergency">
+        <span class="emergency-badge" title="Telefone Nacional das Defensorias Estaduais">📞 Disque <strong>129</strong> (Defensoria)</span>
+        <span class="emergency-badge" title="Central da Mulher">💜 Ligue <strong>180</strong> (Mulher)</span>
+      </div>
+
+      <div class="a11y-controls" role="group" aria-label="Controles de acessibilidade">
+        <button type="button" id="btn-font-decrease" class="btn-a11y" title="Diminuir tamanho da letra" aria-label="Diminuir tamanho da letra">
+          A-
+        </button>
+        <button type="button" id="btn-font-reset" class="btn-a11y" title="Tamanho padrão da letra" aria-label="Tamanho padrão da letra">
+          A
+        </button>
+        <button type="button" id="btn-font-increase" class="btn-a11y" title="Aumentar tamanho da letra" aria-label="Aumentar tamanho da letra">
+          A+
+        </button>
+        <button type="button" id="btn-contrast-toggle" class="btn-a11y" aria-pressed="false" title="Alternar Alto Contraste">
+          ◐ Alto Contraste
+        </button>
+        <button type="button" id="btn-tts-stop" class="btn-a11y btn-tts-stop" hidden title="Parar leitura em voz alta">
+          ⏹️ Parar Áudio
+        </button>
+        <button type="button" id="btn-open-settings" class="btn-a11y btn-settings-highlight" aria-haspopup="dialog" aria-controls="modal-configuracoes">
+          ⚙️ Modo do App e Acessibilidade
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Cabeçalho Principal -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-area">
+        <img src="assets/icon.svg" alt="" class="brand-logo" width="48" height="48" />
+        <div>
+          <h1 class="brand-title">Defensoras Populares</h1>
+          <p class="brand-subtitle">
+            Guia popular de direitos, processos por público-alvo e mapa das Defensorias (Estaduais, DF e União) em todo o Brasil
+          </p>
+        </div>
+      </div>
+
+      <!-- Seletor Rápido de Modo de Visualização -->
+      <div class="mode-switcher-bar" role="region" aria-label="Modo de navegação atual">
+        <span class="mode-label" id="label-modo-atual">Modo:</span>
+        <div class="mode-pills" role="group" aria-labelledby="label-modo-atual">
+          <button type="button" class="mode-pill" data-set-mode="web" title="Tela única com mapa e filtros (Ideal para Web/Computador)">
+            🖥️ Painel Web (Mapa + Filtros)
+          </button>
+          <button type="button" class="mode-pill" data-set-mode="wizard" title="Passo a passo: 1. Público -> 2. Processo -> 3. Defensoria e Mapa">
+            🧭 App: Fluxo Guiado
+          </button>
+          <button type="button" class="mode-pill" data-set-mode="tabs" title="Duas abas separadas: Guia de Direitos e Mapa de Unidades">
+            🗂️ App: Abas Separadas
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main id="conteudo-principal" class="container main-content">
+    <!-- Banner Explicativo Rápido DPE vs DPU -->
+    <section class="esferas-banner" aria-label="Entenda a diferença entre Defensoria Estadual e Federal">
+      <div class="esfera-card esfera-dpe">
+        <div class="esfera-header">
+          <span class="badge badge-dpe">DPE / DPDF</span>
+          <h2>Defensoria Pública Estadual ou do DF</h2>
+          <button type="button" class="btn-listen-inline" data-tts-text="Defensoria Pública Estadual ou do Distrito Federal. Atua na Justiça Estadual em causas de Família como pensão, divórcio e guarda, saúde municipal e estadual, vagas em creche, moradia, violência doméstica, consumidor e defesa criminal estadual." aria-label="Ouvir explicação sobre Defensoria Estadual">
+            🔊 Ouvir
+          </button>
+        </div>
+        <p>
+          <strong>Quando procurar:</strong> Pensão alimentícia, divórcio, guarda, violência doméstica (Maria da Penha), remédios/cirurgias do Município ou Estado, vaga em creche/escola, despejo/moradia, água/luz e defesa criminal estadual.
+        </p>
+      </div>
+
+      <div class="esfera-card esfera-dpu">
+        <div class="esfera-header">
+          <span class="badge badge-dpu">DPU</span>
+          <h2>Defensoria Pública da União (Federal)</h2>
+          <button type="button" class="btn-listen-inline" data-tts-text="Defensoria Pública da União. Atua na Justiça Federal contra órgãos federais: INSS para aposentadoria, auxílio-doença e BPC LOAS de idoso ou pessoa com deficiência, Caixa Econômica Federal, Bolsa Família, FIES, ENEM e imigração." aria-label="Ouvir explicação sobre Defensoria da União">
+            🔊 Ouvir
+          </button>
+        </div>
+        <p>
+          <strong>Quando procurar:</strong> Benefícios negados pelo <strong>INSS</strong> (aposentadoria, auxílio-doença, <strong>BPC/LOAS</strong> para idoso ou pessoa com deficiência), <strong>Caixa Econômica Federal</strong>, Bolsa Família, FGTS, FIES/Universidades Federais e refúgio/imigração.
+        </p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         NAVEGAÇÃO DO MODO FLUXO GUIADO (WIZARD: PASSOS 1, 2 e 3)
+         ===================================================================== -->
+    <nav id="wizard-stepper" class="wizard-stepper" aria-label="Passos do Fluxo Guiado" hidden>
+      <ol class="stepper-list">
+        <li>
+          <button type="button" class="step-btn active" data-wizard-step="1" aria-current="step">
+            <span class="step-num">1</span>
+            <span class="step-text">
+              <strong>Quem precisa de ajuda?</strong>
+              <small id="step1-summary">Escolha o público beneficiado</small>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="step-btn" data-wizard-step="2">
+            <span class="step-num">2</span>
+            <span class="step-text">
+              <strong>Qual é o caso / processo?</strong>
+              <small id="step2-summary">Veja qual Defensoria age</small>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="step-btn" data-wizard-step="3">
+            <span class="step-num">3</span>
+            <span class="step-text">
+              <strong>Onde ser atendido?</strong>
+              <small id="step3-summary">Mapa e unidade mais próxima</small>
+            </span>
+          </button>
+        </li>
+      </ol>
+    </nav>
+
+    <!-- =====================================================================
+         NAVEGAÇÃO DO MODO ABAS SEPARADAS (ABA DIREITOS / ABA MAPA)
+         ===================================================================== -->
+    <div id="tabs-bar" class="tabs-bar" role="tablist" aria-label="Abas do Aplicativo" hidden>
+      <button
+        type="button"
+        role="tab"
+        id="tab-btn-direitos"
+        class="tab-btn active"
+        aria-selected="true"
+        aria-controls="col-guia-direitos"
+        data-tab-target="direitos"
+      >
+        ⚖️ 1. Público-Alvo e Tipos de Processos
+      </button>
+      <button
+        type="button"
+        role="tab"
+        id="tab-btn-mapa"
+        class="tab-btn"
+        aria-selected="false"
+        aria-controls="col-mapa-unidades"
+        data-tab-target="mapa"
+      >
+        🗺️ 2. Mapa e Endereços das Defensorias
+      </button>
+    </div>
+
+    <!-- =====================================================================
+         GRID PRINCIPAL (NO MODO WEB MOSTRA AS DUAS COLUNAS LADO A LADO;
+         NOS MODOS DO APP MOSTRA CONFORME O PASSO OU A ABA ATIVA)
+         ===================================================================== -->
+    <div id="workspace-grid" class="workspace-grid mode-web">
+      <!-- COLUNA ESQUERDA: PÚBLICO-ALVO E TIPOS DE PROCESSOS -->
+      <section id="col-guia-direitos" class="panel-column" aria-label="Guia de Público-Alvo e Tipos de Processos">
+        <!-- PASSO 1: SELEÇÃO DE PÚBLICO-ALVO -->
+        <div id="secao-publico" class="card-section">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Passo 1 • Quem será beneficiado?</span>
+              <h2 class="section-title">Selecione o Público-Alvo</h2>
+            </div>
+            <button type="button" id="btn-limpar-publico" class="btn-secondary btn-sm" hidden>
+              Mostrar todos os públicos
+            </button>
+          </div>
+          <p class="section-help">
+            Toque em quem precisa de orientação para filtrar automaticamente os <strong>tipos de processos</strong> e descobrir se o caso é da <strong>Defensoria Estadual (DPE/DF)</strong> ou da <strong>Defensoria da União (DPU)</strong>:
+          </p>
+
+          <div id="grid-publicos" class="publicos-grid" role="listbox" aria-label="Lista de públicos atendidos pela Defensoria">
+            <!-- Renderizado via JS -->
+          </div>
+        </div>
+
+        <!-- PASSO 2: TIPOS DE PROCESSOS E ORIENTAÇÃO POR CASO -->
+        <div id="secao-processos" class="card-section">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Passo 2 • Em quais casos a Defensoria age?</span>
+              <h2 class="section-title">Tipos de Processos e Serviços Prestados</h2>
+            </div>
+          </div>
+
+          <!-- Filtros de busca de processos e esfera -->
+          <div class="filters-toolbar" role="search" aria-label="Filtrar tipos de processos">
+            <div class="filter-field filter-grow">
+              <label for="input-busca-processo">Buscar situação ou problema (ex.: pensão, BPC, remédio, despejo):</label>
+              <input
+                type="search"
+                id="input-busca-processo"
+                placeholder="Digite sua dúvida ou tipo de processo..."
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="filter-field">
+              <label for="select-filtro-esfera">Tipo de Defensoria:</label>
+              <select id="select-filtro-esfera">
+                <option value="TODAS">Todas (Estadual/DF e Federal)</option>
+                <option value="DPE">DPE / DPDF (Justiça Estadual/DF)</option>
+                <option value="DPU">DPU (Justiça Federal / INSS / CEF)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Status do filtro ativo -->
+          <div id="status-filtro-processos" class="filter-status-bar" aria-live="polite"></div>
+
+          <!-- Lista de Cards de Processos -->
+          <div id="lista-processos" class="processos-list">
+            <!-- Renderizado via JS -->
+          </div>
+
+          <!-- Botões de avanço no modo Fluxo Guiado -->
+          <div id="wizard-nav-step2" class="wizard-footer-nav" hidden>
+            <button type="button" class="btn-secondary" data-wizard-go="1">
+              ← Voltar para Público-Alvo
+            </button>
+            <button type="button" class="btn-primary" data-wizard-go="3">
+              Avançar para Mapa e Endereços →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUNA DIREITA: LOCALIZAÇÃO, BUSCA QUALQUER CIDADE (IBGE), MAPA E UNIDADES -->
+      <section id="col-mapa-unidades" class="panel-column" aria-label="Localização, Mapa e Endereços das Defensorias">
+        <div class="card-section">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Passo 3 • Onde fica a Defensoria mais próxima?</span>
+              <h2 class="section-title">Localizar por GPS ou por Qualquer Cidade do Brasil</h2>
+            </div>
+          </div>
+
+          <!-- Resumo do Caso Selecionado (quando o usuário clicou em um processo) -->
+          <div id="banner-caso-selecionado" class="selected-case-banner" hidden>
+            <!-- Preenchido via JS -->
+          </div>
+
+          <!-- Painel de Geolocalização e Busca por Município (IBGE 5.570 cidades) -->
+          <div class="location-search-box">
+            <div class="gps-row">
+              <button type="button" id="btn-usar-gps" class="btn-primary btn-gps">
+                📍 Usar minha localização atual (GPS)
+              </button>
+              <span id="gps-status-msg" class="gps-status-msg" aria-live="polite"></span>
+            </div>
+
+            <div class="divider-or">
+              <span>ou escolha qualquer município do Brasil (Base IBGE)</span>
+            </div>
+
+            <form id="form-busca-cidade" class="city-search-form">
+              <div class="filter-field">
+                <label for="select-uf">1. Estado (UF):</label>
+                <select id="select-uf" required>
+                  <option value="">Todos os Estados (Brasil)</option>
+                  <!-- Preenchido via JS com as 27 UFs -->
+                </select>
+              </div>
+
+              <div class="filter-field filter-grow">
+                <label for="input-cidade">2. Cidade (digite ou escolha qualquer município):</label>
+                <input
+                  type="text"
+                  id="input-cidade"
+                  list="datalist-municipios-ibge"
+                  placeholder="Selecione primeiro o Estado ou digite a cidade..."
+                  autocomplete="off"
+                />
+                <datalist id="datalist-municipios-ibge"></datalist>
+              </div>
+
+              <div class="filter-field filter-btn-col">
+                <button type="submit" id="btn-buscar-cidade" class="btn-secondary">
+                  🔍 Localizar Cidade
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Card Informativo Estadual / Atendimento Online para qualquer comarca do Estado selecionado -->
+          <div id="card-orientacao-estadual" class="uf-remote-card" hidden>
+            <!-- Preenchido via JS quando uma UF ou cidade é selecionada -->
+          </div>
+
+          <!-- Mapa Interativo Leaflet -->
+          <div class="map-wrapper">
+            <div class="map-legend" aria-label="Legenda do Mapa">
+              <span class="legend-item"><i class="dot dot-dpe"></i> <strong>DPE / DPDF</strong> (Estadual / Distrital)</span>
+              <span class="legend-item"><i class="dot dot-dpu"></i> <strong>DPU</strong> (Federal / União)</span>
+              <span class="legend-item"><i class="dot dot-user"></i> Sua localização / Cidade buscada</span>
+            </div>
+            <div
+              id="mapa-defensorias"
+              class="map-container"
+              role="application"
+              aria-label="Mapa interativo com a localização das Defensorias Públicas"
+            ></div>
+          </div>
+
+          <!-- Lista de Unidades Ordenadas por Proximidade -->
+          <div class="unidades-list-header">
+            <h3 id="titulo-lista-unidades">Unidades das Defensorias Públicas</h3>
+            <span id="contador-unidades" class="badge badge-neutral"></span>
+          </div>
+
+          <div id="lista-unidades" class="unidades-list" aria-live="polite">
+            <!-- Renderizado via JS -->
+          </div>
+
+          <!-- Botão de retorno no modo Fluxo Guiado -->
+          <div id="wizard-nav-step3" class="wizard-footer-nav" hidden>
+            <button type="button" class="btn-secondary" data-wizard-go="2">
+              ← Voltar para Tipos de Processos
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Defensoras Populares</strong> — Ferramenta cidadã para democratizar o acesso à Justiça e orientar sobre os serviços gratuitos das Defensorias Públicas Estaduais (DPE), do Distrito Federal (DPDF) e da União (DPU).
+      </div>
+      <div class="footer-note">
+        Todo o atendimento da Defensoria Pública é <strong>100% gratuito</strong>. As Defensorias nunca cobram taxas, PIX ou honorários. Em caso de dúvida, ligue gratuitamente para <strong>129</strong>.
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL DE CONFIGURAÇÕES DO APLICATIVO E ACESSIBILIDADE
+       ===================================================================== -->
+  <div
+    id="modal-configuracoes"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-config-titulo"
+    hidden
+  >
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-config-titulo">⚙️ Configurações do Aplicativo e Acessibilidade</h2>
+        <button type="button" id="btn-close-settings" class="btn-close-modal" aria-label="Fechar configurações">
+          ✕
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Escolha do Modo do Aplicativo -->
+        <fieldset class="settings-fieldset">
+          <legend>1. Experiência de Navegação no Aplicativo</legend>
+          <p class="fieldset-help">
+            Na versão Web (computador), o padrão é a tela única com Mapa e Filtros lado a lado. Para o modo Aplicativo (ou celular), escolha como prefere navegar:
+          </p>
+
+          <label class="radio-card">
+            <input type="radio" name="config-app-mode" value="wizard" />
+            <div>
+              <strong>🧭 Opção 1: Fluxo Guiado Passo a Passo (Recomendado para consulta rápida)</strong>
+              <p>Guia você em 3 etapas simples: 1º Quem é o público beneficiado → 2º Qual é o processo e qual Defensoria age → 3º Mapa com a unidade mais próxima.</p>
+            </div>
+          </label>
+
+          <label class="radio-card">
+            <input type="radio" name="config-app-mode" value="tabs" />
+            <div>
+              <strong>🗂️ Opção 3: Abas Separadas (Guia de Direitos / Mapa de Unidades)</strong>
+              <p>Divide o aplicativo em duas abas independentes no topo: uma aba para consultar públicos e processos e outra aba dedicada ao mapa e busca de cidades.</p>
+            </div>
+          </label>
+
+          <label class="radio-card">
+            <input type="radio" name="config-app-mode" value="web" />
+            <div>
+              <strong>🖥️ Opção 2: Painel Completo Web (Mapa + Filtros na mesma tela)</strong>
+              <p>Exibe todos os filtros de público, lista de processos e mapa interativo simultaneamente na mesma página.</p>
+            </div>
+          </label>
+        </fieldset>
+
+        <!-- Configurações de Acessibilidade Visual e Auditiva -->
+        <fieldset class="settings-fieldset">
+          <legend>2. Acessibilidade Visual e Leitura</legend>
+
+          <div class="settings-row">
+            <label for="select-font-scale"><strong>Tamanho do Texto:</strong></label>
+            <select id="select-font-scale">
+              <option value="1">Padrão (100%)</option>
+              <option value="1.12">Grande (112%)</option>
+              <option value="1.25">Extra Grande (125%)</option>
+            </select>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="check-high-contrast" />
+            <span><strong>Modo de Alto Contraste</strong> (Fundo escuro com bordas e textos em amarelo/branco de alta visibilidade)</span>
+          </label>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="check-reduce-motion" />
+            <span><strong>Reduzir Animações e Movimentos</strong> (Evita transições bruscas no mapa e na tela)</span>
+          </label>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="check-auto-tts" />
+            <span><strong>Ler automaticamente em voz alta</strong> ao selecionar um tipo de processo (Usa o sintetizador de voz em Português do seu aparelho)</span>
+          </label>
+        </fieldset>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="btn-save-settings" class="btn-primary">
+          Salvar e Aplicar Preferências
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <!-- Aplicação Principal (ES Module) -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

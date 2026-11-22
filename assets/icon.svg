@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Ícone Defensoras Populares">
+  <rect width="128" height="128" rx="26" fill="#0f766e" />
+  <circle cx="64" cy="64" r="46" fill="#115e59" stroke="#99f6e4" stroke-width="3" />
+  <!-- Balança da Justiça estilizada com mãos/pessoas -->
+  <path d="M64 26v64M40 44h48" stroke="#ffffff" stroke-width="6" stroke-linecap="round" />
+  <path d="M40 44L30 66h20L40 44z" fill="#5eead4" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" />
+  <path d="M88 44L78 66h20L88 44z" fill="#93c5fd" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" />
+  <path d="M46 92h36" stroke="#ffffff" stroke-width="7" stroke-linecap="round" />
+</svg>
