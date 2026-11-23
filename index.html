@@ -73,6 +73,19 @@
     </div>
   </aside>
 
+  <!-- Banner Amigável de Modo Offline (Comunidades Rurais, Ribeirinhas, Indígenas ou sem sinal de celular) -->
+  <div id="offline-banner" class="offline-banner" role="status" aria-live="polite" hidden>
+    <div class="container offline-banner-inner">
+      <span class="offline-icon" aria-hidden="true">📡</span>
+      <div class="offline-text">
+        <strong>Você está sem conexão com a internet (Modo Offline Ativo)</strong>
+        <span>
+          Não se preocupe! Toda a consulta de <strong>Públicos-Alvo</strong>, <strong>Tipos de Ações</strong>, <strong>Checklist de Documentos</strong>, <strong>Telefones (Disque 129 e 0800)</strong> e os <strong>170 Endereços das Defensorias das 27 UFs (Capitais, Interior e Fronteiras)</strong> continuam funcionando 100% offline no seu aparelho.
+        </span>
+      </div>
+    </div>
+  </div>
+
   <!-- Cabeçalho Principal Limpo e Arejado -->
   <header class="site-header">
     <div class="container header-inner">
@@ -150,6 +163,17 @@
         </summary>
         <div id="box-cadunico-info" class="cadunico-box">
           <!-- Preenchido via JS a partir de CADUNICO_DOCUMENTACAO_INFO -->
+        </div>
+      </details>
+
+      <!-- Seção Especial: E se minha cidade não tiver prédio da Defensoria? (Interior, Convênio OAB/Dativo e Balcão Virtual) -->
+      <details class="clean-accordion sem-sede-accordion">
+        <summary>
+          <span>🏢 <strong>E se minha cidade não tiver prédio da Defensoria?</strong> Veja como funciona o atendimento remoto e o Convênio OAB/Dativos</span>
+          <span class="accordion-hint">Atendimento no interior</span>
+        </summary>
+        <div id="box-comarca-sem-sede-topo" class="cadunico-box">
+          <!-- Preenchido via JS a partir de ORIENTACAO_COMARCAS_SEM_SEDE -->
         </div>
       </details>
 
@@ -440,8 +464,22 @@
             <!-- Preenchido via JS quando uma UF ou cidade é selecionada -->
           </div>
 
+          <!-- Orientação Permanente no Passo 3: "E se minha cidade não tiver prédio da Defensoria?" -->
+          <details id="details-comarca-sem-sede-passo3" class="clean-accordion sem-sede-passo3-card">
+            <summary>
+              <span>🏢 <strong>E se minha cidade não tiver prédio da Defensoria?</strong> (Atendimento 100% Remoto via WhatsApp/Balcão Virtual e Advogado Dativo/Convênio OAB)</span>
+              <span class="accordion-hint">Saiba como ser atendido</span>
+            </summary>
+            <div id="box-comarca-sem-sede-passo3" class="cadunico-box">
+              <!-- Preenchido via JS a partir de ORIENTACAO_COMARCAS_SEM_SEDE -->
+            </div>
+          </details>
+
           <!-- Mapa Interativo Leaflet -->
           <div class="map-wrapper">
+            <div id="map-offline-notice" class="map-offline-notice" hidden>
+              📡 <strong>Mapa visual em modo offline:</strong> Como seu aparelho está sem internet no momento, os blocos gráficos de ruas do mapa online não são baixados, mas o <strong>cálculo de distância por GPS</strong> e toda a <strong>lista de endereços e telefones das 170 unidades (abaixo)</strong> estão funcionando 100% offline!
+            </div>
             <div class="map-legend" aria-label="Legenda do Mapa">
               <span class="legend-item"><i class="dot dot-dpe"></i> <strong>DPE / DPDF</strong> (Estadual / Distrital)</span>
               <span class="legend-item"><i class="dot dot-dpu"></i> <strong>DPU</strong> (Federal / União)</span>

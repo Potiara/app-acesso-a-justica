@@ -23,6 +23,7 @@ import {
   UNIDADES_DEFENSORIA,
   DEFENSORIAS_POR_UF,
   DPU_INSTITUCIONAL,
+  ORIENTACAO_COMARCAS_SEM_SEDE,
   OBSERVATORIOS_E_DENUNCIAS_DIGITAIS,
   OUVIDORIAS_E_DENUNCIAS_DPE_POR_UF,
   obterLinksInstitucionaisUnidade
@@ -275,6 +276,76 @@ function renderizarBoxCadUnico() {
   document.getElementById('btn-tts-cadunico')?.addEventListener('click', () => {
     lerTextoEmVozAlta(textoTts);
   });
+}
+
+function renderizarBoxComarcasSemSede() {
+  const boxTopo = document.getElementById('box-comarca-sem-sede-topo');
+  const boxPasso3 = document.getElementById('box-comarca-sem-sede-passo3');
+
+  const textoTts = `${ORIENTACAO_COMARCAS_SEM_SEDE.titulo}. ${ORIENTACAO_COMARCAS_SEM_SEDE.resumo} ${ORIENTACAO_COMARCAS_SEM_SEDE.modalidades
+    .map((m) => `${m.titulo}: ${m.descricao}`)
+    .join(' ')}`;
+
+  const gerarHtmlInterno = (btnId) => `
+    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px;">
+      <h3>${ORIENTACAO_COMARCAS_SEM_SEDE.titulo}</h3>
+      <button type="button" class="btn-listen-inline" id="${btnId}" aria-label="Ouvir orientações para cidades sem prédio da Defensoria">
+        🔊 Ouvir explicação
+      </button>
+    </div>
+    <p style="margin:0 0 8px;">${ORIENTACAO_COMARCAS_SEM_SEDE.resumo}</p>
+    <div class="sem-sede-grid">
+      ${ORIENTACAO_COMARCAS_SEM_SEDE.modalidades
+        .map(
+          (m) => `
+        <div class="sem-sede-item">
+          <strong>${m.icone} ${m.titulo}</strong>
+          <p>${m.descricao}</p>
+        </div>
+      `
+        )
+        .join('')}
+    </div>
+  `;
+
+  if (boxTopo) {
+    boxTopo.innerHTML = gerarHtmlInterno('btn-tts-sem-sede-topo');
+    document.getElementById('btn-tts-sem-sede-topo')?.addEventListener('click', () => {
+      lerTextoEmVozAlta(textoTts);
+    });
+  }
+
+  if (boxPasso3) {
+    boxPasso3.innerHTML = gerarHtmlInterno('btn-tts-sem-sede-passo3');
+    document.getElementById('btn-tts-sem-sede-passo3')?.addEventListener('click', () => {
+      lerTextoEmVozAlta(textoTts);
+    });
+  }
+}
+
+function configurarMonitoramentoOffline() {
+  const bannerOffline = document.getElementById('offline-banner');
+  const mapNoticeOffline = document.getElementById('map-offline-notice');
+
+  function atualizarEstadoRede() {
+    const isOffline = navigator.onLine === false;
+    if (bannerOffline) bannerOffline.hidden = !isOffline;
+    if (mapNoticeOffline) mapNoticeOffline.hidden = !isOffline;
+
+    if (isOffline) {
+      anunciarAria(
+        'Modo Offline ativo. Todos os públicos, tipos de ações, documentos, telefones 129 e 170 endereços das Defensorias continuam funcionando sem internet.'
+      );
+    }
+  }
+
+  window.addEventListener('offline', atualizarEstadoRede);
+  window.addEventListener('online', () => {
+    atualizarEstadoRede();
+    gerenciadorMapa?.atualizarTamanho();
+  });
+
+  atualizarEstadoRede();
 }
 
 /* ==========================================================================
@@ -1014,6 +1085,13 @@ async function executarBuscaCidade(event) {
     `⏳ Localizando "${cidade}${uf ? ' - ' + uf : ''}" e calculando a unidade mais próxima...`
   );
 
+  // Verifica se a cidade possui sede física direta na base local de 170 unidades
+  const cidadeNorm = cidade.toLowerCase();
+  const temUnidadeFisicaLocal = UNIDADES_DEFENSORIA.some(
+    (u) => (!uf || u.uf === uf) && u.cidade.toLowerCase() === cidadeNorm
+  );
+  const detailsSemSedePasso3 = document.getElementById('details-comarca-sem-sede-passo3');
+
   const { coordCidade, unidadesDescobertasOSM } = await buscarCoordenadasEDefensoriasCidade(
     cidade,
     uf
@@ -1039,18 +1117,36 @@ async function executarBuscaCidade(event) {
       coordCidade.lng,
       state.posicaoReferencia.rotulo
     );
+
+    if (temUnidadeFisicaLocal || unidadesDescobertasOSM.length > 0) {
+      definirFeedbackCampo(
+        inputCidade,
+        feedbackCidade,
+        'valid',
+        `✅ Município localizado! Exibindo as unidades de ${cidade}${uf ? '/' + uf : ''} e região ordenadas por distância.`
+      );
+    } else {
+      // A cidade do interior foi localizada, mas não tem prédio próprio na base -> abre a orientação de Comarca sem Sede (Balcão Virtual / Convênio OAB Dativo) e mostra o Polo Regional mais próximo!
+      if (detailsSemSedePasso3) detailsSemSedePasso3.open = true;
+      definirFeedbackCampo(
+        inputCidade,
+        feedbackCidade,
+        'valid',
+        `✅ ${cidade}${uf ? '/' + uf : ''} localizada! Veja abaixo o Polo Regional mais próximo em km e as opções de Atendimento 100% Remoto / Convênio OAB-Defensoria para sua cidade.`
+      );
+    }
+  } else {
+    // Caso o usuário esteja 100% OFFLINE e digite uma pequena cidade do interior que não está nas 170 unidades locais:
+    // Usa as coordenadas da capital/unidades do Estado selecionado para continuar funcionando 100% offline!
+    if (detailsSemSedePasso3) detailsSemSedePasso3.open = true;
+    const isOffline = navigator.onLine === false;
     definirFeedbackCampo(
       inputCidade,
       feedbackCidade,
       'valid',
-      `✅ Município localizado! Exibindo as Defensorias mais próximas de ${cidade}${uf ? '/' + uf : ''}.`
-    );
-  } else {
-    definirFeedbackCampo(
-      inputCidade,
-      feedbackCidade,
-      'invalid',
-      `⚠️ Não encontramos coordenadas exatas para "${cidade}". Verifique a grafia ou consulte abaixo as unidades do estado ${uf || ''}.`
+      isOffline
+        ? `📡 Modo Offline: Exibindo todos os Polos Regionais, endereços e telefones (Disque 129 / 0800) de ${uf || 'sua região'} disponíveis sem internet, além das instruções de Atendimento Remoto e Convênio OAB/Dativo abaixo.`
+        : `ℹ️ "${cidade}" não possui prédio próprio cadastrado na base local. Consulte abaixo o Polo Regional mais próximo em ${uf || 'seu estado'} e o guia de Atendimento Remoto / Convênio OAB-Defensoria.`
     );
   }
 
@@ -1830,6 +1926,8 @@ function inicializarApp() {
   carregarPreferencias();
   aplicarAcessibilidadeVisual();
   renderizarBoxCadUnico();
+  renderizarBoxComarcasSemSede();
+  configurarMonitoramentoOffline();
   popularSelectUFs();
 
   gerenciadorMapa = new GerenciadorMapa('mapa-defensorias', (unidadeId) => {

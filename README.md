@@ -6,7 +6,8 @@ Aplicativo Web Progressivo (**PWA**) voltado à democratização do acesso à Ju
 2. **Saber qual Defensoria procurar**:
    - **DPE / DPDF (Defensoria Pública Estadual ou do Distrito Federal)**: Justiça Estadual (Família, Saúde Estadual/Municipal, Moradia, Consumidor, Defesa Criminal Estadual, Violência Doméstica, Criança e Adolescente, etc.).
    - **DPU (Defensoria Pública da União)**: Justiça Federal (INSS/Previdência, BPC/LOAS, Auxílios Federais, Caixa Econômica Federal, Minha Casa Minha Vida Federal, Saúde de Alta Complexidade/União, Imigração/Refúgio, etc.).
-3. **Localizar no mapa a unidade mais próxima** usando GPS do dispositivo ou buscando entre os **5.570 municípios brasileiros** (integrado à API do IBGE e geocodificação OpenStreetMap/Nominatim), além de consultar canais de atendimento online, telefones e documentos necessários.
+3. **Localizar no mapa a unidade mais próxima (Com 170 Unidades Locais: 78 Localidades da DPU + Polos Regionais das DPEs)** usando GPS do dispositivo, CEP ou buscando entre os **5.570 municípios brasileiros** (incluindo interior e fronteiras como Tabatinga/AM, Pacaraima/RR, Altamira/PA, Santarém/PA, Marabá/PA, Corumbá/MS, Dourados/MS, Foz do Iguaçu/PR, Uruguaiana/RS, etc.).
+4. **Orientação para Cidades sem Prédio da Defensoria & Modo 100% Offline:** Explica como funciona o **Atendimento 100% Remoto (WhatsApp/Balcão Virtual/SISDPU)**, a **Assistência Judiciária Dativa / Convênios OAB-Defensoria**, o **Núcleo Nacional de Interiorização em Saúde (NNIS/DPU)** e a **Defensoria Itinerante**. Além disso, detecta automaticamente quando o usuário está **sem internet** (comum em áreas rurais, ribeirinhas ou territórios indígenas), exibindo um aviso amigável e mantendo toda a busca de públicos, tipos de ações, checklist de documentos, telefones (`Disque 129`, `0800`, WhatsApp) e os 170 endereços das 27 UFs funcionando 100% offline.
 
 ---
 

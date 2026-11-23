@@ -240,6 +240,86 @@ body {
   color: #a7f3d0;
 }
 
+/* Banner Amigável de Modo Offline (Comunidades Rurais, Ribeirinhas e Indígenas) */
+.offline-banner {
+  background: #fef3c7;
+  color: #78350f;
+  border-bottom: 2px solid #f59e0b;
+  padding: 12px 0;
+  font-size: 0.9rem;
+}
+
+body.high-contrast .offline-banner {
+  background: #422006;
+  color: #fef08a;
+  border-bottom-color: #facc15;
+}
+
+.offline-banner-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.offline-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.offline-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sem-sede-passo3-card {
+  margin-bottom: 18px;
+  border-left: 5px solid var(--color-ambas);
+}
+
+.sem-sede-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.sem-sede-item {
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+
+.sem-sede-item strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+}
+
+.sem-sede-item p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.map-offline-notice {
+  background: #fef3c7;
+  color: #78350f;
+  border: 1px solid #f59e0b;
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  font-size: 0.86rem;
+}
+
+body.high-contrast .map-offline-notice {
+  background: #422006;
+  color: #fef08a;
+  border-color: #facc15;
+}
+
 /* ==========================================================================
    Cabeçalho com Maior Whitespace
    ========================================================================== */
