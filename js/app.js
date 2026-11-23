@@ -37,6 +37,7 @@ import {
   limparCachesGeolocalizacao,
   GerenciadorMapa
 } from './map-service.js';
+import { SOCIAL_ICONS_SVG } from './social-icons.js';
 
 const STORAGE_KEY = 'defensoras_populares_prefs_v3';
 
@@ -1328,22 +1329,22 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
                   <div class="socials-drawer-links">
                     ${
                       rs.instagram
-                        ? `<a href="${rs.instagram}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="social-chip social-ig">📸 Instagram</a>`
+                        ? `<a href="${rs.instagram}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="social-chip social-ig">${SOCIAL_ICONS_SVG.instagram}<span>Instagram</span></a>`
                         : ''
                     }
                     ${
                       rs.youtube
-                        ? `<a href="${rs.youtube}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="social-chip social-yt">▶️ YouTube</a>`
+                        ? `<a href="${rs.youtube}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="social-chip social-yt">${SOCIAL_ICONS_SVG.youtube}<span>YouTube</span></a>`
                         : ''
                     }
                     ${
                       rs.twitter
-                        ? `<a href="${rs.twitter}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="social-chip social-tw">✖️ Twitter / X</a>`
+                        ? `<a href="${rs.twitter}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="social-chip social-tw">${SOCIAL_ICONS_SVG.twitter}<span>X / Twitter</span></a>`
                         : ''
                     }
                     ${
                       rs.facebook
-                        ? `<a href="${rs.facebook}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="social-chip social-fb">📘 Facebook</a>`
+                        ? `<a href="${rs.facebook}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="social-chip social-fb">${SOCIAL_ICONS_SVG.facebook}<span>Facebook</span></a>`
                         : ''
                     }
                   </div>

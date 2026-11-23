@@ -1352,14 +1352,20 @@ body.high-contrast .unidade-distancia-pill {
 .social-chip {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 5px 11px;
+  gap: 6px;
+  padding: 6px 12px;
   border-radius: 999px;
   font-size: 0.78rem;
   font-weight: 700;
   text-decoration: none;
   color: #ffffff !important;
   transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.social-svg-icon {
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
 }
 
 .social-chip:hover {

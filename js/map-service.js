@@ -25,6 +25,7 @@ import {
   DEFENSORIAS_POR_UF,
   obterLinksInstitucionaisUnidade
 } from './data-defensorias.js';
+import { SOCIAL_ICONS_SVG } from './social-icons.js';
 
 const APP_IDENTIFICATION_EMAIL = 'contato@defensoraspopulares.org.br';
 const NOMINATIM_MIN_INTERVAL_MS = 1150; // > 1 segundo entre requisições conforme Nominatim Usage Policy
@@ -516,16 +517,16 @@ export class GerenciadorMapa {
       const rs = linksInst.redesSociais || {};
       const socialLinksHtml = [
         rs.instagram
-          ? `<a href="${rs.instagram}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="social-chip social-ig" title="Instagram">📸 Instagram</a>`
+          ? `<a href="${rs.instagram}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="social-chip social-ig" title="Instagram Oficial">${SOCIAL_ICONS_SVG.instagram}<span>Instagram</span></a>`
           : '',
         rs.youtube
-          ? `<a href="${rs.youtube}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="social-chip social-yt" title="YouTube">▶️ YouTube</a>`
+          ? `<a href="${rs.youtube}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="social-chip social-yt" title="YouTube Oficial">${SOCIAL_ICONS_SVG.youtube}<span>YouTube</span></a>`
           : '',
         rs.twitter
-          ? `<a href="${rs.twitter}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="social-chip social-tw" title="Twitter / X">✖️ Twitter/X</a>`
+          ? `<a href="${rs.twitter}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="social-chip social-tw" title="X / Twitter Oficial">${SOCIAL_ICONS_SVG.twitter}<span>X / Twitter</span></a>`
           : '',
         rs.facebook
-          ? `<a href="${rs.facebook}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="social-chip social-fb" title="Facebook">📘 Facebook</a>`
+          ? `<a href="${rs.facebook}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="social-chip social-fb" title="Facebook Oficial">${SOCIAL_ICONS_SVG.facebook}<span>Facebook</span></a>`
           : ''
       ]
         .filter(Boolean)
