@@ -2,21 +2,26 @@
 
 Aplicativo Web Progressivo (**PWA**) voltado à democratização do acesso à Justiça no Brasil. O sistema ajuda cidadãs e cidadãos de qualquer município brasileiro a:
 
-1. **Identificar quem precisa de ajuda (Público-Alvo)** e descobrir em quais **tipos de processos e situações** a Defensoria Pública pode atuar gratuitamente.
-2. **Saber qual Defensoria procurar**:
-   - **DPE / DPDF (Defensoria Pública Estadual ou do Distrito Federal)**: Justiça Estadual (Família, Saúde Estadual/Municipal, Moradia, Consumidor, Defesa Criminal Estadual, Violência Doméstica, Criança e Adolescente, etc.).
-   - **DPU (Defensoria Pública da União)**: Justiça Federal (INSS/Previdência, BPC/LOAS, Auxílios Federais, Caixa Econômica Federal, Minha Casa Minha Vida Federal, Saúde de Alta Complexidade/União, Imigração/Refúgio, etc.).
-3. **Localizar no mapa a unidade mais próxima (Com 170 Unidades Locais: 78 Localidades da DPU + Polos Regionais das DPEs)** usando GPS do dispositivo, CEP ou buscando entre os **5.570 municípios brasileiros** (incluindo interior e fronteiras como Tabatinga/AM, Pacaraima/RR, Altamira/PA, Santarém/PA, Marabá/PA, Corumbá/MS, Dourados/MS, Foz do Iguaçu/PR, Uruguaiana/RS, etc.).
-4. **Orientação para Cidades sem Prédio da Defensoria & Modo 100% Offline:** Explica como funciona o **Atendimento 100% Remoto (WhatsApp/Balcão Virtual/SISDPU)**, a **Assistência Judiciária Dativa / Convênios OAB-Defensoria**, o **Núcleo Nacional de Interiorização em Saúde (NNIS/DPU)** e a **Defensoria Itinerante**. Além disso, detecta automaticamente quando o usuário está **sem internet** (comum em áreas rurais, ribeirinhas ou territórios indígenas), exibindo um aviso amigável e mantendo toda a busca de públicos, tipos de ações, checklist de documentos, telefones (`Disque 129`, `0800`, WhatsApp) e os 170 endereços das 27 UFs funcionando 100% offline.
+1. **Identificar quem precisa de ajuda (20 Públicos-Alvo, incluindo os 15 Grupos de Trabalho da DPU)** e descobrir em quais **26 tipos de ações e situações jurídicas** a Defensoria Pública pode atuar gratuitamente, já com **Base Legal** e **Prazos-Limites Legais** aplicáveis.
+2. **Saber qual Defensoria procurar e quais os limites de renda na lei**:
+   - **DPE / DPDF (Defensoria Pública Estadual ou do Distrito Federal)**: Justiça Estadual (Família, Saúde Estadual/Municipal, Moradia, Consumidor, Defesa Criminal Estadual, Violência Doméstica, Criança e Adolescente, etc.). Regra geral estadual: até **3 salários mínimos** de renda familiar (variando por Estado — ex.: até 4 SM em SP com exceções e até 5 SM líquidos no RJ).
+   - **DPU (Defensoria Pública da União)**: Justiça Federal (INSS/Previdência, BPC/LOAS, Auxílios Federais, Caixa Econômica Federal, Minha Casa Minha Vida Federal, Saúde de Alta Complexidade/União, Imigração/Refúgio, Povos Indígenas, Quilombolas, Trabalho Escravo, etc.). Pela **Resolução CSDPU nº 240/2025**, o teto geral é de até **2 salários mínimos** de renda familiar bruta (ou ½ SM *per capita*), com presunção automática para Bolsa Família, BPC/LOAS e idosos com até 1 SM.
+   - **Exceções sem limite de renda:** violência doméstica (Lei Maria da Penha), defesa criminal, proteção de crianças/adolescentes em risco, curadoria especial e casos com gastos extraordinários comprovados (saúde/doenças graves).
+3. **Localizar no mapa a unidade mais próxima (543 Unidades Mapeadas: 442 unidades das DPEs na Capital e Interior + 101 unidades da DPU incluindo interior e fronteiras)** usando GPS do dispositivo, CEP ou buscando entre os **5.570 municípios brasileiros** (correlacionando automaticamente cidades pequenas sem sede própria à unidade regional mais próxima).
+4. **Acesso Digital a Denúncias e Observatórios (Passo 4):** 12 portais, formulários digitais e observatórios oficiais das Defensorias — incluindo o **OGES** (`https://oges.dpu.def.br/` para denúncias de garimpo ilegal e efeitos socioambientais), SISDPU e Ouvidorias das 27 UFs (todos os links auditados e sem erro 404).
+5. **Checklist de Documentos, Direitos da Vítima e Envio Integrado ao WhatsApp/PDF (Passo 5):** Lista marcável de documentos e evidências, sugestão de relato escrito no papel, quadro de **Direitos da Vítima** (proteção contra revitimização, Lei do Minuto Seguinte, sigilo e prazos), **Critérios de Renda por Estado**, impressão/PDF limpa (A4 sem páginas em branco) e envio direto para o WhatsApp da própria pessoa com o **endereço da Defensoria localizada no Passo 3**.
+6. **Orientação para Cidades sem Prédio da Defensoria & Modo 100% Offline:** Explica o **Atendimento 100% Remoto (WhatsApp/Balcão Virtual/SISDPU)**, a **Assistência Judiciária Dativa / Convênios OAB-Defensoria**, o **NNIS/DPU** e a **Defensoria Itinerante**. Detecta automaticamente quando o usuário está sem internet e mantém toda a consulta, checklist, telefones (`Disque 129`, `0800`) e os 543 endereços das 27 UFs funcionando 100% offline.
 
 ---
 
-## Modos de Navegação (Com Revelação Progressiva em 3 Etapas)
+## Modos de Navegação (Com Revelação Progressiva em 5 Etapas)
 
-Em todos os modos (`Painel Web`, `Fluxo Guiado` e `Abas Separadas`), a navegação utiliza 3 botões de mesmo nível com barra de progresso e *Progressive Disclosure* (ocultando a etapa 2 até que a etapa 1 seja escolhida, e ocultando a etapa 3 até que a etapa 2 seja escolhida):
-1. **1. Público - alvo**: Quem precisa de ajuda (incluindo os 15 Grupos de Trabalho da DPU e núcleos das DPEs).
-2. **2. Tipos de Ações**: Situações jurídicas filtradas pelo público, indicando quando procurar a DPE/DF ou a DPU e quais documentos levar (incluindo orientações do CadÚnico).
-3. **3. Aonde resolver isto?**: Busca por GPS, por CEP (com validação inline) ou por qualquer um dos 5.570 municípios (IBGE + OpenStreetMap), com botão `🌐 Site` e botão `📱 Redes Sociais` (Instagram, YouTube, Twitter/X e Facebook) para cada Defensoria.
+Em todos os modos (`Painel Web`, `Fluxo Guiado` e `Abas Separadas`), a navegação utiliza 5 botões unificados com barra de progresso (`20%` → `100%`) e *Progressive Disclosure* (revelando a etapa 2 após a etapa 1, e as etapas 3, 4 e 5 após a etapa 2):
+1. **1. Público - alvo**: Quem precisa de ajuda (20 perfis, incluindo os 15 GTs da DPU e núcleos das DPEs).
+2. **2. Tipos de Ações**: 26 situações jurídicas filtradas pelo público, indicando DPE/DF ou DPU, base legal e prazos-limites.
+3. **3. Aonde resolver isto?**: Busca por GPS, por CEP (com validação inline) ou por qualquer um dos 5.570 municípios (IBGE + OpenStreetMap), com 543 unidades, botão `🌐 Site`, `📢 Ouvidoria / Denúncia` e `📱 Redes Sociais` (ícones oficiais SVG) para cada Defensoria.
+4. **4. Denúncias e Observatórios**: Formulários digitais de denúncia, Ouvidorias Estaduais/DPU e Observatórios (como o OGES) correlacionados aos Passos 1 e 2.
+5. **5. Documentos e Resumo**: Checklist interativo de documentos e evidências, relato no papel, Direitos da Vítima, Limite de Renda na Lei e exportação em **WhatsApp / PDF / Copiar** com o endereço da Defensoria escolhida no Passo 3.
 
 ---
 
