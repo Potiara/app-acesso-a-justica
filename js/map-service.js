@@ -211,11 +211,18 @@ export async function carregarMunicipiosIBGE(uf) {
  */
 export async function buscarCoordenadasEDefensoriasCidade(cidade, uf) {
   const estadoInfo = DEFENSORIAS_POR_UF[uf] || {};
-  const cidadeNorm = cidade.trim().toLowerCase();
+  const removerAcentos = (str) =>
+    String(str || '')
+      .trim()
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+
+  const cidadeNorm = removerAcentos(cidade);
 
   // 1. Verifica primeiro se já temos unidades locais cadastradas nessa cidade (Zero requisição ao Nominatim!)
   const unidadesLocaisCidade = UNIDADES_DEFENSORIA.filter(
-    (u) => (!uf || u.uf === uf) && u.cidade.toLowerCase() === cidadeNorm
+    (u) => (!uf || u.uf === uf) && removerAcentos(u.cidade) === cidadeNorm
   );
 
   if (unidadesLocaisCidade.length > 0) {
@@ -225,66 +232,43 @@ export async function buscarCoordenadasEDefensoriasCidade(cidade, uf) {
         lng: unidadesLocaisCidade[0].lng,
         displayName: `${unidadesLocaisCidade[0].cidade} - ${unidadesLocaisCidade[0].uf}`
       },
-      unidadesDescobertasOSM: []
+      unidadesDescobertasOSM: [],
+      temUnidadeNaPropriaCidade: true
     };
   }
 
-  const queryCidade = `${cidade}, ${estadoInfo.estado || uf}, Brasil`;
+  // 2. Para qualquer cidade pequena que NÃO possui Defensoria própria na base local:
+  // Geocodifica a cidade pequena no Nominatim (com fallback de queries) para calcular por Haversine
+  // qual é a Defensoria mais próxima na cidade vizinha!
+  const queriesTentativa = [
+    uf && estadoInfo.estado ? `${cidade}, ${estadoInfo.estado}, Brasil` : null,
+    uf ? `${cidade}, ${uf}, Brasil` : null,
+    `${cidade}, Brasil`
+  ].filter(Boolean);
+
   let coordCidade = null;
   const unidadesDescobertasOSM = [];
 
-  try {
-    // 2. Consulta coordenadas do município (respeitando fila de 1 req/s e cache)
-    const jsonCidade = await consultarNominatimComRateLimit(queryCidade, 1, 0);
-    if (Array.isArray(jsonCidade) && jsonCidade.length > 0) {
-      coordCidade = {
-        lat: parseFloat(jsonCidade[0].lat),
-        lng: parseFloat(jsonCidade[0].lon),
-        displayName: jsonCidade[0].display_name
-      };
+  for (const queryCidade of queriesTentativa) {
+    try {
+      const jsonCidade = await consultarNominatimComRateLimit(queryCidade, 1, 0);
+      if (Array.isArray(jsonCidade) && jsonCidade.length > 0) {
+        coordCidade = {
+          lat: parseFloat(jsonCidade[0].lat),
+          lng: parseFloat(jsonCidade[0].lon),
+          displayName: jsonCidade[0].display_name
+        };
+        break;
+      }
+    } catch (err) {
+      console.warn('Tentativa de geocodificação da cidade falhou:', queryCidade, err);
     }
-
-    // 3. Busca se há unidade de Defensoria Pública mapeada no OSM nessa cidade do interior (na fila, após 1.15s)
-    const queryDefensoria = `Defensoria Pública, ${cidade}, ${uf}, Brasil`;
-    const jsonDef = await consultarNominatimComRateLimit(queryDefensoria, 3, 1);
-    if (Array.isArray(jsonDef)) {
-      jsonDef.forEach((item, index) => {
-        const nomeItem = item.name || item.display_name.split(',')[0];
-        const isDPU =
-          /uni[aã]o|\bdpu\b|federal/i.test(nomeItem) ||
-          /uni[aã]o|\bdpu\b/i.test(item.display_name);
-        const esfera = isDPU ? 'DPU' : 'DPE';
-
-        unidadesDescobertasOSM.push({
-          id: `osm-${uf}-${cidade}-${index}-${item.place_id}`,
-          nome: `${nomeItem} (${cidade}/${uf})`,
-          esfera,
-          uf,
-          cidade,
-          endereco: item.display_name,
-          telefone: isDPU
-            ? '0800 644 4048 / Atendimento DPU'
-            : estadoInfo.dpeTelefone || 'Disque 129',
-          horario: 'Consulte o canal oficial ou Disque 129 para horário local',
-          site: isDPU
-            ? estadoInfo.dpuSite || 'https://www.dpu.def.br'
-            : estadoInfo.dpeSite || 'https://www.anadep.org.br',
-          lat: parseFloat(item.lat),
-          lng: parseFloat(item.lon),
-          servicos: isDPU
-            ? ['INSS e Previdência', 'BPC/LOAS', 'Auxílios Federais', 'Caixa Econômica Federal']
-            : ['Família', 'Saúde', 'Criminal', 'Direitos da Mulher', 'Cível e Consumidor'],
-          origemOSM: true
-        });
-      });
-    }
-  } catch (err) {
-    console.warn('Erro ao consultar Nominatim/OSM:', err);
   }
 
   return {
     coordCidade,
-    unidadesDescobertasOSM
+    unidadesDescobertasOSM,
+    temUnidadeNaPropriaCidade: false
   };
 }
 

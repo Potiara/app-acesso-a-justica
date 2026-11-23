@@ -1171,11 +1171,19 @@ async function aoMudarUF(uf) {
   state.ufSelecionada = uf;
   state.cidadeSelecionada = '';
   state.cepDigitado = '';
+  state.posicaoReferencia = null;
   const inputCidade = document.getElementById('input-cidade');
   const datalist = document.getElementById('datalist-municipios-ibge');
   const feedbackCidade = document.getElementById('cidade-feedback-msg');
   if (inputCidade) inputCidade.value = '';
-  definirFeedbackCampo(inputCidade, feedbackCidade, 'neutral', '');
+  definirFeedbackCampo(
+    inputCidade,
+    feedbackCidade,
+    'neutral',
+    uf
+      ? `Estado ${uf} selecionado. Agora digite ou escolha seu município ao lado para calcular a Regional mais próxima!`
+      : ''
+  );
 
   renderizarCardOrientacaoEstadual();
   renderizarUnidadesEMapa(true);
@@ -1254,13 +1262,19 @@ async function executarBuscaCidade(event) {
     inputCidade,
     feedbackCidade,
     'valid',
-    `⏳ Localizando "${cidade}${uf ? ' - ' + uf : ''}" e calculando a unidade mais próxima...`
+    `⏳ Localizando "${cidade}${uf ? ' - ' + uf : ''}" e calculando a Defensoria mais próxima...`
   );
 
-  // Verifica se a cidade possui sede física direta na base local de 170 unidades
-  const cidadeNorm = cidade.toLowerCase();
+  const removerAcentos = (str) =>
+    String(str || '')
+      .trim()
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+
+  const cidadeNorm = removerAcentos(cidade);
   const temUnidadeFisicaLocal = UNIDADES_DEFENSORIA.some(
-    (u) => (!uf || u.uf === uf) && u.cidade.toLowerCase() === cidadeNorm
+    (u) => (!uf || u.uf === uf) && removerAcentos(u.cidade) === cidadeNorm
   );
   const detailsSemSedePasso3 = document.getElementById('details-comarca-sem-sede-passo3');
 
@@ -1282,7 +1296,7 @@ async function executarBuscaCidade(event) {
     state.posicaoReferencia = {
       lat: coordCidade.lat,
       lng: coordCidade.lng,
-      rotulo: `Município: ${cidade}${uf ? ' / ' + uf : ''}`
+      rotulo: `Município buscado: ${cidade}${uf ? ' / ' + uf : ''}`
     };
     gerenciadorMapa?.definirPosicaoUsuario(
       coordCidade.lat,
@@ -1290,26 +1304,26 @@ async function executarBuscaCidade(event) {
       state.posicaoReferencia.rotulo
     );
 
+    const ordenadas = obterUnidadesFiltradasEOrdenadas();
+    const maisProxima = ordenadas[0];
+
     if (temUnidadeFisicaLocal || unidadesDescobertasOSM.length > 0) {
       definirFeedbackCampo(
         inputCidade,
         feedbackCidade,
         'valid',
-        `✅ Município localizado! Exibindo as unidades de ${cidade}${uf ? '/' + uf : ''} e região ordenadas por distância.`
+        `✅ ${cidade}${uf ? '/' + uf : ''} possui atendimento próprio da Defensoria: ${maisProxima ? maisProxima.nome : ''}!`
       );
-    } else {
-      // A cidade do interior foi localizada, mas não tem prédio próprio na base -> abre a orientação de Comarca sem Sede (Balcão Virtual / Convênio OAB Dativo) e mostra o Polo Regional mais próximo!
+    } else if (maisProxima) {
       if (detailsSemSedePasso3) detailsSemSedePasso3.open = true;
       definirFeedbackCampo(
         inputCidade,
         feedbackCidade,
         'valid',
-        `✅ ${cidade}${uf ? '/' + uf : ''} localizada! Veja abaixo o Polo Regional mais próximo em km e as opções de Atendimento 100% Remoto / Convênio OAB-Defensoria para sua cidade.`
+        `✅ ${cidade}${uf ? '/' + uf : ''} não tem prédio próprio, mas a Defensoria mais próxima fica na cidade de ${maisProxima.cidade}/${maisProxima.uf} (a ${formatarDistancia(maisProxima.distanciaKm)}): ${maisProxima.nome}!`
       );
     }
   } else {
-    // Caso o usuário esteja 100% OFFLINE e digite uma pequena cidade do interior que não está nas 170 unidades locais:
-    // Usa as coordenadas da capital/unidades do Estado selecionado para continuar funcionando 100% offline!
     if (detailsSemSedePasso3) detailsSemSedePasso3.open = true;
     const isOffline = navigator.onLine === false;
     definirFeedbackCampo(
@@ -1317,8 +1331,8 @@ async function executarBuscaCidade(event) {
       feedbackCidade,
       'valid',
       isOffline
-        ? `📡 Modo Offline: Exibindo todos os Polos Regionais, endereços e telefones (Disque 129 / 0800) de ${uf || 'sua região'} disponíveis sem internet, além das instruções de Atendimento Remoto e Convênio OAB/Dativo abaixo.`
-        : `ℹ️ "${cidade}" não possui prédio próprio cadastrado na base local. Consulte abaixo o Polo Regional mais próximo em ${uf || 'seu estado'} e o guia de Atendimento Remoto / Convênio OAB-Defensoria.`
+        ? `📡 Modo Offline: Exibindo os Polos Regionais do Interior e da Capital de ${uf || 'sua região'} disponíveis sem internet.`
+        : `ℹ️ Não foi possível geocodificar "${cidade}". Verifique o nome do município ou consulte abaixo as Unidades Regionais do Interior de ${uf || 'seu estado'}.`
     );
   }
 
@@ -1377,15 +1391,29 @@ function renderizarCardOrientacaoEstadual() {
 
   const infoUf = DEFENSORIAS_POR_UF[state.ufSelecionada];
   const ouvUf = OUVIDORIAS_E_DENUNCIAS_DPE_POR_UF[state.ufSelecionada];
+  const ordenadas = obterUnidadesFiltradasEOrdenadas();
+  const maisProxima = state.posicaoReferencia && ordenadas.length > 0 ? ordenadas[0] : null;
+  const totalUnidadesUf = UNIDADES_DEFENSORIA.filter((u) => u.uf === state.ufSelecionada).length;
+
   const nomeCidadeTexto = state.cidadeSelecionada
-    ? `em <strong>${state.cidadeSelecionada}/${infoUf.uf}</strong>`
-    : `no estado de <strong>${infoUf.estado} (${infoUf.uf})</strong>`;
+    ? `para moradores de <strong>${state.cidadeSelecionada}/${infoUf.uf}</strong>`
+    : `no estado de <strong>${infoUf.estado} (${infoUf.uf} — ${totalUnidadesUf} unidades mapeadas na Capital e Interior)</strong>`;
+
+  const blocoPoloMaisProximo =
+    maisProxima &&
+    state.cidadeSelecionada &&
+    maisProxima.cidade.toLowerCase() !== state.cidadeSelecionada.toLowerCase()
+      ? `<p style="margin:0 0 8px; padding:8px 10px; background:var(--color-dpe-bg); border-left:4px solid var(--color-accent); border-radius:6px;">
+          🎯 <strong>Correlação Regional para ${state.cidadeSelecionada}/${infoUf.uf}:</strong> Sua cidade não possui prédio próprio da Defensoria, portanto a <strong>Unidade Regional mais próxima</strong> fica na cidade vizinha de <strong>${maisProxima.cidade}/${maisProxima.uf}</strong> (a <strong>${formatarDistancia(maisProxima.distanciaKm)}</strong>) — <em>${maisProxima.nome}</em>.
+        </p>`
+      : '';
 
   card.hidden = false;
   card.innerHTML = `
-    <h4>🌐 Portais Oficiais, Ouvidoria e Unidades do Interior ${nomeCidadeTexto}</h4>
+    <h4>🌐 Cobertura Regional, Portais Oficiais e Unidades do Interior ${nomeCidadeTexto}</h4>
+    ${blocoPoloMaisProximo}
     <p style="margin:0 0 6px;">
-      As unidades do interior ficam listadas dentro do <strong>Site Oficial da ${infoUf.dpeSigla}</strong> (Estadual) e da <strong>DPU</strong> (Federal). Mesmo que seu município não tenha sede própria, todas as comarcas de <strong>${infoUf.estado}</strong> são atendidas pelo Polo Regional mais próximo, pela internet ou por telefone (Disque <strong>${infoUf.dpeTelefone}</strong>):
+      Além das <strong>${totalUnidadesUf} unidades da Capital e Regionais do Interior de ${infoUf.estado}</strong> listadas no mapa abaixo, você pode consultar a lista completa de comarcas no <strong>Site Oficial da ${infoUf.dpeSigla}</strong> ou ser atendido por telefone (Disque <strong>${infoUf.dpeTelefone}</strong>):
     </p>
     <div class="uf-remote-links">
       <a href="${infoUf.dpeSite}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">
@@ -1493,6 +1521,17 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
         ? `<span class="badge badge-neutral">🏙️ Capital (${u.cidade}/${u.uf})</span>`
         : `<span class="badge badge-neutral">🏘️ Regional / Interior (${u.cidade}/${u.uf})</span>`;
 
+      const isCidadeVizinhaMaisProxima =
+        isMaisProxima &&
+        state.cidadeSelecionada &&
+        u.cidade.toLowerCase() !== state.cidadeSelecionada.toLowerCase();
+
+      const badgeMaisProxima = isCidadeVizinhaMaisProxima
+        ? `<span class="badge badge-urgente">⭐ Defensoria Mais Próxima de ${state.cidadeSelecionada} (fica em ${u.cidade}/${u.uf})</span>`
+        : isMaisProxima
+        ? '<span class="badge badge-urgente">⭐ Mais Próxima de Você</span>'
+        : '';
+
       return `
         <article
           class="unidade-card ${isMaisProxima || u.id === state.unidadeDestacadaId ? 'highlighted' : ''}"
@@ -1502,7 +1541,7 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
             <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
               <span class="badge ${isDPU ? 'badge-dpu' : 'badge-dpe'}">${sigla}</span>
               ${badgeLocalidade}
-              ${isMaisProxima ? '<span class="badge badge-urgente">⭐ Mais Próxima de Você</span>' : ''}
+              ${badgeMaisProxima}
             </div>
             ${
               u.distanciaKm != null
@@ -1512,6 +1551,11 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
           </div>
 
           <h4 class="unidade-nome">${u.nome}</h4>
+          ${
+            isCidadeVizinhaMaisProxima
+              ? `<p class="unidade-meta" style="color:var(--color-dpe-text); font-weight:700;">🎯 Polo Regional mais próximo para atender moradores de ${state.cidadeSelecionada}/${u.uf} (distância em linha reta: ${formatarDistancia(u.distanciaKm)}).</p>`
+              : ''
+          }
           <p class="unidade-meta">🏛️ <strong>Instituição:</strong> ${linksInst.instituicaoNome}</p>
           <p class="unidade-meta">📍 <strong>Endereço:</strong> ${u.endereco}</p>
           <p class="unidade-meta">📞 <strong>Telefone / Disque:</strong> ${u.telefone} &nbsp;|&nbsp; 🕒 <strong>Horário:</strong> ${u.horario}</p>
@@ -2308,6 +2352,13 @@ function configurarEventos() {
   // Busca de UF e Cidade (IBGE)
   document.getElementById('select-uf')?.addEventListener('change', (e) => {
     aoMudarUF(e.target.value);
+  });
+
+  // Dispara automaticamente a busca assim que o usuário escolhe uma cidade do <datalist> ou termina de digitar
+  document.getElementById('input-cidade')?.addEventListener('change', (e) => {
+    if (e.target.value.trim().length >= 3) {
+      executarBuscaCidade();
+    }
   });
 
   document.getElementById('form-busca-cidade')?.addEventListener('submit', executarBuscaCidade);

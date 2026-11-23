@@ -7,6 +7,8 @@
  *   3. Diretório oficial de Comarcas / Unidades do Interior (pois as unidades do interior não possuem domínio separado, mas sim páginas próprias de endereços/plantões dentro do portal estadual e federal)
  */
 
+import { gerarUnidadesDpeInterior } from './data-dpe-interior.js';
+
 export const DPU_INSTITUCIONAL = {
   sigla: 'DPU',
   nome: 'Defensoria Pública da União',
@@ -1046,7 +1048,7 @@ export const OUVIDORIAS_E_DENUNCIAS_DPE_POR_UF = {
   }
 };
 
-export const UNIDADES_DEFENSORIA = [
+export const UNIDADES_DEFENSORIA_BASE = [
   // ===================== NORTE =====================
   {
     id: 'dpe-ac-riobranco',
@@ -3785,4 +3787,24 @@ export const UNIDADES_DEFENSORIA = [
     lng: -53.8025,
     servicos: ['Família', 'Saúde', 'Criminal', 'Consumidor']
   }
+];
+
+/**
+ * Mescla as unidades da base principal (capitais, 78 unidades da DPU e grandes polos)
+ * com as mais de 360 Unidades Regionais do Interior das DPEs de todos os 26 estados e DF,
+ * evitando duplicatas na mesma cidade/UF/esfera.
+ */
+const chavesDpeCadastradas = new Set(
+  UNIDADES_DEFENSORIA_BASE.map(
+    (u) => `${u.esfera}::${u.uf}::${u.cidade.toLowerCase().trim()}`
+  )
+);
+
+const unidadesDpeInteriorExpandidas = gerarUnidadesDpeInterior(DEFENSORIAS_POR_UF);
+
+export const UNIDADES_DEFENSORIA = [
+  ...UNIDADES_DEFENSORIA_BASE,
+  ...unidadesDpeInteriorExpandidas.filter(
+    (u) => !chavesDpeCadastradas.has(`${u.esfera}::${u.uf}::${u.cidade.toLowerCase().trim()}`)
+  )
 ];
