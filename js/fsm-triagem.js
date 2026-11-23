@@ -132,6 +132,68 @@ export const JUS_POSTULANDI_PJE_INFO = {
 };
 
 /**
+ * Mapeamento das ações do Passo 2 que admitem resolução direta via Jus Postulandi (sem advogado) no PJe/Atermação.
+ * Usado no Passo 4 (Canais Digitais) e incluído condicionalmente no PDF e WhatsApp do Passo 5!
+ */
+export const JUS_POSTULANDI_POR_PROCESSO = {
+  pensao_alimenticia: {
+    via: 'Pedido Inicial de Alimentos (Lei nº 5.478/1968, art. 2º)',
+    orientacao:
+      'A Lei de Alimentos permite dirigir-se pessoalmente ao juízo/atermação para o pedido inicial de pensão. Para contestação, audiências complexas ou execução com prisão civil, recomenda-se acompanhamento gratuito pela DPE.'
+  },
+  medida_protetiva_maria_da_penha: {
+    via: 'Medidas Protetivas de Urgência (Lei nº 11.340/2006, art. 19)',
+    orientacao:
+      'A vítima pode solicitar medidas protetivas diretamente na Delegacia ou no Juízo/Plantão Judiciário sem advogado. Depois, a Defensoria Pública acompanha o processo gratuitamente.'
+  },
+  medicamentos_cirurgia_uti_sus: {
+    via: 'Juizado Especial da Fazenda Pública ou JEF (até 60 salários mínimos — Leis 12.153/2009 e 10.259/2001)',
+    orientacao:
+      'Pedidos de medicamentos ou procedimentos de até 60 salários mínimos podem ser atermados sem advogado em 1ª instância (JEF ou Fazenda Pública, conforme o tribunal local). Para casos complexos/alto custo ou recurso, procure a DPE/DPU.'
+  },
+  cancelamento_plano_saude_pcd_idoso: {
+    via: 'Juizado Especial Cível (até 20 salários mínimos — Lei nº 9.099/1995, art. 9º)',
+    orientacao:
+      'Se o valor da causa for de até 20 salários mínimos e não exigir perícia complexa, você pode ingressar no Juizado Especial Cível (PJe/Atermação) sem advogado em 1ª instância. Para causas acima de 20 SM ou recursos, procure a DPE.'
+  },
+  bpc_loas_idoso_pcd: {
+    via: 'Juizado Especial Federal — JEF (até 60 salários mínimos — Lei nº 10.259/2001, art. 10)',
+    orientacao:
+      'Você pode abrir o pedido de BPC/LOAS diretamente no Juizado Especial Federal (via PJe com cadastro prévio/Gov.br ou Certificado Digital, ou via Atermação Online/Presencial da Justiça Federal) sem advogado em 1ª instância.'
+  },
+  auxilio_doenca_aposentadoria_seguro_defeso_inss: {
+    via: 'Juizado Especial Federal — JEF (até 60 salários mínimos — Lei nº 10.259/2001, art. 10)',
+    orientacao:
+      'Ações contra o INSS de até 60 salários mínimos (auxílio-doença, aposentadoria, pensão por morte, salário-maternidade, Seguro-Defeso) podem ser abertas sem advogado na 1ª instância do JEF (PJe ou Atermação da Justiça Federal).'
+  },
+  bolsa_familia_auxilios_fgts_caixa: {
+    via: 'Juizado Especial Federal — JEF (até 60 salários mínimos — Lei nº 10.259/2001, art. 10)',
+    orientacao:
+      'Pedidos contra a Caixa Econômica Federal ou União (Bolsa Família, FGTS, Caixa Tem) até 60 salários mínimos podem ser protocolados diretamente no JEF pelo PJe (cadastro prévio ou certificado digital) ou Atermação.'
+  },
+  resgate_trabalho_escravo_contemporaneo: {
+    via: 'Justiça do Trabalho (CLT, art. 791) e JEF (Seguro-Desemprego — Lei nº 10.259/2001)',
+    orientacao:
+      'Na Justiça do Trabalho (PJe-JT), a CLT (art. 791) permite reclamar verbas trabalhistas sem advogado na 1ª instância e no TRT; pela gravidade do caso, recomenda-se acionar também a DPU (GTCEC) e o MPT.'
+  },
+  vaga_creche_escola_apoio_escolar: {
+    via: 'Juizado Especial da Fazenda Pública (até 60 salários mínimos — Lei nº 12.153/2009)',
+    orientacao:
+      'Pedidos de vaga em creche/escola pública contra o Município ou Estado podem ser atermados no Juizado da Fazenda Pública (conforme regras do Tribunal local), além da atuação rápida da DPE.'
+  },
+  defesa_criminal_prisao_tortura: {
+    via: 'Habeas Corpus (CF/88 art. 5º, LXVIII e CPP art. 654)',
+    orientacao:
+      'Qualquer pessoa pode impetrar Habeas Corpus contra prisão ilegal ou abuso diretamente no Tribunal (inclusive via PJe) sem advogado e sem custas. Para a defesa penal completa, a Defensoria atua gratuitamente.'
+  },
+  consumidor_agua_luz_superendividamento: {
+    via: 'Juizado Especial Cível (até 20 salários mínimos — Lei nº 9.099/1995, art. 9º)',
+    orientacao:
+      'Cobranças indevidas, corte abusivo de água/luz, negativação indevida no SPC/Serasa e golpes bancários de até 20 salários mínimos podem ser abertos diretamente no Juizado Especial Cível pelo PJe (com cadastro prévio/Gov.br ou Certificado Digital) ou Atermação gratuita.'
+  }
+};
+
+/**
  * Árvore JSON de Decisão da Triagem Jurídica (Finite State Machine)
  * Cada nó define: id, stepNumber (1..5 ou 0 para INTRO), progresso, pergunta principal,
  * subtítulo, estado de retorno (backTarget), próximo estado (nextTarget) e guarda de entrada.

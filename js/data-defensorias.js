@@ -20,7 +20,7 @@ export const DPU_INSTITUCIONAL = {
   redesSociais: {
     handle: '@dpuoficial',
     instagram: 'https://www.instagram.com/dpuoficial/',
-    youtube: 'https://www.youtube.com/@dpuoficial',
+    youtube: 'https://www.youtube.com/channel/UC2EZg9gpSDph8XQEhvgYsuw',
     twitter: 'https://x.com/dpuoficial',
     facebook: 'https://www.facebook.com/dpuoficial/'
   }
@@ -64,156 +64,148 @@ export const ORIENTACAO_COMARCAS_SEM_SEDE = {
 
 export const REDES_SOCIAIS_DPE_POR_UF = {
   AC: {
-    instagram: 'https://www.instagram.com/defensoriapublicaacre/',
-    youtube: 'https://www.youtube.com/@defensoriapublicadoestadod7141',
-    facebook: 'https://www.facebook.com/defensoriapublicaacre/'
+    instagram: 'https://www.instagram.com/defensoria_acre/',
+    youtube: 'https://www.youtube.com/channel/UCyUFsSixSWDaz290RqwuUTw',
+    twitter: 'https://x.com/defensoria_acre',
+    facebook: 'https://www.facebook.com/dpeacre/'
   },
   AL: {
     instagram: 'https://www.instagram.com/defensoriaalagoas/',
-    youtube: 'https://www.youtube.com/@DefensoriaPublicadeAlagoas',
-    facebook: 'https://www.facebook.com/defensoriaalagoas/'
+    youtube: 'https://www.youtube.com/channel/UCuVyAEHl_SKjXh3ES9V9K_Q',
+    facebook: 'https://www.facebook.com/Defensoriaalagoas/'
   },
   AM: {
-    instagram: 'https://www.instagram.com/defensoriaam/',
-    youtube: 'https://www.youtube.com/@defensoriaam',
-    twitter: 'https://x.com/defensoriaam',
-    facebook: 'https://www.facebook.com/defensoriaam/'
+    instagram: 'https://www.instagram.com/defensoria.am/',
+    youtube: 'https://www.youtube.com/channel/UCxnF_ypszWc0UOaYgyR-YoA',
+    facebook: 'https://www.facebook.com/DPEAM/'
   },
   AP: {
-    instagram: 'https://www.instagram.com/defensoriaap/',
-    youtube: 'https://www.youtube.com/@defensoriaap',
-    facebook: 'https://www.facebook.com/defensoriaap/'
+    instagram: 'https://www.instagram.com/defensoriaamapa/',
+    youtube: 'https://www.youtube.com/channel/UCZCXNSCgWeKjuk1rNL27euQ',
+    facebook: 'https://www.facebook.com/DefensoriaAmapa/'
   },
   BA: {
     instagram: 'https://www.instagram.com/defensoriabahia/',
-    youtube: 'https://www.youtube.com/@defensoriabahia',
+    youtube: 'https://www.youtube.com/user/DefensoriaBahia',
     twitter: 'https://x.com/defensoriabahia',
-    facebook: 'https://www.facebook.com/defensoriabahia/'
+    facebook: 'https://www.facebook.com/defensoria.bahia/'
   },
   CE: {
     instagram: 'https://www.instagram.com/defensoriaceara/',
-    youtube: 'https://www.youtube.com/@defensoriaceara',
-    twitter: 'https://x.com/defensoriaceara',
-    facebook: 'https://www.facebook.com/defensoriaceara/'
+    youtube: 'https://www.youtube.com/channel/UCD55ThWdjyLSms5aguDI4rw',
+    facebook: 'https://www.facebook.com/DefensoriaCeara/'
   },
   DF: {
     instagram: 'https://www.instagram.com/defensoriadf/',
-    youtube: 'https://www.youtube.com/@defensoriadf',
+    youtube: 'https://www.youtube.com/channel/UCXKUBkkwTs_3MjmWSIl5oJw',
     twitter: 'https://x.com/defensoriadf',
     facebook: 'https://www.facebook.com/defensoriadf/'
   },
   ES: {
-    instagram: 'https://www.instagram.com/defensoriaes/',
-    youtube: 'https://www.youtube.com/@defensoriaes',
-    facebook: 'https://www.facebook.com/defensoriaes/'
+    instagram: 'https://www.instagram.com/defensoriapublica_es/',
+    youtube: 'https://www.youtube.com/channel/UCLaFhkEa-P_b4l41xx1RLAQ',
+    twitter: 'https://x.com/defensoriaes',
+    facebook: 'https://www.facebook.com/defensoriapublicaes/'
   },
   GO: {
-    instagram: 'https://www.instagram.com/defensoriagoias/',
-    youtube: 'https://www.youtube.com/@defensoriagoias',
-    twitter: 'https://x.com/defensoriagoias',
-    facebook: 'https://www.facebook.com/defensoriagoias/'
+    instagram: 'https://www.instagram.com/defensoriapublicagoias/',
+    youtube: 'https://www.youtube.com/channel/UC8AQNj0yiE3GNeldwxmI-7A',
+    facebook: 'https://www.facebook.com/DefensoriaPublicaGoias/'
   },
   MA: {
     instagram: 'https://www.instagram.com/defensoriama/',
-    youtube: 'https://www.youtube.com/@defensoriama',
-    twitter: 'https://x.com/defensoriama',
+    twitter: 'https://x.com/DefensoriaMA',
     facebook: 'https://www.facebook.com/defensoriama/'
   },
   MG: {
-    instagram: 'https://www.instagram.com/defensoriamg/',
-    youtube: 'https://www.youtube.com/@defensoriamg',
+    instagram: 'https://www.instagram.com/defensoriamineira/',
+    youtube: 'https://www.youtube.com/c/defensoriamineira',
     twitter: 'https://x.com/defensoriamg',
-    facebook: 'https://www.facebook.com/defensoriamg/'
+    facebook: 'https://www.facebook.com/defensoriamineira/'
   },
   MS: {
     instagram: 'https://www.instagram.com/defensoriams/',
-    youtube: 'https://www.youtube.com/@defensoriams',
+    youtube: 'https://www.youtube.com/user/defensoriams',
     facebook: 'https://www.facebook.com/defensoriams/'
   },
   MT: {
     instagram: 'https://www.instagram.com/defensoriamt/',
-    youtube: 'https://www.youtube.com/@defensoriamt',
-    twitter: 'https://x.com/defensoriamt',
+    youtube: 'https://www.youtube.com/@DefensoriaP%C3%BAblicadeMatoGrosso',
     facebook: 'https://www.facebook.com/defensoriamt/'
   },
   PA: {
-    instagram: 'https://www.instagram.com/defensoriapara/',
-    youtube: 'https://www.youtube.com/@defensoriapara',
-    twitter: 'https://x.com/defensoriapara',
-    facebook: 'https://www.facebook.com/defensoriapara/'
+    instagram: 'https://www.instagram.com/defensoriapublicapa/',
+    youtube: 'https://www.youtube.com/@defensoriapublicadoestado539',
+    facebook: 'https://www.facebook.com/defensoriapublicapa/'
   },
   PB: {
-    instagram: 'https://www.instagram.com/defensoriapb/',
-    youtube: 'https://www.youtube.com/@defensoriapb',
-    facebook: 'https://www.facebook.com/defensoriapb/'
+    instagram: 'https://www.instagram.com/defparaiba/',
+    youtube: 'https://www.youtube.com/@DefParaiba',
+    facebook: 'https://www.facebook.com/defparaiba/'
   },
   PE: {
     instagram: 'https://www.instagram.com/defensoriape/',
-    youtube: 'https://www.youtube.com/@defensoriape',
+    youtube: 'https://www.youtube.com/channel/UCMyLpyP_4FC0ekrWTESNgFg',
     facebook: 'https://www.facebook.com/defensoriape/'
   },
   PI: {
-    instagram: 'https://www.instagram.com/defensoriapi/',
-    youtube: 'https://www.youtube.com/@defensoriapi',
-    twitter: 'https://x.com/defensoriapi',
-    facebook: 'https://www.facebook.com/defensoriapi/'
+    instagram: 'https://www.instagram.com/defensoriapiaui/',
+    youtube: 'https://www.youtube.com/c/defensoriapiaui',
+    twitter: 'https://x.com/defensoriapiaui',
+    facebook: 'https://www.facebook.com/DefensoriaPublicadoEstadodoPiaui/'
   },
   PR: {
-    instagram: 'https://www.instagram.com/defensoriapr/',
-    youtube: 'https://www.youtube.com/@defensoriapr',
-    twitter: 'https://x.com/defensoriapr',
-    facebook: 'https://www.facebook.com/defensoriapr/'
+    instagram: 'https://www.instagram.com/defensoriapublicapr/',
+    youtube: 'https://www.youtube.com/c/DefensoriaPR',
+    twitter: 'https://x.com/defensoria_pr',
+    facebook: 'https://www.facebook.com/DefensoriaPublicaPR/'
   },
   RJ: {
-    instagram: 'https://www.instagram.com/defensoriapublicarj/',
-    youtube: 'https://www.youtube.com/@defensoriapublicarj',
-    twitter: 'https://x.com/defensoriarj',
-    facebook: 'https://www.facebook.com/defensoriapublicarj/'
+    instagram: 'https://www.instagram.com/defensoria.rj/',
+    youtube: 'https://www.youtube.com/channel/UCxfK8fA5D95ClVoK5D6oKHg',
+    twitter: 'https://x.com/defensoria_rj',
+    facebook: 'https://www.facebook.com/defensoriapublicadoriodejaneiro/'
   },
   RN: {
-    instagram: 'https://www.instagram.com/defensoriarn/',
-    youtube: 'https://www.youtube.com/@defensoriarn',
-    twitter: 'https://x.com/defensoriarn',
+    instagram: 'https://www.instagram.com/defensoriapublicarn/',
     facebook: 'https://www.facebook.com/defensoriarn/'
   },
   RO: {
     instagram: 'https://www.instagram.com/defensoriaro/',
-    youtube: 'https://www.youtube.com/@defensoriaro',
-    facebook: 'https://www.facebook.com/defensoriaro/'
+    youtube: 'https://www.youtube.com/c/DefensoriaROndonia',
+    facebook: 'https://www.facebook.com/DefensoriaRO/'
   },
   RR: {
     instagram: 'https://www.instagram.com/defensoriarr/',
-    youtube: 'https://www.youtube.com/@defensoriarr',
+    youtube: 'https://www.youtube.com/channel/UCQhlkT4KWib_ueGCLxZcy3A',
+    twitter: 'https://x.com/defensoriarr',
     facebook: 'https://www.facebook.com/defensoriarr/'
   },
   RS: {
-    instagram: 'https://www.instagram.com/defensoriars/',
-    youtube: 'https://www.youtube.com/@defensoriars',
-    twitter: 'https://x.com/defensoriars',
+    instagram: 'https://www.instagram.com/defensoriapublicars/',
+    twitter: 'https://x.com/_defensoriars',
     facebook: 'https://www.facebook.com/defensoriars/'
   },
   SC: {
-    instagram: 'https://www.instagram.com/defensoriasc/',
-    youtube: 'https://www.youtube.com/@defensoriasc',
-    twitter: 'https://x.com/defensoriasc',
-    facebook: 'https://www.facebook.com/defensoriasc/'
+    instagram: 'https://www.instagram.com/defensoriapublicasc/',
+    youtube: 'https://www.youtube.com/@defensoriapublicasc75',
+    facebook: 'https://www.facebook.com/defensoriapublicasc/'
   },
   SE: {
-    instagram: 'https://www.instagram.com/defensoriase/',
-    youtube: 'https://www.youtube.com/@defensoriase',
-    facebook: 'https://www.facebook.com/defensoriase/'
+    instagram: 'https://www.instagram.com/defensoriapublicadesergipe/',
+    youtube: 'https://www.youtube.com/@DefensoriaSergipe',
+    twitter: 'https://x.com/defensoriase',
+    facebook: 'https://www.facebook.com/defensoriasergipe/'
   },
   SP: {
-    instagram: 'https://www.instagram.com/defensoriasp/',
-    youtube: 'https://www.youtube.com/@defensoriasp',
-    twitter: 'https://x.com/defensoriasp',
-    facebook: 'https://www.facebook.com/defensoriasp/'
+    instagram: 'https://www.instagram.com/defensoria_sp/',
+    youtube: 'https://www.youtube.com/user/DefensoriaPublicaSP',
+    twitter: 'https://x.com/Defensoriasp',
+    facebook: 'https://www.facebook.com/DefensoriaPublicaSP/'
   },
   TO: {
     instagram: 'https://www.instagram.com/defensoriato/',
-    youtube: 'https://www.youtube.com/@defensoriato',
-    twitter: 'https://x.com/defensoriato',
-    facebook: 'https://www.facebook.com/defensoriato/'
+    facebook: 'https://www.facebook.com/DefensoriaTo/'
   }
 };
 
