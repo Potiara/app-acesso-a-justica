@@ -3,9 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Descubra em quais processos as Defensorias Públicas (DPE, DPDF e DPU) atuam para cada público e encontre no mapa a unidade mais próxima em qualquer cidade do Brasil." />
+  <!-- Blindagem de Privacidade e LGPD: Impede que sites externos saibam de onde o usuário veio (Zero Referrer Leakage) -->
+  <meta name="referrer" content="no-referrer" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: https://*.tile.openstreetmap.org https://unpkg.com; connect-src 'self' https://servicodados.ibge.gov.br https://nominatim.openstreetmap.org https://viacep.com.br; base-uri 'self'; form-action 'self';"
+  />
+  <meta name="description" content="Descubra em quais processos as Defensorias Públicas (DPE, DPDF e DPU) atuam para cada público, encontre a unidade mais próxima e acesse formulários digitais de denúncia e observatórios." />
   <meta name="theme-color" content="#0f766e" />
-  <title>Defensoras Populares — Acesso à Justiça e Mapa das Defensorias no Brasil</title>
+  <title>Defensoras Populares — Acesso à Justiça, Mapa e Observatórios das Defensorias</title>
 
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
@@ -15,7 +21,8 @@
     rel="stylesheet"
     href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-    crossorigin=""
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
   />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
@@ -26,15 +33,19 @@
   <!-- Região ARIA Live para leitores de tela -->
   <div id="aria-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
-  <!-- Barra de Acessibilidade Superior -->
-  <aside class="a11y-topbar" aria-label="Barra de Acessibilidade e Configurações Rápidas">
+  <!-- Barra de Acessibilidade e Segurança LGPD Superior -->
+  <aside class="a11y-topbar" aria-label="Barra de Acessibilidade, Emergência e Privacidade LGPD">
     <div class="container a11y-topbar-inner">
       <div class="a11y-emergency">
         <span class="emergency-badge" title="Telefone Nacional das Defensorias Estaduais">📞 Disque <strong>129</strong> (Defensoria)</span>
+        <span class="emergency-badge" title="Direitos Humanos">🛡️ Disque <strong>100</strong> (Direitos Humanos)</span>
         <span class="emergency-badge" title="Central da Mulher">💜 Ligue <strong>180</strong> (Mulher)</span>
+        <span class="emergency-badge lgpd-badge" title="Proteção LGPD Ativa: Nenhum dado pessoal é coletado e outros sites não conseguem ver o que você consulta aqui">
+          🔒 <strong>LGPD:</strong> Navegação Privada (Sem Rastreamento)
+        </span>
       </div>
 
-      <div class="a11y-controls" role="group" aria-label="Controles de acessibilidade">
+      <div class="a11y-controls" role="group" aria-label="Controles de acessibilidade e privacidade">
         <button type="button" id="btn-font-decrease" class="btn-a11y" title="Diminuir tamanho da letra" aria-label="Diminuir tamanho da letra">
           A-
         </button>
@@ -49,6 +60,9 @@
         </button>
         <button type="button" id="btn-tts-stop" class="btn-a11y btn-tts-stop" hidden title="Parar leitura em voz alta">
           ⏹️ Parar Áudio
+        </button>
+        <button type="button" id="btn-clear-privacy" class="btn-a11y btn-privacy-clear" title="Apagar imediatamente todas as escolhas da tela e limpar memória local (Saída Rápida / LGPD)">
+          🧹 Limpar Meus Rastros
         </button>
         <button type="button" id="btn-open-settings" class="btn-a11y btn-settings-highlight" aria-haspopup="dialog" aria-controls="modal-configuracoes">
           ⚙️ Modo do App e Acessibilidade
@@ -65,7 +79,7 @@
         <div>
           <h1 class="brand-title">Defensoras Populares</h1>
           <p class="brand-subtitle">
-            Entenda seus direitos passo a passo e encontre a Defensoria Pública (Estadual, DF ou União) mais próxima
+            Entenda seus direitos passo a passo, encontre a Defensoria Pública mais próxima e acesse formulários digitais e observatórios
           </p>
         </div>
       </div>
@@ -77,10 +91,10 @@
           <button type="button" class="mode-pill" data-set-mode="web" title="Revela cada etapa progressivamente na mesma tela">
             🖥️ Painel Web
           </button>
-          <button type="button" class="mode-pill" data-set-mode="wizard" title="Passo a passo: 1. Público - alvo -> 2. Tipos de Ações -> 3. Aonde resolver isto?">
+          <button type="button" class="mode-pill" data-set-mode="wizard" title="Passo a passo: 1. Público - alvo -> 2. Tipos de Ações -> 3. Aonde resolver isto? -> 4. Denúncias e Observatórios">
             🧭 Fluxo Guiado
           </button>
-          <button type="button" class="mode-pill" data-set-mode="tabs" title="Três abas do mesmo nível: 1. Público - alvo | 2. Tipos de Ações | 3. Aonde resolver isto?">
+          <button type="button" class="mode-pill" data-set-mode="tabs" title="Abas do mesmo nível para cada etapa">
             🗂️ Abas Separadas
           </button>
         </div>
@@ -90,8 +104,8 @@
 
   <!-- Conteúdo Principal -->
   <main id="conteudo-principal" class="container main-content">
-    <!-- Guia Rápido Colapsável (Progressive Disclosure para manter a tela limpa) -->
-    <section class="intro-clean-bar" aria-label="Informações gerais sobre as Defensorias e o Cadastro Único">
+    <!-- Guia Rápido Colapsável (DPE vs DPU, CadÚnico e Segurança/LGPD) -->
+    <section class="intro-clean-bar" aria-label="Informações gerais sobre as Defensorias, Cadastro Único e Privacidade LGPD">
       <details class="clean-accordion">
         <summary>
           <span>🏛️ <strong>Entenda a diferença:</strong> Quando procurar a Defensoria Estadual (DPE/DF) ou a da União (DPU)?</span>
@@ -115,12 +129,12 @@
             <div class="esfera-header">
               <span class="badge badge-dpu">DPU</span>
               <h2>Defensoria Pública da União (Federal)</h2>
-              <button type="button" class="btn-listen-inline" data-tts-text="Defensoria Pública da União. Atua na Justiça Federal contra órgãos federais: INSS para aposentadoria, auxílio-doença e BPC LOAS de idoso ou pessoa com deficiência, Caixa Econômica Federal, Bolsa Família, FIES, ENEM e imigração." aria-label="Ouvir explicação sobre Defensoria da União">
+              <button type="button" class="btn-listen-inline" data-tts-text="Defensoria Pública da União. Atua na Justiça Federal contra órgãos federais: INSS para aposentadoria, auxílio-doença e BPC LOAS de idoso ou pessoa com deficiência, Caixa Econômica Federal, Bolsa Família, FIES, ENEM, garimpo ilegal, trabalho escravo, tráfico de pessoas e imigração." aria-label="Ouvir explicação sobre Defensoria da União">
                 🔊 Ouvir
               </button>
             </div>
             <p>
-              <strong>Quando procurar:</strong> Benefícios negados pelo <strong>INSS</strong> (aposentadoria, auxílio-doença, <strong>BPC/LOAS</strong> para idoso ou pessoa com deficiência), <strong>Caixa Econômica Federal</strong>, Bolsa Família, FGTS, FIES/Universidades Federais e refúgio/imigração.
+              <strong>Quando procurar:</strong> Benefícios negados pelo <strong>INSS</strong> (aposentadoria, auxílio-doença, <strong>BPC/LOAS</strong>, Seguro-Defeso), <strong>Caixa Econômica Federal</strong>, Bolsa Família, FGTS, FIES/ENEM/Cotas, trabalho escravo, tráfico de pessoas, povos indígenas/quilombolas e migração.
             </p>
           </div>
         </div>
@@ -136,25 +150,42 @@
           <!-- Preenchido via JS a partir de CADUNICO_DOCUMENTACAO_INFO -->
         </div>
       </details>
+
+      <!-- Seção Especial: Compromisso de Privacidade, Segurança Digital e LGPD -->
+      <details class="clean-accordion lgpd-accordion">
+        <summary>
+          <span>🔒 <strong>Segurança e Privacidade (LGPD):</strong> Sua consulta é 100% anônima e invisível para outros sites</span>
+          <span class="accordion-hint">Como protegemos você</span>
+        </summary>
+        <div class="cadunico-box">
+          <h3>Proteção Total de Dados e Isolamento contra Rastreamento (LGPD — Lei nº 13.709/2018)</h3>
+          <ul>
+            <li><strong>Zero Coleta de Dados Pessoais:</strong> Este aplicativo funciona inteiramente no seu navegador. Nós não possuímos banco de dados de usuários, não pedimos nome ou CPF e não usamos cookies de rastreamento ou publicidade.</li>
+            <li><strong>Invisibilidade para Outros Sites (Política Estrita <code>no-referrer</code> e Isolamento de Contexto):</strong> Todos os links para sites externos e redes sociais utilizam bloqueio de cabeçalho de referência (<code>referrerpolicy="no-referrer"</code> e <code>rel="noopener noreferrer"</code>). Isso garante tecnicamente que <strong>nenhum site externo saiba que você estava nesta página ou qual problema jurídico/denúncia você consultou</strong>.</li>
+            <li><strong>Geolocalização e CEP Locais:</strong> Sua coordenada de GPS ou CEP é usada apenas instantaneamente para calcular a distância em linha reta até as Defensorias e nunca é gravada ou vinculada à sua identidade.</li>
+            <li><strong>Botão "🧹 Limpar Meus Rastros":</strong> Se estiver usando um celular ou computador compartilhado (importante em casos de violência doméstica, denúncia de garimpo ou trabalho escravo), toque em <em>"Limpar Meus Rastros"</em> no topo da tela para zerar toda a sessão imediatamente.</li>
+          </ul>
+        </div>
+      </details>
     </section>
 
     <!-- =====================================================================
-         BARRA DE PROGRESSO + 3 BOTÕES DE MESMO NÍVEL E TIPO
-         ("1. Público - alvo" | "2. Tipos de Ações" | "3. Aonde resolver isto?")
+         BARRA DE PROGRESSO + 4 BOTÕES DE MESMO NÍVEL E TIPO
+         ("1. Público - alvo" | "2. Tipos de Ações" | "3. Aonde resolver isto?" | "4. Denúncias e Observatórios")
          ===================================================================== -->
     <nav class="journey-nav-card" aria-label="Progresso e Etapas da Consulta">
       <div class="progress-header">
         <span id="progress-status-text" class="progress-status-text">
-          Etapa 1 de 3: Escolha o público-alvo para desbloquear os tipos de ações
+          Etapa 1 de 4: Escolha o público-alvo para desbloquear os tipos de ações
         </span>
-        <span id="progress-percent-badge" class="progress-percent-badge">33%</span>
+        <span id="progress-percent-badge" class="progress-percent-badge">25%</span>
       </div>
 
-      <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" id="journey-progressbar">
-        <div id="progress-fill" class="progress-fill" style="width: 33%;"></div>
+      <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" id="journey-progressbar">
+        <div id="progress-fill" class="progress-fill" style="width: 25%;"></div>
       </div>
 
-      <!-- Os 3 botões do mesmo nível e tipo para todos os modos (Fluxo Guiado, Abas e Painel Web) -->
+      <!-- Os 4 botões do mesmo nível e tipo para todos os modos -->
       <div class="unified-step-buttons" role="tablist" aria-label="Etapas do atendimento">
         <button
           type="button"
@@ -198,7 +229,7 @@
           data-step-target="3"
           aria-selected="false"
           aria-disabled="true"
-          aria-controls="col-mapa-unidades"
+          aria-controls="secao-mapa-passo3"
           disabled
         >
           <span class="unified-step-number">3</span>
@@ -207,13 +238,31 @@
             <small id="step3-summary" class="unified-step-sub">🔒 Escolha o tipo de ação no passo 2 primeiro</small>
           </span>
         </button>
+
+        <button
+          type="button"
+          role="tab"
+          id="nav-btn-step-4"
+          class="unified-step-btn locked"
+          data-step-target="4"
+          aria-selected="false"
+          aria-disabled="true"
+          aria-controls="secao-denuncias-passo4"
+          disabled
+        >
+          <span class="unified-step-number">4</span>
+          <span class="unified-step-content">
+            <span class="unified-step-title">4. Denúncias e Observatórios</span>
+            <small id="step4-summary" class="unified-step-sub">🔒Formulários digitais da DPU e DPEs</small>
+          </span>
+        </button>
       </div>
     </nav>
 
     <!-- =====================================================================
-         CONTEÚDO DAS 3 ETAPAS (PROGRESSIVE DISCLOSURE:
+         CONTEÚDO DAS 4 ETAPAS (PROGRESSIVE DISCLOSURE:
          Passo 2 fica oculto até Passo 1 ser escolhido;
-         Passo 3 fica oculto até Passo 2 ser escolhido)
+         Passos 3 e 4 ficam ocultos até Passo 2 ser escolhido)
          ===================================================================== -->
     <div id="workspace-grid" class="workspace-grid mode-web">
       <!-- COLUNA / ÁREA DE DIREITOS (PASSOS 1 E 2) -->
@@ -222,7 +271,7 @@
         <section id="secao-publico" class="card-section step-panel" aria-labelledby="titulo-passo-1">
           <div class="section-header">
             <div>
-              <span class="section-kicker">Etapa 1 de 3</span>
+              <span class="section-kicker">Etapa 1 de 4</span>
               <h2 id="titulo-passo-1" class="section-title">1. Público - alvo</h2>
             </div>
             <button type="button" id="btn-limpar-publico" class="btn-secondary btn-sm" hidden>
@@ -242,7 +291,7 @@
         <section id="secao-processos" class="card-section step-panel" aria-labelledby="titulo-passo-2" hidden>
           <div class="section-header">
             <div>
-              <span class="section-kicker">Etapa 2 de 3</span>
+              <span class="section-kicker">Etapa 2 de 4</span>
               <h2 id="titulo-passo-2" class="section-title">2. Tipos de Ações</h2>
             </div>
             <button type="button" class="btn-secondary btn-sm" data-step-go="1">
@@ -251,13 +300,13 @@
           </div>
 
           <p class="section-help">
-            Veja em quais casos a Defensoria Pública age para o público escolhido. Selecione o seu caso para desbloquear a etapa <strong>3. Aonde resolver isto?</strong>:
+            Veja em quais casos a Defensoria Pública age para o público escolhido. Selecione o seu caso para desbloquear as etapas <strong>3. Aonde resolver isto?</strong> e <strong>4. Denúncias e Observatórios</strong>:
           </p>
 
           <!-- Filtros de busca de processos e esfera -->
           <div class="filters-toolbar" role="search" aria-label="Filtrar tipos de ações">
             <div class="filter-field filter-grow">
-              <label for="input-busca-processo">Filtrar por palavra-chave (ex.: pensão, BPC, remédio, despejo):</label>
+              <label for="input-busca-processo">Filtrar por palavra-chave (ex.: garimpo, pensão, BPC, remédio, despejo):</label>
               <input
                 type="search"
                 id="input-busca-processo"
@@ -286,17 +335,23 @@
         </section>
       </div>
 
-      <!-- PASSO 3: 3. AONDE RESOLVER ISTO? (Oculto até o Passo 2 estar determinado) -->
-      <section id="col-mapa-unidades" class="panel-column" aria-labelledby="titulo-passo-3" hidden>
-        <div class="card-section step-panel">
+      <!-- COLUNA DIREITA: PASSO 3 (MAPA E UNIDADES) + PASSO 4 ABAIXO DO MAPA (DENÚNCIAS, FORMULÁRIOS E OBSERVATÓRIOS) -->
+      <div id="col-mapa-unidades" class="panel-column" hidden>
+        <!-- PASSO 3: 3. AONDE RESOLVER ISTO? -->
+        <section id="secao-mapa-passo3" class="card-section step-panel" aria-labelledby="titulo-passo-3">
           <div class="section-header">
             <div>
-              <span class="section-kicker">Etapa 3 de 3</span>
+              <span class="section-kicker">Etapa 3 de 4</span>
               <h2 id="titulo-passo-3" class="section-title">3. Aonde resolver isto?</h2>
             </div>
-            <button type="button" class="btn-secondary btn-sm" data-step-go="2">
-              ← Alterar Tipo de Ação
-            </button>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" class="btn-secondary btn-sm" data-step-go="2">
+                ← Alterar Tipo de Ação
+              </button>
+              <button type="button" class="btn-primary btn-sm" data-step-go="4">
+                Ir para 4. Denúncias e Observatórios Digitais ↓
+              </button>
+            </div>
           </div>
 
           <!-- Resumo do Caso Selecionado + Lembrete CadÚnico -->
@@ -335,7 +390,7 @@
                     maxlength="9"
                     placeholder="Ex.: 01014-000"
                     aria-describedby="cep-feedback-msg"
-                    autocomplete="postal-code"
+                    autocomplete="off"
                   />
                   <button type="submit" id="btn-buscar-cep" class="btn-secondary">
                     📮 Localizar por CEP
@@ -406,8 +461,49 @@
           <div id="lista-unidades" class="unidades-list" aria-live="polite">
             <!-- Renderizado via JS -->
           </div>
-        </div>
-      </section>
+        </section>
+
+        <!-- =================================================================
+             PASSO 4 (NOVA ÁREA ABAIXO DO MAPA):
+             4. DENÚNCIAS, FORMULÁRIOS DIGITAIS E OBSERVATÓRIOS DAS DEFENSORIAS
+             ================================================================= -->
+        <section id="secao-denuncias-passo4" class="card-section step-panel observatorios-section" aria-labelledby="titulo-passo-4">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Etapa 4 de 4 • Acesso 100% Digital de Qualquer Localidade</span>
+              <h2 id="titulo-passo-4" class="section-title">4. Denúncias, Formulários Digitais e Observatórios</h2>
+            </div>
+            <button type="button" class="btn-secondary btn-sm" data-step-go="3">
+              ↑ Voltar ao Mapa e Endereços
+            </button>
+          </div>
+
+          <p class="section-help">
+            Mesmo que você esteja em uma comunidade distante ou prefira registrar sua solicitação pela internet, as Defensorias Públicas (DPU e DPEs/DF) mantêm <strong>Observatórios de Direitos Humanos, Formulários de Denúncia (inclusive anônima) e Ouvidorias Digitais</strong>. Os canais recomendados para o seu público e tipo de ação estão destacados no topo:
+          </p>
+
+          <!-- Filtro rápido de observatórios e canais digitais -->
+          <div class="filters-toolbar">
+            <div class="filter-field filter-grow">
+              <label for="select-filtro-observatorios">Exibir canais digitais e observatórios:</label>
+              <select id="select-filtro-observatorios">
+                <option value="RECOMENDADOS">⭐ Destacar recomendados para o Público e Ação selecionados</option>
+                <option value="TODOS">🌐 Mostrar todos os Observatórios e Formulários Nacionais (DPU + DPEs)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Card de Ouvidoria e Atendimento Digital específico do Estado (UF) selecionado -->
+          <div id="box-ouvidoria-uf-passo4" class="uf-remote-card" hidden>
+            <!-- Renderizado via JS conforme a UF selecionada -->
+          </div>
+
+          <!-- Lista de Observatórios e Formulários de Denúncia (OGES/Garimpo, Direitos Humanos, Cotas, SISDPU, Trabalho Escravo, etc.) -->
+          <div id="lista-observatorios-denuncias" class="observatorios-grid" aria-live="polite">
+            <!-- Renderizado via JS -->
+          </div>
+        </section>
+      </div>
     </div>
 
     <!-- =====================================================================
@@ -419,7 +515,7 @@
           <span class="section-kicker">Corrente de Cidadania e Acesso à Justiça</span>
           <h2 id="titulo-compartilhar">🤝 Colabore com outras pessoas: envie esta página para quem precisa!</h2>
           <p>
-            Muitas pessoas deixam de defender seus direitos — como pensão alimentícia, BPC/LOAS, remédios no SUS ou defesa contra despejo — por não saberem que a <strong>Defensoria Pública é 100% gratuita</strong>. Compartilhe este guia nas suas redes sociais e grupos de família ou comunidade:
+            Muitas pessoas deixam de defender seus direitos — ou de denunciar garimpo ilegal, trabalho escravo, racismo e falta de remédios no SUS — por não saberem que a <strong>Defensoria Pública é 100% gratuita e acessível pela internet</strong>. Compartilhe este guia nas suas redes sociais:
           </p>
         </div>
 
@@ -455,10 +551,10 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong>Defensoras Populares</strong> — Ferramenta cidadã para democratizar o acesso à Justiça e orientar sobre os serviços gratuitos das Defensorias Públicas Estaduais (DPE), do Distrito Federal (DPDF) e da União (DPU).
+        <strong>Defensoras Populares</strong> — Ferramenta cidadã para democratizar o acesso à Justiça e orientar sobre os serviços presenciais e digitais das Defensorias Públicas Estaduais (DPE), do Distrito Federal (DPDF) e da União (DPU).
       </div>
       <div class="footer-note">
-        Todo o atendimento da Defensoria Pública é <strong>100% gratuito</strong>. As Defensorias nunca cobram taxas, PIX ou honorários. Em caso de dúvida, ligue gratuitamente para <strong>129</strong>.
+        🔒 <strong>Conformidade LGPD (Lei nº 13.709/2018):</strong> Este projeto não coleta, não armazena e não compartilha dados pessoais de usuários. Todos os links externos utilizam política estrita <code>no-referrer</code> para impedir que outros sites identifiquem sua navegação dentro deste guia. O atendimento da Defensoria Pública é <strong>100% gratuito</strong> (Disque <strong>129</strong>).
       </div>
     </div>
   </footer>
@@ -487,14 +583,14 @@
         <fieldset class="settings-fieldset">
           <legend>1. Experiência de Navegação</legend>
           <p class="fieldset-help">
-            Em qualquer modo escolhido, as etapas são reveladas progressivamente (<strong>1. Público - alvo</strong> → <strong>2. Tipos de Ações</strong> → <strong>3. Aonde resolver isto?</strong>):
+            Em qualquer modo escolhido, as etapas são reveladas progressivamente (<strong>1. Público - alvo</strong> → <strong>2. Tipos de Ações</strong> → <strong>3. Aonde resolver isto?</strong> → <strong>4. Denúncias e Observatórios</strong>):
           </p>
 
           <label class="radio-card">
             <input type="radio" name="config-app-mode" value="wizard" />
             <div>
               <strong>🧭 Opção 1: Fluxo Guiado Passo a Passo</strong>
-              <p>Foca em uma única etapa por vez com avanço automático assim que você escolhe o público-alvo e o tipo de ação.</p>
+              <p>Foca em uma etapa por vez com avanço automático conforme você escolhe o público-alvo e o tipo de ação.</p>
             </div>
           </label>
 
@@ -502,7 +598,7 @@
             <input type="radio" name="config-app-mode" value="tabs" />
             <div>
               <strong>🗂️ Opção 3: Abas Separadas</strong>
-              <p>Navegue pelas 3 abas superiores (1. Público - alvo, 2. Tipos de Ações e 3. Aonde resolver isto?) conforme cada etapa é desbloqueada.</p>
+              <p>Navegue pelas 4 abas superiores (1. Público - alvo, 2. Tipos de Ações, 3. Aonde resolver isto? e 4. Denúncias e Observatórios) conforme cada etapa é desbloqueada.</p>
             </div>
           </label>
 
@@ -510,7 +606,7 @@
             <input type="radio" name="config-app-mode" value="web" />
             <div>
               <strong>🖥️ Opção 2: Painel Web Progressivo</strong>
-              <p>Em telas grandes, mantém as etapas já concluídas visíveis lado a lado enquanto revela o próximo passo.</p>
+              <p>Em telas grandes, mantém as etapas já concluídas visíveis lado a lado e exibe o Passo 4 (Denúncias e Observatórios) logo abaixo do mapa.</p>
             </div>
           </label>
         </fieldset>
@@ -557,7 +653,8 @@
   <script
     src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-    crossorigin=""
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
   ></script>
   <!-- Aplicação Principal (ES Module) -->
   <script type="module" src="js/app.js"></script>

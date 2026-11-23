@@ -1,15 +1,16 @@
 /**
  * Defensoras Populares — Controlador Principal da Aplicação
  * Gerencia:
- * - Progressive Disclosure estrito nas 3 etapas:
+ * - Progressive Disclosure estrito nas 4 etapas:
  *   1. "1. Público - alvo" (sempre visível inicialmente)
  *   2. "2. Tipos de Ações" (oculto/bloqueado até que o Passo 1 seja determinado)
  *   3. "3. Aonde resolver isto?" (oculto/bloqueado até que o Passo 2 seja determinado)
- * - Barra de progresso e 3 botões unificados de mesmo nível e estilo nos 3 modos ('web', 'wizard', 'tabs')
- * - Orientações de documentação para pessoas com Cadastro Único (CadÚnico)
+ *   4. "4. Denúncias e Observatórios" (nova área abaixo do mapa com OGES https://oges.dpu.def.br/,
+ *      Observatórios da DPU, SISDPU, Ouvidorias e Formulários Digitais das DPEs e DPU)
+ * - Blindagem de Segurança e Privacidade LGPD (Zero-Tracking, referrerpolicy="no-referrer",
+ *   abertura isolada de links externos sem window.opener e botão "🧹 Limpar Meus Rastros")
  * - Busca por GPS, por CEP (ViaCEP + Nominatim com máscara e validação inline) e por Município (IBGE 5.570 cidades)
- * - Botão "Site" nos popups do mapa e cards apontando diretamente para o site oficial da Defensoria
- * - Compartilhamento social (WhatsApp, Instagram, Facebook, Telegram, X, LinkedIn e Copiar Link)
+ * - Botão "Site", "Ouvidoria / Denúncia" e "Redes Sociais" para cada Defensoria
  */
 
 import {
@@ -22,6 +23,8 @@ import {
   UNIDADES_DEFENSORIA,
   DEFENSORIAS_POR_UF,
   DPU_INSTITUCIONAL,
+  OBSERVATORIOS_E_DENUNCIAS_DIGITAIS,
+  OUVIDORIAS_E_DENUNCIAS_DPE_POR_UF,
   obterLinksInstitucionaisUnidade
 } from './data-defensorias.js';
 import {
@@ -34,25 +37,26 @@ import {
   GerenciadorMapa
 } from './map-service.js';
 
-const STORAGE_KEY = 'defensoras_populares_prefs_v2';
+const STORAGE_KEY = 'defensoras_populares_prefs_v3';
 
-// Estado Global da Aplicação
+// Estado Global da Aplicação (Mantido apenas em memória RAM durante a sessão; preferências visuais opcionais)
 const state = {
-  // Preferências do usuário
+  // Preferências visuais e de modo
   appMode: window.innerWidth < 860 ? 'wizard' : 'web', // 'web' | 'wizard' | 'tabs'
-  activeStep: 1, // 1 ("1. Público - alvo") | 2 ("2. Tipos de Ações") | 3 ("3. Aonde resolver isto?")
+  activeStep: 1, // 1 | 2 | 3 | 4
   fontScale: 1,
   highContrast: false,
   reduceMotion: false,
   autoTts: false,
 
   // Seleções das etapas (Progressive Disclosure)
-  publicoSelecionadoId: null, // Determina conclusión do Passo 1
-  processoSelecionadoId: null, // Determina conclusão do Passo 2
+  publicoSelecionadoId: null, // Determina conclusão do Passo 1
+  processoSelecionadoId: null, // Determina conclusão do Passo 2 (desbloqueando Passos 3 e 4)
 
-  // Filtros do Passo 2
+  // Filtros do Passo 2 e Passo 4
   esferaFiltro: 'TODAS', // 'TODAS' | 'DPE' | 'DPU'
   termoBuscaProcesso: '',
+  filtroObservatorios: 'RECOMENDADOS', // 'RECOMENDADOS' | 'TODOS'
 
   // Filtros de Localização e Mapa (Passo 3)
   ufSelecionada: '',
@@ -65,8 +69,24 @@ const state = {
 
 let gerenciadorMapa = null;
 
+/**
+ * Helper de Segurança LGPD: abre um link externo em nova aba garantindo
+ * isolamento total de contexto (noopener, noreferrer) para que o site de destino
+ * jamais veja a origem ou o estado da página atual.
+ */
+function abrirLinkExternoBlindado(url) {
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.target = '_blank';
+  anchor.rel = 'noopener noreferrer';
+  anchor.referrerPolicy = 'no-referrer';
+  document.body.appendChild(anchor);
+  anchor.click();
+  document.body.removeChild(anchor);
+}
+
 /* ==========================================================================
-   1. Inicialização e Preferências Salvas
+   1. Inicialização, Preferências e Limpeza Rápida de Privacidade (LGPD)
    ========================================================================== */
 function carregarPreferencias() {
   try {
@@ -87,6 +107,7 @@ function carregarPreferencias() {
 
 function salvarPreferencias() {
   try {
+    // Salva estritamente preferências de acessibilidade/layout — NUNCA salva dados pessoais, CEP, GPS ou casos consultados!
     localStorage.setItem(
       STORAGE_KEY,
       JSON.stringify({
@@ -100,6 +121,69 @@ function salvarPreferencias() {
   } catch (e) {
     console.warn('Não foi possível salvar preferências:', e);
   }
+}
+
+function limparTodosOsRastrosLGPD() {
+  pararLeituraVozAlta();
+
+  // Limpa qualquer armazenamento local e de sessão do navegador
+  try {
+    localStorage.clear();
+    sessionStorage.clear();
+  } catch {
+    // ignora se bloqueado
+  }
+
+  // Reseta completamente o estado em memória
+  state.publicoSelecionadoId = null;
+  state.processoSelecionadoId = null;
+  state.activeStep = 1;
+  state.esferaFiltro = 'TODAS';
+  state.termoBuscaProcesso = '';
+  state.ufSelecionada = '';
+  state.cidadeSelecionada = '';
+  state.cepDigitado = '';
+  state.posicaoReferencia = null;
+  state.unidadesExtrasOSM = [];
+  state.unidadeDestacadaId = null;
+
+  // Limpa campos de formulário na tela
+  const inputBusca = document.getElementById('input-busca-processo');
+  const selectEsfera = document.getElementById('select-filtro-esfera');
+  const inputCep = document.getElementById('input-cep');
+  const selectUf = document.getElementById('select-uf');
+  const inputCidade = document.getElementById('input-cidade');
+  const gpsMsg = document.getElementById('gps-status-msg');
+  const cepMsg = document.getElementById('cep-feedback-msg');
+  const cidadeMsg = document.getElementById('cidade-feedback-msg');
+
+  if (inputBusca) inputBusca.value = '';
+  if (selectEsfera) selectEsfera.value = 'TODAS';
+  if (inputCep) {
+    inputCep.value = '';
+    inputCep.classList.remove('input-valid', 'input-invalid');
+  }
+  if (selectUf) selectUf.value = '';
+  if (inputCidade) {
+    inputCidade.value = '';
+    inputCidade.classList.remove('input-valid', 'input-invalid');
+  }
+  if (gpsMsg) gpsMsg.textContent = '';
+  if (cepMsg) cepMsg.textContent = '';
+  if (cidadeMsg) cidadeMsg.textContent = '';
+
+  renderizarPublicos();
+  renderizarProcessos();
+  renderizarBannerCasoSelecionado();
+  renderizarCardOrientacaoEstadual();
+  renderizarUnidadesEMapa(false);
+  renderizarObservatoriosEDenuncias();
+  aplicarModoEProgresso();
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  anunciarAria(
+    'Todos os dados da consulta atual e preferências locais foram apagados com segurança.'
+  );
 }
 
 function aplicarAcessibilidadeVisual() {
@@ -191,8 +275,8 @@ function renderizarBoxCadUnico() {
 }
 
 /* ==========================================================================
-   4. Progressive Disclosure, Barra de Progresso e 3 Botões Unificados
-      ("1. Público - alvo" | "2. Tipos de Ações" | "3. Aonde resolver isto?")
+   4. Progressive Disclosure, Barra de Progresso e 4 Botões Unificados
+      ("1. Público - alvo" | "2. Tipos de Ações" | "3. Aonde resolver isto?" | "4. Denúncias e Observatórios")
    ========================================================================== */
 function aplicarModoEProgresso() {
   const step1Done = Boolean(state.publicoSelecionadoId);
@@ -201,7 +285,7 @@ function aplicarModoEProgresso() {
   // Garante que activeStep nunca aponte para uma etapa bloqueada
   if (!step1Done) {
     state.activeStep = 1;
-  } else if (!step2Done && state.activeStep === 3) {
+  } else if (!step2Done && (state.activeStep === 3 || state.activeStep === 4)) {
     state.activeStep = 2;
   }
 
@@ -210,6 +294,8 @@ function aplicarModoEProgresso() {
   const secaoPublico = document.getElementById('secao-publico');
   const secaoProcessos = document.getElementById('secao-processos');
   const colMapa = document.getElementById('col-mapa-unidades');
+  const secaoMapaPasso3 = document.getElementById('secao-mapa-passo3');
+  const secaoDenunciasPasso4 = document.getElementById('secao-denuncias-passo4');
 
   // Atualiza pílulas do seletor de modo no cabeçalho
   document.querySelectorAll('[data-set-mode]').forEach((btn) => {
@@ -221,24 +307,28 @@ function aplicarModoEProgresso() {
   grid.classList.remove('mode-web', 'mode-wizard', 'mode-tabs', 'has-step-3');
   grid.classList.add(`mode-${state.appMode}`);
 
-  // Atualiza barra de progresso e textos
+  // Atualiza barra de progresso e textos (4 etapas)
   const progressFill = document.getElementById('progress-fill');
   const progressText = document.getElementById('progress-status-text');
   const progressPercent = document.getElementById('progress-percent-badge');
   const progressBar = document.getElementById('journey-progressbar');
 
-  let percent = 33;
+  let percent = 25;
   let stepNow = 1;
-  let msgProgresso = 'Etapa 1 de 3: Selecione o público-alvo para revelar os Tipos de Ações';
+  let msgProgresso = 'Etapa 1 de 4: Selecione o público-alvo para revelar os Tipos de Ações';
 
   if (step1Done && !step2Done) {
-    percent = 66;
+    percent = 50;
     stepNow = 2;
-    msgProgresso = 'Etapa 2 de 3: Agora selecione o Tipo de Ação para revelar aonde resolver';
-  } else if (step1Done && step2Done) {
-    percent = 100;
+    msgProgresso = 'Etapa 2 de 4: Agora selecione o Tipo de Ação para revelar o Mapa (Passo 3) e os Observatórios Digitais (Passo 4)';
+  } else if (step1Done && step2Done && state.activeStep === 3) {
+    percent = 75;
     stepNow = 3;
-    msgProgresso = 'Etapa 3 de 3: Veja no mapa e na lista aonde resolver o seu caso!';
+    msgProgresso = 'Etapa 3 de 4: Veja no mapa aonde resolver presencialmente ou desça para o Passo 4 (Denúncias e Observatórios Digitais)';
+  } else if (step1Done && step2Done && state.activeStep === 4) {
+    percent = 100;
+    stepNow = 4;
+    msgProgresso = 'Etapa 4 de 4: Acesse os Formulários Digitais de Denúncia, Ouvidorias e Observatórios das Defensorias';
   }
 
   if (progressFill) progressFill.style.width = `${percent}%`;
@@ -246,10 +336,11 @@ function aplicarModoEProgresso() {
   if (progressPercent) progressPercent.textContent = `${percent}%`;
   if (progressBar) progressBar.setAttribute('aria-valuenow', String(stepNow));
 
-  // Atualiza os 3 botões unificados ("1. Público - alvo", "2. Tipos de Ações", "3. Aonde resolver isto?")
+  // Atualiza os 4 botões unificados
   const btnStep1 = document.getElementById('nav-btn-step-1');
   const btnStep2 = document.getElementById('nav-btn-step-2');
   const btnStep3 = document.getElementById('nav-btn-step-3');
+  const btnStep4 = document.getElementById('nav-btn-step-4');
 
   if (btnStep1) {
     const isAtivo = state.activeStep === 1;
@@ -278,15 +369,27 @@ function aplicarModoEProgresso() {
     btnStep3.setAttribute('aria-selected', String(isAtivo));
   }
 
+  if (btnStep4) {
+    const isAtivo = state.activeStep === 4;
+    btnStep4.disabled = !step2Done;
+    btnStep4.setAttribute('aria-disabled', String(!step2Done));
+    btnStep4.classList.toggle('locked', !step2Done);
+    btnStep4.classList.toggle('active', isAtivo);
+    btnStep4.classList.toggle('completed', step2Done);
+    btnStep4.setAttribute('aria-selected', String(isAtivo));
+  }
+
   // Visibilidade das seções com Progressive Disclosure estrito:
-  // - Passo 2 SEMPRE fica oculto até o Passo 1 estar determinado (step1Done)
-  // - Passo 3 SEMPRE fica oculto até o Passo 2 estar determinado (step2Done)
+  // - Passo 2 fica oculto até o Passo 1 estar determinado (step1Done)
+  // - Passos 3 e 4 ficam ocultos até o Passo 2 estar determinado (step2Done)
   if (state.appMode === 'web') {
-    // No modo Painel Web: revela progressivamente cada etapa abaixo/ao lado conforme desbloqueada
+    // No modo Painel Web: revela progressivamente cada etapa e exibe o Passo 4 logo abaixo do mapa (Passo 3)
     colDireitos.hidden = false;
     secaoPublico.hidden = false;
     secaoProcessos.hidden = !step1Done;
     colMapa.hidden = !step2Done;
+    if (secaoMapaPasso3) secaoMapaPasso3.hidden = !step2Done;
+    if (secaoDenunciasPasso4) secaoDenunciasPasso4.hidden = !step2Done;
 
     if (step2Done) {
       grid.classList.add('has-step-3');
@@ -294,7 +397,6 @@ function aplicarModoEProgresso() {
     }
   } else {
     // Nos modos Fluxo Guiado ('wizard') e Abas Separadas ('tabs'):
-    // Mostra exclusivamente a etapa ativa entre os 3 botões, respeitando o bloqueio
     if (state.activeStep === 1) {
       colDireitos.hidden = false;
       secaoPublico.hidden = false;
@@ -310,17 +412,28 @@ function aplicarModoEProgresso() {
       secaoPublico.hidden = true;
       secaoProcessos.hidden = true;
       colMapa.hidden = false;
+      // Exibe o mapa (Passo 3) e também a seção do Passo 4 logo abaixo do mapa!
+      if (secaoMapaPasso3) secaoMapaPasso3.hidden = false;
+      if (secaoDenunciasPasso4) secaoDenunciasPasso4.hidden = false;
       gerenciadorMapa?.atualizarTamanho();
+    } else if (state.activeStep === 4 && step2Done) {
+      colDireitos.hidden = true;
+      secaoPublico.hidden = true;
+      secaoProcessos.hidden = true;
+      colMapa.hidden = false;
+      if (secaoMapaPasso3) secaoMapaPasso3.hidden = true;
+      if (secaoDenunciasPasso4) secaoDenunciasPasso4.hidden = false;
     }
   }
 
-  atualizarResumosDos3Botoes();
+  atualizarResumosDos4Botoes();
 }
 
-function atualizarResumosDos3Botoes() {
+function atualizarResumosDos4Botoes() {
   const s1 = document.getElementById('step1-summary');
   const s2 = document.getElementById('step2-summary');
   const s3 = document.getElementById('step3-summary');
+  const s4 = document.getElementById('step4-summary');
 
   const pub = PUBLICOS_ALVO.find((p) => p.id === state.publicoSelecionadoId);
   const proc = TIPOS_PROCESSOS.find((p) => p.id === state.processoSelecionadoId);
@@ -352,6 +465,14 @@ function atualizarResumosDos3Botoes() {
       s3.textContent = '✅ Ordenado por GPS';
     } else {
       s3.textContent = 'Desbloqueado! Veja o mapa e endereços';
+    }
+  }
+
+  if (s4) {
+    if (!proc) {
+      s4.textContent = '🔒 Escolha o tipo de ação no passo 2 primeiro';
+    } else {
+      s4.textContent = '✅ OGES/DPU, Observatórios e Ouvidorias Digitais';
     }
   }
 }
@@ -399,7 +520,6 @@ function selecionarPublico(id) {
   const mudouPublico = state.publicoSelecionadoId !== id;
   state.publicoSelecionadoId = id;
 
-  // Se trocou de público e a ação anterior não pertence ao novo público, reseta o passo 2 (ocultando o passo 3 até nova escolha)
   if (mudouPublico && state.processoSelecionadoId) {
     const procAtual = TIPOS_PROCESSOS.find((p) => p.id === state.processoSelecionadoId);
     if (!procAtual || !procAtual.publicos.includes(id)) {
@@ -407,7 +527,6 @@ function selecionarPublico(id) {
     }
   }
 
-  // Avança o foco para a Etapa 2 ("2. Tipos de Ações")
   state.activeStep = 2;
 
   const pub = PUBLICOS_ALVO.find((p) => p.id === state.publicoSelecionadoId);
@@ -419,9 +538,9 @@ function selecionarPublico(id) {
 
   renderizarPublicos();
   renderizarProcessos();
+  renderizarObservatoriosEDenuncias();
   aplicarModoEProgresso();
 
-  // No modo Painel Web, rola suavemente para revelar o Passo 2 recém-desbloqueado
   if (state.appMode === 'web') {
     setTimeout(() => {
       document.getElementById('secao-processos')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -470,7 +589,7 @@ function renderizarProcessos() {
         <strong>${pubObj.icone} Público-alvo selecionado: ${pubObj.nome}</strong>
         <p style="margin:4px 0 0;">${pubObj.explicacaoSimples}</p>
         <p style="margin:6px 0 0; font-weight:700;">
-          Encontramos ${filtrados.length} tipo(s) de ação para este público. Clique em <em>"Selecionar esta ação e ver aonde resolver"</em> no caso desejado:
+          Encontramos ${filtrados.length} tipo(s) de ação para este público. Clique no botão da ação desejada para abrir o Mapa (Passo 3) e os Formulários Digitais / Observatórios (Passo 4):
         </p>
       </div>
     `;
@@ -559,7 +678,7 @@ function renderizarProcessos() {
               class="btn-primary btn-sm"
               data-selecionar-processo="${proc.id}"
             >
-              ${selecionado ? '✅ Ação selecionada • Ver 3. Aonde resolver isto? →' : '🗺️ Selecionar esta ação e ver 3. Aonde resolver isto? →'}
+              ${selecionado ? '✅ Ação selecionada • Ver Passos 3 (Mapa) e 4 (Denúncias Digitais) →' : '🗺️ Selecionar ação e ver 3. Aonde resolver + 4. Canais Digitais →'}
             </button>
           </div>
         </article>
@@ -567,7 +686,6 @@ function renderizarProcessos() {
     })
     .join('');
 
-  // Eventos de áudio (TTS)
   container.querySelectorAll('[data-tts-processo]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const id = btn.getAttribute('data-tts-processo');
@@ -579,7 +697,6 @@ function renderizarProcessos() {
     });
   });
 
-  // Eventos de selecionar tipo de ação para desbloquear o Passo 3
   container.querySelectorAll('[data-selecionar-processo]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const id = btn.getAttribute('data-selecionar-processo');
@@ -595,7 +712,6 @@ function selecionarProcessoParaMapa(processoId) {
   state.processoSelecionadoId = proc.id;
   state.activeStep = 3;
 
-  // Ajusta o filtro de esfera do mapa para a Defensoria indicada no processo
   if (proc.esfera === 'DPE' || proc.esfera === 'DPU') {
     state.esferaFiltro = proc.esfera;
     const selectEsfera = document.getElementById('select-filtro-esfera');
@@ -610,16 +726,17 @@ function selecionarProcessoParaMapa(processoId) {
 
   if (state.autoTts) {
     lerTextoEmVozAlta(
-      `Ação selecionada: ${proc.titulo}. Etapa 3 desbloqueada: você deve procurar a ${esferaInfo.nome}.`
+      `Ação selecionada: ${proc.titulo}. Etapas 3 e 4 desbloqueadas: veja o mapa da ${esferaInfo.nome} e os formulários digitais e observatórios logo abaixo.`
     );
   }
 
   anunciarAria(
-    `Passo 2 concluído: ${proc.titulo}. Passo 3 desbloqueado: veja agora aonde resolver isto no mapa.`
+    `Passo 2 concluído: ${proc.titulo}. Passos 3 e 4 desbloqueados: veja o mapa e os observatórios digitais.`
   );
 
   renderizarProcessos();
   renderizarBannerCasoSelecionado();
+  renderizarObservatoriosEDenuncias();
   aplicarModoEProgresso();
   renderizarUnidadesEMapa(true);
 
@@ -651,8 +768,7 @@ function renderizarBannerCasoSelecionado() {
         <span class="badge ${esferaInfo.badgeClass}">🏛️ Órgão Indicado: ${esferaInfo.sigla}</span>
         <strong style="display:block; margin-top:6px; font-size:1.05rem;">Ação selecionada: ${proc.titulo}</strong>
         <p style="margin:4px 0 0; font-size:0.88rem;">
-          O mapa abaixo exibe as unidades da <strong>${esferaInfo.nome}</strong>.
-          <br />🪪 <strong>Dica CadÚnico:</strong> Se sua família possui Cadastro Único, leve a <strong>Folha Resumo do CadÚnico (ou NIS)</strong> junto com seus documentos pessoais e os documentos do caso.
+          O mapa abaixo exibe as unidades da <strong>${esferaInfo.nome}</strong>. E logo abaixo do mapa, no <strong>Passo 4</strong>, você encontra os <strong>Observatórios e Formulários Digitais de Denúncia</strong> para resolver ou denunciar pela internet!
         </p>
       </div>
       <button type="button" id="btn-alternar-todas-esferas" class="btn-secondary btn-sm">
@@ -693,7 +809,6 @@ function configurarValidacaoInlineCEP() {
 
   if (!inputCep || !formCep) return;
 
-  // Máscara automática 00000-000 e validação inline em tempo real
   inputCep.addEventListener('input', (e) => {
     const digitos = e.target.value.replace(/\D/g, '').slice(0, 8);
     if (digitos.length > 5) {
@@ -741,7 +856,7 @@ function configurarValidacaoInlineCEP() {
       inputCep,
       feedbackCep,
       'valid',
-      '⏳ Consultando CEP e calculando a Defensoria mais próxima...'
+      '⏳ Consultando CEP com privacidade e calculando a Defensoria mais próxima...'
     );
 
     try {
@@ -750,7 +865,6 @@ function configurarValidacaoInlineCEP() {
       state.ufSelecionada = resultado.uf;
       state.cidadeSelecionada = resultado.cidade;
 
-      // Sincroniza os campos de UF e Cidade
       const selectUf = document.getElementById('select-uf');
       const inputCidade = document.getElementById('input-cidade');
       if (selectUf) selectUf.value = resultado.uf;
@@ -782,7 +896,8 @@ function configurarValidacaoInlineCEP() {
 
       renderizarCardOrientacaoEstadual();
       renderizarUnidadesEMapa(true);
-      atualizarResumosDos3Botoes();
+      renderizarObservatoriosEDenuncias();
+      atualizarResumosDos4Botoes();
     } catch (err) {
       definirFeedbackCampo(inputCep, feedbackCep, 'invalid', `⚠️ ${err.message}`);
     } finally {
@@ -818,7 +933,8 @@ async function aoMudarUF(uf) {
 
   renderizarCardOrientacaoEstadual();
   renderizarUnidadesEMapa(true);
-  atualizarResumosDos3Botoes();
+  renderizarObservatoriosEDenuncias();
+  atualizarResumosDos4Botoes();
 
   if (!uf) {
     if (datalist) datalist.innerHTML = '';
@@ -848,7 +964,6 @@ async function executarBuscaCidade(event) {
   const uf = selectUf?.value || state.ufSelecionada;
   const cidade = inputCidade?.value.trim() || '';
 
-  // Validação inline do formulário de Estado / Município
   if (!uf && !cidade) {
     definirFeedbackCampo(
       inputCidade,
@@ -884,7 +999,8 @@ async function executarBuscaCidade(event) {
     );
     renderizarCardOrientacaoEstadual();
     renderizarUnidadesEMapa(true);
-    atualizarResumosDos3Botoes();
+    renderizarObservatoriosEDenuncias();
+    atualizarResumosDos4Botoes();
     return;
   }
 
@@ -937,7 +1053,8 @@ async function executarBuscaCidade(event) {
 
   renderizarCardOrientacaoEstadual();
   renderizarUnidadesEMapa(true);
-  atualizarResumosDos3Botoes();
+  renderizarObservatoriosEDenuncias();
+  atualizarResumosDos4Botoes();
 }
 
 async function acionarGeolocalizacaoGPS() {
@@ -973,7 +1090,7 @@ async function acionarGeolocalizacaoGPS() {
     document.getElementById('input-cep')?.focus();
   } finally {
     if (btnGps) btnGps.disabled = false;
-    atualizarResumosDos3Botoes();
+    atualizarResumosDos4Botoes();
   }
 }
 
@@ -988,24 +1105,32 @@ function renderizarCardOrientacaoEstadual() {
   }
 
   const infoUf = DEFENSORIAS_POR_UF[state.ufSelecionada];
+  const ouvUf = OUVIDORIAS_E_DENUNCIAS_DPE_POR_UF[state.ufSelecionada];
   const nomeCidadeTexto = state.cidadeSelecionada
     ? `em <strong>${state.cidadeSelecionada}/${infoUf.uf}</strong>`
     : `no estado de <strong>${infoUf.estado} (${infoUf.uf})</strong>`;
 
   card.hidden = false;
   card.innerHTML = `
-    <h4>🌐 Portais Oficiais e Unidades do Interior ${nomeCidadeTexto}</h4>
+    <h4>🌐 Portais Oficiais, Ouvidoria e Unidades do Interior ${nomeCidadeTexto}</h4>
     <p style="margin:0 0 6px;">
-      As unidades do interior ficam listadas dentro do <strong>Site Oficial da ${infoUf.dpeSigla}</strong> (Estadual) e da <strong>DPU</strong> (Federal). Mesmo que seu município não tenha sede própria, todas as comarcas de <strong>${infoUf.estado}</strong> são atendidas pelo Polo Regional mais próximo ou por telefone (Disque <strong>${infoUf.dpeTelefone}</strong>):
+      As unidades do interior ficam listadas dentro do <strong>Site Oficial da ${infoUf.dpeSigla}</strong> (Estadual) e da <strong>DPU</strong> (Federal). Mesmo que seu município não tenha sede própria, todas as comarcas de <strong>${infoUf.estado}</strong> são atendidas pelo Polo Regional mais próximo, pela internet ou por telefone (Disque <strong>${infoUf.dpeTelefone}</strong>):
     </p>
     <div class="uf-remote-links">
-      <a href="${infoUf.dpeSite}" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-sm">
+      <a href="${infoUf.dpeSite}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">
         🌐 Site (${infoUf.dpeSigla})
       </a>
-      <a href="${infoUf.dpeUnidadesInterior}" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-sm">
+      <a href="${infoUf.dpeUnidadesInterior}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">
         🏢 Unidades Capital e Interior (${infoUf.dpeSigla})
       </a>
-      <a href="${infoUf.dpuSite}" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-sm">
+      ${
+        ouvUf
+          ? `<a href="${ouvUf.urlOuvidoria}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">
+              📢 Ouvidoria / Denúncias (${infoUf.dpeSigla})
+            </a>`
+          : ''
+      }
+      <a href="${infoUf.dpuSite}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">
         🇧🇷 Site DPU (${infoUf.uf})
       </a>
     </div>
@@ -1071,7 +1196,7 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
     listaEl.innerHTML = `
       <div class="unidade-card">
         <p><strong>Nenhuma unidade encontrada com este filtro.</strong></p>
-        <p>Experimente clicar em "Mostrar DPE + DPU no mapa" acima ou escolher outro Estado.</p>
+        <p>Experimente clicar em "Mostrar DPE + DPU no mapa" acima ou consultar os Formulários Digitais e Observatórios no Passo 4 logo abaixo.</p>
       </div>
     `;
     return;
@@ -1136,6 +1261,7 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
               href="${rotaUrl}"
               target="_blank"
               rel="noopener noreferrer"
+              referrerpolicy="no-referrer"
               class="btn-secondary btn-sm"
             >
               🗺️ Traçar Rota (GPS)
@@ -1144,15 +1270,27 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
               href="${urlSitePrincipal}"
               target="_blank"
               rel="noopener noreferrer"
+              referrerpolicy="no-referrer"
               class="btn-secondary btn-sm"
               title="Abrir site oficial da Defensoria"
             >
               🌐 Site
             </a>
             <a
+              href="${linksInst.siteOuvidoriaDenuncia}"
+              target="_blank"
+              rel="noopener noreferrer"
+              referrerpolicy="no-referrer"
+              class="btn-secondary btn-sm"
+              title="Ouvidoria e canal digital de denúncias desta Defensoria"
+            >
+              📢 Ouvidoria / Denúncia
+            </a>
+            <a
               href="${linksInst.siteOutrasUnidadesEstado}"
               target="_blank"
               rel="noopener noreferrer"
+              referrerpolicy="no-referrer"
               class="btn-secondary btn-sm"
               title="Lista oficial de unidades da capital e do interior em ${u.uf}"
             >
@@ -1188,22 +1326,22 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
                   <div class="socials-drawer-links">
                     ${
                       rs.instagram
-                        ? `<a href="${rs.instagram}" target="_blank" rel="noopener noreferrer" class="social-chip social-ig">📸 Instagram</a>`
+                        ? `<a href="${rs.instagram}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="social-chip social-ig">📸 Instagram</a>`
                         : ''
                     }
                     ${
                       rs.youtube
-                        ? `<a href="${rs.youtube}" target="_blank" rel="noopener noreferrer" class="social-chip social-yt">▶️ YouTube</a>`
+                        ? `<a href="${rs.youtube}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="social-chip social-yt">▶️ YouTube</a>`
                         : ''
                     }
                     ${
                       rs.twitter
-                        ? `<a href="${rs.twitter}" target="_blank" rel="noopener noreferrer" class="social-chip social-tw">✖️ Twitter / X</a>`
+                        ? `<a href="${rs.twitter}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="social-chip social-tw">✖️ Twitter / X</a>`
                         : ''
                     }
                     ${
                       rs.facebook
-                        ? `<a href="${rs.facebook}" target="_blank" rel="noopener noreferrer" class="social-chip social-fb">📘 Facebook</a>`
+                        ? `<a href="${rs.facebook}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="social-chip social-fb">📘 Facebook</a>`
                         : ''
                     }
                   </div>
@@ -1256,18 +1394,136 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
 }
 
 /* ==========================================================================
-   8. Compartilhamento Social Cidadão (WhatsApp, Instagram, Facebook, etc.)
+   8. Etapa 4 (Nova Área Abaixo do Mapa):
+      "4. Denúncias, Formulários Digitais e Observatórios" (OGES/DPU, DPEs, etc.)
+   ========================================================================== */
+function renderizarObservatoriosEDenuncias() {
+  const container = document.getElementById('lista-observatorios-denuncias');
+  const boxUf = document.getElementById('box-ouvidoria-uf-passo4');
+  if (!container) return;
+
+  // 1. Se o usuário selecionou um Estado (UF) ou CEP, destaca a Ouvidoria Digital e Atendimento Online daquela DPE e DPU
+  if (boxUf) {
+    if (state.ufSelecionada && DEFENSORIAS_POR_UF[state.ufSelecionada]) {
+      const infoUf = DEFENSORIAS_POR_UF[state.ufSelecionada];
+      const ouvUf = OUVIDORIAS_E_DENUNCIAS_DPE_POR_UF[state.ufSelecionada];
+      boxUf.hidden = false;
+      boxUf.innerHTML = `
+        <h4>🏛️ Canais Digitais e Ouvidoria da Defensoria em ${infoUf.estado} (${infoUf.uf})</h4>
+        <p style="margin:0 0 8px;">
+          Para enviar denúncias estaduais, reclamações ou iniciar atendimento digital diretamente na <strong>${infoUf.dpeNome}</strong> ou na <strong>DPU em ${infoUf.uf}</strong>:
+        </p>
+        <div class="uf-remote-links">
+          ${
+            ouvUf
+              ? `<a href="${ouvUf.urlOuvidoria}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-primary btn-sm">
+                  📢 ${ouvUf.nomeCanal} (Denúncias / Ouvidoria)
+                </a>
+                <a href="${ouvUf.urlAtendimentoDigital}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">
+                  💻 Portal de Atendimento Digital (${infoUf.dpeSigla})
+                </a>`
+              : ''
+          }
+          <a href="${DPU_INSTITUCIONAL.atendimentoOnline}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">
+            🇧🇷 Atendimento Digital Federal (SISDPU)
+          </a>
+        </div>
+      `;
+    } else {
+      boxUf.hidden = true;
+      boxUf.innerHTML = '';
+    }
+  }
+
+  // 2. Classifica os Observatórios e Formulários de Denúncia conforme o Público-Alvo e Tipo de Ação escolhidos
+  const listaCalculada = OBSERVATORIOS_E_DENUNCIAS_DIGITAIS.map((item) => {
+    const matchProcesso =
+      state.processoSelecionadoId && item.processos.includes(state.processoSelecionadoId);
+    const matchPublico =
+      state.publicoSelecionadoId && item.publicos.includes(state.publicoSelecionadoId);
+    const recomendado = Boolean(matchProcesso || matchPublico);
+    const score = (matchProcesso ? 10 : 0) + (matchPublico ? 5 : 0) + (item.destaque ? 2 : 0);
+    return { ...item, recomendado, score };
+  });
+
+  // Ordena colocando os recomendados para o caso/público e o OGES/destaques no topo
+  listaCalculada.sort((a, b) => b.score - a.score);
+
+  const listaExibida =
+    state.filtroObservatorios === 'TODOS'
+      ? listaCalculada
+      : listaCalculada; // Mostra todos, mas com os recomendados em destaque visual no topo!
+
+  container.innerHTML = listaExibida
+    .map((obs) => {
+      const isDPU = obs.esfera === 'DPU';
+      return `
+        <article class="observatorio-card ${obs.recomendado ? 'recommended' : ''}">
+          <div class="observatorio-card-top">
+            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+              <span class="badge ${isDPU ? 'badge-dpu' : 'badge-dpe'}">${obs.esfera}</span>
+              <span class="badge badge-neutral">📡 ${obs.tipoCanal}</span>
+              ${
+                obs.recomendado
+                  ? '<span class="badge badge-urgente">⭐ Recomendado para o seu Público / Caso</span>'
+                  : ''
+              }
+            </div>
+            <button
+              type="button"
+              class="btn-listen-inline"
+              data-tts-observatorio="${obs.id}"
+              aria-label="Ouvir descrição de ${obs.titulo}"
+            >
+              🔊 Ouvir
+            </button>
+          </div>
+
+          <h3 class="observatorio-title">${obs.titulo}</h3>
+          <p class="observatorio-orgao">🏛️ ${obs.orgao}</p>
+          <p class="observatorio-desc">${obs.descricao}</p>
+
+          <div class="observatorio-actions">
+            <span class="observatorio-url-tag">🔒 ${obs.url}</span>
+            <a
+              href="${obs.url}"
+              target="_blank"
+              rel="noopener noreferrer"
+              referrerpolicy="no-referrer"
+              class="btn-primary btn-sm"
+            >
+              🌐 Acessar Portal / Formulário Digital →
+            </a>
+          </div>
+        </article>
+      `;
+    })
+    .join('');
+
+  container.querySelectorAll('[data-tts-observatorio]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-tts-observatorio');
+      const obs = OBSERVATORIOS_E_DENUNCIAS_DIGITAIS.find((o) => o.id === id);
+      if (!obs) return;
+      lerTextoEmVozAlta(`${obs.titulo}. Órgão responsável: ${obs.orgao}. ${obs.descricao}`);
+    });
+  });
+}
+
+/* ==========================================================================
+   9. Compartilhamento Social Cidadão (Blindado com noopener/noreferrer)
    ========================================================================== */
 function configurarCompartilhamentoSocial() {
   const feedbackEl = document.getElementById('share-feedback-msg');
 
   function obterDadosCompartilhamento() {
+    // Usa sempre a URL raiz limpa (sem parâmetros de consulta) para nunca vazar o que o usuário estava olhando
     const url = window.location.href.startsWith('http')
-      ? window.location.href
+      ? window.location.origin + window.location.pathname
       : 'https://potiara.github.io/Defensoras_Populares/';
-    const titulo = 'Defensoras Populares — Guia e Mapa das Defensorias Públicas Gratuitas no Brasil';
+    const titulo = 'Defensoras Populares — Guia, Mapa e Observatórios das Defensorias Públicas Gratuitas no Brasil';
     const texto =
-      'Você sabia que a Defensoria Pública oferece assistência jurídica 100% gratuita? Descubra em quais casos ela age e encontre o endereço mais próximo da sua cidade:';
+      'Você sabia que a Defensoria Pública oferece assistência jurídica 100% gratuita e possui formulários digitais de denúncia e observatórios? Confira:';
     return { url, titulo, texto, textoCompleto: `${texto} ${url}` };
   }
 
@@ -1296,34 +1552,24 @@ function configurarCompartilhamentoSocial() {
       const { url, texto, textoCompleto } = obterDadosCompartilhamento();
 
       if (rede === 'whatsapp') {
-        window.open(
-          `https://api.whatsapp.com/send?text=${encodeURIComponent(textoCompleto)}`,
-          '_blank',
-          'noopener,noreferrer'
+        abrirLinkExternoBlindado(
+          `https://api.whatsapp.com/send?text=${encodeURIComponent(textoCompleto)}`
         );
       } else if (rede === 'facebook') {
-        window.open(
-          `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}&quote=${encodeURIComponent(texto)}`,
-          '_blank',
-          'noopener,noreferrer'
+        abrirLinkExternoBlindado(
+          `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}&quote=${encodeURIComponent(texto)}`
         );
       } else if (rede === 'telegram') {
-        window.open(
-          `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(texto)}`,
-          '_blank',
-          'noopener,noreferrer'
+        abrirLinkExternoBlindado(
+          `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(texto)}`
         );
       } else if (rede === 'x') {
-        window.open(
-          `https://twitter.com/intent/tweet?text=${encodeURIComponent(texto)}&url=${encodeURIComponent(url)}`,
-          '_blank',
-          'noopener,noreferrer'
+        abrirLinkExternoBlindado(
+          `https://twitter.com/intent/tweet?text=${encodeURIComponent(texto)}&url=${encodeURIComponent(url)}`
         );
       } else if (rede === 'linkedin') {
-        window.open(
-          `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`,
-          '_blank',
-          'noopener,noreferrer'
+        abrirLinkExternoBlindado(
+          `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`
         );
       } else if (rede === 'instagram') {
         if (navigator.share) {
@@ -1337,7 +1583,7 @@ function configurarCompartilhamentoSocial() {
         await copiarLinkParaAreaDeTransferencia(
           '✅ Mensagem e link copiados! Agora é só colar no seu Direct, Story ou Bio do Instagram.'
         );
-        window.open('https://www.instagram.com/', '_blank', 'noopener,noreferrer');
+        abrirLinkExternoBlindado('https://www.instagram.com/');
       }
     });
   });
@@ -1349,7 +1595,7 @@ function configurarCompartilhamentoSocial() {
         await navigator.share({ title: titulo, text: texto, url });
         return;
       } catch {
-        // usuário cancelou ou navegador bloqueou
+        // usuário cancelou
       }
     }
     await copiarLinkParaAreaDeTransferencia(
@@ -1359,7 +1605,7 @@ function configurarCompartilhamentoSocial() {
 }
 
 /* ==========================================================================
-   9. Eventos Gerais da Interface e Modal de Configurações
+   10. Eventos Gerais da Interface e Modal de Configurações
    ========================================================================== */
 function configurarEventos() {
   // Alternadores rápidos de Modo de Navegação (Web / Fluxo Guiado / Abas)
@@ -1372,7 +1618,7 @@ function configurarEventos() {
     });
   });
 
-  // Os 3 botões unificados de etapas ("1. Público - alvo", "2. Tipos de Ações", "3. Aonde resolver isto?")
+  // Os 4 botões unificados de etapas
   document.querySelectorAll('[data-step-target]').forEach((btn) => {
     btn.addEventListener('click', () => {
       if (btn.disabled) return;
@@ -1386,13 +1632,17 @@ function configurarEventos() {
             ? document.getElementById('secao-publico')
             : stepAlvo === 2
             ? document.getElementById('secao-processos')
-            : document.getElementById('col-mapa-unidades');
+            : stepAlvo === 3
+            ? document.getElementById('secao-mapa-passo3')
+            : document.getElementById('secao-denuncias-passo4');
         elAlvo?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     });
   });
 
-  // Botões auxiliares de voltar etapa
+  // Botões auxiliares de avançar/voltar etapa
   document.querySelectorAll('[data-step-go]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const stepAlvo = Number(btn.getAttribute('data-step-go'));
@@ -1402,7 +1652,11 @@ function configurarEventos() {
         const elAlvo =
           stepAlvo === 1
             ? document.getElementById('secao-publico')
-            : document.getElementById('secao-processos');
+            : stepAlvo === 2
+            ? document.getElementById('secao-processos')
+            : stepAlvo === 3
+            ? document.getElementById('secao-mapa-passo3')
+            : document.getElementById('secao-denuncias-passo4');
         elAlvo?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } else {
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1410,7 +1664,7 @@ function configurarEventos() {
     });
   });
 
-  // Botão reiniciar / trocar público (oculta novamente os passos 2 e 3 até nova escolha)
+  // Botão reiniciar / trocar público
   document.getElementById('btn-limpar-publico')?.addEventListener('click', () => {
     state.publicoSelecionadoId = null;
     state.processoSelecionadoId = null;
@@ -1418,9 +1672,13 @@ function configurarEventos() {
     renderizarPublicos();
     renderizarProcessos();
     renderizarBannerCasoSelecionado();
+    renderizarObservatoriosEDenuncias();
     aplicarModoEProgresso();
     anunciarAria('Consulta reiniciada. Escolha novamente o público-alvo na Etapa 1.');
   });
+
+  // Botão LGPD "🧹 Limpar Meus Rastros"
+  document.getElementById('btn-clear-privacy')?.addEventListener('click', limparTodosOsRastrosLGPD);
 
   // Busca de processos e filtro de esfera
   document.getElementById('input-busca-processo')?.addEventListener('input', (e) => {
@@ -1432,6 +1690,12 @@ function configurarEventos() {
     state.esferaFiltro = e.target.value;
     renderizarProcessos();
     renderizarUnidadesEMapa(false);
+  });
+
+  // Filtro de observatórios (Passo 4)
+  document.getElementById('select-filtro-observatorios')?.addEventListener('change', (e) => {
+    state.filtroObservatorios = e.target.value;
+    renderizarObservatoriosEDenuncias();
   });
 
   // Busca por CEP com validação inline
@@ -1557,7 +1821,7 @@ function configurarEventos() {
 }
 
 /* ==========================================================================
-   10. Bootstrap Inicial
+   11. Bootstrap Inicial
    ========================================================================== */
 function inicializarApp() {
   carregarPreferencias();
@@ -1581,6 +1845,7 @@ function inicializarApp() {
   renderizarPublicos();
   renderizarProcessos();
   renderizarUnidadesEMapa(false);
+  renderizarObservatoriosEDenuncias();
   configurarEventos();
   aplicarModoEProgresso();
 

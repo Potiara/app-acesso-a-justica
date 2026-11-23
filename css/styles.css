@@ -225,6 +225,21 @@ body {
   border-color: #f87171;
 }
 
+.btn-privacy-clear {
+  background: #312e81;
+  border-color: #818cf8;
+}
+
+.btn-privacy-clear:hover {
+  background: #3730a3;
+}
+
+.lgpd-badge {
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #a7f3d0;
+}
+
 /* ==========================================================================
    Cabeçalho com Maior Whitespace
    ========================================================================== */
@@ -543,8 +558,8 @@ body.high-contrast .progress-fill {
 
 .unified-step-buttons {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
 }
 
 .unified-step-btn {
@@ -1369,6 +1384,88 @@ body.high-contrast .unidade-distancia-pill {
 }
 
 /* ==========================================================================
+   Passo 4 (Abaixo do Mapa): Denúncias, Formulários Digitais e Observatórios
+   ========================================================================== */
+.observatorios-section {
+  border-top: 5px solid var(--color-dpu);
+}
+
+.observatorios-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.observatorio-card {
+  background: var(--bg-surface-alt);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.observatorio-card:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.observatorio-card.recommended {
+  background: var(--color-dpe-bg);
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-sm);
+}
+
+body.high-contrast .observatorio-card.recommended {
+  background: #141414;
+}
+
+.observatorio-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.observatorio-title {
+  margin: 0 0 6px;
+  font-size: 1.08rem;
+  color: var(--text-primary);
+}
+
+.observatorio-orgao {
+  margin: 0 0 8px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.observatorio-desc {
+  margin: 0 0 14px;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.observatorio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.observatorio-url-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  word-break: break-all;
+}
+
+/* ==========================================================================
    Seção de Compartilhamento Cidadão nas Redes Sociais
    ========================================================================== */
 .share-citizen-section {
@@ -1677,13 +1774,19 @@ body.high-contrast .btn-primary {
 /* ==========================================================================
    Responsividade Mobile / Tablet
    ========================================================================== */
+@media (max-width: 1120px) {
+  .unified-step-buttons {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 1024px) {
   .workspace-grid.mode-web.has-step-3 {
     grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 780px) {
+@media (max-width: 680px) {
   .unified-step-buttons {
     grid-template-columns: 1fr;
   }

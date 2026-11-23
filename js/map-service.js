@@ -48,7 +48,8 @@ export async function carregarMunicipiosIBGE(uf) {
 
   try {
     const resp = await fetch(
-      `https://servicodados.ibge.gov.br/api/v1/localidades/estados/${sigla}/municipios?orderBy=nome`
+      `https://servicodados.ibge.gov.br/api/v1/localidades/estados/${sigla}/municipios?orderBy=nome`,
+      { referrerPolicy: 'no-referrer', credentials: 'omit' }
     );
     if (!resp.ok) throw new Error('Falha ao consultar API do IBGE');
     const dados = await resp.json();
@@ -87,7 +88,9 @@ export async function buscarCoordenadasEDefensoriasCidade(cidade, uf) {
       queryCidade
     )}`;
     const respCidade = await fetch(urlCidade, {
-      headers: { 'Accept-Language': 'pt-BR' }
+      headers: { 'Accept-Language': 'pt-BR' },
+      referrerPolicy: 'no-referrer',
+      credentials: 'omit'
     });
     if (respCidade.ok) {
       const jsonCidade = await respCidade.json();
@@ -106,7 +109,9 @@ export async function buscarCoordenadasEDefensoriasCidade(cidade, uf) {
       queryDefensoria
     )}`;
     const respDef = await fetch(urlDef, {
-      headers: { 'Accept-Language': 'pt-BR' }
+      headers: { 'Accept-Language': 'pt-BR' },
+      referrerPolicy: 'no-referrer',
+      credentials: 'omit'
     });
     if (respDef.ok) {
       const jsonDef = await respDef.json();
@@ -162,7 +167,10 @@ export async function buscarLocalizacaoPorCEP(cepBruto) {
     throw new Error('Digite um CEP válido com 8 números (ex.: 01014-000).');
   }
 
-  const respViaCep = await fetch(`https://viacep.com.br/ws/${cepLimpo}/json/`);
+  const respViaCep = await fetch(`https://viacep.com.br/ws/${cepLimpo}/json/`, {
+    referrerPolicy: 'no-referrer',
+    credentials: 'omit'
+  });
   if (!respViaCep.ok) {
     throw new Error('Não foi possível consultar o serviço de CEP no momento.');
   }
@@ -189,7 +197,11 @@ export async function buscarLocalizacaoPorCEP(cepBruto) {
       const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&q=${encodeURIComponent(
         q
       )}`;
-      const resp = await fetch(url, { headers: { 'Accept-Language': 'pt-BR' } });
+      const resp = await fetch(url, {
+        headers: { 'Accept-Language': 'pt-BR' },
+        referrerPolicy: 'no-referrer',
+        credentials: 'omit'
+      });
       if (resp.ok) {
         const json = await resp.json();
         if (json && json.length > 0) {
@@ -388,11 +400,14 @@ export class GerenciadorMapa {
           <p class="popup-phone">📞 <strong>${u.telefone}</strong></p>
           <p class="popup-hours">🕒 ${u.horario}</p>
           <div class="popup-actions">
-            <a href="${rotaUrl}" target="_blank" rel="noopener noreferrer" class="btn-popup-route">
+            <a href="${rotaUrl}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-popup-route">
               🗺️ Rota GPS
             </a>
-            <a href="${urlSitePrincipal}" target="_blank" rel="noopener noreferrer" class="btn-popup-site">
+            <a href="${urlSitePrincipal}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-popup-site">
               🌐 Site
+            </a>
+            <a href="${linksInst.siteOuvidoriaDenuncia}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-popup-site">
+              📢 Ouvidoria / Denúncia
             </a>
           </div>
           ${

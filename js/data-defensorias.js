@@ -546,6 +546,7 @@ export function obterLinksInstitucionaisUnidade(unidade) {
       siteUnidadeLocal: unidade.site || ufInfo.dpuSite || DPU_INSTITUCIONAL.diretorioUnidades,
       siteAtendimentoOnline: DPU_INSTITUCIONAL.atendimentoOnline,
       siteOutrasUnidadesEstado: ufInfo.dpuSite || DPU_INSTITUCIONAL.diretorioUnidades,
+      siteOuvidoriaDenuncia: 'https://www.dpu.def.br/ouvidoria',
       isCapital: ufInfo.capital ? unidade.cidade.toLowerCase() === ufInfo.capital.toLowerCase() : true,
       redesSociais: DPU_INSTITUCIONAL.redesSociais
     };
@@ -557,10 +558,359 @@ export function obterLinksInstitucionaisUnidade(unidade) {
     siteUnidadeLocal: unidade.site || ufInfo.dpeSite,
     siteAtendimentoOnline: ufInfo.dpeAtendimentoOnline || ufInfo.dpeSite,
     siteOutrasUnidadesEstado: ufInfo.dpeUnidadesInterior || ufInfo.dpeSite,
+    siteOuvidoriaDenuncia: OUVIDORIAS_E_DENUNCIAS_DPE_POR_UF[unidade.uf]?.urlOuvidoria || ufInfo.dpeSite,
     isCapital: ufInfo.capital ? unidade.cidade.toLowerCase() === ufInfo.capital.toLowerCase() : true,
     redesSociais: REDES_SOCIAIS_DPE_POR_UF[unidade.uf] || {}
   };
 }
+
+/**
+ * ============================================================================
+ * PASSO 4: OBSERVATÓRIOS, FORMULÁRIOS DIGITAIS DE DENÚNCIAS E OUVIDORIAS
+ * (Acesso Digital de Qualquer Localidade — DPU e Defensorias Estaduais/DF)
+ * ============================================================================
+ */
+export const OBSERVATORIOS_E_DENUNCIAS_DIGITAIS = [
+  {
+    id: 'oges-dpu-garimpo-socioambiental',
+    titulo: 'OGES/DPU — Observatório sobre Garimpo e Efeitos Socioambientais (Denúncias)',
+    orgao: 'DPU — Defensoria Pública da União',
+    esfera: 'DPU',
+    destaque: true,
+    tipoCanal: 'Observatório e Formulário de Denúncias (Aceita relato anônimo)',
+    url: 'https://oges.dpu.def.br/',
+    publicos: [
+      'povos_indigenas',
+      'comunidades_tradicionais',
+      'escravidao_contemporanea',
+      'seguranca_alimentar_calamidades',
+      'paciente_saude',
+      'moradia_terra'
+    ],
+    processos: [
+      'direitos_povos_indigenas_territorio',
+      'direitos_comunidades_tradicionais_quilombolas',
+      'resgate_trabalho_escravo_contemporaneo',
+      'seguranca_alimentar_desastres_calamidades'
+    ],
+    descricao:
+      'Plataforma oficial da DPU para recebimento de denúncias (inclusive anônimas) e monitoramento de impactos socioambientais provocados pelo garimpo ilegal, contaminação por mercúrio, invasão de terras indígenas/quilombolas e violações contra comunidades tradicionais e ribeirinhas.'
+  },
+  {
+    id: 'portal-direitos-humanos-observatorios-dpu',
+    titulo: 'Portal de Direitos Humanos e Observatórios Temáticos da DPU',
+    orgao: 'DPU — Defensoria Nacional e Regional de Direitos Humanos (DNDH / DRDH)',
+    esfera: 'DPU',
+    destaque: true,
+    tipoCanal: 'Portal de Observatórios e Grupos de Trabalho',
+    url: 'https://direitoshumanos.dpu.def.br/',
+    publicos: [
+      'povos_indigenas',
+      'comunidades_tradicionais',
+      'politicas_etnorraciais',
+      'lgbtqia',
+      'mulheres',
+      'situacao_rua',
+      'catadores_reciclaveis',
+      'migrantes_refugiados_apatridas',
+      'vitimas_trafico_pessoas',
+      'escravidao_contemporanea',
+      'acusado_preso_familia',
+      'idosos_pcd'
+    ],
+    processos: [
+      'combate_racismo_intolerancia_patrimonio',
+      'direitos_povos_indigenas_territorio',
+      'direitos_comunidades_tradicionais_quilombolas',
+      'direitos_catadores_materiais_reciclaveis',
+      'protecao_vitimas_trafico_pessoas',
+      'resgate_trabalho_escravo_contemporaneo',
+      'imigracao_refugio_apatridia_internacional',
+      'defesa_criminal_prisao_tortura',
+      'retificacao_nome_genero_documentos_rua'
+    ],
+    descricao:
+      'Centraliza os Observatórios em Direitos Humanos e os 15 Grupos de Trabalho (GTs) da DPU, recebendo comunicações de violações coletivas, conflitos fundiários, racismo, violência contra comunidades tradicionais e atuação internacional.'
+  },
+  {
+    id: 'observatorio-cotas-raciais-enem-dpu',
+    titulo: 'Observatório das Cotas Raciais e Observatório do ENEM (DPU)',
+    orgao: 'DPU — GT Políticas Etnorraciais e Educação',
+    esfera: 'DPU',
+    destaque: false,
+    tipoCanal: 'Observatório e Canal de Relatos Educacionais',
+    url: 'https://direitoshumanos.dpu.def.br/observatorios-em-direitos-humanos/',
+    publicos: [
+      'crianca_adolescente',
+      'politicas_etnorraciais',
+      'povos_indigenas',
+      'comunidades_tradicionais',
+      'idosos_pcd',
+      'lgbtqia',
+      'baixa_renda_familia',
+      'militares_eleitoral_cpf'
+    ],
+    processos: [
+      'enem_fies_prouni_universidade_concursos_federais',
+      'combate_racismo_intolerancia_patrimonio'
+    ],
+    descricao:
+      'Monitora e recebe relatos sobre irregularidades, fraudes ou eliminações injustas em bancas de heteroidentificação e no Sistema de Cotas (universidades e concursos públicos federais), bem como barreiras de acessibilidade e problemas no ENEM, FIES e ProUni.'
+  },
+  {
+    id: 'observatorio-violencia-mulheres-negras-dpu',
+    titulo: 'Observatórios da Violência contra as Mulheres e contra Pessoas Negras (DPU)',
+    orgao: 'DPU — GT Mulheres e GT Políticas Etnorraciais',
+    esfera: 'DPU',
+    destaque: false,
+    tipoCanal: 'Observatório de Direitos Humanos e Gênero/Raça',
+    url: 'https://direitoshumanos.dpu.def.br/grupos-de-trabalho/',
+    publicos: ['mulheres', 'politicas_etnorraciais', 'lgbtqia', 'vitimas_trafico_pessoas'],
+    processos: [
+      'medida_protetiva_maria_da_penha',
+      'combate_racismo_intolerancia_patrimonio',
+      'protecao_vitimas_trafico_pessoas'
+    ],
+    descricao:
+      'Canal da DPU voltado ao monitoramento e enfrentamento da violência política de gênero, discriminação contra mulheres (inclusive migrantes e privadas de liberdade), racismo institucional e intolerância religiosa.'
+  },
+  {
+    id: 'observatorio-hanseniase-saude-nnis-dpu',
+    titulo: 'Observatório Nacional de Direitos Humanos e Saúde / Interiorização em Saúde (NNIS/DPU)',
+    orgao: 'DPU — GT Saúde e Observatório de Direitos Humanos',
+    esfera: 'DPU',
+    destaque: false,
+    tipoCanal: 'Observatório e Atendimento Digital em Saúde Federal',
+    url: 'https://sisdpu.dpu.def.br/',
+    publicos: ['paciente_saude', 'idosos_pcd', 'baixa_renda_familia', 'crianca_adolescente'],
+    processos: ['medicamentos_cirurgia_uti_sus', 'cancelamento_plano_saude_pcd_idoso'],
+    descricao:
+      'Acesso digital ao atendimento da DPU (SISDPU) e ao Núcleo Nacional de Interiorização em Saúde (NNIS) para pedidos urgentes de medicamentos de alto custo no SUS (Tema 1234/STF) e acompanhamento pelo Observatório Nacional de Direitos Humanos e Hanseníase.'
+  },
+  {
+    id: 'sisdpu-atendimento-peticionamento-digital',
+    titulo: 'SISDPU — Plataforma Digital de Solicitação de Atendimento da DPU (Qualquer Cidade)',
+    orgao: 'DPU — Defensoria Pública da União',
+    esfera: 'DPU',
+    destaque: true,
+    tipoCanal: 'Formulário Digital de Atendimento (Gov.br)',
+    url: 'https://sisdpu.dpu.def.br/',
+    publicos: [
+      'trabalhador_inss',
+      'idosos_pcd',
+      'baixa_renda_familia',
+      'paciente_saude',
+      'crianca_adolescente',
+      'migrantes_refugiados_apatridas',
+      'militares_eleitoral_cpf',
+      'moradia_terra'
+    ],
+    processos: [
+      'bpc_loas_idoso_pcd',
+      'auxilio_doenca_aposentadoria_seguro_defeso_inss',
+      'bolsa_familia_auxilios_fgts_caixa',
+      'medicamentos_cirurgia_uti_sus',
+      'enem_fies_prouni_universidade_concursos_federais',
+      'imigracao_refugio_apatridia_internacional',
+      'cpf_receita_federal_militar_eleitoral'
+    ],
+    descricao:
+      'Sistema eletrônico nacional da DPU onde qualquer cidadão com acesso à internet pode abrir pedido de assistência jurídica gratuita (BPC/LOAS, INSS, Caixa Econômica, Saúde, FIES, Migração) sem precisar ir presencialmente até a sede.'
+  },
+  {
+    id: 'ouvidoria-geral-dpu-falabr',
+    titulo: 'Ouvidoria-Geral da DPU e Formulário Eletrônico de Denúncias (Fala.BR)',
+    orgao: 'DPU — Ouvidoria-Geral da Defensoria Pública da União',
+    esfera: 'DPU',
+    destaque: false,
+    tipoCanal: 'Ouvidoria e Formulário Oficial de Denúncias',
+    url: 'https://www.dpu.def.br/ouvidoria',
+    publicos: [
+      'baixa_renda_familia',
+      'trabalhador_inss',
+      'idosos_pcd',
+      'acusado_preso_familia',
+      'situacao_rua',
+      'militares_eleitoral_cpf'
+    ],
+    processos: [
+      'defesa_criminal_prisao_tortura',
+      'bpc_loas_idoso_pcd',
+      'auxilio_doenca_aposentadoria_seguro_defeso_inss',
+      'cpf_receita_federal_militar_eleitoral'
+    ],
+    descricao:
+      'Canal oficial da Ouvidoria da DPU para envio de denúncias de violações de direitos humanos, reclamações, solicitações de providências e acompanhamento da atuação defensorial em todo o país.'
+  },
+  {
+    id: 'sistema-ipe-trabalho-escravo-denuncia',
+    titulo: 'Sistema Ipê — Formulário Nacional de Denúncia de Trabalho Escravo (Parceria GTCEC/DPU)',
+    orgao: 'Ministério do Trabalho e Emprego em articulação com o GT Combate à Escravidão (DPU)',
+    esfera: 'DPU',
+    destaque: true,
+    tipoCanal: 'Formulário Digital Sigiloso / Anônimo',
+    url: 'https://ipe.sit.trabalho.gov.br/',
+    publicos: ['escravidao_contemporanea', 'vitimas_trafico_pessoas', 'trabalhador_inss', 'povos_indigenas', 'migrantes_refugiados_apatridas'],
+    processos: ['resgate_trabalho_escravo_contemporaneo', 'protecao_vitimas_trafico_pessoas'],
+    descricao:
+      'Canal digital exclusivo e sigiloso para denunciar situações de trabalho análogo à escravidão, trabalho forçado, servidão por dívida ou condições degradantes em áreas urbanas, rurais ou garimpos, acionando as equipes de fiscalização e o GTCEC da DPU.'
+  },
+  {
+    id: 'observatorio-comunidades-moradia-dpesp',
+    titulo: 'Observatório das Comunidades e Núcleos de Habitação/Conflitos Fundiários (DPEs)',
+    orgao: 'Defensorias Públicas Estaduais (Ex.: Observatório das Comunidades DPE-SP e Núcleos de Terras)',
+    esfera: 'DPE',
+    destaque: false,
+    tipoCanal: 'Observatório Estadual de Moradia e Conflitos Urbanos',
+    url: 'https://www.defensoria.sp.def.br/nucleos-especializados',
+    publicos: ['moradia_terra', 'situacao_rua', 'catadores_reciclaveis', 'comunidades_tradicionais', 'seguranca_alimentar_calamidades'],
+    processos: ['despejo_usucapiao_moradia_incra', 'direitos_catadores_materiais_reciclaveis', 'seguranca_alimentar_desastres_calamidades'],
+    descricao:
+      'Atuação estratégica das Defensorias Estaduais (como o Observatório das Comunidades e os Núcleos de Habitação e Urbanismo) para mediação extrajudicial e prevenção de despejos coletivos, regularização fundiária e atendimento a comunidades vulneráveis.'
+  }
+];
+
+/**
+ * Mapeamento dos Portais Digitais de Ouvidoria, Denúncias de Direitos Humanos e Atendimento Online
+ * das 27 Defensorias Públicas Estaduais e do DF (DPEs e DPDF)
+ */
+export const OUVIDORIAS_E_DENUNCIAS_DPE_POR_UF = {
+  AC: {
+    nomeCanal: 'Ouvidoria-Geral e Atendimento Virtual DPE-AC',
+    urlOuvidoria: 'https://defensoria.ac.def.br/ouvidoria/',
+    urlAtendimentoDigital: 'https://defensoria.ac.def.br/atendimento-virtual/'
+  },
+  AL: {
+    nomeCanal: 'Ouvidoria-Geral e Atendimento Digital DPE-AL',
+    urlOuvidoria: 'https://www.defensoria.al.def.br/ouvidoria/',
+    urlAtendimentoDigital: 'https://www.defensoria.al.def.br/atendimento/'
+  },
+  AM: {
+    nomeCanal: 'Ouvidoria-Geral e Agendamento Digital DPE-AM',
+    urlOuvidoria: 'https://www.defensoria.am.def.br/ouvidoria/',
+    urlAtendimentoDigital: 'https://atendimento.defensoria.am.def.br'
+  },
+  AP: {
+    nomeCanal: 'Ouvidoria e Atendimento Online DPE-AP',
+    urlOuvidoria: 'https://defensoria.ap.def.br/ouvidoria',
+    urlAtendimentoDigital: 'https://defensoria.ap.def.br/atendimento'
+  },
+  BA: {
+    nomeCanal: 'Ouvidoria Cidadã e Agendamento Online DPE-BA',
+    urlOuvidoria: 'https://www.defensoria.ba.def.br/ouvidoria/',
+    urlAtendimentoDigital: 'https://agenda.defensoria.ba.def.br'
+  },
+  CE: {
+    nomeCanal: 'Ouvidoria-Geral e Núcleos de Direitos Humanos DPCE',
+    urlOuvidoria: 'https://www.defensoria.ce.def.br/ouvidoria/',
+    urlAtendimentoDigital: 'https://www.defensoria.ce.def.br/atendimento/'
+  },
+  DF: {
+    nomeCanal: 'Ouvidoria e Central de Atendimento ao Cidadão DPDF',
+    urlOuvidoria: 'https://www.defensoria.df.gov.br/ouvidoria/',
+    urlAtendimentoDigital: 'https://www.defensoria.df.gov.br/atendimento-ao-cidadao/'
+  },
+  ES: {
+    nomeCanal: 'Ouvidoria-Geral e Atendimento Online DPES',
+    urlOuvidoria: 'https://www.defensoria.es.def.br/ouvidoria/',
+    urlAtendimentoDigital: 'https://www.defensoria.es.def.br/atendimento-ao-cidadao/'
+  },
+  GO: {
+    nomeCanal: 'Ouvidoria-Geral e Formulário Digital DPE-GO',
+    urlOuvidoria: 'https://www.defensoria.go.def.br/ouvidoria/',
+    urlAtendimentoDigital: 'https://www.defensoria.go.def.br/atendimento/'
+  },
+  MA: {
+    nomeCanal: 'Ouvidoria Externa e Atendimento Online DPE-MA',
+    urlOuvidoria: 'https://defensoria.ma.def.br/ouvidoria',
+    urlAtendimentoDigital: 'https://defensoria.ma.def.br/atendimento-online'
+  },
+  MG: {
+    nomeCanal: 'Ouvidoria-Geral e Portal de Atendimento Digital DPMG',
+    urlOuvidoria: 'https://defensoria.mg.def.br/ouvidoria/',
+    urlAtendimentoDigital: 'https://defensoria.mg.def.br/atendimento/'
+  },
+  MS: {
+    nomeCanal: 'Ouvidoria-Geral e Atendimento Online DPGE-MS',
+    urlOuvidoria: 'https://www.defensoria.ms.def.br/ouvidoria/',
+    urlAtendimentoDigital: 'https://www.defensoria.ms.def.br/atendimento/'
+  },
+  MT: {
+    nomeCanal: 'Ouvidoria-Geral e Formulários Digitais DPEMT',
+    urlOuvidoria: 'https://www.defensoria.mt.def.br/ouvidoria',
+    urlAtendimentoDigital: 'https://www.defensoria.mt.def.br/atendimento'
+  },
+  PA: {
+    nomeCanal: 'Ouvidoria-Geral e Balcão Virtual DPE-PA',
+    urlOuvidoria: 'https://www.defensoria.pa.def.br/ouvidoria',
+    urlAtendimentoDigital: 'https://www.defensoria.pa.def.br/atendimento'
+  },
+  PB: {
+    nomeCanal: 'Ouvidoria-Geral e Atendimento Online DPE-PB',
+    urlOuvidoria: 'https://defensoria.pb.def.br/ouvidoria/',
+    urlAtendimentoDigital: 'https://defensoria.pb.def.br/atendimento/'
+  },
+  PE: {
+    nomeCanal: 'Ouvidoria Cidadã e Atendimento Digital DPPE',
+    urlOuvidoria: 'https://www.defensoria.pe.def.br/ouvidoria/',
+    urlAtendimentoDigital: 'https://www.defensoria.pe.def.br/atendimento/'
+  },
+  PI: {
+    nomeCanal: 'Ouvidoria-Geral e Atendimento Online DPE-PI',
+    urlOuvidoria: 'https://www.defensoria.pi.def.br/ouvidoria/',
+    urlAtendimentoDigital: 'https://www.defensoria.pi.def.br/atendimento/'
+  },
+  PR: {
+    nomeCanal: 'Ouvidoria-Geral e Plataforma Digital Luna DPE-PR',
+    urlOuvidoria: 'https://www.defensoriapublica.pr.def.br/Pagina/Ouvidoria-Geral',
+    urlAtendimentoDigital: 'https://luna.defensoriapublica.pr.def.br'
+  },
+  RJ: {
+    nomeCanal: 'Ouvidoria-Geral e App Defensoria Online DPRJ',
+    urlOuvidoria: 'https://defensoria.rj.def.br/ouvidoria',
+    urlAtendimentoDigital: 'https://defensoria.rj.def.br/atendimento'
+  },
+  RN: {
+    nomeCanal: 'Ouvidoria-Geral e Atendimento Digital DPE-RN',
+    urlOuvidoria: 'https://www.defensoria.rn.def.br/ouvidoria',
+    urlAtendimentoDigital: 'https://www.defensoria.rn.def.br/atendimento'
+  },
+  RO: {
+    nomeCanal: 'Ouvidoria-Geral e Atendimento Virtual DPE-RO',
+    urlOuvidoria: 'https://www.defensoria.ro.def.br/ouvidoria/',
+    urlAtendimentoDigital: 'https://www.defensoria.ro.def.br/atendimento-virtual/'
+  },
+  RR: {
+    nomeCanal: 'Ouvidoria-Geral e Atendimento Digital DPE-RR',
+    urlOuvidoria: 'https://www.defensoria.rr.def.br/ouvidoria/',
+    urlAtendimentoDigital: 'https://www.defensoria.rr.def.br/atendimento/'
+  },
+  RS: {
+    nomeCanal: 'Ouvidoria-Geral e Formulários Digitais DPE-RS',
+    urlOuvidoria: 'https://www.defensoria.rs.def.br/ouvidoria',
+    urlAtendimentoDigital: 'https://www.defensoria.rs.def.br/locais-de-atendimento'
+  },
+  SC: {
+    nomeCanal: 'Ouvidoria-Geral e Atendimento Online DPE-SC',
+    urlOuvidoria: 'https://www.defensoria.sc.def.br/ouvidoria/',
+    urlAtendimentoDigital: 'https://www.defensoria.sc.def.br/atendimento/'
+  },
+  SE: {
+    nomeCanal: 'Ouvidoria-Geral e Atendimento Digital DPE-SE',
+    urlOuvidoria: 'https://www.defensoria.se.def.br/ouvidoria/',
+    urlAtendimentoDigital: 'https://www.defensoria.se.def.br/atendimento/'
+  },
+  SP: {
+    nomeCanal: 'Ouvidoria-Geral, Núcleos Especializados e Agendamento Digital DPE-SP',
+    urlOuvidoria: 'https://www.defensoria.sp.def.br/ouvidoria',
+    urlAtendimentoDigital: 'https://www.defensoria.sp.def.br/atendimento/agende-seu-atendimento'
+  },
+  TO: {
+    nomeCanal: 'Ouvidoria-Geral e Atendimento Online DPE-TO',
+    urlOuvidoria: 'https://www.defensoria.to.def.br/ouvidoria',
+    urlAtendimentoDigital: 'https://www.defensoria.to.def.br/atendimento'
+  }
+};
 
 export const UNIDADES_DEFENSORIA = [
   // ===================== NORTE =====================
