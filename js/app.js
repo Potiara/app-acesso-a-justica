@@ -444,19 +444,49 @@ function renderizarIntroducao() {
       </div>
 
       <div class="pje-requirements-box">
+        <strong>${JUS_POSTULANDI_PJE_INFO.pjeProcessosTitulo}</strong>
+        <ul>
+          ${JUS_POSTULANDI_PJE_INFO.pjeProcessosLista.map((item) => `<li>${item}</li>`).join('')}
+        </ul>
+
+        <p style="margin:10px 0 8px; padding:8px 10px; background:var(--bg-surface-alt); border-radius:6px; border:1px solid var(--border-color);">
+          <strong>${JUS_POSTULANDI_PJE_INFO.pjeDiferencaEstadosTitulo}</strong><br />
+          ${JUS_POSTULANDI_PJE_INFO.pjeDiferencaEstadosTexto}
+        </p>
+
         <strong>${JUS_POSTULANDI_PJE_INFO.pjeTitulo}</strong>
         <ul>
           ${JUS_POSTULANDI_PJE_INFO.pjeRequisitos.map((req) => `<li>${req}</li>`).join('')}
         </ul>
-        <a
-          href="${JUS_POSTULANDI_PJE_INFO.pjeUrlOficial}"
-          target="_blank"
-          rel="noopener noreferrer"
-          referrerpolicy="no-referrer"
-          class="btn-secondary btn-sm"
-        >
-          💻 Acessar Portal Oficial do PJe (CNJ) →
-        </a>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+          <a
+            href="${JUS_POSTULANDI_PJE_INFO.pjeAjudaUrl}"
+            target="_blank"
+            rel="noopener noreferrer"
+            referrerpolicy="no-referrer"
+            class="btn-primary btn-sm"
+          >
+            📖 Ajuda e Manuais do PJe (docs.pje.jus.br) →
+          </a>
+          <a
+            href="${JUS_POSTULANDI_PJE_INFO.jusBrUrl}"
+            target="_blank"
+            rel="noopener noreferrer"
+            referrerpolicy="no-referrer"
+            class="btn-secondary btn-sm"
+          >
+            ⚖️ Portal Unificado Jus.br (Gov.br) →
+          </a>
+          <a
+            href="${JUS_POSTULANDI_PJE_INFO.pjeUrlOficial}"
+            target="_blank"
+            rel="noopener noreferrer"
+            referrerpolicy="no-referrer"
+            class="btn-secondary btn-sm"
+          >
+            💻 Página do PJe no CNJ →
+          </a>
+        </div>
       </div>
     </section>
 
@@ -2119,19 +2149,46 @@ function renderizarPasso5Documentos() {
         ${JUS_POSTULANDI_PJE_INFO.resumo}
       </p>
       <div class="pje-requirements-box" style="margin-top:8px;">
+        <strong>${JUS_POSTULANDI_PJE_INFO.pjeProcessosTitulo}</strong>
+        <ul>
+          ${JUS_POSTULANDI_PJE_INFO.pjeProcessosLista.map((item) => `<li>${item}</li>`).join('')}
+        </ul>
+        <p style="margin:8px 0; font-size:0.85rem;">
+          <strong>${JUS_POSTULANDI_PJE_INFO.pjeDiferencaEstadosTitulo}</strong> ${JUS_POSTULANDI_PJE_INFO.pjeDiferencaEstadosTexto}
+        </p>
         <strong>${JUS_POSTULANDI_PJE_INFO.pjeTitulo}</strong>
         <ul>
           ${JUS_POSTULANDI_PJE_INFO.pjeRequisitos.map((req) => `<li>${req}</li>`).join('')}
         </ul>
-        <a
-          href="${JUS_POSTULANDI_PJE_INFO.pjeUrlOficial}"
-          target="_blank"
-          rel="noopener noreferrer"
-          referrerpolicy="no-referrer"
-          class="btn-secondary btn-sm"
-        >
-          💻 Portal Oficial do PJe (CNJ) →
-        </a>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+          <a
+            href="${JUS_POSTULANDI_PJE_INFO.pjeAjudaUrl}"
+            target="_blank"
+            rel="noopener noreferrer"
+            referrerpolicy="no-referrer"
+            class="btn-primary btn-sm"
+          >
+            📖 Ajuda e Manuais do PJe →
+          </a>
+          <a
+            href="${JUS_POSTULANDI_PJE_INFO.jusBrUrl}"
+            target="_blank"
+            rel="noopener noreferrer"
+            referrerpolicy="no-referrer"
+            class="btn-secondary btn-sm"
+          >
+            ⚖️ Portal Jus.br (Gov.br) →
+          </a>
+          <a
+            href="${JUS_POSTULANDI_PJE_INFO.pjeUrlOficial}"
+            target="_blank"
+            rel="noopener noreferrer"
+            referrerpolicy="no-referrer"
+            class="btn-secondary btn-sm"
+          >
+            💻 PJe no CNJ →
+          </a>
+        </div>
       </div>
     </details>
 

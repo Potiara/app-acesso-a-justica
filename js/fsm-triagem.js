@@ -110,12 +110,25 @@ export const JUS_POSTULANDI_PJE_INFO = {
     }
   ],
   pjeTitulo: '💻 Como acessar a Justiça pelo PJe (Processo Judicial Eletrônico)',
+  pjeProcessosTitulo: '📂 Exemplos de processos que você pode abrir pelo PJe via Jus Postulandi:',
+  pjeProcessosLista: [
+    'Consumidor e Pequenas Causas (Juizado Especial Cível — até 20 SM): cobrança indevida, nome sujo indevidamente no SPC/Serasa, corte abusivo de água/luz/internet, produto com defeito ou não entregue, atraso/cancelamento de voo e danos morais/materiais simples.',
+    'INSS, Caixa e União (Juizado Especial Federal — até 60 SM): BPC/LOAS negado, auxílio-doença/aposentadoria por incapacidade, aposentadoria urbana ou rural, salário-maternidade, pensão por morte, Seguro-Defeso, Bolsa Família e fraudes/saques de FGTS.',
+    'Município e Estado (Juizado da Fazenda Pública — até 60 SM): restituição de taxas indevidas e pedidos simples contra órgãos municipais ou estaduais dentro do teto legal.',
+    'Trabalhista (PJe-JT — 1ª instância e TRT): salários atrasados, verbas rescisórias, férias, 13º, horas extras, FGTS não depositado e reconhecimento de vínculo.',
+    'Urgências: Habeas Corpus contra prisão ilegal (qualquer tribunal), Medidas Protetivas de Urgência (Lei Maria da Penha) e pedido inicial de pensão alimentícia.'
+  ],
+  pjeDiferencaEstadosTitulo: '🗺️ O PJe é diferente para cada Estado e para o DF?',
+  pjeDiferencaEstadosTexto:
+    'Sim! Não existe um único site do PJe para todo o Brasil: cada Tribunal de Justiça (TJ de cada Estado e do DF), cada Tribunal Regional Federal (TRF1 a TRF6) e cada Tribunal Regional do Trabalho (TRT) possui seu próprio endereço do PJe — e alguns estados utilizam sistemas próprios (como eproc no RS/SC/TO/MG/TRF4/TRF2, e-SAJ em SP/CE/MS/AL/AC/AM e PROJUDI no PR/GO). Para facilitar, o CNJ criou o Portal Unificado Jus.br (com login Gov.br) que reúne serviços dos tribunais.',
   pjeRequisitos: [
     'Cadastro Prévio Obrigatório ou Certificado Digital: Para protocolar e assinar petições diretamente no sistema PJe (Jus Postulandi), é obrigatório realizar cadastro prévio validado no Tribunal competente (ou via conta Gov.br Ouro/Prata, quando habilitada pelo tribunal) OU possuir Certificado Digital padrão ICP-Brasil (e-CPF A1 ou A3).',
     'Não tem Certificado Digital? Use a Atermação Gratuita: Nos Juizados Especiais (Estaduais, Federais e do Trabalho), você não precisa ter certificado digital para começar! Basta procurar o setor de Atermação Presencial no fórum ou a Atermação Online / Balcão Virtual no site do Tribunal: um servidor reduz seu relato a termo e protocola gratuitamente no PJe por você.',
-    'Acompanhamento de Prazos: Ao atuar sem advogado (Jus Postulandi), acompanhe sempre as intimações pelo portal do PJe ou pelo aplicativo PJe / Jus.br para não perder audiências ou prazos de recurso (quando passará a precisar de Defensor Público ou advogado).'
+    'Acompanhamento de Prazos: Ao atuar sem advogado (Jus Postulandi), acompanhe sempre as intimações pelo portal do PJe ou pelo Portal Jus.br para não perder audiências ou prazos de recurso (quando passará a precisar de Defensor Público ou advogado).'
   ],
-  pjeUrlOficial: 'https://www.cnj.jus.br/programas-e-acoes/processo-judicial-eletronico-pje/'
+  pjeUrlOficial: 'https://www.cnj.jus.br/programas-e-acoes/processo-judicial-eletronico-pje/',
+  pjeAjudaUrl: 'https://docs.pje.jus.br/',
+  jusBrUrl: 'https://www.jus.br/'
 };
 
 /**
