@@ -20,7 +20,9 @@ import {
   TIPOS_PROCESSOS,
   ESFERAS_INFO,
   CADUNICO_DOCUMENTACAO_INFO,
-  ORIENTACOES_GERAIS_PREPARACAO
+  ORIENTACOES_GERAIS_PREPARACAO,
+  DIREITOS_VITIMA_E_LEIS,
+  BASE_LEGAL_POR_PROCESSO
 } from './data-direitos.js';
 import {
   UNIDADES_DEFENSORIA,
@@ -85,6 +87,14 @@ let gerenciadorMapa = null;
  * isolamento total de contexto (noopener, noreferrer) para que o site de destino
  * jamais veja a origem ou o estado da página atual.
  */
+function escaparHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
 function abrirLinkExternoBlindado(url) {
   const anchor = document.createElement('a');
   anchor.href = url;
@@ -677,6 +687,7 @@ function selecionarPublico(id) {
 
   renderizarPublicos();
   renderizarProcessos();
+  renderizarBannerCasoSelecionado();
   renderizarObservatoriosEDenuncias();
   renderizarPasso5Documentos();
   aplicarModoEProgresso();
@@ -833,6 +844,11 @@ function renderizarProcessos() {
           <div class="processo-body">
             <p><strong>Quando a Defensoria é indicada:</strong> ${proc.quandoProcurar}</p>
             <p><strong>Como a Defensoria age:</strong> ${proc.comoFunciona}</p>
+            ${
+              BASE_LEGAL_POR_PROCESSO[proc.id]
+                ? `<div class="legal-basis-tag"><strong>⚖️ Base Legal:</strong> ${BASE_LEGAL_POR_PROCESSO[proc.id].leis}</div>`
+                : ''
+            }
           </div>
 
           <div class="unidade-servicos" aria-label="Públicos beneficiados nesta ação">
@@ -1050,6 +1066,7 @@ function configurarValidacaoInlineCEP() {
       state.cepDigitado = resultado.cepFormatado;
       state.ufSelecionada = resultado.uf;
       state.cidadeSelecionada = resultado.cidade;
+      state.unidadeDestacadaId = null;
 
       const selectUf = document.getElementById('select-uf');
       const inputCidade = document.getElementById('input-cidade');
@@ -1113,6 +1130,7 @@ async function aoMudarUF(uf) {
   state.cidadeSelecionada = '';
   state.cepDigitado = '';
   state.posicaoReferencia = null;
+  state.unidadeDestacadaId = null;
   const inputCidade = document.getElementById('input-cidade');
   const datalist = document.getElementById('datalist-municipios-ibge');
   const feedbackCidade = document.getElementById('cidade-feedback-msg');
@@ -1185,6 +1203,7 @@ async function executarBuscaCidade(event) {
   state.ufSelecionada = uf;
   state.cidadeSelecionada = cidade;
   state.cepDigitado = '';
+  state.unidadeDestacadaId = null;
 
   if (!cidade) {
     definirFeedbackCampo(
@@ -1301,6 +1320,7 @@ async function acionarGeolocalizacaoGPS() {
     };
     state.ufSelecionada = '';
     state.cepDigitado = '';
+    state.unidadeDestacadaId = null;
     const selectUf = document.getElementById('select-uf');
     if (selectUf) selectUf.value = '';
 
@@ -1794,10 +1814,16 @@ function renderizarObservatoriosEDenuncias() {
       boxUf.hidden = false;
       boxUf.innerHTML = `
         <h4>🏛️ Atendimento Digital e Ouvidoria da Defensoria Estadual (DPE / DPDF)</h4>
-        <p style="margin:0;">
-          Como a ação <strong>"${procAtual.titulo}"</strong> é atendida pela <strong>Defensoria Pública Estadual (ou do DF)</strong>, selecione o seu <strong>Estado (UF)</strong> ou digite seu <strong>CEP</strong> no Passo 3 acima para liberar aqui o botão direto do <strong>Balcão Virtual / Agendamento Online e Ouvidoria</strong> da Defensoria do seu Estado!
+        <p style="margin:0 0 10px;">
+          Como a ação <strong>"${procAtual.titulo}"</strong> é atendida pela <strong>Defensoria Pública Estadual (ou do DF)</strong>, selecione o seu <strong>Estado (UF)</strong> ou digite seu <strong>CEP</strong> no Passo 3 para liberar aqui o botão direto do <strong>Balcão Virtual / Agendamento Online e Ouvidoria</strong> da Defensoria do seu Estado!
         </p>
+        <button type="button" id="btn-passo4-ir-passo3" class="btn-secondary btn-sm">
+          📍 Selecionar meu Estado (UF) ou CEP no Passo 3
+        </button>
       `;
+      document.getElementById('btn-passo4-ir-passo3')?.addEventListener('click', () => {
+        irParaPasso(3);
+      });
     } else {
       boxUf.hidden = true;
       boxUf.innerHTML = '';
@@ -1976,6 +2002,7 @@ function gerarTextoPlanoResumo(proc, unidade) {
     unidade && unidade.distanciaKm != null
       ? ` (Aprox. ${formatarDistancia(unidade.distanciaKm)} de distância)`
       : '';
+  const baseLegal = BASE_LEGAL_POR_PROCESSO[proc.id];
 
   const linhas = [
     '⚖️ *MEU RESUMO PARA ATENDIMENTO NA DEFENSORIA PÚBLICA*',
@@ -1983,6 +2010,8 @@ function gerarTextoPlanoResumo(proc, unidade) {
     `*1. Caso:* ${proc.titulo}`,
     pub ? `*Público-Alvo:* ${pub.nome}` : null,
     `*Qual Defensoria procurar:* ${esferaInfo.sigla} — ${esferaInfo.nome}`,
+    baseLegal ? `*Base Legal:* ${baseLegal.leis}` : null,
+    baseLegal ? `*Orientação Jurídica:* ${baseLegal.esclarecimento}` : null,
     '',
     '*2. Local da Defensoria (Passo 3):*',
     unidade ? `🏛️ ${unidade.nome}${distTexto}` : 'Disque 129 (Estadual) ou (61) 3318-7617 (DPU)',
@@ -2032,6 +2061,7 @@ function renderizarPasso5Documentos() {
   const unidade = obterUnidadeParaResumo();
   const linksInst = unidade ? obterLinksInstitucionaisUnidade(unidade) : null;
   const { total, prontos, itens } = obterProgressoChecklist(proc);
+  const baseLegal = BASE_LEGAL_POR_PROCESSO[proc.id];
 
   const usuarioDefiniuLocal = Boolean(
     state.posicaoReferencia || state.ufSelecionada || state.cidadeSelecionada || state.cepDigitado || state.unidadeDestacadaId
@@ -2045,7 +2075,7 @@ function renderizarPasso5Documentos() {
   container.innerHTML = `
     <div class="resumo-section-box">
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
-        <h3 style="margin:0; font-size:1.05rem;">1. Resumo das suas Seleções (Passos 1 e 2)</h3>
+        <h3 style="margin:0; font-size:1.05rem;">1. Resumo das suas Seleções e Base Legal (Passos 1 e 2)</h3>
         <button type="button" class="btn-listen-inline" id="btn-tts-passo5">
           🔊 Ouvir Documentos e Endereço
         </button>
@@ -2055,7 +2085,35 @@ function renderizarPasso5Documentos() {
         <span class="badge ${esferaInfo.badgeClass}">Passo 2: ${esferaInfo.sigla} • ${proc.area}</span>
       </div>
       <p style="margin:4px 0 0;"><strong>Ação escolhida:</strong> ${proc.titulo} <em>(${proc.termoJuridico})</em></p>
+      ${
+        baseLegal
+          ? `<div class="legal-basis-tag" style="margin-top:8px;">
+              <div><strong>⚖️ Leis Aplicáveis:</strong> ${baseLegal.leis}</div>
+              <div style="margin-top:4px;"><strong>💡 Esclarecimento Jurídico:</strong> ${baseLegal.esclarecimento}</div>
+            </div>`
+          : ''
+      }
     </div>
+
+    <details class="victim-rights-box">
+      <summary>${DIREITOS_VITIMA_E_LEIS.titulo} (Toque para ler)</summary>
+      <p style="margin:8px 0 0; font-size:0.86rem; color:var(--text-secondary);">
+        ${DIREITOS_VITIMA_E_LEIS.subtitulo}
+      </p>
+      <div class="victim-rights-grid">
+        ${DIREITOS_VITIMA_E_LEIS.itens
+          .map(
+            (item) => `
+          <div class="victim-right-item">
+            <strong>${item.icone} ${item.titulo}</strong>
+            <span>${item.texto}</span>
+            <span class="victim-right-law">📚 ${item.leis}</span>
+          </div>
+        `
+          )
+          .join('')}
+      </div>
+    </details>
 
     <div class="resumo-section-box" style="border-left:5px solid var(--color-accent);">
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
@@ -2140,7 +2198,7 @@ function renderizarPasso5Documentos() {
         id="textarea-relato-passo5"
         class="resumo-relato-textarea"
         placeholder="Opcional: Digite aqui datas, nomes, o que aconteceu e as dúvidas que não quer esquecer..."
-      >${state.relatoRascunhoUsuario}</textarea>
+      >${escaparHtml(state.relatoRascunhoUsuario)}</textarea>
     </div>
 
     <div class="passo5-export-bar">
@@ -2253,10 +2311,14 @@ function abrirModalResumoCarteira(processoIdOpcional = null, unidadeIdOpcional =
   });
 
   const linksInst = unidade ? obterLinksInstitucionaisUnidade(unidade) : null;
+  const baseLegal = BASE_LEGAL_POR_PROCESSO[proc.id];
   const distTexto =
     unidade && unidade.distanciaKm != null
       ? ` (Aprox. ${formatarDistancia(unidade.distanciaKm)} de distância)`
       : '';
+  const textoRelatoImpresso = state.relatoRascunhoUsuario.trim()
+    ? escaparHtml(state.relatoRascunhoUsuario.trim())
+    : '(Espaço reservado para anotar à mão datas, fatos principais, nomes e dúvidas antes do atendimento)';
 
   corpo.innerHTML = `
     <div class="resumo-card-sheet">
@@ -2264,15 +2326,20 @@ function abrirModalResumoCarteira(processoIdOpcional = null, unidadeIdOpcional =
         <span class="badge ${esferaInfo.badgeClass}">Defensoria Indicada: ${esferaInfo.sigla}</span>
         <h3>Resumo para Atendimento na Defensoria Pública</h3>
         <p style="margin:0; font-size:0.85rem; color:var(--text-secondary);">
-          Gerado em Defensoras Populares • Atendimento 100% Gratuito (Disque 129)
+          Gerado em Defensoras Populares • Atendimento 100% Gratuito (CF/88 art. 5º, LXXIV e art. 134 • Disque 129)
         </p>
       </div>
 
       <div class="resumo-section-box">
-        <h4>1. Qual é o Caso e Qual Defensoria Procurar</h4>
+        <h4>1. Qual é o Caso, Base Legal e Qual Defensoria Procurar</h4>
         ${pub ? `<p style="margin:0 0 4px;"><strong>Público-Alvo:</strong> ${pub.icone} ${pub.nome}</p>` : ''}
         <p style="margin:0 0 4px;"><strong>Tipo de Ação:</strong> ${proc.titulo} <em>(${proc.termoJuridico})</em></p>
-        <p style="margin:0;"><strong>Órgão Competente:</strong> ${esferaInfo.nome}</p>
+        <p style="margin:0 0 4px;"><strong>Órgão Competente:</strong> ${esferaInfo.nome}</p>
+        ${
+          baseLegal
+            ? `<p style="margin:4px 0 0; font-size:0.84rem;"><strong>⚖️ Leis Aplicáveis:</strong> ${baseLegal.leis}<br /><strong>💡 Orientação à Vítima/Cidadão:</strong> ${baseLegal.esclarecimento}</p>`
+            : ''
+        }
       </div>
 
       <div class="resumo-section-box">
@@ -2325,16 +2392,23 @@ function abrirModalResumoCarteira(processoIdOpcional = null, unidadeIdOpcional =
           id="textarea-relato-resumo"
           class="resumo-relato-textarea"
           placeholder="Opcional: Digite aqui um lembrete com as datas, o que aconteceu e suas dúvidas para imprimir ou enviar para o seu WhatsApp..."
-        >${state.relatoRascunhoUsuario}</textarea>
+        >${escaparHtml(state.relatoRascunhoUsuario)}</textarea>
+        <div id="print-relato-mirror" class="print-only-relato">${textoRelatoImpresso}</div>
       </div>
     </div>
   `;
 
   const textarea = document.getElementById('textarea-relato-resumo');
+  const printMirror = document.getElementById('print-relato-mirror');
   textarea?.addEventListener('input', (e) => {
     state.relatoRascunhoUsuario = e.target.value;
     const txtPasso5 = document.getElementById('textarea-relato-passo5');
     if (txtPasso5) txtPasso5.value = state.relatoRascunhoUsuario;
+    if (printMirror) {
+      printMirror.textContent = state.relatoRascunhoUsuario.trim()
+        ? state.relatoRascunhoUsuario.trim()
+        : '(Espaço reservado para anotar à mão datas, fatos principais, nomes e dúvidas antes do atendimento)';
+    }
   });
 
   document.getElementById('btn-resumo-print').onclick = () => {

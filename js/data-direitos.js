@@ -749,3 +749,179 @@ export const TIPOS_PROCESSOS = [
     ]
   }
 ];
+
+/**
+ * Esclarecimentos Jurídicos Essenciais e Proteção às Vítimas
+ * (Base Constitucional, Processual e de Direitos Humanos)
+ */
+export const DIREITOS_VITIMA_E_LEIS = {
+  titulo: '⚖️ Direitos da Vítima e Esclarecimentos Legais Importantes',
+  subtitulo:
+    'Informações jurídicas fundamentais para evitar revitimização, não perder prazos e preservar provas válidas na Justiça:',
+  itens: [
+    {
+      icone: '🛡️',
+      titulo: 'Proteção contra Revitimização e Direito ao Sigilo',
+      texto:
+        'A vítima tem direito a ser ouvida com respeito e dignidade, sem julgamentos morais e sem precisar repetir relatos traumáticos desnecessariamente. É possível requerer segredo de justiça e sigilo de endereço nos autos.',
+      leis: 'Lei nº 14.245/2021 (Lei Mariana Ferrer) • Lei nº 13.431/2017 (Escuta Protegida) • CPC art. 189'
+    },
+    {
+      icone: '🏥',
+      titulo: 'Atendimento de Saúde Imediato (Sem Exigir B.O.) e Provas',
+      texto:
+        'Vítimas de violência física ou sexual têm direito a atendimento médico, psicológico e profilaxia imediatos e obrigatórios no SUS sem precisar apresentar Boletim de Ocorrência antes. Não apague mensagens: salve prints mostrando número/perfil, data e hora.',
+      leis: 'Lei nº 12.845/2013 (Lei do Minuto Seguinte) • CPP art. 158-A (Cadeia de Custódia)'
+    },
+    {
+      icone: '⏳',
+      titulo: 'Atenção aos Prazos Legais (Decadência e Imprescritibilidade)',
+      texto:
+        'Em crimes de ação penal privada ou condicionada à representação (como ameaça, injúria, calúnia e difamação), o prazo legal é de 6 meses a contar de quando a vítima soube quem é o autor. Já o racismo e a injúria racial nunca prescrevem (imprescritíveis).',
+      leis: 'CPP art. 38 • CF/88 art. 5º, XLII • Lei nº 14.532/2023'
+    },
+    {
+      icone: '🏛️',
+      titulo: 'Gratuidade Garantida e Dispensa de Limite de Renda',
+      texto:
+        'A declaração de insuficiência de recursos da pessoa física presume-se verdadeira. Em casos de violência doméstica, defesa criminal, crianças/adolescentes ou curadoria especial, a assistência da Defensoria independe de faixa de renda. Recusas sem justificativa podem ser levadas à Ouvidoria Externa.',
+      leis: 'CF/88 art. 5º, LXXIV e art. 134 • LC nº 80/1994 • CPC art. 99, §3º'
+    }
+  ]
+};
+
+/**
+ * Fundamentação Legal e Alerta Prático específico para cada Tipo de Ação
+ */
+export const BASE_LEGAL_POR_PROCESSO = {
+  pensao_alimenticia: {
+    leis: 'CF/88 art. 227 • Código Civil arts. 1.694 a 1.710 • Lei nº 5.478/1968 (Lei de Alimentos) • Lei nº 11.804/2008 (Alimentos Gravídicos) • CPC art. 528',
+    esclarecimento:
+      'Os alimentos provisórios podem ser fixados já no início do processo (liminar). O atraso injustificado autoriza penhora de contas/bens ou prisão civil (1 a 3 meses) nas últimas 3 parcelas vencidas.'
+  },
+  divorcio_uniao_estavel: {
+    leis: 'CF/88 art. 226, §3º e §6º (EC 66/2010) • Código Civil arts. 1.571 e 1.723 • CPC arts. 693 a 699',
+    esclarecimento:
+      'O divórcio é um direito potestativo: não depende da concordância do outro cônjuge e pode ser decretado liminarmente. Em casos de violência doméstica, a vítima tem direito de não participar de audiência de conciliação frente a frente com o agressor.'
+  },
+  guarda_regulamentacao_visitas: {
+    leis: 'CF/88 art. 227 • Código Civil arts. 1.583 e 1.584 (alterado pela Lei nº 14.713/2023) • ECA (Lei nº 8.069/1990)',
+    esclarecimento:
+      'A Lei nº 14.713/2023 impede a guarda compartilhada quando houver elementos que evidenciem probabilidade de risco de violência doméstica ou familiar, priorizando o melhor interesse e a segurança da criança.'
+  },
+  investigacao_paternidade: {
+    leis: 'CF/88 art. 227, §6º • Lei nº 8.560/1992 • Súmula 301 do STJ',
+    esclarecimento:
+      'Pela Súmula 301 do STJ, a recusa injustificada do suposto pai em fazer o exame de DNA gera presunção relativa de paternidade. O direito ao reconhecimento de filiação é imprescritível.'
+  },
+  inventario_alvara_falecimento: {
+    leis: 'Código Civil arts. 1.784 e ss. • CPC arts. 610 a 673 • Lei nº 6.858/1980 (Alvará para valores de FGTS/PIS/contas)',
+    esclarecimento:
+      'Para liberar pequenos valores (como FGTS, PIS/PASEP ou saldo bancário) quando não há bens imóveis a partilhar, a Lei nº 6.858/1980 permite o pedido rápido de Alvará Judicial, muito mais ágil que um inventário completo.'
+  },
+  medida_protetiva_maria_da_penha: {
+    leis: 'Lei nº 11.340/2006 (Lei Maria da Penha, arts. 19 a 28) • Lei nº 14.550/2023 • Lei nº 14.192/2021 (Violência Política de Gênero) • Lei nº 14.245/2021',
+    esclarecimento:
+      'Pela Lei nº 14.550/2023, as medidas protetivas devem ser concedidas imediatamente com base no depoimento da vítima, independentemente de Boletim de Ocorrência, inquérito policial ou faixa de renda. O descumprimento pelo agressor é crime (art. 24-A).'
+  },
+  medicamentos_cirurgia_uti_sus: {
+    leis: 'CF/88 arts. 6º e 196 • Lei nº 8.080/1990 (Lei do SUS) • Temas 6 e 1.234 do STF • Tema 106 do STJ',
+    esclarecimento:
+      'Para aumentar a chance de liminar rápida, peça ao médico que especifique no laudo o CID, a imprescindibilidade do medicamento/tratamento e por que as alternativas padrão do SUS não servem ou já falharam no seu caso.'
+  },
+  cancelamento_plano_saude_pcd_idoso: {
+    leis: 'Lei nº 9.656/1998 (Planos de Saúde) • CDC (Lei nº 8.078/1990) • Tema 1.082 do STJ • Estatuto da PcD (Lei nº 13.146/2015)',
+    esclarecimento:
+      'Pelo Tema 1.082 do STJ, mesmo em planos coletivos, a operadora não pode interromper o tratamento de usuário internado ou em tratamento médico contínuo essencial à sobrevivência ou incolumidade física (como autismo/TEA e doenças graves).'
+  },
+  bpc_loas_idoso_pcd: {
+    leis: 'CF/88 art. 203, V • Lei nº 8.742/1993 (LOAS, art. 20) • Lei nº 13.146/2015 (Estatuto da PcD) • STF RE 567.985',
+    esclarecimento:
+      'Mesmo se o INSS negou alegando renda acima de 1/4 do salário mínimo por pessoa, a Justiça Federal (STF RE 567.985) permite flexibilizar esse critério e descontar gastos mensais comprovados com remédios, fraldas, alimentação especial e aluguel.'
+  },
+  auxilio_doenca_aposentadoria_seguro_defeso_inss: {
+    leis: 'CF/88 art. 201 • Lei nº 8.213/1991 (Planos de Benefícios da Previdência) • Lei nº 10.779/2003 (Seguro-Defeso)',
+    esclarecimento:
+      'Guarde sempre o protocolo e o Comunicado de Decisão do Meu INSS: a data do requerimento administrativo (DER) garante que você receba todos os valores atrasados desde o dia em que pediu ao INSS.'
+  },
+  bolsa_familia_auxilios_fgts_caixa: {
+    leis: 'Lei nº 14.601/2023 (Programa Bolsa Família) • Lei nº 8.036/1990 (FGTS) • Lei nº 14.620/2023 (Minha Casa, Minha Vida)',
+    esclarecimento:
+      'Em fraudes no Caixa Tem ou saques indevidos de FGTS, registre Boletim de Ocorrência e contestação na Caixa; pela Súmula 479 do STJ, instituições financeiras respondem objetivamente por fraudes internas.'
+  },
+  resgate_trabalho_escravo_contemporaneo: {
+    leis: 'Código Penal art. 149 • Convenções 29 e 105 da OIT • Lei nº 10.608/2002 (Seguro-Desemprego do Trabalhador Resgatado)',
+    esclarecimento:
+      'O trabalhador resgatado tem direito a 3 parcelas de Seguro-Desemprego especial (mesmo sem carteira assinada), regularização de documentos, verbas trabalhistas e proteção contra represálias.'
+  },
+  protecao_vitimas_trafico_pessoas: {
+    leis: 'Lei nº 13.344/2016 (Prevenção e Repressão ao Tráfico de Pessoas) • Código Penal art. 149-A • Protocolo de Palermo (Decreto nº 5.017/2004)',
+    esclarecimento:
+      'A vítima de tráfico de pessoas tem direito a acolhimento sigiloso, não criminalização por atos cometidos sob coação, assistência jurídica e de saúde gratuitas e residência humanitária no Brasil (se estrangeira).'
+  },
+  direitos_catadores_materiais_reciclaveis: {
+    leis: 'Lei nº 12.305/2010 (Política Nacional de Resíduos Sólidos - PNRS) • Decreto nº 11.414/2023 (Programa Diogo de Sant’Ana)',
+    esclarecimento:
+      'A Lei nº 12.305/2010 assegura prioridade de contratação e inclusão socioprodutiva de cooperativas e associações de catadores nos sistemas municipais de coleta seletiva e logística reversa.'
+  },
+  seguranca_alimentar_desastres_calamidades: {
+    leis: 'CF/88 art. 6º (Direito à Alimentação) • Lei nº 11.346/2006 (LOSAN) • Lei nº 12.608/2012 (Proteção e Defesa Civil)',
+    esclarecimento:
+      'Em situações de enchente, seca severa ou calamidade pública reconhecida, as vítimas têm direito à emissão gratuita de 2ª via de documentos perdidos, abrigo digno, cestas básicas e auxílios emergenciais.'
+  },
+  direitos_povos_indigenas_territorio: {
+    leis: 'CF/88 arts. 231 e 232 • Convenção nº 169 da OIT (Consulta Livre, Prévia e Informada) • Resolução CNJ nº 287/2019',
+    esclarecimento:
+      'Povos indígenas têm direito à proteção de suas terras contra garimpo e invasões, à Consulta Livre, Prévia e Informada antes de obras/projetos que os afetem e a intérprete na língua materna em processos judiciais.'
+  },
+  direitos_comunidades_tradicionais_quilombolas: {
+    leis: 'ADCT art. 68 (CF/88) • Decreto nº 4.887/2003 • Decreto nº 6.040/2007 • Convenção nº 169 da OIT • Portaria DIRBEN/INSS nº 1.209/2024',
+    esclarecimento:
+      'A autodefinição da comunidade é critério central (Convenção 169 da OIT). Pela Portaria INSS nº 1.209/2024, quilombolas possuem campos específicos para comprovação de atividade rural nos requerimentos previdenciários.'
+  },
+  imigracao_refugio_apatridia_internacional: {
+    leis: 'Lei nº 13.445/2017 (Lei de Migração) • Lei nº 9.474/1997 (Estatuto dos Refugiados) • Princípio do Non-Refoulement',
+    esclarecimento:
+      'A Lei de Migração garante acesso igualitário ao SUS, educação pública e Justiça gratuita independentemente de visto ou situação documental, e proíbe a devolução de refugiados a países onde corram risco de vida ou perseguição.'
+  },
+  vaga_creche_escola_apoio_escolar: {
+    leis: 'CF/88 arts. 205 e 208, IV • ECA (Lei nº 8.069/1990, art. 54) • Lei nº 12.764/2012 (Lei Berenice Piana - TEA) • Tema 548 do STF',
+    esclarecimento:
+      'Pelo Tema 548 do STF, o dever do Estado de assegurar vaga em creche e pré-escola (0 a 5 anos) tem aplicabilidade direta e imediata, podendo ser exigido judicialmente em caráter de urgência.'
+  },
+  enem_fies_prouni_universidade_concursos_federais: {
+    leis: 'Lei nº 12.711/2012 (Lei de Cotas, atualizada pela Lei nº 14.723/2023) • Lei nº 12.990/2014 • Lei nº 10.260/2001 (FIES)',
+    esclarecimento:
+      'Em eliminações em bancas de heteroidentificação ou negativas de matrícula/cota, procure a DPU imediatamente: prazos de recurso administrativo e de Mandado de Segurança são curtos (120 dias para MS).'
+  },
+  despejo_usucapiao_moradia_incra: {
+    leis: 'CF/88 art. 6º (Direito à Moradia) • ADPF 828/STF (Comissões de Soluções Fundiárias) • Lei nº 8.245/1991 • Lei nº 13.465/2017 (REURB)',
+    esclarecimento:
+      'Pela ADPF 828 do STF, despejos coletivos exigem mediação prévia em Comissão de Soluções Fundiárias e medidas de proteção às famílias vulneráveis. Ao receber qualquer mandado judicial, procure a Defensoria no mesmo dia para não perder o prazo de defesa.'
+  },
+  defesa_criminal_prisao_tortura: {
+    leis: 'CF/88 art. 5º, LXII a LXVI • Lei de Execução Penal (Lei nº 7.210/1984) • CPP art. 310 (Audiência de Custódia) • Lei nº 9.455/1997 (Crime de Tortura)',
+    esclarecimento:
+      'Toda pessoa presa em flagrante tem direito à Audiência de Custódia em até 24 horas para o juiz verificar a legalidade da prisão e investigar sinais de tortura ou maus-tratos (Protocolo de Istambul), com assistência obrigatória de Defensor.'
+  },
+  combate_racismo_intolerancia_patrimonio: {
+    leis: 'CF/88 art. 5º, XLII • Lei nº 7.716/1989 (atualizada pela Lei nº 14.532/2023) • Estatuto da Igualdade Racial (Lei nº 12.288/2010)',
+    esclarecimento:
+      'Com a Lei nº 14.532/2023, a injúria racial foi equiparada ao crime de racismo: é inafiançável, imprescritível e de ação penal pública incondicionada (não caduca). A liberdade religiosa de terreiros é protegida penalmente.'
+  },
+  retificacao_nome_genero_documentos_rua: {
+    leis: 'Provimento CNJ nº 149/2023 (Código Nacional de Normas) • STF ADI 4.275 • Lei nº 14.826/2024 • Decreto nº 7.053/2009 (População de Rua)',
+    esclarecimento:
+      'Pela ADI 4.275 do STF, pessoas trans e travestis têm direito à retificação de prenome e gênero diretamente em cartório, por autodeclaração, sem exigir cirurgia, laudo médico ou processo judicial — e gratuitamente para pessoas de baixa renda.'
+  },
+  cpf_receita_federal_militar_eleitoral: {
+    leis: 'CF/88 art. 134 • Lei Complementar nº 80/1994, art. 14 • Código de Processo Penal Militar • Código Eleitoral',
+    esclarecimento:
+      'A regularização do CPF é indispensável para cidadania e benefícios sociais. Em processos disciplinares ou criminais militares e eleitorais, o acusado tem direito constitucional à ampla defesa técnica gratuita pela DPU.'
+  },
+  consumidor_agua_luz_superendividamento: {
+    leis: 'CDC (Lei nº 8.078/1990) • Lei nº 14.181/2021 (Lei do Superendividamento) • Decreto nº 11.567/2023 (Mínimo Existencial)',
+    esclarecimento:
+      'A Lei do Superendividamento protege o mínimo existencial da família, permitindo renegociar todas as dívidas de consumo em bloco com plano de pagamento de até 5 anos sem comprometer alimentação, moradia e saúde.'
+  }
+};
