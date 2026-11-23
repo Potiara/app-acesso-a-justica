@@ -34,6 +34,7 @@ import {
   buscarCoordenadasEDefensoriasCidade,
   buscarLocalizacaoPorCEP,
   obterGeolocalizacaoUsuario,
+  limparCachesGeolocalizacao,
   GerenciadorMapa
 } from './map-service.js';
 
@@ -125,6 +126,7 @@ function salvarPreferencias() {
 
 function limparTodosOsRastrosLGPD() {
   pararLeituraVozAlta();
+  limparCachesGeolocalizacao();
 
   // Limpa qualquer armazenamento local e de sessão do navegador
   try {
@@ -1840,7 +1842,9 @@ function inicializarApp() {
       cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
   });
-  gerenciadorMapa.inicializar();
+  // NOTA (OSMF Tile Usage Policy): Não inicializamos o download de tiles do mapa no carregamento da página,
+  // pois o Passo 3 (Mapa) inicia oculto (Progressive Disclosure). O mapa só é inicializado e os tiles só são
+  // baixados dos servidores voluntários do OpenStreetMap quando o usuário chega ao Passo 3!
 
   renderizarPublicos();
   renderizarProcessos();

@@ -1,16 +1,149 @@
 /**
- * Módulo de Geolocalização, Integração IBGE (5.570 municípios),
+ * Módulo de Geolocalização, Integração IBGE (5.570 municípios), ViaCEP,
  * Geocodificação e Descoberta Dinâmica de Defensorias no OpenStreetMap (Nominatim)
  * + Mapa Interativo Leaflet.
+ *
+ * ============================================================================
+ * CONFORMIDADE ESTRITA COM AS POLÍTICAS DOS SERVIDORES VOLUNTÁRIOS DO OPENSTREETMAP
+ * (OSMF Tile Usage Policy & Nominatim Usage Policy):
+ * 1. Limite máximo absoluto de 1 requisição por segundo (Rate Limiter com fila serial de >= 1.150 ms)
+ *    para o Nominatim (nominatim.openstreetmap.org), sem jamais disparar buscas concorrentes.
+ * 2. Zero Autocomplete no Nominatim: a digitação de cidades usa a lista em cache da API do IBGE;
+ *    o Nominatim só é consultado mediante clique explícito do usuário no botão de busca.
+ * 3. Cache agressivo de resultados (em memória + sessionStorage) para nunca repetir a mesma consulta
+ *    durante a sessão do usuário.
+ * 4. Identificação clara da aplicação sem bloquear o HTTP Referer exigido pelos servidores de Tiles
+ *    e Nominatim da Fundação OpenStreetMap (`referrerPolicy: 'strict-origin'`).
+ * 5. Uso do subdomínio padrão `https://tile.openstreetmap.org/{z}/{x}/{y}.png` com `maxZoom: 19`,
+ *    carregamento sob demanda apenas quando o Passo 3 está visível e atribuição obrigatória visível
+ *    (`© Contribuidores do OpenStreetMap` sob licença ODbL).
+ * ============================================================================
  */
 
-import { UNIDADES_DEFENSORIA, DEFENSORIAS_POR_UF, obterLinksInstitucionaisUnidade } from './data-defensorias.js';
+import {
+  UNIDADES_DEFENSORIA,
+  DEFENSORIAS_POR_UF,
+  obterLinksInstitucionaisUnidade
+} from './data-defensorias.js';
+
+const APP_IDENTIFICATION_EMAIL = 'contato@defensoraspopulares.org.br';
+const NOMINATIM_MIN_INTERVAL_MS = 1150; // > 1 segundo entre requisições conforme Nominatim Usage Policy
+let ultimaRequisicaoNominatimTs = 0;
+let filaNominatimPromise = Promise.resolve();
+
+// Cache em memória para evitar qualquer requisição duplicada aos servidores voluntários do OSM, IBGE e ViaCEP
+const cacheMunicipiosUF = new Map();
+const cacheNominatim = new Map();
+const cacheViaCep = new Map();
+
+/**
+ * Lê do cache de sessão (sessionStorage + Map em memória) para o Nominatim
+ */
+function lerCacheNominatim(chave) {
+  if (cacheNominatim.has(chave)) {
+    return cacheNominatim.get(chave);
+  }
+  try {
+    const raw = sessionStorage.getItem(`osm_nom_cache_${chave}`);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      cacheNominatim.set(chave, parsed);
+      return parsed;
+    }
+  } catch {
+    // sessionStorage indisponível
+  }
+  return null;
+}
+
+/**
+ * Grava no cache de sessão para não repetir consultas ao servidor voluntário do Nominatim
+ */
+function salvarCacheNominatim(chave, valor) {
+  cacheNominatim.set(chave, valor);
+  try {
+    sessionStorage.setItem(`osm_nom_cache_${chave}`, JSON.stringify(valor));
+  } catch {
+    // ignora quota
+  }
+}
+
+/**
+ * Limpa os caches em memória quando o usuário aciona "Limpar Meus Rastros (LGPD)"
+ */
+export function limparCachesGeolocalizacao() {
+  cacheNominatim.clear();
+  cacheViaCep.clear();
+}
+
+/**
+ * Enfileira e executa chamadas ao Nominatim respeitando estritamente o limite de
+ * no máximo 1 requisição por segundo (single-threaded queue >= 1.150 ms) e enviando
+ * cabeçalho Referer de origem (`strict-origin`) exigido pela política da OSMF.
+ */
+function consultarNominatimComRateLimit(query, limit = 1, addressdetails = 0) {
+  const chaveCache = `${query.toLowerCase().trim()}|l=${limit}|a=${addressdetails}`;
+  const emCache = lerCacheNominatim(chaveCache);
+  if (emCache !== null) {
+    return Promise.resolve(emCache);
+  }
+
+  filaNominatimPromise = filaNominatimPromise.then(async () => {
+    // Verifica novamente o cache caso outra chamada idêntica tenha terminado na fila
+    const cacheRecente = lerCacheNominatim(chaveCache);
+    if (cacheRecente !== null) {
+      return cacheRecente;
+    }
+
+    const agora = Date.now();
+    const decorrido = agora - ultimaRequisicaoNominatimTs;
+    if (decorrido < NOMINATIM_MIN_INTERVAL_MS) {
+      await new Promise((r) => setTimeout(r, NOMINATIM_MIN_INTERVAL_MS - decorrido));
+    }
+
+    ultimaRequisicaoNominatimTs = Date.now();
+
+    const params = new URLSearchParams({
+      format: 'jsonv2',
+      countrycodes: 'br',
+      limit: String(limit),
+      addressdetails: String(addressdetails),
+      'accept-language': 'pt-BR',
+      q: query
+    });
+
+    const url = `https://nominatim.openstreetmap.org/search?${params.toString()}`;
+
+    // IMPORTANTE: As políticas da Fundação OpenStreetMap (OSMF) exigem um HTTP Referer válido
+    // em aplicações de navegador. Usamos referrerPolicy: 'strict-origin' para enviar apenas o
+    // domínio raiz da aplicação (sem caminho ou dados do usuário), cumprindo simultaneamente
+    // a política do OSM e a proteção de privacidade LGPD.
+    const resp = await fetch(url, {
+      headers: {
+        Accept: 'application/json',
+        'Accept-Language': 'pt-BR'
+      },
+      referrerPolicy: 'strict-origin',
+      credentials: 'omit'
+    });
+
+    if (!resp.ok) {
+      throw new Error(`Servidor Nominatim retornou status ${resp.status}`);
+    }
+
+    const dados = await resp.json();
+    salvarCacheNominatim(chaveCache, dados);
+    return dados;
+  });
+
+  return filaNominatimPromise;
+}
 
 /**
  * Fórmula de Haversine para distância em km entre duas coordenadas
  */
 export function calcularDistanciaKm(lat1, lon1, lat2, lon2) {
-  const R = 6371; // Raio da Terra em km
+  const R = 6371;
   const dLat = ((lat2 - lat1) * Math.PI) / 180;
   const dLon = ((lon2 - lon1) * Math.PI) / 180;
   const a =
@@ -36,9 +169,8 @@ export function formatarDistancia(km) {
 
 /**
  * Busca os municípios de uma UF na API oficial do IBGE (com cache em memória)
+ * Usado para o <datalist> de cidades, evitando 100% o uso de autocomplete no Nominatim.
  */
-const cacheMunicipiosUF = new Map();
-
 export async function carregarMunicipiosIBGE(uf) {
   if (!uf) return [];
   const sigla = uf.toUpperCase();
@@ -72,80 +204,78 @@ export async function carregarMunicipiosIBGE(uf) {
 }
 
 /**
- * Geocodifica uma cidade brasileira usando OpenStreetMap Nominatim
- * e também pesquisa se há unidade da Defensoria Pública mapeada no OSM naquela cidade!
+ * Geocodifica uma cidade brasileira usando OpenStreetMap Nominatim (com rate limit de 1 req/s e cache)
+ *Nota: se a cidade já existir na base local `UNIDADES_DEFENSORIA`, usa as coordenadas locais primeiro
+ * para poupar os servidores voluntários do OpenStreetMap!
  */
 export async function buscarCoordenadasEDefensoriasCidade(cidade, uf) {
   const estadoInfo = DEFENSORIAS_POR_UF[uf] || {};
-  const queryCidade = `${cidade}, ${estadoInfo.estado || uf}, Brasil`;
+  const cidadeNorm = cidade.trim().toLowerCase();
 
+  // 1. Verifica primeiro se já temos unidades locais cadastradas nessa cidade (Zero requisição ao Nominatim!)
+  const unidadesLocaisCidade = UNIDADES_DEFENSORIA.filter(
+    (u) => (!uf || u.uf === uf) && u.cidade.toLowerCase() === cidadeNorm
+  );
+
+  if (unidadesLocaisCidade.length > 0) {
+    return {
+      coordCidade: {
+        lat: unidadesLocaisCidade[0].lat,
+        lng: unidadesLocaisCidade[0].lng,
+        displayName: `${unidadesLocaisCidade[0].cidade} - ${unidadesLocaisCidade[0].uf}`
+      },
+      unidadesDescobertasOSM: []
+    };
+  }
+
+  const queryCidade = `${cidade}, ${estadoInfo.estado || uf}, Brasil`;
   let coordCidade = null;
   const unidadesDescobertasOSM = [];
 
   try {
-    // 1. Coordenadas do município
-    const urlCidade = `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&q=${encodeURIComponent(
-      queryCidade
-    )}`;
-    const respCidade = await fetch(urlCidade, {
-      headers: { 'Accept-Language': 'pt-BR' },
-      referrerPolicy: 'no-referrer',
-      credentials: 'omit'
-    });
-    if (respCidade.ok) {
-      const jsonCidade = await respCidade.json();
-      if (jsonCidade && jsonCidade.length > 0) {
-        coordCidade = {
-          lat: parseFloat(jsonCidade[0].lat),
-          lng: parseFloat(jsonCidade[0].lon),
-          displayName: jsonCidade[0].display_name
-        };
-      }
+    // 2. Consulta coordenadas do município (respeitando fila de 1 req/s e cache)
+    const jsonCidade = await consultarNominatimComRateLimit(queryCidade, 1, 0);
+    if (Array.isArray(jsonCidade) && jsonCidade.length > 0) {
+      coordCidade = {
+        lat: parseFloat(jsonCidade[0].lat),
+        lng: parseFloat(jsonCidade[0].lon),
+        displayName: jsonCidade[0].display_name
+      };
     }
 
-    // 2. Busca unidades de Defensoria Pública mapeadas no OpenStreetMap nessa cidade
+    // 3. Busca se há unidade de Defensoria Pública mapeada no OSM nessa cidade do interior (na fila, após 1.15s)
     const queryDefensoria = `Defensoria Pública, ${cidade}, ${uf}, Brasil`;
-    const urlDef = `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=5&countrycodes=br&q=${encodeURIComponent(
-      queryDefensoria
-    )}`;
-    const respDef = await fetch(urlDef, {
-      headers: { 'Accept-Language': 'pt-BR' },
-      referrerPolicy: 'no-referrer',
-      credentials: 'omit'
-    });
-    if (respDef.ok) {
-      const jsonDef = await respDef.json();
-      if (Array.isArray(jsonDef)) {
-        jsonDef.forEach((item, index) => {
-          const nomeItem = item.name || item.display_name.split(',')[0];
-          const isDPU =
-            /uni[aã]o|\bdpu\b|federal/i.test(nomeItem) ||
-            /uni[aã]o|\bdpu\b/i.test(item.display_name);
-          const esfera = isDPU ? 'DPU' : 'DPE';
+    const jsonDef = await consultarNominatimComRateLimit(queryDefensoria, 3, 1);
+    if (Array.isArray(jsonDef)) {
+      jsonDef.forEach((item, index) => {
+        const nomeItem = item.name || item.display_name.split(',')[0];
+        const isDPU =
+          /uni[aã]o|\bdpu\b|federal/i.test(nomeItem) ||
+          /uni[aã]o|\bdpu\b/i.test(item.display_name);
+        const esfera = isDPU ? 'DPU' : 'DPE';
 
-          unidadesDescobertasOSM.push({
-            id: `osm-${uf}-${cidade}-${index}-${item.place_id}`,
-            nome: `${nomeItem} (${cidade}/${uf})`,
-            esfera,
-            uf,
-            cidade,
-            endereco: item.display_name,
-            telefone: isDPU
-              ? '0800 644 4048 / Atendimento DPU'
-              : estadoInfo.dpeTelefone || 'Disque 129',
-            horario: 'Consulte o canal oficial ou Disque 129 para horário local',
-            site: isDPU
-              ? estadoInfo.dpuSite || 'https://www.dpu.def.br'
-              : estadoInfo.dpeSite || 'https://www.anadep.org.br',
-            lat: parseFloat(item.lat),
-            lng: parseFloat(item.lon),
-            servicos: isDPU
-              ? ['INSS e Previdência', 'BPC/LOAS', 'Auxílios Federais', 'Caixa Econômica Federal']
-              : ['Família', 'Saúde', 'Criminal', 'Direitos da Mulher', 'Cível e Consumidor'],
-            origemOSM: true
-          });
+        unidadesDescobertasOSM.push({
+          id: `osm-${uf}-${cidade}-${index}-${item.place_id}`,
+          nome: `${nomeItem} (${cidade}/${uf})`,
+          esfera,
+          uf,
+          cidade,
+          endereco: item.display_name,
+          telefone: isDPU
+            ? '0800 644 4048 / Atendimento DPU'
+            : estadoInfo.dpeTelefone || 'Disque 129',
+          horario: 'Consulte o canal oficial ou Disque 129 para horário local',
+          site: isDPU
+            ? estadoInfo.dpuSite || 'https://www.dpu.def.br'
+            : estadoInfo.dpeSite || 'https://www.anadep.org.br',
+          lat: parseFloat(item.lat),
+          lng: parseFloat(item.lon),
+          servicos: isDPU
+            ? ['INSS e Previdência', 'BPC/LOAS', 'Auxílios Federais', 'Caixa Econômica Federal']
+            : ['Família', 'Saúde', 'Criminal', 'Direitos da Mulher', 'Cível e Consumidor'],
+          origemOSM: true
         });
-      }
+      });
     }
   } catch (err) {
     console.warn('Erro ao consultar Nominatim/OSM:', err);
@@ -158,26 +288,31 @@ export async function buscarCoordenadasEDefensoriasCidade(cidade, uf) {
 }
 
 /**
- * Consulta um CEP brasileiro na API gratuita ViaCEP e obtém coordenadas geográficas
- * via OpenStreetMap Nominatim (com fallback para a cidade/UF caso o logradouro não esteja geocodificado).
+ * Consulta um CEP brasileiro na API gratuita ViaCEP (com cache) e obtém coordenadas geográficas
+ * respeitando a política de uso do ViaCEP (formato válido de 8 dígitos, sem buscas em massa)
+ * e a fila de 1 req/s do Nominatim.
  */
 export async function buscarLocalizacaoPorCEP(cepBruto) {
   const cepLimpo = String(cepBruto || '').replace(/\D/g, '');
-  if (cepLimpo.length !== 8) {
+  if (!/^\d{8}$/.test(cepLimpo)) {
     throw new Error('Digite um CEP válido com 8 números (ex.: 01014-000).');
   }
 
-  const respViaCep = await fetch(`https://viacep.com.br/ws/${cepLimpo}/json/`, {
-    referrerPolicy: 'no-referrer',
-    credentials: 'omit'
-  });
-  if (!respViaCep.ok) {
-    throw new Error('Não foi possível consultar o serviço de CEP no momento.');
+  let dadosCep = cacheViaCep.get(cepLimpo);
+  if (!dadosCep) {
+    const respViaCep = await fetch(`https://viacep.com.br/ws/${cepLimpo}/json/`, {
+      referrerPolicy: 'no-referrer',
+      credentials: 'omit'
+    });
+    if (!respViaCep.ok) {
+      throw new Error('Não foi possível consultar o serviço ViaCEP no momento.');
+    }
+    dadosCep = await respViaCep.json();
+    cacheViaCep.set(cepLimpo, dadosCep);
   }
 
-  const dadosCep = await respViaCep.json();
   if (dadosCep.erro) {
-    throw new Error('CEP não encontrado. Verifique os 8 números digitados.');
+    throw new Error('CEP não encontrado na base dos Correios/ViaCEP. Verifique os 8 números digitados.');
   }
 
   const uf = dadosCep.uf;
@@ -185,35 +320,19 @@ export async function buscarLocalizacaoPorCEP(cepBruto) {
   const bairro = dadosCep.bairro || '';
   const logradouro = dadosCep.logradouro || '';
 
-  // Tenta geocodificar o endereço completo ou a cidade no Nominatim
   let coord = null;
-  const queries = [
-    logradouro ? `${logradouro}, ${cidade}, ${uf}, Brasil` : null,
-    `${cidade}, ${uf}, Brasil`
-  ].filter(Boolean);
-
-  for (const q of queries) {
+  if (logradouro) {
     try {
-      const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&q=${encodeURIComponent(
-        q
-      )}`;
-      const resp = await fetch(url, {
-        headers: { 'Accept-Language': 'pt-BR' },
-        referrerPolicy: 'no-referrer',
-        credentials: 'omit'
-      });
-      if (resp.ok) {
-        const json = await resp.json();
-        if (json && json.length > 0) {
-          coord = {
-            lat: parseFloat(json[0].lat),
-            lng: parseFloat(json[0].lon)
-          };
-          break;
-        }
+      const qLogradouro = `${logradouro}, ${cidade}, ${uf}, Brasil`;
+      const jsonLog = await consultarNominatimComRateLimit(qLogradouro, 1, 0);
+      if (Array.isArray(jsonLog) && jsonLog.length > 0) {
+        coord = {
+          lat: parseFloat(jsonLog[0].lat),
+          lng: parseFloat(jsonLog[0].lon)
+        };
       }
     } catch (e) {
-      console.warn('Falha ao geocodificar query de CEP:', e);
+      console.warn('Fallback para coordenadas da cidade no CEP:', e);
     }
   }
 
@@ -234,7 +353,7 @@ export async function buscarLocalizacaoPorCEP(cepBruto) {
 }
 
 /**
- * Obtém localização GPS do navegador do usuário
+ * Obtém localização GPS do navegador do usuário (W3C Geolocation API)
  */
 export function obterGeolocalizacaoUsuario() {
   return new Promise((resolve, reject) => {
@@ -254,11 +373,11 @@ export function obterGeolocalizacaoUsuario() {
       (err) => {
         let msg = 'Não foi possível obter sua localização.';
         if (err.code === 1) {
-          msg = 'Permissão de localização negada. Você pode escolher seu Estado e Cidade manualmente ao lado.';
+          msg = 'Permissão de localização negada.';
         } else if (err.code === 2) {
-          msg = 'Sinal de GPS indisponível no momento. Escolha seu Estado e Cidade na busca.';
+          msg = 'Sinal de GPS indisponível no momento.';
         } else if (err.code === 3) {
-          msg = 'Tempo esgotado ao buscar GPS. Escolha seu Estado e Cidade na busca.';
+          msg = 'Tempo esgotado ao buscar GPS.';
         }
         reject(new Error(msg));
       },
@@ -273,6 +392,10 @@ export function obterGeolocalizacaoUsuario() {
 
 /**
  * Gerenciador do Mapa Interativo Leaflet
+ * Em estrita conformidade com a OpenStreetMap Foundation Tile Usage Policy:
+ * - Usa `https://tile.openstreetmap.org/{z}/{x}/{y}.png`
+ * - Atribuição obrigatória visível para `© Contribuidores do OpenStreetMap` (licença ODbL) e `Leaflet`
+ * - Inicialização sob demanda (Lazy Init): só requisita tiles quando o container do mapa está visível
  */
 export class GerenciadorMapa {
   constructor(containerId, onSelectUnidade) {
@@ -282,6 +405,9 @@ export class GerenciadorMapa {
     this.markersLayer = null;
     this.userMarker = null;
     this.markersById = new Map();
+    this.pendingUnidades = null;
+    this.pendingFocar = false;
+    this.pendingReferencia = null;
   }
 
   inicializar() {
@@ -293,22 +419,31 @@ export class GerenciadorMapa {
       return;
     }
 
-    // Centro inicial: Brasil
     this.map = window.L.map(this.containerId, {
       zoomControl: true,
       scrollWheelZoom: true
     }).setView([-14.235, -51.9253], 4);
 
-    window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    // Endpoint padrão recomendado pela OSMF Tile Usage Policy (sem subdomínios obsoletos {s} e com atribuição ODbL explícita)
+    window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
+      referrerPolicy: 'strict-origin',
       attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+        'Dados do mapa &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Contribuidores do OpenStreetMap</a> (ODbL)'
     }).addTo(this.map);
 
     this.markersLayer = window.L.layerGroup().addTo(this.map);
+
+    if (this.pendingUnidades) {
+      this.renderizarUnidades(this.pendingUnidades, this.pendingFocar, this.pendingReferencia);
+      this.pendingUnidades = null;
+    }
   }
 
   atualizarTamanho() {
+    if (!this.map) {
+      this.inicializar();
+    }
     if (this.map) {
       setTimeout(() => {
         this.map.invalidateSize();
@@ -317,6 +452,9 @@ export class GerenciadorMapa {
   }
 
   definirPosicaoUsuario(lat, lng, rotulo = 'Sua localização selecionada') {
+    if (!this.map) {
+      this.inicializar();
+    }
     if (!this.map || typeof window.L === 'undefined') return;
 
     if (this.userMarker) {
@@ -337,7 +475,14 @@ export class GerenciadorMapa {
   }
 
   renderizarUnidades(unidades, focarMaisProxima = false, posicaoReferencia = null) {
-    if (!this.map || !this.markersLayer || typeof window.L === 'undefined') return;
+    if (!this.map) {
+      // Guarda para renderizar assim que o Passo 3 (Mapa) for revelado, evitando baixar tiles em background!
+      this.pendingUnidades = unidades;
+      this.pendingFocar = focarMaisProxima;
+      this.pendingReferencia = posicaoReferencia;
+      return;
+    }
+    if (!this.markersLayer || typeof window.L === 'undefined') return;
 
     this.markersLayer.clearLayers();
     this.markersById.clear();
@@ -371,16 +516,16 @@ export class GerenciadorMapa {
       const rs = linksInst.redesSociais || {};
       const socialLinksHtml = [
         rs.instagram
-          ? `<a href="${rs.instagram}" target="_blank" rel="noopener noreferrer" class="social-chip social-ig" title="Instagram">📸 Instagram</a>`
+          ? `<a href="${rs.instagram}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="social-chip social-ig" title="Instagram">📸 Instagram</a>`
           : '',
         rs.youtube
-          ? `<a href="${rs.youtube}" target="_blank" rel="noopener noreferrer" class="social-chip social-yt" title="YouTube">▶️ YouTube</a>`
+          ? `<a href="${rs.youtube}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="social-chip social-yt" title="YouTube">▶️ YouTube</a>`
           : '',
         rs.twitter
-          ? `<a href="${rs.twitter}" target="_blank" rel="noopener noreferrer" class="social-chip social-tw" title="Twitter / X">✖️ Twitter/X</a>`
+          ? `<a href="${rs.twitter}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="social-chip social-tw" title="Twitter / X">✖️ Twitter/X</a>`
           : '',
         rs.facebook
-          ? `<a href="${rs.facebook}" target="_blank" rel="noopener noreferrer" class="social-chip social-fb" title="Facebook">📘 Facebook</a>`
+          ? `<a href="${rs.facebook}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="social-chip social-fb" title="Facebook">📘 Facebook</a>`
           : ''
       ]
         .filter(Boolean)
@@ -447,6 +592,9 @@ export class GerenciadorMapa {
   }
 
   focarUnidade(unidade) {
+    if (!this.map) {
+      this.inicializar();
+    }
     if (!this.map || !unidade) return;
     this.map.setView([unidade.lat, unidade.lng], 15, { animate: true });
     const marker = this.markersById.get(unidade.id);

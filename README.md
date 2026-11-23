@@ -29,6 +29,31 @@ Em todos os modos (`Painel Web`, `Fluxo Guiado` e `Abas Separadas`), a navegaç�
 
 ---
 
+## Conformidade com Políticas de Uso de Tecnologias, Servidores Voluntários do OpenStreetMap e LGPD
+
+O projeto foi desenhado para respeitar integralmente os termos de uso, licenças e políticas técnicas de todas as tecnologias e servidores públicos/comunitários utilizados:
+
+1. **Servidores Voluntários do OpenStreetMap ([OSMF Tile Usage Policy](https://operations.osmfoundation.org/policies/tiles/) e [Nominatim Usage Policy](https://operations.osmfoundation.org/policies/nominatim/) — Licença [ODbL](https://opendatacommons.org/licenses/odbl/)):**
+   - **Carregamento Sob Demanda (*Lazy Initialization*):** Como o Passo 3 (*Mapa*) inicia oculto pelo *Progressive Disclosure*, o aplicativo **não baixa nenhum bloco de mapa (tile)** em segundo plano ao abrir a página. Os tiles (`https://tile.openstreetmap.org/{z}/{x}/{y}.png`) só são requisitados quando o usuário efetivamente desbloqueia e visualiza o mapa na Etapa 3.
+   - **Rate Limiting Estrito no Nominatim (Máximo Absoluto de 1 Requisição por Segundo):** Todas as chamadas ao `nominatim.openstreetmap.org` passam por uma fila serial (`filaNominatimPromise` em `js/map-service.js`) com intervalo mínimo obrigatório de `1.150 ms` entre requisições, impedindo requisições paralelas ou em massa.
+   - **Zero Autocomplete no Nominatim:** É proibido pelas regras do OSM usar o Nominatim para autocompletar enquanto o usuário digita. Por isso, a lista de sugestões de municípios usa exclusivamente os dados em cache da **API de Localidades do IBGE**, e o Nominatim só é acionado quando o usuário envia o formulário, e somente se o município ainda não estiver nas coordenadas da base local (`UNIDADES_DEFENSORIA`).
+   - **Cache de Sessão e Respeito ao Cache HTTP:** Resultados de geocodificação são salvos em memória (`Map`) e no `sessionStorage` para jamais repetir uma consulta idêntica. Além disso, o Service Worker (`sw.js`) não intercepta nem faz *pre-caching*/scraping de tiles do OpenStreetMap, respeitando os cabeçalhos `Cache-Control` oficiais dos servidores da OSMF.
+   - **Envio de HTTP Referer Válido (`strict-origin`) e Atribuição Visível:** A Fundação OpenStreetMap exige que aplicações web enviem um cabeçalho HTTP `Referer` válido identificando a origem ao requisitar tiles e o Nominatim. A aplicação define `Referrer-Policy: strict-origin` para essas requisições e exibe de forma clara os créditos `© Contribuidores do OpenStreetMap (ODbL)`.
+
+2. **ViaCEP ([Política de Uso ViaCEP](https://viacep.com.br/)):**
+   - Validação inline estrita do formato de 8 dígitos numéricos (`^\d{8}$`) antes de qualquer requisição de rede, cache em memória por CEP consultado e proibição de consultas automatizadas em lote.
+
+3. **API de Localidades do IBGE (Dados Abertos Governamentais):**
+   - Cache em memória por Unidade Federativa (`cacheMunicipiosUF`) para consultar a lista de municípios apenas uma única vez por UF selecionada, com fallback offline para as cidades da base local.
+
+4. **Leaflet.js (Licença BSD-2-Clause), unpkg CDN (Subresource Integrity - SRI) e W3C Web Speech API / Geolocation API:**
+   - Verificação criptográfica de integridade (`integrity="sha256-..."`) nos arquivos do Leaflet, atribuição preservada no mapa e uso de APIs nativas do navegador apenas mediante ação explícita do usuário.
+
+5. **Segurança e Privacidade (LGPD — Lei nº 13.709/2018):**
+   - Todos os links clicáveis externos (`<a>`) utilizam `referrerpolicy="no-referrer"` e `rel="noopener noreferrer"`, impedindo que sites externos saibam qual público-alvo, tipo de ação ou denúncia a pessoa consultou. Inclui botão **"🧹 Limpar Meus Rastros"** no topo da tela para apagar imediatamente toda a sessão.
+
+---
+
 ## Como Executar Localmente
 
 O projeto utiliza HTML5, CSS3 moderno e JavaScript ES Modules (sem necessidade de compilação complexa) com **Leaflet + OpenStreetMap**, **API de Localidades do IBGE** e **Service Worker (PWA)** para funcionamento rápido e instalável no celular ou computador.

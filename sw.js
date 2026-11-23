@@ -1,4 +1,4 @@
-const CACHE_NAME = 'defensoras-populares-v4';
+const CACHE_NAME = 'defensoras-populares-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -31,18 +31,39 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
-  // Estratégia Network-First para garantir que atualizações de interface apareçam imediatamente
-  event.respondWith(
-    fetch(event.request)
-      .then((networkResp) => {
-        const clone = networkResp.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-        return networkResp;
-      })
-      .catch(() =>
-        caches.match(event.request).then((cached) => {
-          return cached || (event.request.mode === 'navigate' ? caches.match('./index.html') : undefined);
+
+  const url = new URL(event.request.url);
+
+  // CONFORMIDADE COM AS POLÍTICAS DOS SERVIDORES VOLUNTÁRIOS DO OPENSTREETMAP (OSMF):
+  // 1. NUNCA interceptar, pré-carregar ou fazer scraping/caching artificial no Service Worker
+  //    dos tiles (*.tile.openstreetmap.org) ou da API Nominatim (nominatim.openstreetmap.org),
+  //    respeitando integralmente os cabeçalhos HTTP Cache-Control / Expires nativos do navegador e dos servidores da OSMF.
+  // 2. Também deixa o navegador gerenciar diretamente chamadas às APIs públicas (IBGE e ViaCEP).
+  if (
+    url.hostname.endsWith('openstreetmap.org') ||
+    url.hostname.endsWith('ibge.gov.br') ||
+    url.hostname.endsWith('viacep.com.br')
+  ) {
+    return;
+  }
+
+  // Para os arquivos estáticos próprios da aplicação (same-origin), usa Network-First com fallback offline
+  if (url.origin === self.location.origin) {
+    event.respondWith(
+      fetch(event.request)
+        .then((networkResp) => {
+          const clone = networkResp.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          return networkResp;
         })
-      )
-  );
+        .catch(() =>
+          caches.match(event.request).then((cached) => {
+            return (
+              cached ||
+              (event.request.mode === 'navigate' ? caches.match('./index.html') : undefined)
+            );
+          })
+        )
+    );
+  }
 });

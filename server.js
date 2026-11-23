@@ -37,16 +37,19 @@ const server = http.createServer((req, res) => {
     const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
 
-    // Cabeçalhos de Segurança e Privacidade (LGPD / Zero-Tracking / No-Referrer)
+    // Cabeçalhos de Segurança, Privacidade (LGPD) e Conformidade com Políticas do OpenStreetMap (OSMF)
+    // Nota: A OSMF Tile Usage Policy & Nominatim Usage Policy exigem o envio do HTTP Referer da aplicação.
+    // 'strict-origin' envia apenas a origem raiz (sem caminho/parâmetros) em sub-recursos HTTPS, enquanto
+    // todos os links <a> externos possuem referrerpolicy="no-referrer" explícito.
     res.writeHead(200, {
       'Content-Type': contentType,
-      'Referrer-Policy': 'no-referrer',
+      'Referrer-Policy': 'strict-origin',
       'X-Content-Type-Options': 'nosniff',
       'X-Frame-Options': 'DENY',
       'Permissions-Policy': 'geolocation=(self), camera=(), microphone=(), payment=(), usb=(), interest-cohort=()',
       'Cross-Origin-Opener-Policy': 'same-origin',
       'Content-Security-Policy':
-        "default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: https://*.tile.openstreetmap.org https://unpkg.com; connect-src 'self' https://servicodados.ibge.gov.br https://nominatim.openstreetmap.org https://viacep.com.br; frame-ancestors 'none'; base-uri 'self'; form-action 'self';"
+        "default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://unpkg.com; connect-src 'self' https://servicodados.ibge.gov.br https://nominatim.openstreetmap.org https://viacep.com.br; frame-ancestors 'none'; base-uri 'self'; form-action 'self';"
     });
     fs.createReadStream(filePath).pipe(res);
   });

@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Blindagem de Privacidade e LGPD: Impede que sites externos saibam de onde o usuário veio (Zero Referrer Leakage) -->
-  <meta name="referrer" content="no-referrer" />
+  <!-- Privacidade LGPD + Conformidade com OpenStreetMap Foundation (OSMF Tile & Nominatim Usage Policies):
+       'strict-origin' permite que os servidores voluntários do OpenStreetMap recebam o cabeçalho Referer de origem
+       exigido por sua política técnica, enquanto todos os links externos <a> usam referrerpolicy="no-referrer" -->
+  <meta name="referrer" content="strict-origin" />
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: https://*.tile.openstreetmap.org https://unpkg.com; connect-src 'self' https://servicodados.ibge.gov.br https://nominatim.openstreetmap.org https://viacep.com.br; base-uri 'self'; form-action 'self';"
+    content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://unpkg.com; connect-src 'self' https://servicodados.ibge.gov.br https://nominatim.openstreetmap.org https://viacep.com.br; base-uri 'self'; form-action 'self';"
   />
   <meta name="description" content="Descubra em quais processos as Defensorias Públicas (DPE, DPDF e DPU) atuam para cada público, encontre a unidade mais próxima e acesse formulários digitais de denúncia e observatórios." />
   <meta name="theme-color" content="#0f766e" />
@@ -163,6 +165,7 @@
             <li><strong>Zero Coleta de Dados Pessoais:</strong> Este aplicativo funciona inteiramente no seu navegador. Nós não possuímos banco de dados de usuários, não pedimos nome ou CPF e não usamos cookies de rastreamento ou publicidade.</li>
             <li><strong>Invisibilidade para Outros Sites (Política Estrita <code>no-referrer</code> e Isolamento de Contexto):</strong> Todos os links para sites externos e redes sociais utilizam bloqueio de cabeçalho de referência (<code>referrerpolicy="no-referrer"</code> e <code>rel="noopener noreferrer"</code>). Isso garante tecnicamente que <strong>nenhum site externo saiba que você estava nesta página ou qual problema jurídico/denúncia você consultou</strong>.</li>
             <li><strong>Geolocalização e CEP Locais:</strong> Sua coordenada de GPS ou CEP é usada apenas instantaneamente para calcular a distância em linha reta até as Defensorias e nunca é gravada ou vinculada à sua identidade.</li>
+            <li><strong>Respeito aos Servidores Voluntários do OpenStreetMap e Tecnologias Utilizadas:</strong> Este projeto cumpre rigorosamente a <em>OSMF Tile Usage Policy</em> e a <em>Nominatim Usage Policy</em>: limite máximo de 1 requisição por segundo com fila serial, zero uso de autocomplete no Nominatim (a lista de cidades utiliza cache da API de Dados Abertos do IBGE), carregamento de blocos do mapa sob demanda apenas quando a Etapa 3 é aberta, cache de sessão para evitar consultas repetidas, respeito aos cabeçalhos HTTP de cache originais no Service Worker e atribuição visível aos contribuidores do OpenStreetMap (licença ODbL) e Leaflet (BSD-2-Clause).</li>
             <li><strong>Botão "🧹 Limpar Meus Rastros":</strong> Se estiver usando um celular ou computador compartilhado (importante em casos de violência doméstica, denúncia de garimpo ou trabalho escravo), toque em <em>"Limpar Meus Rastros"</em> no topo da tela para zerar toda a sessão imediatamente.</li>
           </ul>
         </div>
@@ -555,6 +558,9 @@
       </div>
       <div class="footer-note">
         🔒 <strong>Conformidade LGPD (Lei nº 13.709/2018):</strong> Este projeto não coleta, não armazena e não compartilha dados pessoais de usuários. Todos os links externos utilizam política estrita <code>no-referrer</code> para impedir que outros sites identifiquem sua navegação dentro deste guia. O atendimento da Defensoria Pública é <strong>100% gratuito</strong> (Disque <strong>129</strong>).
+      </div>
+      <div class="footer-note">
+        🗺️ <strong>Políticas de Uso e Licenças de Tecnologias:</strong> Dados cartográficos &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Contribuidores do OpenStreetMap</a> (sob licença <a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">ODbL</a>), em estrita conformidade com as políticas dos servidores voluntários do OpenStreetMap (<a href="https://operations.osmfoundation.org/policies/tiles/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">OSMF Tile Usage Policy</a> e <a href="https://operations.osmfoundation.org/policies/nominatim/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Nominatim Usage Policy</a>: máx. 1 req/s, cache de sessão, carregamento sob demanda e zero autocomplete). Biblioteca de mapa <a href="https://leafletjs.com/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Leaflet</a> (BSD-2-Clause). Malha municipal oficial via <a href="https://servicodados.ibge.gov.br/api/docs/localidades" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">API de Localidades do IBGE</a> (Dados Abertos Governamentais). Consulta de CEP via <a href="https://viacep.com.br/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">ViaCEP</a> (com validação prévia de 8 dígitos e cache).
       </div>
     </div>
   </footer>
