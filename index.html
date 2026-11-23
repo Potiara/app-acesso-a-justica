@@ -205,11 +205,19 @@
         <span id="progress-status-text" class="progress-status-text">
           Etapa 1 de 4: Escolha o público-alvo para desbloquear os tipos de ações
         </span>
-        <span id="progress-percent-badge" class="progress-percent-badge">25%</span>
+        <span id="progress-percent-badge" class="progress-percent-badge">Passo 1 de 4 (25%)</span>
       </div>
 
-      <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" id="journey-progressbar">
-        <div id="progress-fill" class="progress-fill" style="width: 25%;"></div>
+      <div class="progress-track-wrapper">
+        <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" id="journey-progressbar">
+          <div id="progress-fill" class="progress-fill" style="width: 25%;"></div>
+        </div>
+        <div class="progress-milestones" aria-hidden="true">
+          <span class="progress-milestone active" data-milestone="1">1. Público-alvo</span>
+          <span class="progress-milestone" data-milestone="2">2. Tipos de Ações</span>
+          <span class="progress-milestone" data-milestone="3">3. Aonde resolver</span>
+          <span class="progress-milestone" data-milestone="4">4. Denúncias e Observatórios</span>
+        </div>
       </div>
 
       <!-- Os 4 botões do mesmo nível e tipo para todos os modos -->
@@ -244,7 +252,7 @@
           <span class="unified-step-number">2</span>
           <span class="unified-step-content">
             <span class="unified-step-title">2. Tipos de Ações</span>
-            <small id="step2-summary" class="unified-step-sub">🔒 Escolha o público no passo 1 primeiro</small>
+            <small id="step2-summary" class="unified-step-sub">🔒 Escolha o público no passo 1</small>
           </span>
         </button>
 
@@ -262,7 +270,7 @@
           <span class="unified-step-number">3</span>
           <span class="unified-step-content">
             <span class="unified-step-title">3. Aonde resolver isto?</span>
-            <small id="step3-summary" class="unified-step-sub">🔒 Escolha o tipo de ação no passo 2 primeiro</small>
+            <small id="step3-summary" class="unified-step-sub">🔒 Escolha a ação no passo 2</small>
           </span>
         </button>
 
@@ -280,7 +288,7 @@
           <span class="unified-step-number">4</span>
           <span class="unified-step-content">
             <span class="unified-step-title">4. Denúncias e Observatórios</span>
-            <small id="step4-summary" class="unified-step-sub">🔒Formulários digitais da DPU e DPEs</small>
+            <small id="step4-summary" class="unified-step-sub">🔒 Vinculado aos passos 1 e 2</small>
           </span>
         </button>
       </div>
@@ -505,13 +513,13 @@
         </section>
 
         <!-- =================================================================
-             PASSO 4 (NOVA ÁREA ABAIXO DO MAPA):
+             PASSO 4 (NOVA ÁREA ABAIXO DO MAPA VINCULADA AOS PASSOS 1 E 2):
              4. DENÚNCIAS, FORMULÁRIOS DIGITAIS E OBSERVATÓRIOS DAS DEFENSORIAS
              ================================================================= -->
         <section id="secao-denuncias-passo4" class="card-section step-panel observatorios-section" aria-labelledby="titulo-passo-4">
           <div class="section-header">
             <div>
-              <span class="section-kicker">Etapa 4 de 4 • Acesso 100% Digital de Qualquer Localidade</span>
+              <span class="section-kicker">Etapa 4 de 4 • Vinculada ao Público-Alvo (Passo 1) e Tipo de Ação (Passo 2)</span>
               <h2 id="titulo-passo-4" class="section-title">4. Denúncias, Formulários Digitais e Observatórios</h2>
             </div>
             <button type="button" class="btn-secondary btn-sm" data-step-go="3">
@@ -519,17 +527,18 @@
             </button>
           </div>
 
-          <p class="section-help">
-            Mesmo que você esteja em uma comunidade distante ou prefira registrar sua solicitação pela internet, as Defensorias Públicas (DPU e DPEs/DF) mantêm <strong>Observatórios de Direitos Humanos, Formulários de Denúncia (inclusive anônima) e Ouvidorias Digitais</strong>. Os canais recomendados para o seu público e tipo de ação estão destacados no topo:
-          </p>
+          <!-- Painel de Vínculo Direto com o Passo 1 (Público-Alvo) e Passo 2 (Tipo de Ação) -->
+          <div id="banner-vinculo-passo4" class="selected-case-banner passo4-context-banner">
+            <!-- Preenchido via JS mostrando exatamente o Público (Passo 1) e a Ação (Passo 2) vinculados -->
+          </div>
 
           <!-- Filtro rápido de observatórios e canais digitais -->
           <div class="filters-toolbar">
             <div class="filter-field filter-grow">
-              <label for="select-filtro-observatorios">Exibir canais digitais e observatórios:</label>
+              <label for="select-filtro-observatorios">Canais exibidos nesta etapa:</label>
               <select id="select-filtro-observatorios">
-                <option value="RECOMENDADOS">⭐ Destacar recomendados para o Público e Ação selecionados</option>
-                <option value="TODOS">🌐 Mostrar todos os Observatórios e Formulários Nacionais (DPU + DPEs)</option>
+                <option value="VINCULADOS">🎯 Mostrar apenas canais vinculados ao Público (Passo 1) e Ação (Passo 2) escolhidos</option>
+                <option value="TODOS">🌐 Mostrar todos os 12 Observatórios e Formulários Nacionais (DPU + DPEs)</option>
               </select>
             </div>
           </div>
@@ -539,7 +548,7 @@
             <!-- Renderizado via JS conforme a UF selecionada -->
           </div>
 
-          <!-- Lista de Observatórios e Formulários de Denúncia (OGES/Garimpo, Direitos Humanos, Cotas, SISDPU, Trabalho Escravo, etc.) -->
+          <!-- Lista de Observatórios e Formulários de Denúncia Correlacionados -->
           <div id="lista-observatorios-denuncias" class="observatorios-grid" aria-live="polite">
             <!-- Renderizado via JS -->
           </div>

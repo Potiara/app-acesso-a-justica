@@ -59,7 +59,7 @@ const state = {
   // Filtros do Passo 2 e Passo 4
   esferaFiltro: 'TODAS', // 'TODAS' | 'DPE' | 'DPU'
   termoBuscaProcesso: '',
-  filtroObservatorios: 'RECOMENDADOS', // 'RECOMENDADOS' | 'TODOS'
+  filtroObservatorios: 'VINCULADOS', // 'VINCULADOS' | 'TODOS'
 
   // Filtros de Localização e Mapa (Passo 3)
   ufSelecionada: '',
@@ -407,8 +407,18 @@ function aplicarModoEProgresso() {
 
   if (progressFill) progressFill.style.width = `${percent}%`;
   if (progressText) progressText.textContent = msgProgresso;
-  if (progressPercent) progressPercent.textContent = `${percent}%`;
+  if (progressPercent) progressPercent.textContent = `Passo ${stepNow} de 4 (${percent}%)`;
   if (progressBar) progressBar.setAttribute('aria-valuenow', String(stepNow));
+
+  // Atualiza os 4 marcos visuais (milestones) abaixo da trilha da barra de progresso
+  document.querySelectorAll('[data-milestone]').forEach((el) => {
+    const m = Number(el.getAttribute('data-milestone'));
+    const isAtivo = m === state.activeStep;
+    const isDesbloqueado =
+      m === 1 || (m === 2 && step1Done) || ((m === 3 || m === 4) && step2Done);
+    el.classList.toggle('active', isAtivo);
+    el.classList.toggle('unlocked', isDesbloqueado);
+  });
 
   // Atualiza os 4 botões unificados
   const btnStep1 = document.getElementById('nav-btn-step-1');
@@ -544,9 +554,10 @@ function atualizarResumosDos4Botoes() {
 
   if (s4) {
     if (!proc) {
-      s4.textContent = '🔒 Escolha o tipo de ação no passo 2 primeiro';
+      s4.textContent = '🔒 Vinculado aos passos 1 e 2';
     } else {
-      s4.textContent = '✅ OGES/DPU, Observatórios e Ouvidorias Digitais';
+      const qtdVinculados = obterObservatoriosCorrelacionados().filter((o) => o.vinculado).length;
+      s4.textContent = `✅ ${qtdVinculados} canal(is) para seu público e ação`;
     }
   }
 }
@@ -1493,33 +1504,115 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
 }
 
 /* ==========================================================================
-   8. Etapa 4 (Nova Área Abaixo do Mapa):
-      "4. Denúncias, Formulários Digitais e Observatórios" (OGES/DPU, DPEs, etc.)
+   8. Etapa 4 (Nova Área Abaixo do Mapa Vinculada aos Passos 1 e 2):
+      "4. Denúncias, Formulários Digitais e Observatórios"
    ========================================================================== */
+function obterObservatoriosCorrelacionados() {
+  const pubAtual = PUBLICOS_ALVO.find((p) => p.id === state.publicoSelecionadoId);
+  const procAtual = TIPOS_PROCESSOS.find((p) => p.id === state.processoSelecionadoId);
+
+  const lista = OBSERVATORIOS_E_DENUNCIAS_DIGITAIS.map((item) => {
+    const matchProcesso = Boolean(
+      procAtual && item.processos.includes(procAtual.id)
+    );
+    const matchPublico = Boolean(
+      pubAtual && item.publicos.includes(pubAtual.id)
+    );
+    const matchEsfera = Boolean(
+      procAtual &&
+        (procAtual.esfera === 'AMBAS' ||
+          item.esfera === 'AMBAS' ||
+          item.esfera === procAtual.esfera)
+    );
+
+    // Um canal é considerado diretamente vinculado quando atende à Ação do Passo 2
+    // ou quando atende ao Público do Passo 1 dentro da esfera compatível com a Ação
+    const vinculado = Boolean(matchProcesso || (matchPublico && matchEsfera));
+    const score =
+      (matchProcesso ? 20 : 0) +
+      (matchPublico ? 10 : 0) +
+      (matchEsfera ? 4 : 0) +
+      (item.destaque ? 1 : 0);
+
+    return {
+      ...item,
+      matchProcesso,
+      matchPublico,
+      matchEsfera,
+      vinculado,
+      score
+    };
+  });
+
+  lista.sort((a, b) => b.score - a.score);
+  return lista;
+}
+
 function renderizarObservatoriosEDenuncias() {
   const container = document.getElementById('lista-observatorios-denuncias');
   const boxUf = document.getElementById('box-ouvidoria-uf-passo4');
+  const bannerVinculo = document.getElementById('banner-vinculo-passo4');
   if (!container) return;
 
-  // 1. Se o usuário selecionou um Estado (UF) ou CEP, destaca a Ouvidoria Digital e Atendimento Online daquela DPE e DPU
+  const pubAtual = PUBLICOS_ALVO.find((p) => p.id === state.publicoSelecionadoId);
+  const procAtual = TIPOS_PROCESSOS.find((p) => p.id === state.processoSelecionadoId);
+  const esferaInfo = procAtual ? ESFERAS_INFO[procAtual.esfera] || ESFERAS_INFO.DPE : ESFERAS_INFO.AMBAS;
+
+  const todosClassificados = obterObservatoriosCorrelacionados();
+  const apenasVinculados = todosClassificados.filter((item) => item.vinculado);
+
+  // 1. Renderiza o Painel de Vínculo com o Passo 1 (Público-Alvo) e Passo 2 (Tipo de Ação)
+  if (bannerVinculo) {
+    if (pubAtual && procAtual) {
+      bannerVinculo.hidden = false;
+      bannerVinculo.innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <span class="badge badge-dpe">Vínculo Passo 1: ${pubAtual.icone} ${pubAtual.nome}</span>
+            <span class="badge ${esferaInfo.badgeClass}">Vínculo Passo 2: ${procAtual.area} (${esferaInfo.sigla})</span>
+          </div>
+          <div>
+            <strong>Ação vinculada: ${procAtual.titulo}</strong>
+            <p style="margin:4px 0 0; font-size:0.88rem;">
+              Selecionamos abaixo os <strong>${apenasVinculados.length} canais digitais, formulários de denúncia e observatórios</strong> diretamente correlacionados ao seu público-alvo e tipo de ação para atendimento ou denúncia 100% digital.
+            </p>
+          </div>
+        </div>
+      `;
+    } else if (pubAtual) {
+      bannerVinculo.hidden = false;
+      bannerVinculo.innerHTML = `
+        <div>
+          <span class="badge badge-dpe">Vínculo Passo 1: ${pubAtual.icone} ${pubAtual.nome}</span>
+          <p style="margin:6px 0 0; font-size:0.88rem;">Selecione o Tipo de Ação no Passo 2 para refinar os formulários e observatórios digitais.</p>
+        </div>
+      `;
+    } else {
+      bannerVinculo.hidden = true;
+      bannerVinculo.innerHTML = '';
+    }
+  }
+
+  // 2. Card de Ouvidoria e Atendimento Digital Estadual (DPE/DPDF) e Federal (DPU)
+  // Sempre que a ação do Passo 2 envolver DPE/AMBAS ou quando uma UF estiver selecionada, exibe o canal digital estadual!
   if (boxUf) {
     if (state.ufSelecionada && DEFENSORIAS_POR_UF[state.ufSelecionada]) {
       const infoUf = DEFENSORIAS_POR_UF[state.ufSelecionada];
       const ouvUf = OUVIDORIAS_E_DENUNCIAS_DPE_POR_UF[state.ufSelecionada];
       boxUf.hidden = false;
       boxUf.innerHTML = `
-        <h4>🏛️ Canais Digitais e Ouvidoria da Defensoria em ${infoUf.estado} (${infoUf.uf})</h4>
+        <h4>🏛️ Formulários Digitais e Ouvidoria em ${infoUf.estado} (${infoUf.uf}) para este Caso</h4>
         <p style="margin:0 0 8px;">
-          Para enviar denúncias estaduais, reclamações ou iniciar atendimento digital diretamente na <strong>${infoUf.dpeNome}</strong> ou na <strong>DPU em ${infoUf.uf}</strong>:
+          Para peticionar online ou registrar denúncia diretamente na <strong>${infoUf.dpeNome}</strong> (Justiça Estadual) ou na <strong>DPU em ${infoUf.uf}</strong> (Justiça Federal):
         </p>
         <div class="uf-remote-links">
           ${
             ouvUf
-              ? `<a href="${ouvUf.urlOuvidoria}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-primary btn-sm">
-                  📢 ${ouvUf.nomeCanal} (Denúncias / Ouvidoria)
+              ? `<a href="${ouvUf.urlAtendimentoDigital}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-primary btn-sm">
+                  💻 Atendimento Digital ${infoUf.dpeSigla} (Abrir Caso Online)
                 </a>
-                <a href="${ouvUf.urlAtendimentoDigital}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">
-                  💻 Portal de Atendimento Digital (${infoUf.dpeSigla})
+                <a href="${ouvUf.urlOuvidoria}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">
+                  📢 ${ouvUf.nomeCanal} (Denúncias / Ouvidoria)
                 </a>`
               : ''
           }
@@ -1528,43 +1621,72 @@ function renderizarObservatoriosEDenuncias() {
           </a>
         </div>
       `;
+    } else if (procAtual && (procAtual.esfera === 'DPE' || procAtual.esfera === 'AMBAS')) {
+      boxUf.hidden = false;
+      boxUf.innerHTML = `
+        <h4>🏛️ Atendimento Digital e Ouvidoria da Defensoria Estadual (DPE / DPDF)</h4>
+        <p style="margin:0;">
+          Como a ação <strong>"${procAtual.titulo}"</strong> é atendida pela <strong>Defensoria Pública Estadual (ou do DF)</strong>, selecione o seu <strong>Estado (UF)</strong> ou digite seu <strong>CEP</strong> no Passo 3 acima para liberar aqui o botão direto do <strong>Balcão Virtual / Agendamento Online e Ouvidoria</strong> da Defensoria do seu Estado!
+        </p>
+      `;
     } else {
       boxUf.hidden = true;
       boxUf.innerHTML = '';
     }
   }
 
-  // 2. Classifica os Observatórios e Formulários de Denúncia conforme o Público-Alvo e Tipo de Ação escolhidos
-  const listaCalculada = OBSERVATORIOS_E_DENUNCIAS_DIGITAIS.map((item) => {
-    const matchProcesso =
-      state.processoSelecionadoId && item.processos.includes(state.processoSelecionadoId);
-    const matchPublico =
-      state.publicoSelecionadoId && item.publicos.includes(state.publicoSelecionadoId);
-    const recomendado = Boolean(matchProcesso || matchPublico);
-    const score = (matchProcesso ? 10 : 0) + (matchPublico ? 5 : 0) + (item.destaque ? 2 : 0);
-    return { ...item, recomendado, score };
-  });
-
-  // Ordena colocando os recomendados para o caso/público e o OGES/destaques no topo
-  listaCalculada.sort((a, b) => b.score - a.score);
-
+  // 3. Filtra a lista de Observatórios e Formulários de Denúncia conforme o modo ('VINCULADOS' vs 'TODOS')
   const listaExibida =
-    state.filtroObservatorios === 'TODOS'
-      ? listaCalculada
-      : listaCalculada; // Mostra todos, mas com os recomendados em destaque visual no topo!
+    state.filtroObservatorios === 'TODOS' || apenasVinculados.length === 0
+      ? todosClassificados
+      : apenasVinculados;
 
   container.innerHTML = listaExibida
     .map((obs) => {
       const isDPU = obs.esfera === 'DPU';
+      const siglaEsfera =
+        obs.esfera === 'DPU'
+          ? 'DPU (Federal)'
+          : obs.esfera === 'DPE'
+          ? 'DPE / DPDF (Estadual)'
+          : 'DPU + DPEs (Conjunto)';
+
+      // Monta as tags explícitas de correlação com o Passo 1 e o Passo 2
+      const tagsCorrelacao = [];
+      if (obs.matchProcesso && procAtual) {
+        tagsCorrelacao.push(
+          `<span class="correlation-tag tag-match-step2">🎯 Vinculado à Ação (Passo 2): ${procAtual.area}</span>`
+        );
+      }
+      if (obs.matchPublico && pubAtual) {
+        tagsCorrelacao.push(
+          `<span class="correlation-tag tag-match-step1">👥 Vinculado ao Público (Passo 1): ${pubAtual.icone} ${pubAtual.nome}</span>`
+        );
+      }
+      if (!obs.matchProcesso && !obs.matchPublico) {
+        const publicosAlvoNomes = obs.publicos
+          .slice(0, 3)
+          .map((pid) => PUBLICOS_ALVO.find((p) => p.id === pid)?.nome)
+          .filter(Boolean)
+          .join(' • ');
+        if (publicosAlvoNomes) {
+          tagsCorrelacao.push(
+            `<span class="correlation-tag">👥 Públicos atendidos: ${publicosAlvoNomes}</span>`
+          );
+        }
+      }
+
       return `
-        <article class="observatorio-card ${obs.recomendado ? 'recommended' : ''}">
+        <article class="observatorio-card ${obs.vinculado ? 'recommended' : ''}">
           <div class="observatorio-card-top">
             <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-              <span class="badge ${isDPU ? 'badge-dpu' : 'badge-dpe'}">${obs.esfera}</span>
+              <span class="badge ${isDPU ? 'badge-dpu' : obs.esfera === 'DPE' ? 'badge-dpe' : 'badge-ambas'}">${siglaEsfera}</span>
               <span class="badge badge-neutral">📡 ${obs.tipoCanal}</span>
               ${
-                obs.recomendado
-                  ? '<span class="badge badge-urgente">⭐ Recomendado para o seu Público / Caso</span>'
+                obs.matchProcesso
+                  ? '<span class="badge badge-urgente">⭐ Canal Específico para esta Ação</span>'
+                  : obs.vinculado
+                  ? '<span class="badge badge-dpe">✓ Recomendado para este Público</span>'
                   : ''
               }
             </div>
@@ -1580,6 +1702,19 @@ function renderizarObservatoriosEDenuncias() {
 
           <h3 class="observatorio-title">${obs.titulo}</h3>
           <p class="observatorio-orgao">🏛️ ${obs.orgao}</p>
+
+          ${
+            tagsCorrelacao.length > 0
+              ? `<div class="observatorio-correlation-tags" aria-label="Vínculo com seu público e tipo de ação">${tagsCorrelacao.join('')}</div>`
+              : ''
+          }
+
+          ${
+            obs.motivoCorrelacao
+              ? `<div class="observatorio-motivo-box"><strong>Por que usar este canal:</strong> ${obs.motivoCorrelacao}</div>`
+              : ''
+          }
+
           <p class="observatorio-desc">${obs.descricao}</p>
 
           <div class="observatorio-actions">
@@ -1604,7 +1739,9 @@ function renderizarObservatoriosEDenuncias() {
       const id = btn.getAttribute('data-tts-observatorio');
       const obs = OBSERVATORIOS_E_DENUNCIAS_DIGITAIS.find((o) => o.id === id);
       if (!obs) return;
-      lerTextoEmVozAlta(`${obs.titulo}. Órgão responsável: ${obs.orgao}. ${obs.descricao}`);
+      lerTextoEmVozAlta(
+        `${obs.titulo}. Órgão responsável: ${obs.orgao}. ${obs.motivoCorrelacao || ''} ${obs.descricao}`
+      );
     });
   });
 }

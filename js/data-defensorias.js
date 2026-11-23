@@ -604,14 +604,14 @@ export function obterLinksInstitucionaisUnidade(unidade) {
 /**
  * ============================================================================
  * PASSO 4: OBSERVATÓRIOS, FORMULÁRIOS DIGITAIS DE DENÚNCIAS E OUVIDORIAS
- * (Acesso Digital de Qualquer Localidade — DPU e Defensorias Estaduais/DF)
+ * Estritamente correlacionados com cada Público-Alvo (Passo 1) e Tipo de Ação (Passo 2)
  * ============================================================================
  */
 export const OBSERVATORIOS_E_DENUNCIAS_DIGITAIS = [
   {
     id: 'oges-dpu-garimpo-socioambiental',
     titulo: 'OGES/DPU — Observatório sobre Garimpo e Efeitos Socioambientais (Denúncias)',
-    orgao: 'DPU — Defensoria Pública da União',
+    orgao: 'DPU — Defensoria Pública da União (GT Povos Indígenas, GT Comunidades Tradicionais e Meio Ambiente)',
     esfera: 'DPU',
     destaque: true,
     tipoCanal: 'Observatório e Formulário de Denúncias (Aceita relato anônimo)',
@@ -620,9 +620,7 @@ export const OBSERVATORIOS_E_DENUNCIAS_DIGITAIS = [
       'povos_indigenas',
       'comunidades_tradicionais',
       'escravidao_contemporanea',
-      'seguranca_alimentar_calamidades',
-      'paciente_saude',
-      'moradia_terra'
+      'seguranca_alimentar_calamidades'
     ],
     processos: [
       'direitos_povos_indigenas_territorio',
@@ -630,52 +628,64 @@ export const OBSERVATORIOS_E_DENUNCIAS_DIGITAIS = [
       'resgate_trabalho_escravo_contemporaneo',
       'seguranca_alimentar_desastres_calamidades'
     ],
+    motivoCorrelacao:
+      'Canal direto da DPU para denunciar garimpo ilegal, contaminação de rios por mercúrio, invasão de terras indígenas/quilombolas, aliciamento para trabalho escravo em garimpos e danos socioambientais.',
     descricao:
       'Plataforma oficial da DPU para recebimento de denúncias (inclusive anônimas) e monitoramento de impactos socioambientais provocados pelo garimpo ilegal, contaminação por mercúrio, invasão de terras indígenas/quilombolas e violações contra comunidades tradicionais e ribeirinhas.'
   },
   {
-    id: 'portal-direitos-humanos-observatorios-dpu',
-    titulo: 'Portal de Direitos Humanos e Observatórios Temáticos da DPU',
-    orgao: 'DPU — Defensoria Nacional e Regional de Direitos Humanos (DNDH / DRDH)',
+    id: 'sistema-ipe-trabalho-escravo-denuncia',
+    titulo: 'Sistema Ipê — Formulário Nacional de Denúncia de Trabalho Escravo e Tráfico para Exploração Laboral (GTCEC/DPU)',
+    orgao: 'Ministério do Trabalho e Emprego em articulação com o GT Combate à Escravidão Contemporânea (DPU)',
     esfera: 'DPU',
     destaque: true,
-    tipoCanal: 'Portal de Observatórios e Grupos de Trabalho',
-    url: 'https://direitoshumanos.dpu.def.br/',
+    tipoCanal: 'Formulário Digital Sigiloso / Anônimo',
+    url: 'https://ipe.sit.trabalho.gov.br/',
     publicos: [
-      'povos_indigenas',
-      'comunidades_tradicionais',
-      'politicas_etnorraciais',
-      'lgbtqia',
-      'mulheres',
-      'situacao_rua',
-      'catadores_reciclaveis',
-      'migrantes_refugiados_apatridas',
-      'vitimas_trafico_pessoas',
       'escravidao_contemporanea',
-      'acusado_preso_familia',
-      'idosos_pcd'
+      'vitimas_trafico_pessoas',
+      'povos_indigenas',
+      'migrantes_refugiados_apatridas',
+      'catadores_reciclaveis'
     ],
     processos: [
-      'combate_racismo_intolerancia_patrimonio',
-      'direitos_povos_indigenas_territorio',
-      'direitos_comunidades_tradicionais_quilombolas',
-      'direitos_catadores_materiais_reciclaveis',
-      'protecao_vitimas_trafico_pessoas',
       'resgate_trabalho_escravo_contemporaneo',
-      'imigracao_refugio_apatridia_internacional',
-      'defesa_criminal_prisao_tortura',
-      'retificacao_nome_genero_documentos_rua'
+      'protecao_vitimas_trafico_pessoas',
+      'direitos_catadores_materiais_reciclaveis'
     ],
+    motivoCorrelacao:
+      'Formulário oficial para acionar o resgate de trabalhadores em condições degradantes, trabalho forçado, servidão por dívida (em fazendas, garimpos, oficinas ou lixões) e tráfico de pessoas.',
     descricao:
-      'Centraliza os Observatórios em Direitos Humanos e os 15 Grupos de Trabalho (GTs) da DPU, recebendo comunicações de violações coletivas, conflitos fundiários, racismo, violência contra comunidades tradicionais e atuação internacional.'
+      'Canal digital exclusivo e sigiloso para denunciar situações de trabalho análogo à escravidão, trabalho forçado, servidão por dívida ou condições degradantes em áreas urbanas, rurais ou garimpos, acionando as equipes de fiscalização e o GTCEC da DPU.'
+  },
+  {
+    id: 'observatorio-violencia-mulheres-nudem',
+    titulo: 'Observatório da Violência contra as Mulheres (GT Mulheres/DPU) e Central Ligue 180 / NUDEM',
+    orgao: 'DPU (GT Mulheres) e Núcleos de Defesa da Mulher das Defensorias Estaduais (NUDEM)',
+    esfera: 'AMBAS',
+    destaque: true,
+    tipoCanal: 'Observatório e Denúncia de Violência de Gênero',
+    url: 'https://direitoshumanos.dpu.def.br/grupos-de-trabalho/',
+    publicos: ['mulheres', 'vitimas_trafico_pessoas', 'lgbtqia'],
+    processos: [
+      'medida_protetiva_maria_da_penha',
+      'protecao_vitimas_trafico_pessoas',
+      'divorcio_uniao_estavel',
+      'pensao_alimenticia',
+      'guarda_regulamentacao_visitas'
+    ],
+    motivoCorrelacao:
+      'Correlacionado a mulheres vítimas de violência doméstica, violência política de gênero, mulheres migrantes ou presas e mães em busca de medidas protetivas e direitos familiares.',
+    descricao:
+      'Canal de atuação do GT Mulheres da DPU e articulação com os NUDEMs das Defensorias Estaduais para monitoramento e denúncia de violência doméstica, violência obstétrica, violência política de gênero e tráfico internacional de mulheres.'
   },
   {
     id: 'observatorio-cotas-raciais-enem-dpu',
     titulo: 'Observatório das Cotas Raciais e Observatório do ENEM (DPU)',
-    orgao: 'DPU — GT Políticas Etnorraciais e Educação',
+    orgao: 'DPU — GT Políticas Etnorraciais e Área de Educação Federal',
     esfera: 'DPU',
-    destaque: false,
-    tipoCanal: 'Observatório e Canal de Relatos Educacionais',
+    destaque: true,
+    tipoCanal: 'Observatório e Canal de Relatos Educacionais / Cotas',
     url: 'https://direitoshumanos.dpu.def.br/observatorios-em-direitos-humanos/',
     publicos: [
       'crianca_adolescente',
@@ -684,53 +694,129 @@ export const OBSERVATORIOS_E_DENUNCIAS_DIGITAIS = [
       'comunidades_tradicionais',
       'idosos_pcd',
       'lgbtqia',
-      'baixa_renda_familia',
       'militares_eleitoral_cpf'
     ],
     processos: [
       'enem_fies_prouni_universidade_concursos_federais',
-      'combate_racismo_intolerancia_patrimonio'
+      'combate_racismo_intolerancia_patrimonio',
+      'vaga_creche_escola_apoio_escolar'
     ],
+    motivoCorrelacao:
+      'Específico para estudantes, candidatos de concursos públicos federais e cotistas (negros, indígenas, quilombolas, PcD e pessoas trans) com problemas no ENEM, FIES, ProUni, SISU ou bancas de heteroidentificação.',
     descricao:
       'Monitora e recebe relatos sobre irregularidades, fraudes ou eliminações injustas em bancas de heteroidentificação e no Sistema de Cotas (universidades e concursos públicos federais), bem como barreiras de acessibilidade e problemas no ENEM, FIES e ProUni.'
   },
   {
-    id: 'observatorio-violencia-mulheres-negras-dpu',
-    titulo: 'Observatórios da Violência contra as Mulheres e contra Pessoas Negras (DPU)',
-    orgao: 'DPU — GT Mulheres e GT Políticas Etnorraciais',
-    esfera: 'DPU',
-    destaque: false,
-    tipoCanal: 'Observatório de Direitos Humanos e Gênero/Raça',
-    url: 'https://direitoshumanos.dpu.def.br/grupos-de-trabalho/',
-    publicos: ['mulheres', 'politicas_etnorraciais', 'lgbtqia', 'vitimas_trafico_pessoas'],
-    processos: [
-      'medida_protetiva_maria_da_penha',
-      'combate_racismo_intolerancia_patrimonio',
-      'protecao_vitimas_trafico_pessoas'
+    id: 'observatorio-violencia-pessoas-negras-lgbt-dpu',
+    titulo: 'Observatório Nacional da Violência contra Pessoas Negras, Povos de Terreiro e População LGBTQIA+ (DPU)',
+    orgao: 'DPU — GT Políticas Etnorraciais (GTPE), GT Comunidades Tradicionais (GTCT) e GT LGBTQIA+',
+    esfera: 'AMBAS',
+    destaque: true,
+    tipoCanal: 'Observatório Antirracista e de Diversidade',
+    url: 'https://direitoshumanos.dpu.def.br/observatorios-em-direitos-humanos/',
+    publicos: [
+      'politicas_etnorraciais',
+      'lgbtqia',
+      'comunidades_tradicionais',
+      'situacao_rua'
     ],
+    processos: [
+      'combate_racismo_intolerancia_patrimonio',
+      'retificacao_nome_genero_documentos_rua',
+      'direitos_comunidades_tradicionais_quilombolas'
+    ],
+    motivoCorrelacao:
+      'Direcionado a vítimas de racismo, injúria racial, racismo institucional, intolerância religiosa contra casas de matriz africana, LGBTfobia e retificação de registro civil de pessoas trans.',
     descricao:
-      'Canal da DPU voltado ao monitoramento e enfrentamento da violência política de gênero, discriminação contra mulheres (inclusive migrantes e privadas de liberdade), racismo institucional e intolerância religiosa.'
+      'Recebe denúncias e monitora violações de direitos humanos motivadas por racismo institucional, violência policial, intolerância religiosa contra povos de terreiro e discriminação por orientação sexual ou identidade de gênero.'
   },
   {
     id: 'observatorio-hanseniase-saude-nnis-dpu',
-    titulo: 'Observatório Nacional de Direitos Humanos e Saúde / Interiorização em Saúde (NNIS/DPU)',
-    orgao: 'DPU — GT Saúde e Observatório de Direitos Humanos',
-    esfera: 'DPU',
-    destaque: false,
-    tipoCanal: 'Observatório e Atendimento Digital em Saúde Federal',
+    titulo: 'Núcleo Nacional de Interiorização em Saúde (NNIS/DPU) e Observatório de Direitos Humanos e Saúde/Hanseníase',
+    orgao: 'DPU — GT Saúde e Observatório Nacional de Direitos Humanos e Saúde',
+    esfera: 'AMBAS',
+    destaque: true,
+    tipoCanal: 'Observatório e Solicitação Digital de Medicamentos/Saúde',
     url: 'https://sisdpu.dpu.def.br/',
-    publicos: ['paciente_saude', 'idosos_pcd', 'baixa_renda_familia', 'crianca_adolescente'],
-    processos: ['medicamentos_cirurgia_uti_sus', 'cancelamento_plano_saude_pcd_idoso'],
+    publicos: ['paciente_saude', 'idosos_pcd', 'crianca_adolescente'],
+    processos: [
+      'medicamentos_cirurgia_uti_sus',
+      'cancelamento_plano_saude_pcd_idoso'
+    ],
+    motivoCorrelacao:
+      'Correlacionado diretamente a pacientes do SUS, pessoas com deficiência, autismo (TEA), doenças raras/oncológicas ou hanseníase que tiveram medicamentos de alto custo, cirurgias, leitos de UTI ou planos de saúde negados/cancelados.',
     descricao:
-      'Acesso digital ao atendimento da DPU (SISDPU) e ao Núcleo Nacional de Interiorização em Saúde (NNIS) para pedidos urgentes de medicamentos de alto custo no SUS (Tema 1234/STF) e acompanhamento pelo Observatório Nacional de Direitos Humanos e Hanseníase.'
+      'Acesso digital ao atendimento de saúde da DPU (SISDPU / NNIS — Tema 1234 do STF para medicamentos de alto custo fora da lista do SUS em qualquer cidade do país) e acompanhamento pelo Observatório Nacional de Direitos Humanos e Hanseníase e GT Pessoa Idosa e PcD.'
+  },
+  {
+    id: 'observatorio-comunidades-moradia-fundiario',
+    titulo: 'Observatório das Comunidades (DPE) e GT Moradia, Conflitos Fundiários, Rua e Catadores (DPU)',
+    orgao: 'Defensorias Estaduais (Núcleos de Habitação/Observatório das Comunidades) e DPU (GT Moradia, GT Rua e GT Catadores)',
+    esfera: 'AMBAS',
+    destaque: true,
+    tipoCanal: 'Observatório de Moradia, Conflitos Fundiários e Inclusão Social',
+    url: 'https://direitoshumanos.dpu.def.br/grupos-de-trabalho/',
+    publicos: [
+      'moradia_terra',
+      'situacao_rua',
+      'catadores_reciclaveis',
+      'comunidades_tradicionais',
+      'seguranca_alimentar_calamidades'
+    ],
+    processos: [
+      'despejo_usucapiao_moradia_incra',
+      'direitos_catadores_materiais_reciclaveis',
+      'seguranca_alimentar_desastres_calamidades',
+      'retificacao_nome_genero_documentos_rua'
+    ],
+    motivoCorrelacao:
+      'Vinculado a moradores ameaçados de despejo ou reintegração de posse, trabalhadores rurais (INCRA), cooperativas de catadores de recicláveis, pessoas em situação de rua e famílias atingidas por enchentes/calamidades.',
+    descricao:
+      'Canal de articulação para impedir despejos forçados, regularizar áreas urbanas e rurais junto ao INCRA e Caixa Econômica Federal, defender cooperativas de catadores na coleta seletiva e garantir segurança alimentar e documentação para a população em situação de rua.'
+  },
+  {
+    id: 'portal-sistema-prisional-tortura-justica-transicional',
+    titulo: 'GT Pessoas em Situação de Prisão e Enfrentamento à Tortura (GTPSP) e Observatório da Justiça Transicional (DPU)',
+    orgao: 'DPU — Secretaria de Atuação no Sistema Prisional e GTPSP',
+    esfera: 'AMBAS',
+    destaque: true,
+    tipoCanal: 'Canal de Denúncia de Tortura e Violações Prisionais',
+    url: 'https://direitoshumanos.dpu.def.br/grupos-de-trabalho/',
+    publicos: ['acusado_preso_familia', 'povos_indigenas', 'mulheres', 'militares_eleitoral_cpf'],
+    processos: [
+      'defesa_criminal_prisao_tortura',
+      'cpf_receita_federal_militar_eleitoral'
+    ],
+    motivoCorrelacao:
+      'Indicado para familiares de pessoas presas, egressos e custodiados para denunciar tortura, maus-tratos, falta de assistência médica em presídios estaduais ou federais e solicitar mutirões carcerários.',
+    descricao:
+      'Recebe denúncias de tortura, superlotação e violações de direitos humanos em unidades prisionais estaduais e no Sistema Penitenciário Federal (SPF), além de atuar na defesa criminal gratuita e na proteção de indígenas e mulheres privadas de liberdade.'
+  },
+  {
+    id: 'portal-migracoes-apatridia-refugio-trafico-dpu',
+    titulo: 'GT Migrações, Apatridia e Refúgio (GTMAR) e Assistência Internacional / Tráfico de Pessoas (GTTP/DPU)',
+    orgao: 'DPU — Defensoria Nacional de Direitos Humanos e Assessoria Internacional',
+    esfera: 'DPU',
+    destaque: true,
+    tipoCanal: 'Canal Digital de Proteção Migratória e Internacional',
+    url: 'https://direitoshumanos.dpu.def.br/',
+    publicos: ['migrantes_refugiados_apatridas', 'vitimas_trafico_pessoas'],
+    processos: [
+      'imigracao_refugio_apatridia_internacional',
+      'protecao_vitimas_trafico_pessoas'
+    ],
+    motivoCorrelacao:
+      'Específico para imigrantes, refugiados, apátridas e brasileiros no exterior que precisam de refúgio no CONARE, visto humanitário, defesa contra deportação ou resgate em casos de tráfico internacional de pessoas.',
+    descricao:
+      'Canal digital da DPU para assistência jurídica gratuita a migrantes, solicitantes de refúgio e apátridas em todo o Brasil (inclusive nos postos de fronteira como Pacaraima/RR, Tabatinga/AM, Corumbá/MS e Foz do Iguaçu/PR) e cooperação jurídica internacional.'
   },
   {
     id: 'sisdpu-atendimento-peticionamento-digital',
-    titulo: 'SISDPU — Plataforma Digital de Solicitação de Atendimento da DPU (Qualquer Cidade)',
-    orgao: 'DPU — Defensoria Pública da União',
+    titulo: 'SISDPU — Plataforma Digital de Solicitação de Atendimento da DPU (INSS, BPC/LOAS, Caixa e Receita Federal)',
+    orgao: 'DPU — Defensoria Pública da União (Atendimento Remoto Nacional)',
     esfera: 'DPU',
     destaque: true,
-    tipoCanal: 'Formulário Digital de Atendimento (Gov.br)',
+    tipoCanal: 'Formulário Digital de Abertura de Processo (Gov.br)',
     url: 'https://sisdpu.dpu.def.br/',
     publicos: [
       'trabalhador_inss',
@@ -740,7 +826,11 @@ export const OBSERVATORIOS_E_DENUNCIAS_DIGITAIS = [
       'crianca_adolescente',
       'migrantes_refugiados_apatridas',
       'militares_eleitoral_cpf',
-      'moradia_terra'
+      'moradia_terra',
+      'seguranca_alimentar_calamidades',
+      'catadores_reciclaveis',
+      'povos_indigenas',
+      'comunidades_tradicionais'
     ],
     processos: [
       'bpc_loas_idoso_pcd',
@@ -749,14 +839,35 @@ export const OBSERVATORIOS_E_DENUNCIAS_DIGITAIS = [
       'medicamentos_cirurgia_uti_sus',
       'enem_fies_prouni_universidade_concursos_federais',
       'imigracao_refugio_apatridia_internacional',
-      'cpf_receita_federal_militar_eleitoral'
+      'cpf_receita_federal_militar_eleitoral',
+      'despejo_usucapiao_moradia_incra'
     ],
+    motivoCorrelacao:
+      'Permite abrir pela internet o pedido de ação judicial ou acordo federal para BPC/LOAS, aposentadoria, auxílio-doença, Seguro-Defeso, Bolsa Família, FGTS, Minha Casa Minha Vida (Caixa) e regularização de CPF.',
     descricao:
-      'Sistema eletrônico nacional da DPU onde qualquer cidadão com acesso à internet pode abrir pedido de assistência jurídica gratuita (BPC/LOAS, INSS, Caixa Econômica, Saúde, FIES, Migração) sem precisar ir presencialmente até a sede.'
+      'Sistema eletrônico nacional da DPU onde qualquer cidadão com acesso à internet pode abrir pedido de assistência jurídica gratuita (BPC/LOAS, INSS, Caixa Econômica, Saúde, FIES, Migração, CPF/Receita Federal e Justiça Militar) sem precisar ir presencialmente até a sede.'
+  },
+  {
+    id: 'consumidor-superendividamento-nudecon-digital',
+    titulo: 'Núcleos de Defesa do Consumidor (NUDECON/DPEs) e Plataforma Consumidor.gov.br (Superendividamento e Cortes de Água/Luz)',
+    orgao: 'Defensorias Públicas Estaduais (NUDECON) e SENACON/Ministério da Justiça',
+    esfera: 'DPE',
+    destaque: false,
+    tipoCanal: 'Formulário Digital de Conflitos de Consumo e Bancos',
+    url: 'https://www.consumidor.gov.br/',
+    publicos: ['consumidor_endividado', 'idosos_pcd', 'baixa_renda_familia'],
+    processos: [
+      'consumidor_agua_luz_superendividamento',
+      'cancelamento_plano_saude_pcd_idoso'
+    ],
+    motivoCorrelacao:
+      'Vinculado a consumidores e idosos com corte indevido de água/energia, golpes ou empréstimos consignados fraudulentos, planos de saúde abusivos e repactuação de dívidas pela Lei do Superendividamento.',
+    descricao:
+      'Canal público oficial monitorado pelas Defensorias Estaduais (NUDECON) e Procons para registrar reclamações diretas contra bancos, concessionárias de água/luz e operadoras de planos de saúde, servindo também como prova pronta para ação judicial na Defensoria.'
   },
   {
     id: 'ouvidoria-geral-dpu-falabr',
-    titulo: 'Ouvidoria-Geral da DPU e Formulário Eletrônico de Denúncias (Fala.BR)',
+    titulo: 'Ouvidoria-Geral da DPU e Formulário Eletrônico de Denúncias de Direitos Humanos',
     orgao: 'DPU — Ouvidoria-Geral da Defensoria Pública da União',
     esfera: 'DPU',
     destaque: false,
@@ -768,42 +879,28 @@ export const OBSERVATORIOS_E_DENUNCIAS_DIGITAIS = [
       'idosos_pcd',
       'acusado_preso_familia',
       'situacao_rua',
-      'militares_eleitoral_cpf'
+      'militares_eleitoral_cpf',
+      'povos_indigenas',
+      'comunidades_tradicionais',
+      'mulheres',
+      'lgbtqia',
+      'politicas_etnorraciais'
     ],
     processos: [
       'defesa_criminal_prisao_tortura',
       'bpc_loas_idoso_pcd',
       'auxilio_doenca_aposentadoria_seguro_defeso_inss',
-      'cpf_receita_federal_militar_eleitoral'
+      'cpf_receita_federal_militar_eleitoral',
+      'pensao_alimenticia',
+      'divorcio_uniao_estavel',
+      'guarda_regulamentacao_visitas',
+      'investigacao_paternidade',
+      'inventario_alvara_falecimento'
     ],
+    motivoCorrelacao:
+      'Canal geral de Ouvidoria Pública para registrar manifestações, denúncias de violações de direitos humanos e solicitar orientação quando o cidadão encontra dificuldades de atendimento.',
     descricao:
       'Canal oficial da Ouvidoria da DPU para envio de denúncias de violações de direitos humanos, reclamações, solicitações de providências e acompanhamento da atuação defensorial em todo o país.'
-  },
-  {
-    id: 'sistema-ipe-trabalho-escravo-denuncia',
-    titulo: 'Sistema Ipê — Formulário Nacional de Denúncia de Trabalho Escravo (Parceria GTCEC/DPU)',
-    orgao: 'Ministério do Trabalho e Emprego em articulação com o GT Combate à Escravidão (DPU)',
-    esfera: 'DPU',
-    destaque: true,
-    tipoCanal: 'Formulário Digital Sigiloso / Anônimo',
-    url: 'https://ipe.sit.trabalho.gov.br/',
-    publicos: ['escravidao_contemporanea', 'vitimas_trafico_pessoas', 'trabalhador_inss', 'povos_indigenas', 'migrantes_refugiados_apatridas'],
-    processos: ['resgate_trabalho_escravo_contemporaneo', 'protecao_vitimas_trafico_pessoas'],
-    descricao:
-      'Canal digital exclusivo e sigiloso para denunciar situações de trabalho análogo à escravidão, trabalho forçado, servidão por dívida ou condições degradantes em áreas urbanas, rurais ou garimpos, acionando as equipes de fiscalização e o GTCEC da DPU.'
-  },
-  {
-    id: 'observatorio-comunidades-moradia-dpesp',
-    titulo: 'Observatório das Comunidades e Núcleos de Habitação/Conflitos Fundiários (DPEs)',
-    orgao: 'Defensorias Públicas Estaduais (Ex.: Observatório das Comunidades DPE-SP e Núcleos de Terras)',
-    esfera: 'DPE',
-    destaque: false,
-    tipoCanal: 'Observatório Estadual de Moradia e Conflitos Urbanos',
-    url: 'https://www.defensoria.sp.def.br/nucleos-especializados',
-    publicos: ['moradia_terra', 'situacao_rua', 'catadores_reciclaveis', 'comunidades_tradicionais', 'seguranca_alimentar_calamidades'],
-    processos: ['despejo_usucapiao_moradia_incra', 'direitos_catadores_materiais_reciclaveis', 'seguranca_alimentar_desastres_calamidades'],
-    descricao:
-      'Atuação estratégica das Defensorias Estaduais (como o Observatório das Comunidades e os Núcleos de Habitação e Urbanismo) para mediação extrajudicial e prevenção de despejos coletivos, regularização fundiária e atendimento a comunidades vulneráveis.'
   }
 ];
 
