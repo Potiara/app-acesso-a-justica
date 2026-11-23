@@ -22,6 +22,7 @@ import {
   CADUNICO_DOCUMENTACAO_INFO,
   ORIENTACOES_GERAIS_PREPARACAO,
   DIREITOS_VITIMA_E_LEIS,
+  CRITERIOS_RENDA_DEFENSORIAS,
   BASE_LEGAL_POR_PROCESSO
 } from './data-direitos.js';
 import {
@@ -846,7 +847,14 @@ function renderizarProcessos() {
             <p><strong>Como a Defensoria age:</strong> ${proc.comoFunciona}</p>
             ${
               BASE_LEGAL_POR_PROCESSO[proc.id]
-                ? `<div class="legal-basis-tag"><strong>⚖️ Base Legal:</strong> ${BASE_LEGAL_POR_PROCESSO[proc.id].leis}</div>`
+                ? `<div class="legal-basis-tag">
+                    <div><strong>⚖️ Base Legal:</strong> ${BASE_LEGAL_POR_PROCESSO[proc.id].leis}</div>
+                    ${
+                      BASE_LEGAL_POR_PROCESSO[proc.id].prazoLimite
+                        ? `<div style="margin-top:4px;"><strong>⏳ Prazo-Limite:</strong> ${BASE_LEGAL_POR_PROCESSO[proc.id].prazoLimite}</div>`
+                        : ''
+                    }
+                  </div>`
                 : ''
             }
           </div>
@@ -2011,6 +2019,7 @@ function gerarTextoPlanoResumo(proc, unidade) {
     pub ? `*Público-Alvo:* ${pub.nome}` : null,
     `*Qual Defensoria procurar:* ${esferaInfo.sigla} — ${esferaInfo.nome}`,
     baseLegal ? `*Base Legal:* ${baseLegal.leis}` : null,
+    baseLegal?.prazoLimite ? `*⏳ Prazo-Limite:* ${baseLegal.prazoLimite}` : null,
     baseLegal ? `*Orientação Jurídica:* ${baseLegal.esclarecimento}` : null,
     '',
     '*2. Local da Defensoria (Passo 3):*',
@@ -2089,6 +2098,11 @@ function renderizarPasso5Documentos() {
         baseLegal
           ? `<div class="legal-basis-tag" style="margin-top:8px;">
               <div><strong>⚖️ Leis Aplicáveis:</strong> ${baseLegal.leis}</div>
+              ${
+                baseLegal.prazoLimite
+                  ? `<div style="margin-top:4px;"><strong>⏳ Prazo-Limite Legal:</strong> ${baseLegal.prazoLimite}</div>`
+                  : ''
+              }
               <div style="margin-top:4px;"><strong>💡 Esclarecimento Jurídico:</strong> ${baseLegal.esclarecimento}</div>
             </div>`
           : ''
@@ -2108,6 +2122,26 @@ function renderizarPasso5Documentos() {
             <strong>${item.icone} ${item.titulo}</strong>
             <span>${item.texto}</span>
             <span class="victim-right-law">📚 ${item.leis}</span>
+          </div>
+        `
+          )
+          .join('')}
+      </div>
+    </details>
+
+    <details class="victim-rights-box" style="border-left-color: var(--color-dpe);">
+      <summary>${CRITERIOS_RENDA_DEFENSORIAS.titulo} (Toque para ler)</summary>
+      <p style="margin:8px 0 0; font-size:0.86rem; color:var(--text-secondary);">
+        ${CRITERIOS_RENDA_DEFENSORIAS.resumoLei}
+      </p>
+      <div class="victim-rights-grid">
+        ${CRITERIOS_RENDA_DEFENSORIAS.itens
+          .map(
+            (item) => `
+          <div class="victim-right-item">
+            <strong>${item.icone} ${item.titulo}</strong>
+            <span>${item.texto}</span>
+            <span class="victim-right-law">📌 ${item.regra}</span>
           </div>
         `
           )
@@ -2337,7 +2371,11 @@ function abrirModalResumoCarteira(processoIdOpcional = null, unidadeIdOpcional =
         <p style="margin:0 0 4px;"><strong>Órgão Competente:</strong> ${esferaInfo.nome}</p>
         ${
           baseLegal
-            ? `<p style="margin:4px 0 0; font-size:0.84rem;"><strong>⚖️ Leis Aplicáveis:</strong> ${baseLegal.leis}<br /><strong>💡 Orientação à Vítima/Cidadão:</strong> ${baseLegal.esclarecimento}</p>`
+            ? `<p style="margin:4px 0 0; font-size:0.84rem;"><strong>⚖️ Leis Aplicáveis:</strong> ${baseLegal.leis}${
+                baseLegal.prazoLimite
+                  ? `<br /><strong>⏳ Prazo-Limite:</strong> ${baseLegal.prazoLimite}`
+                  : ''
+              }<br /><strong>💡 Orientação à Vítima/Cidadão:</strong> ${baseLegal.esclarecimento}</p>`
             : ''
         }
       </div>

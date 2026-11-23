@@ -46,7 +46,7 @@ export const ESFERAS_INFO = {
     resumo:
       'Atua na Justiça Estadual: questões de família (pensão, divórcio, guarda), saúde municipal/estadual, vagas em creche/escola, violência doméstica, defesa criminal estadual, posse/moradia e conflitos com empresas privadas.',
     criterioRenda:
-      'Em geral, atende pessoas ou famílias com renda familiar de até 3 salários mínimos (podendo variar conforme o estado e gastos extraordinários com saúde/dependentes).'
+      'Regra geral estadual: renda familiar de até 3 salários mínimos (variando por Estado — ex.: até 4 SM em SP com exceções e até 5 SM líquidos no RJ; sempre flexibilizável por gastos com saúde/dependentes).'
   },
   DPU: {
     sigla: 'DPU',
@@ -56,7 +56,7 @@ export const ESFERAS_INFO = {
     resumo:
       'Atua em 78 localidades cobrindo 2.586 municípios (e com missões itinerantes em locais com desastres naturais ou questões humanitárias). Atende na Justiça Federal, Eleitoral, Militar, do Trabalho e Tribunais Superiores (STF/STJ), além de acordos extrajudiciais contra INSS, Caixa Econômica Federal, União, INCRA, FUNAI e Receita Federal.',
     criterioRenda:
-      'Assistência 100% gratuita para quem não tem condições de contratar advogado particular, com atuação individual e coletiva pelos 15 Grupos de Trabalho (GTs) de Direitos Humanos.'
+      'Resolução CSDPU nº 240/2025: renda familiar mensal bruta de até 2 salários mínimos nacionais (ou ½ SM per capita), com presunção automática para Bolsa Família, BPC/LOAS e idoso com até 1 SM, além de análise do caso concreto.'
   },
   AMBAS: {
     sigla: 'DPE ou DPU',
@@ -791,136 +791,227 @@ export const DIREITOS_VITIMA_E_LEIS = {
 };
 
 /**
- * Fundamentação Legal e Alerta Prático específico para cada Tipo de Ação
+ * Critérios Econômicos de Renda na Lei (CF/88, LC 80/1994, Resolução CSDPU 240/2025 e DPEs Estaduais)
+ */
+export const CRITERIOS_RENDA_DEFENSORIAS = {
+  titulo: '💰 Limite de Renda Familiar na Lei: DPU vs. Defensorias Estaduais (Diferenças por Estado)',
+  resumoLei:
+    'A Constituição Federal (art. 5º, LXXIV e art. 134) e a Lei Complementar nº 80/1994 NÃO fixam um valor único nacional em reais. Cada Defensoria tem autonomia para definir seu teto de presunção de hipossuficiência — e, pela jurisprudência do STJ, esse teto nunca é barreira absoluta quando há gastos extraordinários com saúde, dependentes ou endividamento.',
+  itens: [
+    {
+      icone: '🇧🇷',
+      titulo: 'DPU — Defensoria Pública da União (Justiça Federal)',
+      texto:
+        'Pela Resolução CSDPU nº 240/2025, o teto geral de renda familiar bruta é de até 2 salários mínimos nacionais (ou renda per capita de até ½ salário mínimo). Beneficiários do Bolsa Família, BPC/LOAS e idosos com benefício único de até 1 SM têm presunção automática.',
+      regra: 'Vale igualmente em todo o Brasil para causas federais (INSS, Caixa, SUS Federal, PF, INCRA).'
+    },
+    {
+      icone: '🏛️',
+      titulo: 'DPEs / DPDF — Defensorias Estaduais (Diferenças entre Estados)',
+      texto:
+        'A média estadual é de até 3 salários mínimos de renda familiar (ex.: DPE-SP, DPE-MG, DPE-RS, DPE-PR, DPDF), mas há diferenças relevantes: em SP pode chegar a 4 SM (famílias numerosas ou doença grave); no RS há dedução de 25% a 50% do SM por dependente (Res. CSDP 07/2018); no RJ o teto chega a 5 salários mínimos de renda líquida familiar (Delib. CSDP 124/2017).',
+      regra: 'Dentro do mesmo Estado, o teto da DPE vale igual para todos os municípios.'
+    },
+    {
+      icone: '🏘️',
+      titulo: 'Diferença entre Municípios (Interior sem sede da DPE)',
+      texto:
+        'A regra da DPE é estadual, não municipal. Porém, em comarcas pequenas sem prédio da DPE, quando o atendimento é feito por Convênio OAB / Advocacia Dativa, o convênio local pode aplicar critérios próprios de triagem socioeconômica.',
+      regra: 'Verifique sempre no site da DPE do seu Estado ou pelo Disque 129.'
+    },
+    {
+      icone: '⚖️',
+      titulo: 'Casos que NÃO exigem limite de renda (Exceções Legais)',
+      texto:
+        'O limite de renda é dispensado (ou flexibilizado) em: medidas protetivas de violência doméstica (Lei Maria da Penha), defesa criminal de acusado sem advogado, proteção de crianças/adolescentes em risco, curadoria especial e situações de calamidade pública ou altos gastos comprovados com medicamentos/tratamentos.',
+      regra: 'CPC art. 99, §3º • Lei nº 11.340/2006 (arts. 27-28) • LC nº 80/1994'
+    }
+  ]
+};
+
+/**
+ * Fundamentação Legal, Prazo-Limite Aplicável e Alerta Prático para cada Tipo de Ação
  */
 export const BASE_LEGAL_POR_PROCESSO = {
   pensao_alimenticia: {
     leis: 'CF/88 art. 227 • Código Civil arts. 1.694 a 1.710 • Lei nº 5.478/1968 (Lei de Alimentos) • Lei nº 11.804/2008 (Alimentos Gravídicos) • CPC art. 528',
+    prazoLimite:
+      'Parcelas vencidas prescrevem em 2 anos (CC art. 206, §2º), mas NÃO corre prescrição contra filhos menores de 16 anos (CC art. 198, I). Para cobrança pelo rito da prisão civil, entram as últimas 3 parcelas vencidas antes do pedido (CPC art. 528, §7º).',
     esclarecimento:
-      'Os alimentos provisórios podem ser fixados já no início do processo (liminar). O atraso injustificado autoriza penhora de contas/bens ou prisão civil (1 a 3 meses) nas últimas 3 parcelas vencidas.'
+      'Os alimentos provisórios podem ser fixados já no início do processo (liminar). O atraso injustificado autoriza penhora de contas/bens ou prisão civil (1 a 3 meses).'
   },
   divorcio_uniao_estavel: {
     leis: 'CF/88 art. 226, §3º e §6º (EC 66/2010) • Código Civil arts. 1.571 e 1.723 • CPC arts. 693 a 699',
+    prazoLimite:
+      'O pedido de divórcio ou dissolução de união estável NÃO tem prazo-limite (pode ser pedido a qualquer tempo). Se você recebeu citação de processo movido pelo ex-cônjuge, o prazo para contestação é de 15 dias úteis (CPC art. 335).',
     esclarecimento:
-      'O divórcio é um direito potestativo: não depende da concordância do outro cônjuge e pode ser decretado liminarmente. Em casos de violência doméstica, a vítima tem direito de não participar de audiência de conciliação frente a frente com o agressor.'
+      'O divórcio é um direito potestativo: não depende da concordância do outro cônjuge e pode ser decretado liminarmente. Em casos de violência doméstica, a vítima tem direito de não participar de audiência frente a frente com o agressor.'
   },
   guarda_regulamentacao_visitas: {
     leis: 'CF/88 art. 227 • Código Civil arts. 1.583 e 1.584 (alterado pela Lei nº 14.713/2023) • ECA (Lei nº 8.069/1990)',
+    prazoLimite:
+      'Pode ser pedido ou revisado a qualquer tempo enquanto o filho for menor de 18 anos. Se houver intimação judicial de pedido de guarda feito pela outra parte, procure a Defensoria imediatamente (prazo de defesa: 15 dias úteis, CPC art. 335).',
     esclarecimento:
       'A Lei nº 14.713/2023 impede a guarda compartilhada quando houver elementos que evidenciem probabilidade de risco de violência doméstica ou familiar, priorizando o melhor interesse e a segurança da criança.'
   },
   investigacao_paternidade: {
     leis: 'CF/88 art. 227, §6º • Lei nº 8.560/1992 • Súmula 301 do STJ',
+    prazoLimite:
+      'O direito ao reconhecimento de filiação/paternidade é IMPRESCRITÍVEL (não tem prazo-limite, pode ser pedido em qualquer idade). Já eventual pedido de herança (petição de herança) prescreve em 10 anos após a abertura da sucessão/reconhecimento (CC art. 205).',
     esclarecimento:
-      'Pela Súmula 301 do STJ, a recusa injustificada do suposto pai em fazer o exame de DNA gera presunção relativa de paternidade. O direito ao reconhecimento de filiação é imprescritível.'
+      'Pela Súmula 301 do STJ, a recusa injustificada do suposto pai em fazer o exame de DNA gera presunção relativa de paternidade.'
   },
   inventario_alvara_falecimento: {
     leis: 'Código Civil arts. 1.784 e ss. • CPC arts. 610 a 673 • Lei nº 6.858/1980 (Alvará para valores de FGTS/PIS/contas)',
+    prazoLimite:
+      'Prazo legal de 2 meses (60 dias) a contar da data do falecimento para abrir o inventário (CPC art. 611) e evitar multa estadual sobre o imposto ITCMD. Mesmo após esse prazo, o inventário continua possível.',
     esclarecimento:
       'Para liberar pequenos valores (como FGTS, PIS/PASEP ou saldo bancário) quando não há bens imóveis a partilhar, a Lei nº 6.858/1980 permite o pedido rápido de Alvará Judicial, muito mais ágil que um inventário completo.'
   },
   medida_protetiva_maria_da_penha: {
     leis: 'Lei nº 11.340/2006 (Lei Maria da Penha, arts. 19 a 28) • Lei nº 14.550/2023 • Lei nº 14.192/2021 (Violência Política de Gênero) • Lei nº 14.245/2021',
+    prazoLimite:
+      'URGENTE: o juiz deve decidir o pedido de medida protetiva em até 48 horas (art. 18, I, Lei 11.340/2006). Atenção: crimes contra a honra ou ameaça têm prazo decadencial de 6 meses para representação/queixa (CPP art. 38); lesão corporal em violência doméstica é ação pública incondicionada (Súmula 542 STJ).',
     esclarecimento:
       'Pela Lei nº 14.550/2023, as medidas protetivas devem ser concedidas imediatamente com base no depoimento da vítima, independentemente de Boletim de Ocorrência, inquérito policial ou faixa de renda. O descumprimento pelo agressor é crime (art. 24-A).'
   },
   medicamentos_cirurgia_uti_sus: {
     leis: 'CF/88 arts. 6º e 196 • Lei nº 8.080/1990 (Lei do SUS) • Temas 6 e 1.234 do STF • Tema 106 do STJ',
+    prazoLimite:
+      'URGENTE (sem prescrição enquanto durar a necessidade clínica): peça liminar imediata. Em casos de risco de vida ou UTI, a Defensoria atua inclusive no plantão 24h de fins de semana e feriados. Receitas e laudos médicos devem ter menos de 90 a 180 dias.',
     esclarecimento:
       'Para aumentar a chance de liminar rápida, peça ao médico que especifique no laudo o CID, a imprescindibilidade do medicamento/tratamento e por que as alternativas padrão do SUS não servem ou já falharam no seu caso.'
   },
   cancelamento_plano_saude_pcd_idoso: {
     leis: 'Lei nº 9.656/1998 (Planos de Saúde) • CDC (Lei nº 8.078/1990) • Tema 1.082 do STJ • Estatuto da PcD (Lei nº 13.146/2015)',
+    prazoLimite:
+      'URGENTE: procure a Defensoria assim que receber o aviso prévio de cancelamento (geralmente 30 a 60 dias antes do corte) para pedir liminar antes da interrupção. Pedidos de reembolso ou indenização por dano moral/material prescrevem em 3 a 5 anos (CC art. 206 / CDC art. 27).',
     esclarecimento:
       'Pelo Tema 1.082 do STJ, mesmo em planos coletivos, a operadora não pode interromper o tratamento de usuário internado ou em tratamento médico contínuo essencial à sobrevivência ou incolumidade física (como autismo/TEA e doenças graves).'
   },
   bpc_loas_idoso_pcd: {
     leis: 'CF/88 art. 203, V • Lei nº 8.742/1993 (LOAS, art. 20) • Lei nº 13.146/2015 (Estatuto da PcD) • STF RE 567.985',
+    prazoLimite:
+      'Após negativa do INSS, você tem 30 dias para recurso administrativo (ou pode ir direto à DPU para ação judicial). Parcelas atrasadas só podem ser cobradas até 5 anos para trás (prescrição quinquenal, Súmula 85 STJ). O CadÚnico deve estar atualizado há menos de 24 meses.',
     esclarecimento:
       'Mesmo se o INSS negou alegando renda acima de 1/4 do salário mínimo por pessoa, a Justiça Federal (STF RE 567.985) permite flexibilizar esse critério e descontar gastos mensais comprovados com remédios, fraldas, alimentação especial e aluguel.'
   },
   auxilio_doenca_aposentadoria_seguro_defeso_inss: {
     leis: 'CF/88 art. 201 • Lei nº 8.213/1991 (Planos de Benefícios da Previdência) • Lei nº 10.779/2003 (Seguro-Defeso)',
+    prazoLimite:
+      'Atrasados prescrevem em 5 anos (Lei 8.213/1991, art. 103, parágrafo único). Para revisar benefício já concedido, há prazo decadencial de 10 anos (art. 103). Na pensão por morte, peça em até 90 dias do óbito (ou 180 dias para filhos menores de 16 anos) para receber desde a data do falecimento (art. 74).',
     esclarecimento:
       'Guarde sempre o protocolo e o Comunicado de Decisão do Meu INSS: a data do requerimento administrativo (DER) garante que você receba todos os valores atrasados desde o dia em que pediu ao INSS.'
   },
   bolsa_familia_auxilios_fgts_caixa: {
     leis: 'Lei nº 14.601/2023 (Programa Bolsa Família) • Lei nº 8.036/1990 (FGTS) • Lei nº 14.620/2023 (Minha Casa, Minha Vida)',
+    prazoLimite:
+      'Ações contra a União/Caixa sobre benefícios e fraudes bancárias têm prazo prescricional de 5 anos (Decreto 20.910/1932 e CDC art. 27). Em caso de bloqueio do Bolsa Família, atualize o CadÚnico no CRAS dentro do prazo indicado no aviso do aplicativo para não perder o benefício.',
     esclarecimento:
       'Em fraudes no Caixa Tem ou saques indevidos de FGTS, registre Boletim de Ocorrência e contestação na Caixa; pela Súmula 479 do STJ, instituições financeiras respondem objetivamente por fraudes internas.'
   },
   resgate_trabalho_escravo_contemporaneo: {
     leis: 'Código Penal art. 149 • Convenções 29 e 105 da OIT • Lei nº 10.608/2002 (Seguro-Desemprego do Trabalhador Resgatado)',
+    prazoLimite:
+      'Seguro-Desemprego do Trabalhador Resgatado deve ser requerido entre o 7º e o 90º dia após a data do resgate (Resolução CODEFAT). Verbas trabalhistas têm prazo de 2 anos após o fim do vínculo (CF/88 art. 7º, XXIX), cobrando os últimos 5 anos.',
     esclarecimento:
       'O trabalhador resgatado tem direito a 3 parcelas de Seguro-Desemprego especial (mesmo sem carteira assinada), regularização de documentos, verbas trabalhistas e proteção contra represálias.'
   },
   protecao_vitimas_trafico_pessoas: {
     leis: 'Lei nº 13.344/2016 (Prevenção e Repressão ao Tráfico de Pessoas) • Código Penal art. 149-A • Protocolo de Palermo (Decreto nº 5.017/2004)',
+    prazoLimite:
+      'URGENTE (atendimento imediato e sigiloso). O crime de tráfico de pessoas (CP art. 149-A) é de ação penal pública incondicionada, com prescrição penal longa (12 anos, CP art. 109). A proteção e assistência podem ser acionadas imediatamente a qualquer hora.',
     esclarecimento:
       'A vítima de tráfico de pessoas tem direito a acolhimento sigiloso, não criminalização por atos cometidos sob coação, assistência jurídica e de saúde gratuitas e residência humanitária no Brasil (se estrangeira).'
   },
   direitos_catadores_materiais_reciclaveis: {
     leis: 'Lei nº 12.305/2010 (Política Nacional de Resíduos Sólidos - PNRS) • Decreto nº 11.414/2023 (Programa Diogo de Sant’Ana)',
+    prazoLimite:
+      'Em caso de licitação municipal de coleta seletiva que exclua cooperativas ou ordem de fechamento de lixão sem plano de transição, procure a Defensoria ANTES da data do certame ou encerramento para impugnação e tutela coletiva.',
     esclarecimento:
       'A Lei nº 12.305/2010 assegura prioridade de contratação e inclusão socioprodutiva de cooperativas e associações de catadores nos sistemas municipais de coleta seletiva e logística reversa.'
   },
   seguranca_alimentar_desastres_calamidades: {
     leis: 'CF/88 art. 6º (Direito à Alimentação) • Lei nº 11.346/2006 (LOSAN) • Lei nº 12.608/2012 (Proteção e Defesa Civil)',
+    prazoLimite:
+      'URGENTE: auxílios federais/estaduais de calamidade (como Auxílio Reconstrução e saque calamidade do FGTS) possuem janelas específicas de cadastramento (geralmente até 90 dias após o reconhecimento federal da calamidade).',
     esclarecimento:
       'Em situações de enchente, seca severa ou calamidade pública reconhecida, as vítimas têm direito à emissão gratuita de 2ª via de documentos perdidos, abrigo digno, cestas básicas e auxílios emergenciais.'
   },
   direitos_povos_indigenas_territorio: {
     leis: 'CF/88 arts. 231 e 232 • Convenção nº 169 da OIT (Consulta Livre, Prévia e Informada) • Resolução CNJ nº 287/2019',
+    prazoLimite:
+      'Os direitos originários sobre as terras indígenas são IMPRESCRITÍVEIS e inalienáveis (CF/88 art. 231, §4º). Em casos de invasão ou garimpo ilegal, acione imediatamente a DPU e o OGES para medidas urgentes de desintrusão.',
     esclarecimento:
       'Povos indígenas têm direito à proteção de suas terras contra garimpo e invasões, à Consulta Livre, Prévia e Informada antes de obras/projetos que os afetem e a intérprete na língua materna em processos judiciais.'
   },
   direitos_comunidades_tradicionais_quilombolas: {
     leis: 'ADCT art. 68 (CF/88) • Decreto nº 4.887/2003 • Decreto nº 6.040/2007 • Convenção nº 169 da OIT • Portaria DIRBEN/INSS nº 1.209/2024',
+    prazoLimite:
+      'O direito à titulação territorial quilombola (ADCT art. 68) não prescreve. Caso a comunidade receba notificação de reintegração de posse ou contestação no INCRA, procure a DPU imediatamente (prazos judiciais costumam ser de 5 a 15 dias úteis).',
     esclarecimento:
       'A autodefinição da comunidade é critério central (Convenção 169 da OIT). Pela Portaria INSS nº 1.209/2024, quilombolas possuem campos específicos para comprovação de atividade rural nos requerimentos previdenciários.'
   },
   imigracao_refugio_apatridia_internacional: {
     leis: 'Lei nº 13.445/2017 (Lei de Migração) • Lei nº 9.474/1997 (Estatuto dos Refugiados) • Princípio do Non-Refoulement',
+    prazoLimite:
+      'ATENÇÃO A PRAZOS CURTOS: após notificação de deportação/irregularidade pela Polícia Federal, o prazo legal para regularização é de 60 dias (Lei 13.445/2017, art. 50). Em caso de indeferimento de refúgio pelo CONARE, o recurso ao Ministério da Justiça tem prazo de 15 dias (Lei 9.474/1997, art. 29).',
     esclarecimento:
       'A Lei de Migração garante acesso igualitário ao SUS, educação pública e Justiça gratuita independentemente de visto ou situação documental, e proíbe a devolução de refugiados a países onde corram risco de vida ou perseguição.'
   },
   vaga_creche_escola_apoio_escolar: {
     leis: 'CF/88 arts. 205 e 208, IV • ECA (Lei nº 8.069/1990, art. 54) • Lei nº 12.764/2012 (Lei Berenice Piana - TEA) • Tema 548 do STF',
+    prazoLimite:
+      'Não há prescrição enquanto a criança estiver na faixa etária escolar, mas recomenda-se procurar a Defensoria assim que obtiver o protocolo de fila de espera ou a negativa escrita da secretaria/escola para garantir a vaga no semestre letivo.',
     esclarecimento:
       'Pelo Tema 548 do STF, o dever do Estado de assegurar vaga em creche e pré-escola (0 a 5 anos) tem aplicabilidade direta e imediata, podendo ser exigido judicialmente em caráter de urgência.'
   },
   enem_fies_prouni_universidade_concursos_federais: {
     leis: 'Lei nº 12.711/2012 (Lei de Cotas, atualizada pela Lei nº 14.723/2023) • Lei nº 12.990/2014 • Lei nº 10.260/2001 (FIES)',
+    prazoLimite:
+      'PRAZOS MUITO CURTOS: recursos administrativos contra bancas de heteroidentificação ou negativas de matrícula costumam ter prazo de 2 a 5 dias no edital! Para Mandado de Segurança na Justiça Federal, o prazo decadencial é de 120 dias da ciência do ato (Lei nº 12.016/2009, art. 23).',
     esclarecimento:
-      'Em eliminações em bancas de heteroidentificação ou negativas de matrícula/cota, procure a DPU imediatamente: prazos de recurso administrativo e de Mandado de Segurança são curtos (120 dias para MS).'
+      'Em eliminações em bancas de heteroidentificação ou negativas de matrícula/cota, procure a DPU imediatamente levando o edital e o print da decisão.'
   },
   despejo_usucapiao_moradia_incra: {
     leis: 'CF/88 art. 6º (Direito à Moradia) • ADPF 828/STF (Comissões de Soluções Fundiárias) • Lei nº 8.245/1991 • Lei nº 13.465/2017 (REURB)',
+    prazoLimite:
+      'URGENTE: ao receber citação ou mandado de despejo/reintegração de posse, o prazo de defesa é de 15 dias úteis (CPC art. 335) — e o despejo liminar pode ocorrer em 15 dias (Lei 8.245/91, art. 59). Para usucapião urbana constitucional, exige-se 5 anos de posse mansa e pacífica (CF/88 art. 183).',
     esclarecimento:
-      'Pela ADPF 828 do STF, despejos coletivos exigem mediação prévia em Comissão de Soluções Fundiárias e medidas de proteção às famílias vulneráveis. Ao receber qualquer mandado judicial, procure a Defensoria no mesmo dia para não perder o prazo de defesa.'
+      'Pela ADPF 828 do STF, despejos coletivos exigem mediação prévia em Comissão de Soluções Fundiárias e medidas de proteção às famílias vulneráveis. Procure a Defensoria no mesmo dia em que receber qualquer carta ou oficial de justiça.'
   },
   defesa_criminal_prisao_tortura: {
     leis: 'CF/88 art. 5º, LXII a LXVI • Lei de Execução Penal (Lei nº 7.210/1984) • CPP art. 310 (Audiência de Custódia) • Lei nº 9.455/1997 (Crime de Tortura)',
+    prazoLimite:
+      'PRAZOS CRÍTICOS: Audiência de Custódia em até 24 horas da prisão em flagrante (CPP art. 310); Resposta à Acusação em 10 dias corridos após citação (CPP art. 396); Apelação criminal em 5 dias (CPP art. 593). A Defensoria tem prazo em dobro, mas deve ser procurada imediatamente!',
     esclarecimento:
       'Toda pessoa presa em flagrante tem direito à Audiência de Custódia em até 24 horas para o juiz verificar a legalidade da prisão e investigar sinais de tortura ou maus-tratos (Protocolo de Istambul), com assistência obrigatória de Defensor.'
   },
   combate_racismo_intolerancia_patrimonio: {
     leis: 'CF/88 art. 5º, XLII • Lei nº 7.716/1989 (atualizada pela Lei nº 14.532/2023) • Estatuto da Igualdade Racial (Lei nº 12.288/2010)',
+    prazoLimite:
+      'Na esfera criminal, racismo e injúria racial são IMPRESCRITÍVEIS (nunca caducam — CF/88 art. 5º, XLII e Lei 14.532/2023). Na esfera cível (ação de indenização por danos morais), o prazo prescricional é de 3 anos (CC art. 206, §3º, V) ou 5 anos contra órgãos públicos/fornecedores.',
     esclarecimento:
-      'Com a Lei nº 14.532/2023, a injúria racial foi equiparada ao crime de racismo: é inafiançável, imprescritível e de ação penal pública incondicionada (não caduca). A liberdade religiosa de terreiros é protegida penalmente.'
+      'Com a Lei nº 14.532/2023, a injúria racial foi equiparada ao crime de racismo: é inafiançável, imprescritível e de ação penal pública incondicionada. A liberdade religiosa de terreiros é protegida penalmente.'
   },
   retificacao_nome_genero_documentos_rua: {
     leis: 'Provimento CNJ nº 149/2023 (Código Nacional de Normas) • STF ADI 4.275 • Lei nº 14.826/2024 • Decreto nº 7.053/2009 (População de Rua)',
+    prazoLimite:
+      'Não há prazo-limite (direito da personalidade permanente). Para pessoas trans/travestis maiores de 18 anos, o pedido é feito diretamente no cartório de registro civil com isenção de taxas para hipossuficientes.',
     esclarecimento:
-      'Pela ADI 4.275 do STF, pessoas trans e travestis têm direito à retificação de prenome e gênero diretamente em cartório, por autodeclaração, sem exigir cirurgia, laudo médico ou processo judicial — e gratuitamente para pessoas de baixa renda.'
+      'Pela ADI 4.275 do STF, pessoas trans e travestis têm direito à retificação de prenome e gênero diretamente em cartório, por autodeclaração, sem exigir cirurgia, laudo médico ou processo judicial.'
   },
   cpf_receita_federal_militar_eleitoral: {
     leis: 'CF/88 art. 134 • Lei Complementar nº 80/1994, art. 14 • Código de Processo Penal Militar • Código Eleitoral',
+    prazoLimite:
+      'ATENÇÃO: intimações fiscais da Receita Federal costumam ter prazo de 30 dias para impugnação; recursos eleitorais têm prazos curtíssimos (em regra, 3 dias — Código Eleitoral art. 258); em processos militares, procure a DPU imediatamente ao ser citado.',
     esclarecimento:
       'A regularização do CPF é indispensável para cidadania e benefícios sociais. Em processos disciplinares ou criminais militares e eleitorais, o acusado tem direito constitucional à ampla defesa técnica gratuita pela DPU.'
   },
   consumidor_agua_luz_superendividamento: {
     leis: 'CDC (Lei nº 8.078/1990) • Lei nº 14.181/2021 (Lei do Superendividamento) • Decreto nº 11.567/2023 (Mínimo Existencial)',
+    prazoLimite:
+      'Reclamação de vício aparente: 30 dias (serviços/produtos não duráveis) ou 90 dias (duráveis — CDC art. 26). Indenização por danos/fraude bancária ou corte indevido: 5 anos (CDC art. 27). Repactuação por superendividamento pode ser pedida a qualquer tempo.',
     esclarecimento:
       'A Lei do Superendividamento protege o mínimo existencial da família, permitindo renegociar todas as dívidas de consumo em bloco com plano de pagamento de até 5 anos sem comprometer alimentação, moradia e saúde.'
   }
