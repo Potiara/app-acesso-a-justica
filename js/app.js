@@ -327,15 +327,15 @@ function renderizarBoxComarcasSemSede() {
     <p style="margin:0 0 8px;">${ORIENTACAO_COMARCAS_SEM_SEDE.resumo}</p>
     <div class="sem-sede-grid">
       ${ORIENTACAO_COMARCAS_SEM_SEDE.modalidades
-        .map(
-          (m) => `
+      .map(
+        (m) => `
         <div class="sem-sede-item">
           <strong>${m.icone} ${m.titulo}</strong>
           <p>${m.descricao}</p>
         </div>
       `
-        )
-        .join('')}
+      )
+      .join('')}
     </div>
   `;
 
@@ -424,15 +424,15 @@ function renderizarIntroducao() {
     <h3 style="margin:0 0 8px; font-size:1.05rem;">${INTRODUCAO_PROJETO.intencoesTitulo}</h3>
     <div class="intro-intentions-grid">
       ${INTRODUCAO_PROJETO.intencoes
-        .map(
-          (item) => `
+      .map(
+        (item) => `
         <article class="intro-intention-card">
           <strong>${item.icone} ${item.titulo}</strong>
           <p>${item.texto}</p>
         </article>
       `
-        )
-        .join('')}
+      )
+      .join('')}
     </div>
 
     <div class="intro-steps-preview">
@@ -441,14 +441,41 @@ function renderizarIntroducao() {
         ${INTRODUCAO_PROJETO.comoFunciona.map((passo) => `<li>${passo}</li>`).join('')}
       </ol>
     </div>
+
+    <section class="intro-mission-box" style="border-left-color: #0284c7;" aria-labelledby="titulo-ods-onu">
+      <h3 id="titulo-ods-onu">${INTRODUCAO_PROJETO.odsOnu.titulo}</h3>
+      <p style="margin-bottom:10px;">${INTRODUCAO_PROJETO.odsOnu.resumo}</p>
+      <div class="intro-intentions-grid" style="margin:8px 0 12px;">
+        ${INTRODUCAO_PROJETO.odsOnu.metas
+          .map(
+            (m) => `
+          <article class="intro-intention-card" style="background:var(--bg-surface);">
+            <span class="badge badge-dpu" style="margin-bottom:6px;">${m.codigo}</span>
+            <strong>${m.titulo}</strong>
+            <p>${m.texto}</p>
+          </article>
+        `
+          )
+          .join('')}
+      </div>
+      <a
+        href="${INTRODUCAO_PROJETO.odsOnu.urlOficial}"
+        target="_blank"
+        rel="noopener noreferrer"
+        referrerpolicy="no-referrer"
+        class="btn-secondary btn-sm"
+      >
+        🌍 Saiba mais sobre o ODS 16 na ONU Brasil →
+      </a>
+    </section>
   `;
 
   document.getElementById('btn-iniciar-triagem')?.addEventListener('click', () => {
     const destino = state.processoSelecionadoId
       ? 'LOCALIZACAO'
       : state.publicoSelecionadoId
-      ? 'ACAO'
-      : 'PUBLICO';
+        ? 'ACAO'
+        : 'PUBLICO';
     fsm.transicionar(destino, state);
     aplicarModoEProgresso(true);
   });
@@ -802,18 +829,16 @@ function renderizarProcessos() {
           <div class="processo-body">
             <p><strong>Quando a Defensoria é indicada:</strong> ${proc.quandoProcurar}</p>
             <p><strong>Como a Defensoria age:</strong> ${proc.comoFunciona}</p>
-            ${
-              BASE_LEGAL_POR_PROCESSO[proc.id]
-                ? `<div class="legal-basis-tag">
+            ${BASE_LEGAL_POR_PROCESSO[proc.id]
+          ? `<div class="legal-basis-tag">
                     <div><strong>⚖️ Base Legal:</strong> ${BASE_LEGAL_POR_PROCESSO[proc.id].leis}</div>
-                    ${
-                      BASE_LEGAL_POR_PROCESSO[proc.id].prazoLimite
-                        ? `<div style="margin-top:4px;"><strong>⏳ Prazo-Limite:</strong> ${BASE_LEGAL_POR_PROCESSO[proc.id].prazoLimite}</div>`
-                        : ''
-                    }
+                    ${BASE_LEGAL_POR_PROCESSO[proc.id].prazoLimite
+            ? `<div style="margin-top:4px;"><strong>⏳ Prazo-Limite:</strong> ${BASE_LEGAL_POR_PROCESSO[proc.id].prazoLimite}</div>`
+            : ''
+          }
                   </div>`
-                : ''
-            }
+          : ''
+        }
           </div>
 
           <div class="unidade-servicos" aria-label="Públicos beneficiados nesta ação">
@@ -1314,8 +1339,8 @@ function renderizarCardOrientacaoEstadual() {
 
   const blocoPoloMaisProximo =
     maisProxima &&
-    state.cidadeSelecionada &&
-    maisProxima.cidade.toLowerCase() !== state.cidadeSelecionada.toLowerCase()
+      state.cidadeSelecionada &&
+      maisProxima.cidade.toLowerCase() !== state.cidadeSelecionada.toLowerCase()
       ? `<p style="margin:0 0 8px; padding:8px 10px; background:var(--color-dpe-bg); border-left:4px solid var(--color-accent); border-radius:6px;">
           🎯 <strong>Correlação Regional para ${state.cidadeSelecionada}/${infoUf.uf}:</strong> Sua cidade não possui prédio próprio da Defensoria, portanto a <strong>Unidade Regional mais próxima</strong> fica na cidade vizinha de <strong>${maisProxima.cidade}/${maisProxima.uf}</strong> (a <strong>${formatarDistancia(maisProxima.distanciaKm)}</strong>) — <em>${maisProxima.nome}</em>.
         </p>`
@@ -1335,13 +1360,12 @@ function renderizarCardOrientacaoEstadual() {
       <a href="${infoUf.dpeUnidadesInterior}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">
         🏢 Unidades Capital e Interior (${infoUf.dpeSigla})
       </a>
-      ${
-        ouvUf
-          ? `<a href="${ouvUf.urlOuvidoria}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">
+      ${ouvUf
+      ? `<a href="${ouvUf.urlOuvidoria}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">
               📢 Ouvidoria / Denúncias (${infoUf.dpeSigla})
             </a>`
-          : ''
-      }
+      : ''
+    }
       <a href="${infoUf.dpuSite}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">
         🇧🇷 Site DPU (${infoUf.uf})
       </a>
@@ -1420,8 +1444,8 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
       const sigla = isDPU
         ? 'DPU (Justiça Federal)'
         : u.uf === 'DF'
-        ? 'DPDF (Distrito Federal)'
-        : `DPE-${u.uf} (Justiça Estadual)`;
+          ? 'DPDF (Distrito Federal)'
+          : `DPE-${u.uf} (Justiça Estadual)`;
       const isMaisProxima = state.posicaoReferencia && idx === 0;
       const rotaUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
         `${u.lat},${u.lng}`
@@ -1442,8 +1466,8 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
       const badgeMaisProxima = isCidadeVizinhaMaisProxima
         ? `<span class="badge badge-urgente">⭐ Defensoria Mais Próxima de ${state.cidadeSelecionada} (fica em ${u.cidade}/${u.uf})</span>`
         : isMaisProxima
-        ? '<span class="badge badge-urgente">⭐ Mais Próxima de Você</span>'
-        : '';
+          ? '<span class="badge badge-urgente">⭐ Mais Próxima de Você</span>'
+          : '';
 
       return `
         <article
@@ -1456,19 +1480,17 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
               ${badgeLocalidade}
               ${badgeMaisProxima}
             </div>
-            ${
-              u.distanciaKm != null
-                ? `<span class="unidade-distancia-pill">📏 ${formatarDistancia(u.distanciaKm)}</span>`
-                : ''
-            }
+            ${u.distanciaKm != null
+          ? `<span class="unidade-distancia-pill">📏 ${formatarDistancia(u.distanciaKm)}</span>`
+          : ''
+        }
           </div>
 
           <h4 class="unidade-nome">${u.nome}</h4>
-          ${
-            isCidadeVizinhaMaisProxima
-              ? `<p class="unidade-meta" style="color:var(--color-dpe-text); font-weight:700;">🎯 Polo Regional mais próximo para atender moradores de ${state.cidadeSelecionada}/${u.uf} (distância em linha reta: ${formatarDistancia(u.distanciaKm)}).</p>`
-              : ''
-          }
+          ${isCidadeVizinhaMaisProxima
+          ? `<p class="unidade-meta" style="color:var(--color-dpe-text); font-weight:700;">🎯 Polo Regional mais próximo para atender moradores de ${state.cidadeSelecionada}/${u.uf} (distância em linha reta: ${formatarDistancia(u.distanciaKm)}).</p>`
+          : ''
+        }
           <p class="unidade-meta">🏛️ <strong>Instituição:</strong> ${linksInst.instituicaoNome}</p>
           <p class="unidade-meta">📍 <strong>Endereço:</strong> ${u.endereco}</p>
           <p class="unidade-meta">📞 <strong>Telefone / Disque:</strong> ${u.telefone} &nbsp;|&nbsp; 🕒 <strong>Horário:</strong> ${u.horario}</p>
@@ -1532,9 +1554,8 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
             >
               🏢 Unidades Capital/Interior (${u.uf})
             </a>
-            ${
-              temRedes
-                ? `<button
+            ${temRedes
+          ? `<button
                     type="button"
                     class="btn-secondary btn-sm btn-toggle-socials"
                     data-toggle-socials="${u.id}"
@@ -1543,8 +1564,8 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
                   >
                     📱 Redes Sociais
                   </button>`
-                : ''
-            }
+          : ''
+        }
             <button
               type="button"
               class="btn-listen-inline"
@@ -1555,35 +1576,30 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
             </button>
           </div>
 
-          ${
-            temRedes
-              ? `<div id="socials-drawer-${u.id}" class="unidade-socials-drawer" hidden>
+          ${temRedes
+          ? `<div id="socials-drawer-${u.id}" class="unidade-socials-drawer" hidden>
                   <span class="socials-drawer-label">Canais oficiais (${isDPU ? 'DPU @dpuoficial' : 'DPE-' + u.uf}):</span>
                   <div class="socials-drawer-links">
-                    ${
-                      rs.instagram
-                        ? `<a href="${rs.instagram}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="social-chip social-ig">${SOCIAL_ICONS_SVG.instagram}<span>Instagram</span></a>`
-                        : ''
-                    }
-                    ${
-                      rs.youtube
-                        ? `<a href="${rs.youtube}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="social-chip social-yt">${SOCIAL_ICONS_SVG.youtube}<span>YouTube</span></a>`
-                        : ''
-                    }
-                    ${
-                      rs.twitter
-                        ? `<a href="${rs.twitter}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="social-chip social-tw">${SOCIAL_ICONS_SVG.twitter}<span>X / Twitter</span></a>`
-                        : ''
-                    }
-                    ${
-                      rs.facebook
-                        ? `<a href="${rs.facebook}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="social-chip social-fb">${SOCIAL_ICONS_SVG.facebook}<span>Facebook</span></a>`
-                        : ''
-                    }
+                    ${rs.instagram
+            ? `<a href="${rs.instagram}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="social-chip social-ig">${SOCIAL_ICONS_SVG.instagram}<span>Instagram</span></a>`
+            : ''
+          }
+                    ${rs.youtube
+            ? `<a href="${rs.youtube}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="social-chip social-yt">${SOCIAL_ICONS_SVG.youtube}<span>YouTube</span></a>`
+            : ''
+          }
+                    ${rs.twitter
+            ? `<a href="${rs.twitter}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="social-chip social-tw">${SOCIAL_ICONS_SVG.twitter}<span>X / Twitter</span></a>`
+            : ''
+          }
+                    ${rs.facebook
+            ? `<a href="${rs.facebook}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="social-chip social-fb">${SOCIAL_ICONS_SVG.facebook}<span>Facebook</span></a>`
+            : ''
+          }
                   </div>
                 </div>`
-              : ''
-          }
+          : ''
+        }
         </article>
       `;
     })
@@ -1658,9 +1674,9 @@ function obterObservatoriosCorrelacionados() {
     );
     const matchEsfera = Boolean(
       procAtual &&
-        (procAtual.esfera === 'AMBAS' ||
-          item.esfera === 'AMBAS' ||
-          item.esfera === procAtual.esfera)
+      (procAtual.esfera === 'AMBAS' ||
+        item.esfera === 'AMBAS' ||
+        item.esfera === procAtual.esfera)
     );
 
     // Um canal é considerado diretamente vinculado quando atende à Ação do Passo 2
@@ -1744,16 +1760,15 @@ function renderizarObservatoriosEDenuncias() {
           Para peticionar online ou registrar denúncia diretamente na <strong>${infoUf.dpeNome}</strong> (Justiça Estadual) ou na <strong>DPU em ${infoUf.uf}</strong> (Justiça Federal):
         </p>
         <div class="uf-remote-links">
-          ${
-            ouvUf
-              ? `<a href="${ouvUf.urlAtendimentoDigital}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-primary btn-sm">
+          ${ouvUf
+          ? `<a href="${ouvUf.urlAtendimentoDigital}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-primary btn-sm">
                   💻 Atendimento Digital ${infoUf.dpeSigla} (Abrir Caso Online)
                 </a>
                 <a href="${ouvUf.urlOuvidoria}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">
                   📢 ${ouvUf.nomeCanal} (Denúncias / Ouvidoria)
                 </a>`
-              : ''
-          }
+          : ''
+        }
           <a href="${DPU_INSTITUCIONAL.atendimentoOnline}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">
             🇧🇷 Atendimento Digital Federal (SISDPU)
           </a>
@@ -1792,18 +1807,17 @@ function renderizarObservatoriosEDenuncias() {
           </button>
         </div>
 
-        ${
-          jusDoCaso
-            ? `<div style="margin:0 0 12px; padding:10px 12px; background:var(--color-success-bg); border:1px solid var(--color-success); border-left:5px solid var(--color-success); border-radius:8px; font-size:0.9rem;">
+        ${jusDoCaso
+        ? `<div style="margin:0 0 12px; padding:10px 12px; background:var(--color-success-bg); border:1px solid var(--color-success); border-left:5px solid var(--color-success); border-radius:8px; font-size:0.9rem;">
                 <strong>✅ A ação selecionada no Passo 2 admite resolução pelo Jus Postulandi (sem advogado)!</strong>
                 <div style="margin-top:4px;"><strong>Via legal:</strong> ${jusDoCaso.via}</div>
                 <div style="margin-top:4px;">${jusDoCaso.orientacao}</div>
                 <div style="margin-top:4px; font-size:0.82rem; color:var(--text-secondary);">📄 Esta orientação do Jus Postulandi/PJe será incluída automaticamente no seu PDF e resumo do Passo 5.</div>
               </div>`
-            : `<p style="margin:0 0 10px; font-size:0.88rem; color:var(--text-secondary);">
+        : `<p style="margin:0 0 10px; font-size:0.88rem; color:var(--text-secondary);">
                 ℹ️ Para a ação escolhida no Passo 2, recomenda-se a representação técnica gratuita da Defensoria Pública. Ainda assim, conheça abaixo quando você pode postular diretamente sem advogado (<strong>Jus Postulandi</strong>) pelo PJe:
               </p>`
-        }
+      }
 
         <p style="margin:0 0 10px; font-size:0.9rem; color:var(--text-secondary);">
           ${JUS_POSTULANDI_PJE_INFO.resumo}
@@ -1818,16 +1832,16 @@ function renderizarObservatoriosEDenuncias() {
             <strong style="display:block; font-size:0.9rem; margin-bottom:6px;">${JUS_POSTULANDI_PJE_INFO.situacoesTitulo}</strong>
             <div class="jus-situations-grid">
               ${JUS_POSTULANDI_PJE_INFO.situacoes
-                .map(
-                  (sit) => `
+        .map(
+          (sit) => `
                 <article class="jus-situation-card">
                   <strong>${sit.icone} ${sit.titulo}</strong>
                   <span>${sit.texto}</span>
                   <span class="victim-right-law">📚 ${sit.lei}</span>
                 </article>
               `
-                )
-                .join('')}
+        )
+        .join('')}
             </div>
 
             <div class="pje-requirements-box">
@@ -1900,8 +1914,8 @@ function renderizarObservatoriosEDenuncias() {
         obs.esfera === 'DPU'
           ? 'DPU (Federal)'
           : obs.esfera === 'DPE'
-          ? 'DPE / DPDF (Estadual)'
-          : 'DPU + DPEs (Conjunto)';
+            ? 'DPE / DPDF (Estadual)'
+            : 'DPU + DPEs (Conjunto)';
 
       // Monta as tags explícitas de correlação com o Passo 1 e o Passo 2
       const tagsCorrelacao = [];
@@ -1934,13 +1948,12 @@ function renderizarObservatoriosEDenuncias() {
             <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
               <span class="badge ${isDPU ? 'badge-dpu' : obs.esfera === 'DPE' ? 'badge-dpe' : 'badge-ambas'}">${siglaEsfera}</span>
               <span class="badge badge-neutral">📡 ${obs.tipoCanal}</span>
-              ${
-                obs.matchProcesso
-                  ? '<span class="badge badge-urgente">⭐ Canal Específico para esta Ação</span>'
-                  : obs.vinculado
-                  ? '<span class="badge badge-dpe">✓ Recomendado para este Público</span>'
-                  : ''
-              }
+              ${obs.matchProcesso
+          ? '<span class="badge badge-urgente">⭐ Canal Específico para esta Ação</span>'
+          : obs.vinculado
+            ? '<span class="badge badge-dpe">✓ Recomendado para este Público</span>'
+            : ''
+        }
             </div>
             <button
               type="button"
@@ -1955,17 +1968,15 @@ function renderizarObservatoriosEDenuncias() {
           <h3 class="observatorio-title">${obs.titulo}</h3>
           <p class="observatorio-orgao">🏛️ ${obs.orgao}</p>
 
-          ${
-            tagsCorrelacao.length > 0
-              ? `<div class="observatorio-correlation-tags" aria-label="Vínculo com seu público e tipo de ação">${tagsCorrelacao.join('')}</div>`
-              : ''
-          }
+          ${tagsCorrelacao.length > 0
+          ? `<div class="observatorio-correlation-tags" aria-label="Vínculo com seu público e tipo de ação">${tagsCorrelacao.join('')}</div>`
+          : ''
+        }
 
-          ${
-            obs.motivoCorrelacao
-              ? `<div class="observatorio-motivo-box"><strong>Por que usar este canal:</strong> ${obs.motivoCorrelacao}</div>`
-              : ''
-          }
+          ${obs.motivoCorrelacao
+          ? `<div class="observatorio-motivo-box"><strong>Por que usar este canal:</strong> ${obs.motivoCorrelacao}</div>`
+          : ''
+        }
 
           <p class="observatorio-desc">${obs.descricao}</p>
 
@@ -2133,19 +2144,17 @@ function renderizarPasso5Documentos() {
         <span class="badge ${esferaInfo.badgeClass}">Passo 2: ${esferaInfo.sigla} • ${proc.area}</span>
       </div>
       <p style="margin:4px 0 0;"><strong>Ação escolhida:</strong> ${proc.titulo} <em>(${proc.termoJuridico})</em></p>
-      ${
-        baseLegal
-          ? `<div class="legal-basis-tag" style="margin-top:8px;">
+      ${baseLegal
+      ? `<div class="legal-basis-tag" style="margin-top:8px;">
               <div><strong>⚖️ Leis Aplicáveis:</strong> ${baseLegal.leis}</div>
-              ${
-                baseLegal.prazoLimite
-                  ? `<div style="margin-top:4px;"><strong>⏳ Prazo-Limite Legal:</strong> ${baseLegal.prazoLimite}</div>`
-                  : ''
-              }
+              ${baseLegal.prazoLimite
+        ? `<div style="margin-top:4px;"><strong>⏳ Prazo-Limite Legal:</strong> ${baseLegal.prazoLimite}</div>`
+        : ''
+      }
               <div style="margin-top:4px;"><strong>💡 Esclarecimento Jurídico:</strong> ${baseLegal.esclarecimento}</div>
             </div>`
-          : ''
-      }
+      : ''
+    }
     </div>
 
     <details class="victim-rights-box">
@@ -2155,16 +2164,16 @@ function renderizarPasso5Documentos() {
       </p>
       <div class="victim-rights-grid">
         ${DIREITOS_VITIMA_E_LEIS.itens
-          .map(
-            (item) => `
+      .map(
+        (item) => `
           <div class="victim-right-item">
             <strong>${item.icone} ${item.titulo}</strong>
             <span>${item.texto}</span>
             <span class="victim-right-law">📚 ${item.leis}</span>
           </div>
         `
-          )
-          .join('')}
+      )
+      .join('')}
       </div>
     </details>
 
@@ -2175,16 +2184,16 @@ function renderizarPasso5Documentos() {
       </p>
       <div class="victim-rights-grid">
         ${CRITERIOS_RENDA_DEFENSORIAS.itens
-          .map(
-            (item) => `
+      .map(
+        (item) => `
           <div class="victim-right-item">
             <strong>${item.icone} ${item.titulo}</strong>
             <span>${item.texto}</span>
-            <span class="victim-right-law">📌 ${item.regra}</span>
+            <span class="victim-right-law">📌 ${item.regra}</span>atualize as redes sociais para as específicas de cada rede social de cada defensoria da união ou estadual. passe as informações do Jus postulandi para junto ao  passo Canais Digitais e insira informações do mesmo no pdf a ser gerado no final caso o passo 2 tipo de ação envolva resolução possível com o jus postulandi
           </div>
         `
-          )
-          .join('')}
+      )
+      .join('')}
       </div>
     </details>
 
@@ -2195,24 +2204,22 @@ function renderizarPasso5Documentos() {
           📍 ${usuarioDefiniuLocal ? 'Alterar cidade / unidade no Passo 3' : 'Definir minha cidade / CEP / GPS no Passo 3'}
         </button>
       </div>
-      ${
-        !usuarioDefiniuLocal
-          ? `<p style="margin:0 0 8px; font-size:0.86rem; color:#b45309; font-weight:700;">
+      ${!usuarioDefiniuLocal
+      ? `<p style="margin:0 0 8px; font-size:0.86rem; color:#b45309; font-weight:700;">
               💡 Dica: Você ainda não buscou sua cidade, CEP ou GPS no Passo 3. Se desejar que o endereço exato da sua cidade saia na mensagem do WhatsApp, clique em "Definir minha cidade / CEP / GPS no Passo 3" acima.
             </p>`
-          : ''
-      }
-      ${
-        unidade
-          ? `
+      : ''
+    }
+      ${unidade
+      ? `
             <p style="margin:0 0 4px;"><strong>🏛️ Unidade selecionada:</strong> ${unidade.nome}${distTexto}</p>
             <p style="margin:0 0 4px;"><strong>Instituição:</strong> ${linksInst?.instituicaoNome || unidade.instituicao}</p>
             <p style="margin:0 0 4px;">📍 <strong>Endereço:</strong> ${unidade.endereco}</p>
             <p style="margin:0 0 4px;">📞 <strong>Telefone / Disque:</strong> ${unidade.telefone} &nbsp;|&nbsp; 🕒 <strong>Horário:</strong> ${unidade.horario}</p>
             <p style="margin:0;">🌐 <strong>Site Oficial:</strong> <a href="${unidade.site || linksInst?.siteInstituicao}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">${unidade.site || linksInst?.siteInstituicao}</a></p>
           `
-          : `<p style="margin:0;">Ligue gratuitamente para <strong>129</strong> (Defensorias Estaduais) ou <strong>0800 644 4048 / WhatsApp (61) 3318-7617</strong> (DPU).</p>`
-      }
+      : `<p style="margin:0;">Ligue gratuitamente para <strong>129</strong> (Defensorias Estaduais) ou <strong>0800 644 4048 / WhatsApp (61) 3318-7617</strong> (DPU).</p>`
+    }
     </div>
 
     <div class="paper-note-tip">
@@ -2232,10 +2239,10 @@ function renderizarPasso5Documentos() {
 
       <ul class="interactive-checklist" aria-label="Checklist de documentos para ${proc.titulo}">
         ${itens
-          .map((doc, idx) => {
-            const chave = `${proc.id}::${idx}`;
-            const marcado = Boolean(state.checklistMarcados[chave]);
-            return `
+      .map((doc, idx) => {
+        const chave = `${proc.id}::${idx}`;
+        const marcado = Boolean(state.checklistMarcados[chave]);
+        return `
               <li
                 class="checklist-item ${marcado ? 'checked' : ''}"
                 data-check-row="${chave}"
@@ -2257,8 +2264,8 @@ function renderizarPasso5Documentos() {
                 </span>
               </li>
             `;
-          })
-          .join('')}
+      })
+      .join('')}
       </ul>
     </div>
 
@@ -2409,20 +2416,17 @@ function abrirModalResumoCarteira(processoIdOpcional = null, unidadeIdOpcional =
         ${pub ? `<p style="margin:0 0 4px;"><strong>Público-Alvo:</strong> ${pub.icone} ${pub.nome}</p>` : ''}
         <p style="margin:0 0 4px;"><strong>Tipo de Ação:</strong> ${proc.titulo} <em>(${proc.termoJuridico})</em></p>
         <p style="margin:0 0 4px;"><strong>Órgão Competente:</strong> ${esferaInfo.nome}</p>
-        ${
-          baseLegal
-            ? `<p style="margin:4px 0 0; font-size:0.84rem;"><strong>⚖️ Leis Aplicáveis:</strong> ${baseLegal.leis}${
-                baseLegal.prazoLimite
-                  ? `<br /><strong>⏳ Prazo-Limite:</strong> ${baseLegal.prazoLimite}`
-                  : ''
-              }<br /><strong>💡 Orientação à Vítima/Cidadão:</strong> ${baseLegal.esclarecimento}</p>`
-            : ''
-        }
+        ${baseLegal
+      ? `<p style="margin:4px 0 0; font-size:0.84rem;"><strong>⚖️ Leis Aplicáveis:</strong> ${baseLegal.leis}${baseLegal.prazoLimite
+        ? `<br /><strong>⏳ Prazo-Limite:</strong> ${baseLegal.prazoLimite}`
+        : ''
+      }<br /><strong>💡 Orientação à Vítima/Cidadão:</strong> ${baseLegal.esclarecimento}</p>`
+      : ''
+    }
       </div>
 
-      ${
-        jusCaso
-          ? `<div class="resumo-section-box" style="border-left:4px solid #0284c7;">
+      ${jusCaso
+      ? `<div class="resumo-section-box" style="border-left:4px solid #0284c7;">
               <h4>🧑‍⚖️ Opção Autônoma (Sem Advogado): Jus Postulandi pelo PJe</h4>
               <p style="margin:0 0 4px; font-size:0.85rem;"><strong>Via legal aplicável a este caso:</strong> ${jusCaso.via}</p>
               <p style="margin:0 0 4px; font-size:0.85rem;">${jusCaso.orientacao}</p>
@@ -2431,48 +2435,45 @@ function abrirModalResumoCarteira(processoIdOpcional = null, unidadeIdOpcional =
                 <strong>Ajuda Oficial PJe:</strong> ${JUS_POSTULANDI_PJE_INFO.pjeAjudaUrl} &nbsp;|&nbsp; <strong>Portal Unificado:</strong> ${JUS_POSTULANDI_PJE_INFO.jusBrUrl}
               </p>
             </div>`
-          : ''
-      }
+      : ''
+    }
 
       <div class="resumo-section-box">
         <h4>2. Endereço e Contato da Unidade de Referência</h4>
-        ${
-          unidade
-            ? `
+        ${unidade
+      ? `
               <p style="margin:0 0 4px;"><strong>Unidade:</strong> ${unidade.nome}${distTexto}</p>
               <p style="margin:0 0 4px;"><strong>Instituição:</strong> ${linksInst?.instituicaoNome || unidade.instituicao}</p>
               <p style="margin:0 0 4px;">📍 <strong>Endereço:</strong> ${unidade.endereco}</p>
               <p style="margin:0 0 4px;">📞 <strong>Telefone / Disque:</strong> ${unidade.telefone} &nbsp;|&nbsp; 🕒 <strong>Horário:</strong> ${unidade.horario}</p>
               <p style="margin:0;">🌐 <strong>Site Oficial:</strong> ${unidade.site || linksInst?.siteInstituicao}</p>
             `
-            : `
+      : `
               <p style="margin:0;">Ligue gratuitamente para <strong>129</strong> (Defensorias Estaduais) ou <strong>0800 644 4048 / WhatsApp (61) 3318-7617</strong> (Defensoria da União - DPU) ou selecione sua cidade no Passo 3 para incluir o endereço exato.</p>
             `
-        }
+    }
       </div>
 
       <div class="resumo-section-box">
         <h4>3. Checklist de Documentos e Evidências (${prontos} de ${total} já em mãos)</h4>
-        ${
-          itensFaltaProvidenciar.length > 0
-            ? `
+        ${itensFaltaProvidenciar.length > 0
+      ? `
               <strong style="display:block; color:#b45309; margin:6px 0 4px;">⏳ Falta providenciar / separar (${itensFaltaProvidenciar.length}):</strong>
               <ul style="margin:0 0 10px; padding-left:20px;">
                 ${itensFaltaProvidenciar.map((d) => `<li>[ ] ${d}</li>`).join('')}
               </ul>
             `
-            : `<p style="margin:4px 0; color:var(--color-success); font-weight:700;">🎉 Parabéns! Você marcou que já tem todos os ${total} itens em mãos.</p>`
-        }
-        ${
-          itensJaTenho.length > 0
-            ? `
+      : `<p style="margin:4px 0; color:var(--color-success); font-weight:700;">🎉 Parabéns! Você marcou que já tem todos os ${total} itens em mãos.</p>`
+    }
+        ${itensJaTenho.length > 0
+      ? `
               <strong style="display:block; color:var(--color-success); margin:6px 0 4px;">✅ Já tenho em mãos (${itensJaTenho.length}):</strong>
               <ul style="margin:0; padding-left:20px;">
                 ${itensJaTenho.map((d) => `<li>[x] ${d}</li>`).join('')}
               </ul>
             `
-            : ''
-        }
+      : ''
+    }
       </div>
 
       <div class="resumo-section-box">
@@ -2869,7 +2870,7 @@ function inicializarApp() {
   aplicarModoEProgresso(false);
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+    navigator.serviceWorker.register('./sw.js').catch(() => { });
   }
 }
 
