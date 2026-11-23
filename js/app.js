@@ -48,10 +48,11 @@ import { SOCIAL_ICONS_SVG } from './social-icons.js';
 import {
   TriagemFSM,
   INTRODUCAO_PROJETO,
+  JUS_POSTULANDI_PJE_INFO,
   STEP_NUMBER_TO_STATE
 } from './fsm-triagem.js';
 
-const STORAGE_KEY = 'defensoras_populares_prefs_v4';
+const STORAGE_KEY = 'acesso_a_justica_prefs_v4';
 const fsm = new TriagemFSM();
 
 // Estado Global da Aplicação (Mantido apenas em memória RAM durante a sessão; preferências visuais opcionais)
@@ -406,10 +407,58 @@ function renderizarIntroducao() {
       </button>
     </div>
 
+    <div class="intro-origin-box">
+      <h3>${INTRODUCAO_PROJETO.origemInstitucionalTitulo}</h3>
+      <p>${INTRODUCAO_PROJETO.origemInstitucionalTexto}</p>
+    </div>
+
     <div class="intro-mission-box">
       <h3>${INTRODUCAO_PROJETO.funcaoTitulo}</h3>
       <p>${INTRODUCAO_PROJETO.funcaoTexto}</p>
     </div>
+
+    <section class="jus-postulandi-box" aria-labelledby="titulo-jus-postulandi">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+        <h3 id="titulo-jus-postulandi" style="margin:0;">${JUS_POSTULANDI_PJE_INFO.titulo}</h3>
+        <button type="button" id="btn-tts-jus-postulandi" class="btn-listen-inline" aria-label="Ouvir explicação sobre Jus Postulandi e PJe">
+          🔊 Ouvir sobre Jus Postulandi e PJe
+        </button>
+      </div>
+      <p style="margin:0 0 10px; font-size:0.92rem; color:var(--text-secondary);">
+        ${JUS_POSTULANDI_PJE_INFO.resumo}
+      </p>
+
+      <strong style="display:block; font-size:0.9rem; margin-bottom:6px;">${JUS_POSTULANDI_PJE_INFO.situacoesTitulo}</strong>
+      <div class="jus-situations-grid">
+        ${JUS_POSTULANDI_PJE_INFO.situacoes
+          .map(
+            (sit) => `
+          <article class="jus-situation-card">
+            <strong>${sit.icone} ${sit.titulo}</strong>
+            <span>${sit.texto}</span>
+            <span class="victim-right-law">📚 ${sit.lei}</span>
+          </article>
+        `
+          )
+          .join('')}
+      </div>
+
+      <div class="pje-requirements-box">
+        <strong>${JUS_POSTULANDI_PJE_INFO.pjeTitulo}</strong>
+        <ul>
+          ${JUS_POSTULANDI_PJE_INFO.pjeRequisitos.map((req) => `<li>${req}</li>`).join('')}
+        </ul>
+        <a
+          href="${JUS_POSTULANDI_PJE_INFO.pjeUrlOficial}"
+          target="_blank"
+          rel="noopener noreferrer"
+          referrerpolicy="no-referrer"
+          class="btn-secondary btn-sm"
+        >
+          💻 Acessar Portal Oficial do PJe (CNJ) →
+        </a>
+      </div>
+    </section>
 
     <h3 style="margin:0 0 8px; font-size:1.05rem;">${INTRODUCAO_PROJETO.intencoesTitulo}</h3>
     <div class="intro-intentions-grid">
@@ -444,8 +493,13 @@ function renderizarIntroducao() {
   });
 
   document.getElementById('btn-tts-intro')?.addEventListener('click', () => {
-    const fala = `${INTRODUCAO_PROJETO.titulo}. ${INTRODUCAO_PROJETO.subtitulo} ${INTRODUCAO_PROJETO.funcaoTitulo}: ${INTRODUCAO_PROJETO.funcaoTexto}`;
+    const fala = `${INTRODUCAO_PROJETO.titulo}. ${INTRODUCAO_PROJETO.origemInstitucionalTexto} ${INTRODUCAO_PROJETO.subtitulo} ${INTRODUCAO_PROJETO.funcaoTitulo}: ${INTRODUCAO_PROJETO.funcaoTexto}`;
     lerTextoEmVozAlta(fala);
+  });
+
+  document.getElementById('btn-tts-jus-postulandi')?.addEventListener('click', () => {
+    const falaJus = `${JUS_POSTULANDI_PJE_INFO.titulo}. ${JUS_POSTULANDI_PJE_INFO.resumo} ${JUS_POSTULANDI_PJE_INFO.pjeTitulo}: ${JUS_POSTULANDI_PJE_INFO.pjeRequisitos.join(' ')}`;
+    lerTextoEmVozAlta(falaJus);
   });
 }
 
@@ -2059,6 +2113,28 @@ function renderizarPasso5Documentos() {
       </div>
     </details>
 
+    <details class="victim-rights-box" style="border-left-color: #0284c7;">
+      <summary>🧑‍⚖️ Jus Postulandi e Acesso Direto pelo PJe (Sem Advogado) — Quando é possível e o que exige (Toque para ler)</summary>
+      <p style="margin:8px 0; font-size:0.86rem; color:var(--text-secondary);">
+        ${JUS_POSTULANDI_PJE_INFO.resumo}
+      </p>
+      <div class="pje-requirements-box" style="margin-top:8px;">
+        <strong>${JUS_POSTULANDI_PJE_INFO.pjeTitulo}</strong>
+        <ul>
+          ${JUS_POSTULANDI_PJE_INFO.pjeRequisitos.map((req) => `<li>${req}</li>`).join('')}
+        </ul>
+        <a
+          href="${JUS_POSTULANDI_PJE_INFO.pjeUrlOficial}"
+          target="_blank"
+          rel="noopener noreferrer"
+          referrerpolicy="no-referrer"
+          class="btn-secondary btn-sm"
+        >
+          💻 Portal Oficial do PJe (CNJ) →
+        </a>
+      </div>
+    </details>
+
     <div class="resumo-section-box" style="border-left:5px solid var(--color-accent);">
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
         <h3 style="margin:0; font-size:1.05rem;">2. Local da Defensoria que sairá no seu WhatsApp / PDF (Passo 3)</h3>
@@ -2270,7 +2346,7 @@ function abrirModalResumoCarteira(processoIdOpcional = null, unidadeIdOpcional =
         <span class="badge ${esferaInfo.badgeClass}">Defensoria Indicada: ${esferaInfo.sigla}</span>
         <h3>Resumo para Atendimento na Defensoria Pública</h3>
         <p style="margin:0; font-size:0.85rem; color:var(--text-secondary);">
-          Gerado em Defensoras Populares • Atendimento 100% Gratuito (CF/88 art. 5º, LXXIV e art. 134 • Disque 129)
+          Gerado em Acesso à Justiça (Projeto Defensoras Populares — SAJU/MJSP, Fiocruz e IFF) • Atendimento 100% Gratuito (CF/88 art. 5º, LXXIV e art. 134 • Disque 129)
         </p>
       </div>
 
@@ -2400,9 +2476,9 @@ function configurarCompartilhamentoSocial() {
     const url = window.location.href.startsWith('http')
       ? window.location.origin + window.location.pathname
       : 'https://potiara.github.io/Defensoras_Populares/';
-    const titulo = 'Defensoras Populares — Guia, Mapa e Observatórios das Defensorias Públicas Gratuitas no Brasil';
+    const titulo = 'Acesso à Justiça — Guia, Mapa das Defensorias, Jus Postulandi (PJe) e Observatórios';
     const texto =
-      'Você sabia que a Defensoria Pública oferece assistência jurídica 100% gratuita e possui formulários digitais de denúncia e observatórios? Confira:';
+      'Conheça o Acesso à Justiça (resultado do Projeto Defensoras Populares — SAJU/MJSP, Fiocruz e IFF): guia gratuito passo a passo sobre Defensorias Públicas, Jus Postulandi no PJe e canais de denúncia:';
     return { url, titulo, texto, textoCompleto: `${texto} ${url}` };
   }
 

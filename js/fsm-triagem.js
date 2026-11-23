@@ -11,20 +11,23 @@
  */
 
 export const INTRODUCAO_PROJETO = {
-  selo: 'Serviço Público de Orientação Cívica • 100% Gratuito • Privacidade LGPD',
-  titulo: 'Bem-vinda e bem-vindo ao Defensoras Populares',
+  selo: 'Orientação Cívica Gratuita • Jus Postulandi & Defensorias • Privacidade LGPD',
+  titulo: 'Bem-vinda e bem-vindo ao Acesso à Justiça',
   subtitulo:
-    'Um guia passo a passo, em linguagem simples e acessível, para ajudar você a defender seus direitos gratuitamente nas Defensorias Públicas do Brasil.',
+    'Um guia passo a passo, em linguagem simples e acessível, para orientar você sobre seus direitos, o atendimento gratuito nas Defensorias Públicas e o acesso autônomo à Justiça pelo Jus Postulandi e PJe.',
+  origemInstitucionalTitulo: '🏛️ Realização e Parceria Institucional',
+  origemInstitucionalTexto:
+    'Este projeto é resultado do Projeto Defensoras Populares, da Secretaria Nacional de Acesso à Justiça (SAJU/MJSP), em parceria com a Coordenação de Cooperação Social da Fundação Oswaldo Cruz (Fiocruz) e o Instituto Nacional de Saúde da Mulher, da Criança e do Adolescente Fernandes Figueira (IFF/Fiocruz).',
   funcaoTitulo: '🎯 Qual é a função deste projeto?',
   funcaoTexto:
-    'Muitas pessoas deixam de buscar seus direitos por não saberem se o problema é da Defensoria Estadual (DPE/DF) ou da Defensoria da União (DPU), por não saberem onde fica a unidade mais próxima da sua cidade ou por receio de não levar os documentos certos. O Defensoras Populares conduz você por uma triagem simples — uma pergunta por vez — e entrega ao final o endereço da Defensoria, as leis e prazos aplicáveis, os canais digitais de denúncia e o checklist de documentos pronto para enviar ao seu WhatsApp ou imprimir em PDF.',
+    'Muitas pessoas deixam de buscar seus direitos por não saberem se o problema é da Defensoria Estadual (DPE/DF) ou da Defensoria da União (DPU), por desconhecerem em quais casos podem agir diretamente na Justiça sem advogado (Jus Postulandi), por não saberem onde fica a unidade mais próxima da sua cidade ou quais documentos levar. O Acesso à Justiça conduz você por uma triagem simples — uma pergunta por vez — e entrega ao final o endereço da Defensoria, as leis e prazos aplicáveis, os canais digitais de denúncia e o checklist de documentos pronto para enviar ao seu WhatsApp ou imprimir em PDF.',
   intencoesTitulo: '🤝 Nossas intenções e compromissos cívicos',
   intencoes: [
     {
       icone: '⚖️',
-      titulo: 'Democratizar o Acesso à Justiça',
+      titulo: 'Democratizar o Acesso à Justiça e a Autonomia Cidadã',
       texto:
-        'Efetivar o direito constitucional à assistência jurídica integral e gratuita (CF/88 art. 5º, LXXIV e art. 134), traduzindo o "juridiquês" em orientações claras para todas as pessoas.'
+        'Efetivar o direito constitucional à assistência jurídica integral e gratuita (CF/88 art. 5º, LXXIV e art. 134) e esclarecer o Jus Postulandi, traduzindo o "juridiquês" em orientações claras para todas as pessoas.'
     },
     {
       icone: '🛡️',
@@ -55,6 +58,67 @@ export const INTRODUCAO_PROJETO = {
 };
 
 /**
+ * Guia de Acesso Autônomo à Justiça: Jus Postulandi e PJe (Processo Judicial Eletrônico)
+ */
+export const JUS_POSTULANDI_PJE_INFO = {
+  titulo: '🧑‍⚖️ Jus Postulandi e Acesso Direto pelo PJe: Quando você pode entrar na Justiça SEM advogado',
+  resumo:
+    'O Jus Postulandi é o direito previsto em lei de a própria cidadã ou o próprio cidadão ingressar com pedido diretamente na Justiça, sem precisar contratar advogado particular — garantindo acesso autônomo e gratuito à Justiça.',
+  situacoesTitulo: '📌 Situações em que a lei permite postular diretamente sem advogado:',
+  situacoes: [
+    {
+      icone: '🏛️',
+      titulo: 'Juizados Especiais Cíveis Estaduais (até 20 salários mínimos)',
+      lei: 'Lei nº 9.099/1995, art. 9º',
+      texto:
+        'Causas de até 20 salários mínimos na 1ª instância (ex.: cobranças indevidas, corte de água/luz, negativação no SPC/Serasa, problemas de consumo e pequenas causas). Atenção: para recorrer da sentença ou em causas de 20 a 40 salários mínimos, a lei exige advogado ou Defensor Público.'
+    },
+    {
+      icone: '🇧🇷',
+      titulo: 'Juizados Especiais Federais — JEF (até 60 salários mínimos)',
+      lei: 'Lei nº 10.259/2001, art. 10',
+      texto:
+        'Ações na 1ª instância contra o INSS, União ou Caixa Econômica Federal até 60 salários mínimos (ex.: BPC/LOAS, auxílio-doença, aposentadoria, salário-maternidade, FGTS). Para recurso à Turma Recursal, é obrigatório advogado ou DPU.'
+    },
+    {
+      icone: '🏙️',
+      titulo: 'Juizados Especiais da Fazenda Pública (até 60 salários mínimos)',
+      lei: 'Lei nº 12.153/2009',
+      texto:
+        'Pedidos contra Municípios e Estados até 60 salários mínimos (conforme regras de atermação do Tribunal do seu Estado).'
+    },
+    {
+      icone: '👷',
+      titulo: 'Justiça do Trabalho (Varas do Trabalho e TRTs)',
+      lei: 'CLT, art. 791 e Súmula 425 do TST',
+      texto:
+        'Trabalhadores podem ajuizar reclamação trabalhista e atuar nas Varas do Trabalho e nos Tribunais Regionais do Trabalho (TRT) sem advogado. Não se aplica a recursos para o TST nem a mandado de segurança/ação rescisória.'
+    },
+    {
+      icone: '🕊️',
+      titulo: 'Habeas Corpus (Contra Prisão Ilegal ou Abuso)',
+      lei: 'CF/88 art. 5º, LXVIII e CPP art. 654',
+      texto:
+        'Qualquer pessoa pode impetrar Habeas Corpus em favor de si mesma ou de outra pessoa contra prisão ilegal ou ameaça à liberdade de locomoção, sem advogado e sem custas.'
+    },
+    {
+      icone: '💜',
+      titulo: 'Medidas Protetivas de Urgência e Pedido Inicial de Alimentos',
+      lei: 'Lei nº 11.340/2006 (art. 19) e Lei nº 5.478/1968 (art. 2º)',
+      texto:
+        'Em situações urgentes, a vítima de violência doméstica pode pedir medidas protetivas diretamente na delegacia ou juízo, e a parte pode pedir alimentos pessoalmente — embora o apoio gratuito da Defensoria Pública seja sempre recomendado para a condução técnica do processo.'
+    }
+  ],
+  pjeTitulo: '💻 Como acessar a Justiça pelo PJe (Processo Judicial Eletrônico)',
+  pjeRequisitos: [
+    'Cadastro Prévio Obrigatório ou Certificado Digital: Para protocolar e assinar petições diretamente no sistema PJe (Jus Postulandi), é obrigatório realizar cadastro prévio validado no Tribunal competente (ou via conta Gov.br Ouro/Prata, quando habilitada pelo tribunal) OU possuir Certificado Digital padrão ICP-Brasil (e-CPF A1 ou A3).',
+    'Não tem Certificado Digital? Use a Atermação Gratuita: Nos Juizados Especiais (Estaduais, Federais e do Trabalho), você não precisa ter certificado digital para começar! Basta procurar o setor de Atermação Presencial no fórum ou a Atermação Online / Balcão Virtual no site do Tribunal: um servidor reduz seu relato a termo e protocola gratuitamente no PJe por você.',
+    'Acompanhamento de Prazos: Ao atuar sem advogado (Jus Postulandi), acompanhe sempre as intimações pelo portal do PJe ou pelo aplicativo PJe / Jus.br para não perder audiências ou prazos de recurso (quando passará a precisar de Defensor Público ou advogado).'
+  ],
+  pjeUrlOficial: 'https://www.cnj.jus.br/programas-e-acoes/processo-judicial-eletronico-pje/'
+};
+
+/**
  * Árvore JSON de Decisão da Triagem Jurídica (Finite State Machine)
  * Cada nó define: id, stepNumber (1..5 ou 0 para INTRO), progresso, pergunta principal,
  * subtítulo, estado de retorno (backTarget), próximo estado (nextTarget) e guarda de entrada.
@@ -70,8 +134,8 @@ export const TRIAGEM_DECISION_TREE = {
       sectionId: 'secao-intro',
       headingId: 'titulo-intro',
       labelCurto: 'Introdução',
-      pergunta: 'Bem-vinda e bem-vindo ao Defensoras Populares',
-      subtitulo: 'Entenda a função do projeto e inicie sua triagem jurídica gratuita em 5 passos.',
+      pergunta: 'Bem-vinda e bem-vindo ao Acesso à Justiça',
+      subtitulo: 'Conheça o projeto, o Jus Postulandi (PJe) e inicie sua triagem jurídica gratuita em 5 passos.',
       backTarget: null,
       nextTarget: 'PUBLICO',
       requires: []

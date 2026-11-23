@@ -56,5 +56,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`Servidor Defensoras Populares rodando em http://localhost:${PORT}`);
+  console.log(`Servidor Acesso à Justiça rodando em http://localhost:${PORT}`);
 });

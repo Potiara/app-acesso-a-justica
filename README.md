@@ -1,6 +1,10 @@
-# Defensoras Populares — Guia e Mapa das Defensorias Públicas do Brasil
+# Acesso à Justiça — Guia Cívico, Mapa das Defensorias Públicas, Jus Postulandi e PJe
 
-Aplicativo Web Progressivo (**PWA**) voltado à democratização do acesso à Justiça no Brasil. O sistema ajuda cidadãs e cidadãos de qualquer município brasileiro a:
+> **Realização e Parceria Institucional:** Este projeto é resultado do **Projeto Defensoras Populares**, da **Secretaria Nacional de Acesso à Justiça (SAJU/MJSP)**, em parceria com a **Coordenação de Cooperação Social da Fundação Oswaldo Cruz (Fiocruz)** e o **Instituto Nacional de Saúde da Mulher, da Criança e do Adolescente Fernandes Figueira (IFF/Fiocruz)**.
+
+Aplicativo Web Progressivo (**PWA**) construído com **Design Cívico**, **Acessibilidade WCAG 2.1 AA**, **Máquina de Estados Finitos (FSM)** e **Renderização Condicional Estrita** (uma pergunta principal por vez, centralizada, com barra de progresso discreta e botão `Voltar`). O sistema ajuda cidadãs e cidadãos de qualquer município brasileiro a:
+
+0. **Conhecer o *Jus Postulandi* e o Acesso Direto via PJe (Processo Judicial Eletrônico):** Explica em linguagem simples em quais situações previstas em lei o cidadão pode ingressar diretamente na Justiça **sem advogado** (Juizados Especiais Cíveis até 20 SM, Juizados Especiais Federais até 60 SM, Fazenda Pública até 60 SM, Justiça do Trabalho, *Habeas Corpus* e medidas urgentes), destacando a **necessidade de cadastro prévio validado ou Certificado Digital (ICP-Brasil)** para peticionar diretamente no PJe e a opção gratuita de **Atermação**.
 
 1. **Identificar quem precisa de ajuda (20 Públicos-Alvo, incluindo os 15 Grupos de Trabalho da DPU)** e descobrir em quais **26 tipos de ações e situações jurídicas** a Defensoria Pública pode atuar gratuitamente, já com **Base Legal** e **Prazos-Limites Legais** aplicáveis.
 2. **Saber qual Defensoria procurar e quais os limites de renda na lei**:

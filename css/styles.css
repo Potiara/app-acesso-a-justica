@@ -2468,6 +2468,83 @@ body.high-contrast .fsm-crumb-btn.active {
   border-radius: var(--radius-md);
 }
 
+.intro-origin-box {
+  background: var(--color-dpe-bg);
+  border: 1px solid var(--color-accent);
+  border-left: 5px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  padding: 13px 16px;
+  margin-bottom: 16px;
+}
+
+body.high-contrast .intro-origin-box {
+  background: #141414;
+}
+
+.intro-origin-box h3 {
+  margin: 0 0 5px;
+  font-size: 0.98rem;
+  color: var(--color-dpe-text);
+}
+
+.intro-origin-box p {
+  margin: 0;
+  font-size: 0.91rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.jus-postulandi-box {
+  background: var(--bg-surface-alt);
+  border: 2px solid var(--color-dpu);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  margin: 18px 0;
+}
+
+.jus-postulandi-box h3 {
+  margin: 0 0 6px;
+  font-size: 1.06rem;
+  color: var(--color-dpu-text);
+}
+
+.jus-situations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+  gap: 10px;
+  margin: 10px 0 14px;
+}
+
+.jus-situation-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 11px 12px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.jus-situation-card strong {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--text-primary);
+}
+
+.pje-requirements-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-left: 5px solid #0284c7;
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 0.88rem;
+}
+
+.pje-requirements-box ul {
+  margin: 8px 0 10px;
+  padding-left: 20px;
+  line-height: 1.5;
+}
+
 .intro-mission-box {
   background: var(--bg-surface-alt);
   border: 1px solid var(--border-color);

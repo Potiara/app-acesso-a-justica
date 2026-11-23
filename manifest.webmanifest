@@ -1,7 +1,7 @@
 {
-  "name": "Defensoras Populares — Guia e Mapa das Defensorias Públicas",
-  "short_name": "Defensoras Populares",
-  "description": "Encontre a Defensoria Pública (Estadual, Distrital ou da União) mais próxima em qualquer cidade do Brasil e descubra em quais processos e para qual público ela atua gratuitamente.",
+  "name": "Acesso à Justiça — Guia, Mapa das Defensorias, Jus Postulandi e PJe",
+  "short_name": "Acesso à Justiça",
+  "description": "Orientação jurídica gratuita passo a passo: encontre a Defensoria Pública (DPE/DF ou DPU) mais próxima, conheça o Jus Postulandi (acesso autônomo via PJe) e acesse formulários digitais de denúncia.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f8fafc",
