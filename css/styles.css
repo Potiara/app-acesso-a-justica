@@ -644,10 +644,10 @@ body.high-contrast .progress-fill {
 
 .progress-milestones {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 6px;
   margin-top: 6px;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 700;
   color: var(--text-muted);
 }
@@ -673,8 +673,8 @@ body.high-contrast .progress-fill {
 
 .unified-step-buttons {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
 }
 
 .unified-step-btn {
@@ -1850,6 +1850,21 @@ body.high-contrast .observatorio-card.recommended {
   word-break: break-all;
 }
 
+/* Passo 5: Documentos Necessários e Resumo Integrado */
+.documentos-passo5-section {
+  border-top: 5px solid var(--color-success);
+}
+
+.passo5-export-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border-strong);
+}
+
 /* ==========================================================================
    Seção de Compartilhamento Cidadão nas Redes Sociais
    ========================================================================== */
@@ -2172,6 +2187,11 @@ body.high-contrast .btn-primary {
 }
 
 @media (max-width: 680px) {
+  .progress-milestones {
+    font-size: 0.72rem;
+    gap: 4px;
+  }
+
   .unified-step-buttons {
     grid-template-columns: 1fr;
   }

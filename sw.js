@@ -1,4 +1,4 @@
-const CACHE_NAME = 'defensoras-populares-v10';
+const CACHE_NAME = 'defensoras-populares-v11';
 const ASSETS = [
   './',
   './index.html',

@@ -1,12 +1,14 @@
 /**
  * Defensoras Populares — Controlador Principal da Aplicação
  * Gerencia:
- * - Progressive Disclosure estrito nas 4 etapas:
+ * - Progressive Disclosure estrito nas 5 etapas:
  *   1. "1. Público - alvo" (sempre visível inicialmente)
  *   2. "2. Tipos de Ações" (oculto/bloqueado até que o Passo 1 seja determinado)
  *   3. "3. Aonde resolver isto?" (oculto/bloqueado até que o Passo 2 seja determinado)
- *   4. "4. Denúncias e Observatórios" (nova área abaixo do mapa com OGES https://oges.dpu.def.br/,
+ *   4. "4. Denúncias e Observatórios" (área abaixo do mapa com OGES https://oges.dpu.def.br/,
  *      Observatórios da DPU, SISDPU, Ouvidorias e Formulários Digitais das DPEs e DPU)
+ *   5. "5. Documentos e Resumo" (checklist interativo de documentos necessários, relato no papel
+ *      e envio integrado com o endereço da Defensoria localizada no Passo 3 via WhatsApp/PDF)
  * - Blindagem de Segurança e Privacidade LGPD (Zero-Tracking, referrerpolicy="no-referrer",
  *   abertura isolada de links externos sem window.opener e botão "🧹 Limpar Meus Rastros")
  * - Busca por GPS, por CEP (ViaCEP + Nominatim com máscara e validação inline) e por Município (IBGE 5.570 cidades)
@@ -47,7 +49,7 @@ const STORAGE_KEY = 'defensoras_populares_prefs_v3';
 const state = {
   // Preferências visuais e de modo
   appMode: window.innerWidth < 860 ? 'wizard' : 'web', // 'web' | 'wizard' | 'tabs'
-  activeStep: 1, // 1 | 2 | 3 | 4
+  activeStep: 1, // 1 | 2 | 3 | 4 | 5
   fontScale: 1,
   highContrast: false,
   reduceMotion: false,
@@ -55,7 +57,7 @@ const state = {
 
   // Seleções das etapas (Progressive Disclosure)
   publicoSelecionadoId: null, // Determina conclusão do Passo 1
-  processoSelecionadoId: null, // Determina conclusão do Passo 2 (desbloqueando Passos 3 e 4)
+  processoSelecionadoId: null, // Determina conclusão do Passo 2 (desbloqueando Passos 3, 4 e 5)
 
   // Filtros do Passo 2 e Passo 4
   esferaFiltro: 'TODAS', // 'TODAS' | 'DPE' | 'DPU'
@@ -190,6 +192,7 @@ function limparTodosOsRastrosLGPD() {
   renderizarCardOrientacaoEstadual();
   renderizarUnidadesEMapa(false);
   renderizarObservatoriosEDenuncias();
+  renderizarPasso5Documentos();
   aplicarModoEProgresso();
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -357,8 +360,9 @@ function configurarMonitoramentoOffline() {
 }
 
 /* ==========================================================================
-   4. Progressive Disclosure, Barra de Progresso e 4 Botões Unificados
-      ("1. Público - alvo" | "2. Tipos de Ações" | "3. Aonde resolver isto?" | "4. Denúncias e Observatórios")
+   4. Progressive Disclosure, Barra de Progresso e 5 Botões Unificados
+      ("1. Público - alvo" | "2. Tipos de Ações" | "3. Aonde resolver isto?" |
+       "4. Denúncias e Observatórios" | "5. Documentos e Resumo")
    ========================================================================== */
 function aplicarModoEProgresso() {
   const step1Done = Boolean(state.publicoSelecionadoId);
@@ -367,7 +371,7 @@ function aplicarModoEProgresso() {
   // Garante que activeStep nunca aponte para uma etapa bloqueada
   if (!step1Done) {
     state.activeStep = 1;
-  } else if (!step2Done && (state.activeStep === 3 || state.activeStep === 4)) {
+  } else if (!step2Done && (state.activeStep === 3 || state.activeStep === 4 || state.activeStep === 5)) {
     state.activeStep = 2;
   }
 
@@ -378,6 +382,7 @@ function aplicarModoEProgresso() {
   const colMapa = document.getElementById('col-mapa-unidades');
   const secaoMapaPasso3 = document.getElementById('secao-mapa-passo3');
   const secaoDenunciasPasso4 = document.getElementById('secao-denuncias-passo4');
+  const secaoDocumentosPasso5 = document.getElementById('secao-documentos-passo5');
 
   // Atualiza pílulas do seletor de modo no cabeçalho
   document.querySelectorAll('[data-set-mode]').forEach((btn) => {
@@ -389,50 +394,59 @@ function aplicarModoEProgresso() {
   grid.classList.remove('mode-web', 'mode-wizard', 'mode-tabs', 'has-step-3');
   grid.classList.add(`mode-${state.appMode}`);
 
-  // Atualiza barra de progresso e textos (4 etapas)
+  // Atualiza barra de progresso e textos (5 etapas)
   const progressFill = document.getElementById('progress-fill');
   const progressText = document.getElementById('progress-status-text');
   const progressPercent = document.getElementById('progress-percent-badge');
   const progressBar = document.getElementById('journey-progressbar');
 
-  let percent = 25;
+  let percent = 20;
   let stepNow = 1;
-  let msgProgresso = 'Etapa 1 de 4: Selecione o público-alvo para revelar os Tipos de Ações';
+  let msgProgresso = 'Etapa 1 de 5: Selecione o público-alvo para revelar os Tipos de Ações';
 
   if (step1Done && !step2Done) {
-    percent = 50;
+    percent = 40;
     stepNow = 2;
-    msgProgresso = 'Etapa 2 de 4: Agora selecione o Tipo de Ação para revelar o Mapa (Passo 3) e os Observatórios Digitais (Passo 4)';
+    msgProgresso =
+      'Etapa 2 de 5: Agora selecione o Tipo de Ação para revelar o Mapa (Passo 3), Observatórios (Passo 4) e Documentos (Passo 5)';
   } else if (step1Done && step2Done && state.activeStep === 3) {
-    percent = 75;
+    percent = 60;
     stepNow = 3;
-    msgProgresso = 'Etapa 3 de 4: Veja no mapa aonde resolver presencialmente ou desça para o Passo 4 (Denúncias e Observatórios Digitais)';
+    msgProgresso =
+      'Etapa 3 de 5: Localize a Defensoria mais próxima de você para incluí-la automaticamente nos Documentos / WhatsApp (Passo 5)';
   } else if (step1Done && step2Done && state.activeStep === 4) {
-    percent = 100;
+    percent = 80;
     stepNow = 4;
-    msgProgresso = 'Etapa 4 de 4: Acesse os Formulários Digitais de Denúncia, Ouvidorias e Observatórios das Defensorias';
+    msgProgresso =
+      'Etapa 4 de 5: Acesse os Formulários Digitais de Denúncia, Ouvidorias e Observatórios ou avance para o Passo 5 (Documentos e Resumo)';
+  } else if (step1Done && step2Done && state.activeStep === 5) {
+    percent = 100;
+    stepNow = 5;
+    msgProgresso =
+      'Etapa 5 de 5: Marque os documentos que você já tem e envie o checklist junto com o endereço da Defensoria para o seu WhatsApp ou PDF';
   }
 
   if (progressFill) progressFill.style.width = `${percent}%`;
   if (progressText) progressText.textContent = msgProgresso;
-  if (progressPercent) progressPercent.textContent = `Passo ${stepNow} de 4 (${percent}%)`;
+  if (progressPercent) progressPercent.textContent = `Passo ${stepNow} de 5 (${percent}%)`;
   if (progressBar) progressBar.setAttribute('aria-valuenow', String(stepNow));
 
-  // Atualiza os 4 marcos visuais (milestones) abaixo da trilha da barra de progresso
+  // Atualiza os 5 marcos visuais (milestones) abaixo da trilha da barra de progresso
   document.querySelectorAll('[data-milestone]').forEach((el) => {
     const m = Number(el.getAttribute('data-milestone'));
     const isAtivo = m === state.activeStep;
     const isDesbloqueado =
-      m === 1 || (m === 2 && step1Done) || ((m === 3 || m === 4) && step2Done);
+      m === 1 || (m === 2 && step1Done) || ((m === 3 || m === 4 || m === 5) && step2Done);
     el.classList.toggle('active', isAtivo);
     el.classList.toggle('unlocked', isDesbloqueado);
   });
 
-  // Atualiza os 4 botões unificados
+  // Atualiza os 5 botões unificados
   const btnStep1 = document.getElementById('nav-btn-step-1');
   const btnStep2 = document.getElementById('nav-btn-step-2');
   const btnStep3 = document.getElementById('nav-btn-step-3');
   const btnStep4 = document.getElementById('nav-btn-step-4');
+  const btnStep5 = document.getElementById('nav-btn-step-5');
 
   if (btnStep1) {
     const isAtivo = state.activeStep === 1;
@@ -471,17 +485,28 @@ function aplicarModoEProgresso() {
     btnStep4.setAttribute('aria-selected', String(isAtivo));
   }
 
+  if (btnStep5) {
+    const isAtivo = state.activeStep === 5;
+    btnStep5.disabled = !step2Done;
+    btnStep5.setAttribute('aria-disabled', String(!step2Done));
+    btnStep5.classList.toggle('locked', !step2Done);
+    btnStep5.classList.toggle('active', isAtivo);
+    btnStep5.classList.toggle('completed', step2Done);
+    btnStep5.setAttribute('aria-selected', String(isAtivo));
+  }
+
   // Visibilidade das seções com Progressive Disclosure estrito:
   // - Passo 2 fica oculto até o Passo 1 estar determinado (step1Done)
-  // - Passos 3 e 4 ficam ocultos até o Passo 2 estar determinado (step2Done)
+  // - Passos 3, 4 e 5 ficam ocultos até o Passo 2 estar determinado (step2Done)
   if (state.appMode === 'web') {
-    // No modo Painel Web: revela progressivamente cada etapa e exibe o Passo 4 logo abaixo do mapa (Passo 3)
+    // No modo Painel Web: revela progressivamente cada etapa na coluna direita (Passos 3, 4 e 5)
     colDireitos.hidden = false;
     secaoPublico.hidden = false;
     secaoProcessos.hidden = !step1Done;
     colMapa.hidden = !step2Done;
     if (secaoMapaPasso3) secaoMapaPasso3.hidden = !step2Done;
     if (secaoDenunciasPasso4) secaoDenunciasPasso4.hidden = !step2Done;
+    if (secaoDocumentosPasso5) secaoDocumentosPasso5.hidden = !step2Done;
 
     if (step2Done) {
       grid.classList.add('has-step-3');
@@ -504,9 +529,9 @@ function aplicarModoEProgresso() {
       secaoPublico.hidden = true;
       secaoProcessos.hidden = true;
       colMapa.hidden = false;
-      // Exibe o mapa (Passo 3) e também a seção do Passo 4 logo abaixo do mapa!
       if (secaoMapaPasso3) secaoMapaPasso3.hidden = false;
-      if (secaoDenunciasPasso4) secaoDenunciasPasso4.hidden = false;
+      if (secaoDenunciasPasso4) secaoDenunciasPasso4.hidden = true;
+      if (secaoDocumentosPasso5) secaoDocumentosPasso5.hidden = true;
       gerenciadorMapa?.atualizarTamanho();
     } else if (state.activeStep === 4 && step2Done) {
       colDireitos.hidden = true;
@@ -515,6 +540,15 @@ function aplicarModoEProgresso() {
       colMapa.hidden = false;
       if (secaoMapaPasso3) secaoMapaPasso3.hidden = true;
       if (secaoDenunciasPasso4) secaoDenunciasPasso4.hidden = false;
+      if (secaoDocumentosPasso5) secaoDocumentosPasso5.hidden = true;
+    } else if (state.activeStep === 5 && step2Done) {
+      colDireitos.hidden = true;
+      secaoPublico.hidden = true;
+      secaoProcessos.hidden = true;
+      colMapa.hidden = false;
+      if (secaoMapaPasso3) secaoMapaPasso3.hidden = true;
+      if (secaoDenunciasPasso4) secaoDenunciasPasso4.hidden = true;
+      if (secaoDocumentosPasso5) secaoDocumentosPasso5.hidden = false;
     }
   }
 
@@ -526,6 +560,7 @@ function atualizarResumosDos4Botoes() {
   const s2 = document.getElementById('step2-summary');
   const s3 = document.getElementById('step3-summary');
   const s4 = document.getElementById('step4-summary');
+  const s5 = document.getElementById('step5-summary');
 
   const pub = PUBLICOS_ALVO.find((p) => p.id === state.publicoSelecionadoId);
   const proc = TIPOS_PROCESSOS.find((p) => p.id === state.processoSelecionadoId);
@@ -566,6 +601,17 @@ function atualizarResumosDos4Botoes() {
     } else {
       const qtdVinculados = obterObservatoriosCorrelacionados().filter((o) => o.vinculado).length;
       s4.textContent = `✅ ${qtdVinculados} canal(is) para seu público e ação`;
+    }
+  }
+
+  if (s5) {
+    if (!proc) {
+      s5.textContent = '🔒 Checklist + WhatsApp/PDF';
+    } else {
+      const { total, prontos } = obterProgressoChecklist(proc);
+      const unidade = obterUnidadeParaResumo();
+      const localTxt = unidade ? `${unidade.cidade}/${unidade.uf}` : 'WhatsApp/PDF';
+      s5.textContent = `✅ ${prontos}/${total} docs • ${localTxt}`;
     }
   }
 }
@@ -632,6 +678,7 @@ function selecionarPublico(id) {
   renderizarPublicos();
   renderizarProcessos();
   renderizarObservatoriosEDenuncias();
+  renderizarPasso5Documentos();
   aplicarModoEProgresso();
 
   if (state.appMode === 'web') {
@@ -720,7 +767,7 @@ function renderizarProcessos() {
         <strong>${pubObj.icone} Público-alvo selecionado: ${pubObj.nome}</strong>
         <p style="margin:4px 0 0;">${pubObj.explicacaoSimples}</p>
         <p style="margin:6px 0 0; font-weight:700;">
-          Encontramos ${filtrados.length} tipo(s) de ação para este público. Clique no botão da ação desejada para abrir o Mapa (Passo 3) e os Formulários Digitais / Observatórios (Passo 4):
+          Encontramos ${filtrados.length} tipo(s) de ação para este público. Selecione a ação desejada para liberar o Mapa (Passo 3), os Observatórios (Passo 4) e o Checklist de Documentos + WhatsApp (Passo 5):
         </p>
       </div>
     `;
@@ -759,8 +806,6 @@ function renderizarProcessos() {
         })
         .filter(Boolean);
 
-      const { total, prontos, itens } = obterProgressoChecklist(proc);
-
       return `
         <article class="processo-card ${selecionado ? 'selected' : ''}" data-processo-card="${proc.id}">
           <div class="processo-header">
@@ -794,85 +839,17 @@ function renderizarProcessos() {
             ${publicosNomes.map((nome) => `<span class="servico-tag">${nome}</span>`).join('')}
           </div>
 
-          <!-- Sugestão de escrever num papel tudo o que gostaria de expressar -->
-          <div class="paper-note-tip">
-            ${ORIENTACOES_GERAIS_PREPARACAO.dicaRelatoEscrito}
-          </div>
-
-          <!-- Checklist Interativo Marcável de Documentos e Evidências -->
-          <details class="docs-details" ${selecionado ? 'open' : ''}>
-            <summary>
-              <span>☑️ Checklist de Documentos e Evidências para Levar (Toque para marcar o que já tem)</span>
-              <span class="checklist-progress-pill" id="pill-progresso-${proc.id}">
-                ${prontos} de ${total} em mãos
-              </span>
-            </summary>
-
-            <ul class="interactive-checklist" aria-label="Checklist de documentos para ${proc.titulo}">
-              ${itens
-                .map((doc, idx) => {
-                  const chave = `${proc.id}::${idx}`;
-                  const marcado = Boolean(state.checklistMarcados[chave]);
-                  return `
-                    <li
-                      class="checklist-item ${marcado ? 'checked' : ''}"
-                      data-check-row="${chave}"
-                    >
-                      <label class="checklist-label-left">
-                        <input
-                          type="checkbox"
-                          data-check-input="${chave}"
-                          data-check-proc="${proc.id}"
-                          ${marcado ? 'checked' : ''}
-                        />
-                        <span class="checklist-item-text">${doc}</span>
-                      </label>
-                      <span
-                        class="checklist-status-tag ${marcado ? 'status-ready' : 'status-pending'}"
-                        data-check-badge="${chave}"
-                      >
-                        ${marcado ? '✅ Já tenho em mãos' : '⏳ Falta providenciar'}
-                      </span>
-                    </li>
-                  `;
-                })
-                .join('')}
-            </ul>
-
-            <div class="checklist-footer-bar">
-              <small style="color:var(--text-secondary);">
-                Marque os documentos que você já separou e gere seu cartão de resumo para imprimir ou salvar no WhatsApp:
-              </small>
-              <button
-                type="button"
-                class="btn-secondary btn-sm"
-                data-abrir-resumo="${proc.id}"
-              >
-                📄 Baixar / Enviar meu Resumo (Documentos + Endereço)
-              </button>
-            </div>
-          </details>
-
           <div class="processo-actions">
             <span style="font-size:0.82rem; color:var(--text-muted);">
-              Critério: ${esferaInfo.criterioRenda}
+              Critério: ${esferaInfo.criterioRenda} • 📋 Lista de documentos disponível no Passo 5
             </span>
-            <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <button
-                type="button"
-                class="btn-secondary btn-sm"
-                data-abrir-resumo="${proc.id}"
-              >
-                📄 Meu Resumo (PDF / WhatsApp)
-              </button>
-              <button
-                type="button"
-                class="btn-primary btn-sm"
-                data-selecionar-processo="${proc.id}"
-              >
-                ${selecionado ? '✅ Ação selecionada • Ver Passos 3 (Mapa) e 4 (Denúncias Digitais) →' : '🗺️ Selecionar ação e ver 3. Aonde resolver + 4. Canais Digitais →'}
-              </button>
-            </div>
+            <button
+              type="button"
+              class="btn-primary btn-sm"
+              data-selecionar-processo="${proc.id}"
+            >
+              ${selecionado ? '✅ Ação selecionada • Ver Mapa (Passo 3) e Documentos (Passo 5) →' : '🗺️ Selecionar ação e avançar para 3. Aonde resolver →'}
+            </button>
           </div>
         </article>
       `;
@@ -886,46 +863,8 @@ function renderizarProcessos() {
       const proc = TIPOS_PROCESSOS.find((p) => p.id === id);
       if (!proc) return;
       const esferaInfo = ESFERAS_INFO[proc.esfera] || ESFERAS_INFO.DPE;
-      const itens = obterItensChecklistProcesso(proc);
-      const texto = `${proc.titulo}. Defensoria indicada: ${esferaInfo.nome}. Quando procurar: ${proc.quandoProcurar}. Como a Defensoria age: ${proc.comoFunciona}. ${ORIENTACOES_GERAIS_PREPARACAO.dicaRelatoEscrito} Documentos necessários: ${itens.join('. ')}.`;
+      const texto = `${proc.titulo}. Defensoria indicada: ${esferaInfo.nome}. Quando procurar: ${proc.quandoProcurar}. Como a Defensoria age: ${proc.comoFunciona}. Selecione esta ação para localizar a Defensoria no Passo 3 e ver a lista completa de documentos necessários no Passo 5.`;
       lerTextoEmVozAlta(texto);
-    });
-  });
-
-  // Eventos do Checklist Interativo (Marcar "Já tenho em mãos" / "Falta providenciar")
-  container.querySelectorAll('[data-check-input]').forEach((checkbox) => {
-    checkbox.addEventListener('change', (e) => {
-      const chave = e.target.getAttribute('data-check-input');
-      const procId = e.target.getAttribute('data-check-proc');
-      const marcado = Boolean(e.target.checked);
-      state.checklistMarcados[chave] = marcado;
-
-      const row = container.querySelector(`[data-check-row="${chave}"]`);
-      const badge = container.querySelector(`[data-check-badge="${chave}"]`);
-      if (row) row.classList.toggle('checked', marcado);
-      if (badge) {
-        badge.className = `checklist-status-tag ${marcado ? 'status-ready' : 'status-pending'}`;
-        badge.textContent = marcado ? '✅ Já tenho em mãos' : '⏳ Falta providenciar';
-      }
-
-      const procObj = TIPOS_PROCESSOS.find((p) => p.id === procId);
-      if (procObj) {
-        const { total, prontos } = obterProgressoChecklist(procObj);
-        const pill = document.getElementById(`pill-progresso-${procId}`);
-        if (pill) pill.textContent = `${prontos} de ${total} em mãos`;
-      }
-
-      if (state.processoSelecionadoId === procId) {
-        renderizarBannerCasoSelecionado();
-      }
-    });
-  });
-
-  // Eventos de abrir o Modal de Resumo / Carteira (Documentos + Endereço)
-  container.querySelectorAll('[data-abrir-resumo]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const id = btn.getAttribute('data-abrir-resumo');
-      abrirModalResumoCarteira(id);
     });
   });
 
@@ -958,19 +897,20 @@ function selecionarProcessoParaMapa(processoId) {
 
   if (state.autoTts) {
     lerTextoEmVozAlta(
-      `Ação selecionada: ${proc.titulo}. Etapas 3 e 4 desbloqueadas: veja o mapa da ${esferaInfo.nome} e os formulários digitais e observatórios logo abaixo.`
+      `Ação selecionada: ${proc.titulo}. Etapas 3, 4 e 5 desbloqueadas: localize a ${esferaInfo.nome} no Passo 3 e veja os documentos necessários com envio para WhatsApp no Passo 5.`
     );
   }
 
   anunciarAria(
-    `Passo 2 concluído: ${proc.titulo}. Passos 3 e 4 desbloqueados: veja o mapa e os observatórios digitais.`
+    `Passo 2 concluído: ${proc.titulo}. Passos 3, 4 e 5 desbloqueados: localize a unidade no mapa e confira os documentos no Passo 5.`
   );
 
   renderizarProcessos();
   renderizarBannerCasoSelecionado();
   renderizarObservatoriosEDenuncias();
-  aplicarModoEProgresso();
   renderizarUnidadesEMapa(true);
+  renderizarPasso5Documentos();
+  aplicarModoEProgresso();
 
   if (state.appMode === 'web') {
     setTimeout(() => {
@@ -1000,17 +940,16 @@ function renderizarBannerCasoSelecionado() {
       <div style="flex:1; min-width:260px;">
         <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
           <span class="badge ${esferaInfo.badgeClass}">🏛️ Órgão Indicado: ${esferaInfo.sigla}</span>
-          <span class="checklist-progress-pill">☑️ Checklist: ${prontos} de ${total} documentos em mãos</span>
+          <span class="checklist-progress-pill">☑️ Passo 5: ${prontos} de ${total} documentos marcados</span>
         </div>
         <strong style="display:block; margin-top:6px; font-size:1.05rem;">Ação selecionada: ${proc.titulo}</strong>
         <p style="margin:4px 0 0; font-size:0.88rem;">
-          O mapa abaixo exibe as unidades da <strong>${esferaInfo.nome}</strong>.
-          <br />📝 <strong>Lembrete:</strong> Escreva num papel tudo o que gostaria de expressar na Defensoria e leve quaisquer documentos ou dados que comprovem a sua situação.
+          Busque sua cidade, CEP ou GPS abaixo para encontrar a <strong>${esferaInfo.nome}</strong> mais próxima. O endereço localizado será levado automaticamente para o <strong>Passo 5 (Documentos + WhatsApp)</strong>.
         </p>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:8px;">
-        <button type="button" id="btn-abrir-resumo-passo3" class="btn-primary btn-sm">
-          📄 Baixar / Enviar meu Resumo (Documentos + Endereço)
+        <button type="button" id="btn-ir-passo5-banner" class="btn-primary btn-sm">
+          📋 Ir para 5. Documentos + WhatsApp →
         </button>
         <button type="button" id="btn-alternar-todas-esferas" class="btn-secondary btn-sm">
           Mostrar DPE + DPU no mapa
@@ -1019,8 +958,8 @@ function renderizarBannerCasoSelecionado() {
     </div>
   `;
 
-  document.getElementById('btn-abrir-resumo-passo3')?.addEventListener('click', () => {
-    abrirModalResumoCarteira(proc.id);
+  document.getElementById('btn-ir-passo5-banner')?.addEventListener('click', () => {
+    irParaPasso(5);
   });
 
   document.getElementById('btn-alternar-todas-esferas')?.addEventListener('click', () => {
@@ -1028,6 +967,7 @@ function renderizarBannerCasoSelecionado() {
     const selectEsfera = document.getElementById('select-filtro-esfera');
     if (selectEsfera) selectEsfera.value = 'TODAS';
     renderizarUnidadesEMapa(false);
+    renderizarPasso5Documentos();
   });
 }
 
@@ -1143,6 +1083,7 @@ function configurarValidacaoInlineCEP() {
       renderizarCardOrientacaoEstadual();
       renderizarUnidadesEMapa(true);
       renderizarObservatoriosEDenuncias();
+      renderizarPasso5Documentos();
       atualizarResumosDos4Botoes();
     } catch (err) {
       definirFeedbackCampo(inputCep, feedbackCep, 'invalid', `⚠️ ${err.message}`);
@@ -1188,6 +1129,7 @@ async function aoMudarUF(uf) {
   renderizarCardOrientacaoEstadual();
   renderizarUnidadesEMapa(true);
   renderizarObservatoriosEDenuncias();
+  renderizarPasso5Documentos();
   atualizarResumosDos4Botoes();
 
   if (!uf) {
@@ -1339,6 +1281,7 @@ async function executarBuscaCidade(event) {
   renderizarCardOrientacaoEstadual();
   renderizarUnidadesEMapa(true);
   renderizarObservatoriosEDenuncias();
+  renderizarPasso5Documentos();
   atualizarResumosDos4Botoes();
 }
 
@@ -1363,6 +1306,7 @@ async function acionarGeolocalizacaoGPS() {
 
     gerenciadorMapa?.definirPosicaoUsuario(pos.lat, pos.lng, 'Sua localização atual (GPS)');
     renderizarUnidadesEMapa(true);
+    renderizarPasso5Documentos();
 
     if (statusGps) {
       statusGps.textContent = '✅ Localização GPS encontrada! Unidades ordenadas da mais próxima para a mais distante.';
@@ -1576,9 +1520,9 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
               type="button"
               class="btn-secondary btn-sm"
               data-resumo-unidade="${u.id}"
-              title="Gerar folha de resumo e checklist com o endereço desta unidade"
+              title="Escolher esta Defensoria e ir para o Passo 5 (Documentos + Enviar WhatsApp/PDF)"
             >
-              📄 Baixar / Enviar Resumo com este Endereço
+              📋 Escolher este Endereço e ir para 5. Documentos/WhatsApp →
             </button>
             <a
               href="${rotaUrl}"
@@ -1697,17 +1641,20 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
       if (unidade) {
         state.unidadeDestacadaId = unidade.id;
         gerenciadorMapa?.focarUnidade(unidade);
+        renderizarPasso5Documentos();
+        atualizarResumosDos4Botoes();
         document.getElementById('mapa-defensorias')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
     });
   });
 
-  // Botões "Baixar / Enviar Resumo com este Endereço" em cada unidade
+  // Botões "Escolher este Endereço e ir para 5. Documentos/WhatsApp" em cada unidade
   listaEl.querySelectorAll('[data-resumo-unidade]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const id = btn.getAttribute('data-resumo-unidade');
       state.unidadeDestacadaId = id;
-      abrirModalResumoCarteira(state.processoSelecionadoId, id);
+      renderizarPasso5Documentos();
+      irParaPasso(5);
     });
   });
 
@@ -1969,13 +1916,37 @@ function renderizarObservatoriosEDenuncias() {
 }
 
 /* ==========================================================================
-   8.5. Modal de Resumo / Carteira para Imprimir (PDF) ou Salvar no WhatsApp
-        (Qual Defensoria ir + Endereço/Telefone + Checklist Marcado + Relato Escrito)
+   8.5. Etapa 5 (Documentos Necessários, Relato no Papel e Resumo Integrado)
+        + Modal de Impressão / PDF
+        (Qual Defensoria ir + Endereço/Telefone localizado no Passo 3 +
+         Checklist Marcado + Relato Escrito -> WhatsApp / PDF / Copiar)
    ========================================================================== */
+function irParaPasso(stepAlvo) {
+  state.activeStep = stepAlvo;
+  aplicarModoEProgresso();
+
+  if (state.appMode === 'web') {
+    const elAlvo =
+      stepAlvo === 1
+        ? document.getElementById('secao-publico')
+        : stepAlvo === 2
+        ? document.getElementById('secao-processos')
+        : stepAlvo === 3
+        ? document.getElementById('secao-mapa-passo3')
+        : stepAlvo === 4
+        ? document.getElementById('secao-denuncias-passo4')
+        : document.getElementById('secao-documentos-passo5');
+    elAlvo?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
 function obterUnidadeParaResumo(unidadeIdOpcional = null) {
   const filtradas = obterUnidadesFiltradasEOrdenadas();
   if (unidadeIdOpcional) {
-    const escolhida = filtradas.find((u) => u.id === unidadeIdOpcional) ||
+    const escolhida =
+      filtradas.find((u) => u.id === unidadeIdOpcional) ||
       UNIDADES_DEFENSORIA.find((u) => u.id === unidadeIdOpcional);
     if (escolhida) return escolhida;
   }
@@ -1984,6 +1955,279 @@ function obterUnidadeParaResumo(unidadeIdOpcional = null) {
     if (destacada) return destacada;
   }
   return filtradas[0] || null;
+}
+
+function gerarTextoPlanoResumo(proc, unidade) {
+  const pub = PUBLICOS_ALVO.find((p) => p.id === state.publicoSelecionadoId);
+  const esferaInfo = ESFERAS_INFO[proc.esfera] || ESFERAS_INFO.DPE;
+  const { total, prontos, itens } = obterProgressoChecklist(proc);
+
+  const itensJaTenho = [];
+  const itensFaltaProvidenciar = [];
+  itens.forEach((doc, idx) => {
+    if (state.checklistMarcados[`${proc.id}::${idx}`]) {
+      itensJaTenho.push(doc);
+    } else {
+      itensFaltaProvidenciar.push(doc);
+    }
+  });
+
+  const distTexto =
+    unidade && unidade.distanciaKm != null
+      ? ` (Aprox. ${formatarDistancia(unidade.distanciaKm)} de distância)`
+      : '';
+
+  const linhas = [
+    '⚖️ *MEU RESUMO PARA ATENDIMENTO NA DEFENSORIA PÚBLICA*',
+    '',
+    `*1. Caso:* ${proc.titulo}`,
+    pub ? `*Público-Alvo:* ${pub.nome}` : null,
+    `*Qual Defensoria procurar:* ${esferaInfo.sigla} — ${esferaInfo.nome}`,
+    '',
+    '*2. Local da Defensoria (Passo 3):*',
+    unidade ? `🏛️ ${unidade.nome}${distTexto}` : 'Disque 129 (Estadual) ou (61) 3318-7617 (DPU)',
+    unidade ? `📍 Endereço: ${unidade.endereco}` : null,
+    unidade ? `📞 Telefone: ${unidade.telefone} | 🕒 Horário: ${unidade.horario}` : null,
+    unidade && unidade.site ? `🌐 Site: ${unidade.site}` : null,
+    '',
+    `*3. Checklist de Documentos (${prontos} de ${total} prontos):*`
+  ].filter((l) => l !== null);
+
+  if (itensFaltaProvidenciar.length > 0) {
+    linhas.push('⏳ *Falta separar/providenciar:*');
+    itensFaltaProvidenciar.forEach((d) => linhas.push(`- [ ] ${d}`));
+  }
+  if (itensJaTenho.length > 0) {
+    linhas.push('✅ *Já tenho em mãos:*');
+    itensJaTenho.forEach((d) => linhas.push(`- [x] ${d}`));
+  }
+
+  linhas.push('');
+  linhas.push(
+    '📝 *4. Lembrete Importante:* Leve escrito num papel tudo o que você gostaria de expressar na Defensoria (datas, fatos principais e dúvidas).'
+  );
+  if (state.relatoRascunhoUsuario.trim()) {
+    linhas.push(`*Minhas anotações do caso:* ${state.relatoRascunhoUsuario.trim()}`);
+  }
+
+  return linhas.join('\n');
+}
+
+function renderizarPasso5Documentos() {
+  const container = document.getElementById('conteudo-passo5-documentos');
+  if (!container) return;
+
+  const proc = TIPOS_PROCESSOS.find((p) => p.id === state.processoSelecionadoId);
+  if (!proc) {
+    container.innerHTML = `
+      <p style="margin:0; color:var(--text-secondary);">
+        Selecione primeiro o Público-Alvo (Passo 1) e o Tipo de Ação (Passo 2) para montar automaticamente a sua lista de documentos necessários e o resumo para WhatsApp / PDF.
+      </p>
+    `;
+    return;
+  }
+
+  const pub = PUBLICOS_ALVO.find((p) => p.id === state.publicoSelecionadoId);
+  const esferaInfo = ESFERAS_INFO[proc.esfera] || ESFERAS_INFO.DPE;
+  const unidade = obterUnidadeParaResumo();
+  const linksInst = unidade ? obterLinksInstitucionaisUnidade(unidade) : null;
+  const { total, prontos, itens } = obterProgressoChecklist(proc);
+
+  const usuarioDefiniuLocal = Boolean(
+    state.posicaoReferencia || state.ufSelecionada || state.cidadeSelecionada || state.cepDigitado || state.unidadeDestacadaId
+  );
+
+  const distTexto =
+    unidade && unidade.distanciaKm != null
+      ? ` <span class="unidade-distancia-pill">📏 ${formatarDistancia(unidade.distanciaKm)}</span>`
+      : '';
+
+  container.innerHTML = `
+    <div class="resumo-section-box">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+        <h3 style="margin:0; font-size:1.05rem;">1. Resumo das suas Seleções (Passos 1 e 2)</h3>
+        <button type="button" class="btn-listen-inline" id="btn-tts-passo5">
+          🔊 Ouvir Documentos e Endereço
+        </button>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+        ${pub ? `<span class="badge badge-dpe">Passo 1: ${pub.icone} ${pub.nome}</span>` : ''}
+        <span class="badge ${esferaInfo.badgeClass}">Passo 2: ${esferaInfo.sigla} • ${proc.area}</span>
+      </div>
+      <p style="margin:4px 0 0;"><strong>Ação escolhida:</strong> ${proc.titulo} <em>(${proc.termoJuridico})</em></p>
+    </div>
+
+    <div class="resumo-section-box" style="border-left:5px solid var(--color-accent);">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+        <h3 style="margin:0; font-size:1.05rem;">2. Local da Defensoria que sairá no seu WhatsApp / PDF (Passo 3)</h3>
+        <button type="button" class="btn-secondary btn-sm" id="btn-passo5-ir-passo3">
+          📍 ${usuarioDefiniuLocal ? 'Alterar cidade / unidade no Passo 3' : 'Definir minha cidade / CEP / GPS no Passo 3'}
+        </button>
+      </div>
+      ${
+        !usuarioDefiniuLocal
+          ? `<p style="margin:0 0 8px; font-size:0.86rem; color:#b45309; font-weight:700;">
+              💡 Dica: Você ainda não buscou sua cidade, CEP ou GPS no Passo 3. Se desejar que o endereço exato da sua cidade saia na mensagem do WhatsApp, clique em "Definir minha cidade / CEP / GPS no Passo 3" acima.
+            </p>`
+          : ''
+      }
+      ${
+        unidade
+          ? `
+            <p style="margin:0 0 4px;"><strong>🏛️ Unidade selecionada:</strong> ${unidade.nome}${distTexto}</p>
+            <p style="margin:0 0 4px;"><strong>Instituição:</strong> ${linksInst?.instituicaoNome || unidade.instituicao}</p>
+            <p style="margin:0 0 4px;">📍 <strong>Endereço:</strong> ${unidade.endereco}</p>
+            <p style="margin:0 0 4px;">📞 <strong>Telefone / Disque:</strong> ${unidade.telefone} &nbsp;|&nbsp; 🕒 <strong>Horário:</strong> ${unidade.horario}</p>
+            <p style="margin:0;">🌐 <strong>Site Oficial:</strong> <a href="${unidade.site || linksInst?.siteInstituicao}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">${unidade.site || linksInst?.siteInstituicao}</a></p>
+          `
+          : `<p style="margin:0;">Ligue gratuitamente para <strong>129</strong> (Defensorias Estaduais) ou <strong>0800 644 4048 / WhatsApp (61) 3318-7617</strong> (DPU).</p>`
+      }
+    </div>
+
+    <div class="paper-note-tip">
+      ${ORIENTACOES_GERAIS_PREPARACAO.dicaRelatoEscrito}
+    </div>
+
+    <div class="resumo-section-box">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+        <h3 style="margin:0; font-size:1.05rem;">3. Checklist Interativo de Documentos e Evidências</h3>
+        <span class="checklist-progress-pill" id="pill-progresso-passo5">
+          ☑️ ${prontos} de ${total} em mãos
+        </span>
+      </div>
+      <p style="margin:0 0 8px; font-size:0.86rem; color:var(--text-secondary);">
+        Marque abaixo o que você já separou em casa. Ao enviar para o seu WhatsApp ou gerar PDF, a lista sairá organizada entre o que já está pronto e o que ainda falta providenciar — junto com o endereço da Defensoria acima:
+      </p>
+
+      <ul class="interactive-checklist" aria-label="Checklist de documentos para ${proc.titulo}">
+        ${itens
+          .map((doc, idx) => {
+            const chave = `${proc.id}::${idx}`;
+            const marcado = Boolean(state.checklistMarcados[chave]);
+            return `
+              <li
+                class="checklist-item ${marcado ? 'checked' : ''}"
+                data-check-row="${chave}"
+              >
+                <label class="checklist-label-left">
+                  <input
+                    type="checkbox"
+                    data-check-input="${chave}"
+                    data-check-proc="${proc.id}"
+                    ${marcado ? 'checked' : ''}
+                  />
+                  <span class="checklist-item-text">${doc}</span>
+                </label>
+                <span
+                  class="checklist-status-tag ${marcado ? 'status-ready' : 'status-pending'}"
+                  data-check-badge="${chave}"
+                >
+                  ${marcado ? '✅ Já tenho em mãos' : '⏳ Falta providenciar'}
+                </span>
+              </li>
+            `;
+          })
+          .join('')}
+      </ul>
+    </div>
+
+    <div class="resumo-section-box">
+      <h3 style="margin:0 0 6px; font-size:1.02rem;">4. 📝 Rascunho Opcional do seu Relato (para levar no papel ou no WhatsApp)</h3>
+      <p style="margin:0 0 6px; font-size:0.84rem; color:var(--text-secondary);">
+        Se preferir, escreva abaixo os fatos principais, datas e o que você gostaria de dizer ao Defensor Público. Este texto sai junto no seu WhatsApp/PDF e <strong>nunca é enviado a nenhum servidor</strong>.
+      </p>
+      <textarea
+        id="textarea-relato-passo5"
+        class="resumo-relato-textarea"
+        placeholder="Opcional: Digite aqui datas, nomes, o que aconteceu e as dúvidas que não quer esquecer..."
+      >${state.relatoRascunhoUsuario}</textarea>
+    </div>
+
+    <div class="passo5-export-bar">
+      <button type="button" id="btn-passo5-whatsapp" class="btn-primary">
+        💬 Enviar Documentos + Endereço no meu WhatsApp
+      </button>
+      <button type="button" id="btn-passo5-pdf" class="btn-secondary">
+        🖨️ Imprimir / Salvar como PDF
+      </button>
+      <button type="button" id="btn-passo5-copy" class="btn-secondary">
+        📋 Copiar Texto (Documentos + Endereço)
+      </button>
+    </div>
+  `;
+
+  // Voltar ao Passo 3 para definir cidade/GPS/CEP
+  document.getElementById('btn-passo5-ir-passo3')?.addEventListener('click', () => {
+    irParaPasso(3);
+  });
+
+  // Leitura em voz alta (TTS) do Passo 5
+  document.getElementById('btn-tts-passo5')?.addEventListener('click', () => {
+    const localFala = unidade
+      ? `Unidade da Defensoria localizada: ${unidade.nome}. Endereço: ${unidade.endereco}. Telefone: ${unidade.telefone}.`
+      : 'Ligue para o Disque 129 ou defina sua cidade no Passo 3.';
+    lerTextoEmVozAlta(
+      `Documentos necessários para ${proc.titulo}. ${localFala} ${ORIENTACOES_GERAIS_PREPARACAO.dicaRelatoEscrito} Lista de documentos: ${itens.join('. ')}.`
+    );
+  });
+
+  // Eventos do Checklist Interativo no Passo 5
+  container.querySelectorAll('[data-check-input]').forEach((checkbox) => {
+    checkbox.addEventListener('change', (e) => {
+      const chave = e.target.getAttribute('data-check-input');
+      const marcado = Boolean(e.target.checked);
+      state.checklistMarcados[chave] = marcado;
+
+      const row = container.querySelector(`[data-check-row="${chave}"]`);
+      const badge = container.querySelector(`[data-check-badge="${chave}"]`);
+      if (row) row.classList.toggle('checked', marcado);
+      if (badge) {
+        badge.className = `checklist-status-tag ${marcado ? 'status-ready' : 'status-pending'}`;
+        badge.textContent = marcado ? '✅ Já tenho em mãos' : '⏳ Falta providenciar';
+      }
+
+      const prog = obterProgressoChecklist(proc);
+      const pill = document.getElementById('pill-progresso-passo5');
+      if (pill) pill.textContent = `☑️ ${prog.prontos} de ${prog.total} em mãos`;
+
+      renderizarBannerCasoSelecionado();
+      atualizarResumosDos4Botoes();
+    });
+  });
+
+  // Rascunho do relato sincronizado
+  document.getElementById('textarea-relato-passo5')?.addEventListener('input', (e) => {
+    state.relatoRascunhoUsuario = e.target.value;
+  });
+
+  // Botão WhatsApp (Documentos + Endereço da Defensoria localizado no Passo 3)
+  document.getElementById('btn-passo5-whatsapp')?.addEventListener('click', () => {
+    const textoZap = gerarTextoPlanoResumo(proc, obterUnidadeParaResumo());
+    abrirLinkExternoBlindado(`https://api.whatsapp.com/send?text=${encodeURIComponent(textoZap)}`);
+  });
+
+  // Botão Imprimir / PDF (abre o cartão limpo de impressão)
+  document.getElementById('btn-passo5-pdf')?.addEventListener('click', () => {
+    abrirModalResumoCarteira(proc.id);
+  });
+
+  // Botão Copiar Texto
+  document.getElementById('btn-passo5-copy')?.addEventListener('click', async () => {
+    const texto = gerarTextoPlanoResumo(proc, obterUnidadeParaResumo());
+    const btnCopy = document.getElementById('btn-passo5-copy');
+    try {
+      await navigator.clipboard.writeText(texto);
+      if (btnCopy) {
+        const original = btnCopy.textContent;
+        btnCopy.textContent = '✅ Copiado (Documentos + Endereço)!';
+        setTimeout(() => {
+          btnCopy.textContent = original;
+        }, 3000);
+      }
+    } catch {
+      alert('Não foi possível copiar automaticamente. Use o botão WhatsApp ou Imprimir/PDF.');
+    }
+  });
 }
 
 function abrirModalResumoCarteira(processoIdOpcional = null, unidadeIdOpcional = null) {
@@ -2089,56 +2333,21 @@ function abrirModalResumoCarteira(processoIdOpcional = null, unidadeIdOpcional =
   const textarea = document.getElementById('textarea-relato-resumo');
   textarea?.addEventListener('input', (e) => {
     state.relatoRascunhoUsuario = e.target.value;
+    const txtPasso5 = document.getElementById('textarea-relato-passo5');
+    if (txtPasso5) txtPasso5.value = state.relatoRascunhoUsuario;
   });
-
-  function gerarTextoPlanoResumo() {
-    const linhas = [
-      '⚖️ *MEU RESUMO PARA ATENDIMENTO NA DEFENSORIA PÚBLICA*',
-      '',
-      `*1. Caso:* ${proc.titulo}`,
-      pub ? `*Público-Alvo:* ${pub.nome}` : null,
-      `*Qual Defensoria procurar:* ${esferaInfo.sigla} — ${esferaInfo.nome}`,
-      '',
-      '*2. Onde ser atendido:*',
-      unidade ? `🏛️ ${unidade.nome}${distTexto}` : 'Disque 129 (Estadual) ou (61) 3318-7617 (DPU)',
-      unidade ? `📍 Endereço: ${unidade.endereco}` : null,
-      unidade ? `📞 Telefone: ${unidade.telefone} | 🕒 Horário: ${unidade.horario}` : null,
-      unidade ? `🌐 Site: ${unidade.site}` : null,
-      '',
-      `*3. Checklist de Documentos (${prontos} de ${total} prontos):*`
-    ].filter((l) => l !== null);
-
-    if (itensFaltaProvidenciar.length > 0) {
-      linhas.push('⏳ *Falta separar/providenciar:*');
-      itensFaltaProvidenciar.forEach((d) => linhas.push(`- [ ] ${d}`));
-    }
-    if (itensJaTenho.length > 0) {
-      linhas.push('✅ *Já tenho em mãos:*');
-      itensJaTenho.forEach((d) => linhas.push(`- [x] ${d}`));
-    }
-
-    linhas.push('');
-    linhas.push(
-      '📝 *4. Lembrete Importante:* Leve escrito num papel tudo o que você gostaria de expressar na Defensoria (datas, fatos principais e dúvidas).'
-    );
-    if (state.relatoRascunhoUsuario.trim()) {
-      linhas.push(`*Minhas anotações do caso:* ${state.relatoRascunhoUsuario.trim()}`);
-    }
-
-    return linhas.join('\n');
-  }
 
   document.getElementById('btn-resumo-print').onclick = () => {
     window.print();
   };
 
   document.getElementById('btn-resumo-whatsapp').onclick = () => {
-    const textoZap = gerarTextoPlanoResumo();
+    const textoZap = gerarTextoPlanoResumo(proc, unidade);
     abrirLinkExternoBlindado(`https://api.whatsapp.com/send?text=${encodeURIComponent(textoZap)}`);
   };
 
   document.getElementById('btn-resumo-copy').onclick = async () => {
-    const texto = gerarTextoPlanoResumo();
+    const texto = gerarTextoPlanoResumo(proc, unidade);
     const btnCopy = document.getElementById('btn-resumo-copy');
     try {
       await navigator.clipboard.writeText(texto);
@@ -2266,27 +2475,12 @@ function configurarEventos() {
     });
   });
 
-  // Os 4 botões unificados de etapas
+  // Os 5 botões unificados de etapas
   document.querySelectorAll('[data-step-target]').forEach((btn) => {
     btn.addEventListener('click', () => {
       if (btn.disabled) return;
       const stepAlvo = Number(btn.getAttribute('data-step-target'));
-      state.activeStep = stepAlvo;
-      aplicarModoEProgresso();
-
-      if (state.appMode === 'web') {
-        const elAlvo =
-          stepAlvo === 1
-            ? document.getElementById('secao-publico')
-            : stepAlvo === 2
-            ? document.getElementById('secao-processos')
-            : stepAlvo === 3
-            ? document.getElementById('secao-mapa-passo3')
-            : document.getElementById('secao-denuncias-passo4');
-        elAlvo?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
+      irParaPasso(stepAlvo);
     });
   });
 
@@ -2294,21 +2488,7 @@ function configurarEventos() {
   document.querySelectorAll('[data-step-go]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const stepAlvo = Number(btn.getAttribute('data-step-go'));
-      state.activeStep = stepAlvo;
-      aplicarModoEProgresso();
-      if (state.appMode === 'web') {
-        const elAlvo =
-          stepAlvo === 1
-            ? document.getElementById('secao-publico')
-            : stepAlvo === 2
-            ? document.getElementById('secao-processos')
-            : stepAlvo === 3
-            ? document.getElementById('secao-mapa-passo3')
-            : document.getElementById('secao-denuncias-passo4');
-        elAlvo?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
+      irParaPasso(stepAlvo);
     });
   });
 
@@ -2321,6 +2501,7 @@ function configurarEventos() {
     renderizarProcessos();
     renderizarBannerCasoSelecionado();
     renderizarObservatoriosEDenuncias();
+    renderizarPasso5Documentos();
     aplicarModoEProgresso();
     anunciarAria('Consulta reiniciada. Escolha novamente o público-alvo na Etapa 1.');
   });
@@ -2338,6 +2519,7 @@ function configurarEventos() {
     state.esferaFiltro = e.target.value;
     renderizarProcessos();
     renderizarUnidadesEMapa(false);
+    renderizarPasso5Documentos();
   });
 
   // Filtro de observatórios (Passo 4)
@@ -2503,6 +2685,8 @@ function inicializarApp() {
 
   gerenciadorMapa = new GerenciadorMapa('mapa-defensorias', (unidadeId) => {
     state.unidadeDestacadaId = unidadeId;
+    renderizarPasso5Documentos();
+    atualizarResumosDos4Botoes();
     const cardEl = document.getElementById(`card-unidade-${unidadeId}`);
     if (cardEl) {
       document.querySelectorAll('.unidade-card.highlighted').forEach((el) => {
@@ -2520,6 +2704,7 @@ function inicializarApp() {
   renderizarProcessos();
   renderizarUnidadesEMapa(false);
   renderizarObservatoriosEDenuncias();
+  renderizarPasso5Documentos();
   configurarEventos();
   aplicarModoEProgresso();
 

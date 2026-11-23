@@ -106,7 +106,7 @@
           <button type="button" class="mode-pill" data-set-mode="web" title="Revela cada etapa progressivamente na mesma tela">
             🖥️ Painel Web
           </button>
-          <button type="button" class="mode-pill" data-set-mode="wizard" title="Passo a passo: 1. Público - alvo -> 2. Tipos de Ações -> 3. Aonde resolver isto? -> 4. Denúncias e Observatórios">
+          <button type="button" class="mode-pill" data-set-mode="wizard" title="Passo a passo: 1. Público - alvo -> 2. Tipos de Ações -> 3. Aonde resolver isto? -> 4. Denúncias e Observatórios -> 5. Documentos e Resumo">
             🧭 Fluxo Guiado
           </button>
           <button type="button" class="mode-pill" data-set-mode="tabs" title="Abas do mesmo nível para cada etapa">
@@ -197,30 +197,31 @@
     </section>
 
     <!-- =====================================================================
-         BARRA DE PROGRESSO + 4 BOTÕES DE MESMO NÍVEL E TIPO
-         ("1. Público - alvo" | "2. Tipos de Ações" | "3. Aonde resolver isto?" | "4. Denúncias e Observatórios")
+         BARRA DE PROGRESSO + 5 BOTÕES DE MESMO NÍVEL E TIPO
+         ("1. Público - alvo" | "2. Tipos de Ações" | "3. Aonde resolver isto?" | "4. Denúncias e Observatórios" | "5. Documentos e Resumo")
          ===================================================================== -->
     <nav class="journey-nav-card" aria-label="Progresso e Etapas da Consulta">
       <div class="progress-header">
         <span id="progress-status-text" class="progress-status-text">
-          Etapa 1 de 4: Escolha o público-alvo para desbloquear os tipos de ações
+          Etapa 1 de 5: Escolha o público-alvo para desbloquear os tipos de ações
         </span>
-        <span id="progress-percent-badge" class="progress-percent-badge">Passo 1 de 4 (25%)</span>
+        <span id="progress-percent-badge" class="progress-percent-badge">Passo 1 de 5 (20%)</span>
       </div>
 
       <div class="progress-track-wrapper">
-        <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" id="journey-progressbar">
-          <div id="progress-fill" class="progress-fill" style="width: 25%;"></div>
+        <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" id="journey-progressbar">
+          <div id="progress-fill" class="progress-fill" style="width: 20%;"></div>
         </div>
         <div class="progress-milestones" aria-hidden="true">
           <span class="progress-milestone active" data-milestone="1">1. Público-alvo</span>
           <span class="progress-milestone" data-milestone="2">2. Tipos de Ações</span>
           <span class="progress-milestone" data-milestone="3">3. Aonde resolver</span>
-          <span class="progress-milestone" data-milestone="4">4. Denúncias e Observatórios</span>
+          <span class="progress-milestone" data-milestone="4">4. Denúncias</span>
+          <span class="progress-milestone" data-milestone="5">5. Documentos</span>
         </div>
       </div>
 
-      <!-- Os 4 botões do mesmo nível e tipo para todos os modos -->
+      <!-- Os 5 botões do mesmo nível e tipo para todos os modos -->
       <div class="unified-step-buttons" role="tablist" aria-label="Etapas do atendimento">
         <button
           type="button"
@@ -234,7 +235,7 @@
           <span class="unified-step-number">1</span>
           <span class="unified-step-content">
             <span class="unified-step-title">1. Público - alvo</span>
-            <small id="step1-summary" class="unified-step-sub">Toque para escolher quem precisa de ajuda</small>
+            <small id="step1-summary" class="unified-step-sub">Escolha quem precisa de ajuda</small>
           </span>
         </button>
 
@@ -291,13 +292,31 @@
             <small id="step4-summary" class="unified-step-sub">🔒 Vinculado aos passos 1 e 2</small>
           </span>
         </button>
+
+        <button
+          type="button"
+          role="tab"
+          id="nav-btn-step-5"
+          class="unified-step-btn locked"
+          data-step-target="5"
+          aria-selected="false"
+          aria-disabled="true"
+          aria-controls="secao-documentos-passo5"
+          disabled
+        >
+          <span class="unified-step-number">5</span>
+          <span class="unified-step-content">
+            <span class="unified-step-title">5. Documentos e Resumo</span>
+            <small id="step5-summary" class="unified-step-sub">🔒 Checklist + WhatsApp/PDF</small>
+          </span>
+        </button>
       </div>
     </nav>
 
     <!-- =====================================================================
-         CONTEÚDO DAS 4 ETAPAS (PROGRESSIVE DISCLOSURE:
+         CONTEÚDO DAS 5 ETAPAS (PROGRESSIVE DISCLOSURE:
          Passo 2 fica oculto até Passo 1 ser escolhido;
-         Passos 3 e 4 ficam ocultos até Passo 2 ser escolhido)
+         Passos 3, 4 e 5 ficam ocultos até Passo 2 ser escolhido)
          ===================================================================== -->
     <div id="workspace-grid" class="workspace-grid mode-web">
       <!-- COLUNA / ÁREA DE DIREITOS (PASSOS 1 E 2) -->
@@ -306,7 +325,7 @@
         <section id="secao-publico" class="card-section step-panel" aria-labelledby="titulo-passo-1">
           <div class="section-header">
             <div>
-              <span class="section-kicker">Etapa 1 de 4</span>
+              <span class="section-kicker">Etapa 1 de 5</span>
               <h2 id="titulo-passo-1" class="section-title">1. Público - alvo</h2>
             </div>
             <button type="button" id="btn-limpar-publico" class="btn-secondary btn-sm" hidden>
@@ -326,7 +345,7 @@
         <section id="secao-processos" class="card-section step-panel" aria-labelledby="titulo-passo-2" hidden>
           <div class="section-header">
             <div>
-              <span class="section-kicker">Etapa 2 de 4</span>
+              <span class="section-kicker">Etapa 2 de 5</span>
               <h2 id="titulo-passo-2" class="section-title">2. Tipos de Ações</h2>
             </div>
             <button type="button" class="btn-secondary btn-sm" data-step-go="1">
@@ -335,7 +354,7 @@
           </div>
 
           <p class="section-help">
-            Veja em quais casos a Defensoria Pública age para o público escolhido. Selecione o seu caso para desbloquear as etapas <strong>3. Aonde resolver isto?</strong> e <strong>4. Denúncias e Observatórios</strong>:
+            Veja em quais casos a Defensoria Pública age para o público escolhido. Selecione o seu caso para desbloquear o <strong>Mapa (Passo 3)</strong>, os <strong>Observatórios Digitais (Passo 4)</strong> e a <strong>Lista de Documentos + Envio no WhatsApp (Passo 5)</strong>:
           </p>
 
           <!-- Filtros de busca de processos e esfera -->
@@ -376,15 +395,18 @@
         <section id="secao-mapa-passo3" class="card-section step-panel" aria-labelledby="titulo-passo-3">
           <div class="section-header">
             <div>
-              <span class="section-kicker">Etapa 3 de 4</span>
+              <span class="section-kicker">Etapa 3 de 5</span>
               <h2 id="titulo-passo-3" class="section-title">3. Aonde resolver isto?</h2>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
               <button type="button" class="btn-secondary btn-sm" data-step-go="2">
-                ← Alterar Tipo de Ação
+                ← Alterar Ação
               </button>
-              <button type="button" class="btn-primary btn-sm" data-step-go="4">
-                Ir para 4. Denúncias e Observatórios Digitais ↓
+              <button type="button" class="btn-secondary btn-sm" data-step-go="4">
+                4. Denúncias e Observatórios ↓
+              </button>
+              <button type="button" class="btn-primary btn-sm" data-step-go="5">
+                5. Ver Documentos + Enviar WhatsApp →
               </button>
             </div>
           </div>
@@ -513,18 +535,23 @@
         </section>
 
         <!-- =================================================================
-             PASSO 4 (NOVA ÁREA ABAIXO DO MAPA VINCULADA AOS PASSOS 1 E 2):
+             PASSO 4 (ÁREA ABAIXO DO MAPA VINCULADA AOS PASSOS 1 E 2):
              4. DENÚNCIAS, FORMULÁRIOS DIGITAIS E OBSERVATÓRIOS DAS DEFENSORIAS
              ================================================================= -->
         <section id="secao-denuncias-passo4" class="card-section step-panel observatorios-section" aria-labelledby="titulo-passo-4">
           <div class="section-header">
             <div>
-              <span class="section-kicker">Etapa 4 de 4 • Vinculada ao Público-Alvo (Passo 1) e Tipo de Ação (Passo 2)</span>
+              <span class="section-kicker">Etapa 4 de 5 • Vinculada ao Público-Alvo (Passo 1) e Tipo de Ação (Passo 2)</span>
               <h2 id="titulo-passo-4" class="section-title">4. Denúncias, Formulários Digitais e Observatórios</h2>
             </div>
-            <button type="button" class="btn-secondary btn-sm" data-step-go="3">
-              ↑ Voltar ao Mapa e Endereços
-            </button>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" class="btn-secondary btn-sm" data-step-go="3">
+                ↑ Voltar ao Mapa
+              </button>
+              <button type="button" class="btn-primary btn-sm" data-step-go="5">
+                Avançar para 5. Documentos e Resumo →
+              </button>
+            </div>
           </div>
 
           <!-- Painel de Vínculo Direto com o Passo 1 (Público-Alvo) e Passo 2 (Tipo de Ação) -->
@@ -551,6 +578,27 @@
           <!-- Lista de Observatórios e Formulários de Denúncia Correlacionados -->
           <div id="lista-observatorios-denuncias" class="observatorios-grid" aria-live="polite">
             <!-- Renderizado via JS -->
+          </div>
+        </section>
+
+        <!-- =================================================================
+             PASSO 5 (NOVA ETAPA DEDICADA PARA LIMPAR A INTERFACE):
+             5. DOCUMENTOS NECESSÁRIOS, RELATO NO PAPEL E RESUMO (WHATSAPP / PDF)
+             COM O ENDEREÇO DA DEFENSORIA LOCALIZADA NO PASSO 3
+             ================================================================= -->
+        <section id="secao-documentos-passo5" class="card-section step-panel documentos-passo5-section" aria-labelledby="titulo-passo-5" hidden>
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Etapa 5 de 5 • Checklist de Documentos + Endereço Localizado</span>
+              <h2 id="titulo-passo-5" class="section-title">5. Documentos Necessários e Resumo para Atendimento</h2>
+            </div>
+            <button type="button" class="btn-secondary btn-sm" data-step-go="3">
+              ← Trocar Endereço no Passo 3
+            </button>
+          </div>
+
+          <div id="conteudo-passo5-documentos" aria-live="polite">
+            <!-- Renderizado dinamicamente via JS vinculando Passo 1 (Público), Passo 2 (Ação) e Passo 3 (Local da Defensoria) -->
           </div>
         </section>
       </div>
@@ -643,7 +691,7 @@
         <fieldset class="settings-fieldset">
           <legend>1. Experiência de Navegação</legend>
           <p class="fieldset-help">
-            Em qualquer modo escolhido, as etapas são reveladas progressivamente (<strong>1. Público - alvo</strong> → <strong>2. Tipos de Ações</strong> → <strong>3. Aonde resolver isto?</strong> → <strong>4. Denúncias e Observatórios</strong>):
+            Em qualquer modo escolhido, as etapas são reveladas progressivamente (<strong>1. Público - alvo</strong> → <strong>2. Tipos de Ações</strong> → <strong>3. Aonde resolver isto?</strong> → <strong>4. Denúncias e Observatórios</strong> → <strong>5. Documentos e Resumo</strong>):
           </p>
 
           <label class="radio-card">
