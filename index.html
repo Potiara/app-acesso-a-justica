@@ -709,6 +709,44 @@
     </div>
   </div>
 
+  <!-- =====================================================================
+       MODAL / CARTÃO DE RESUMO PARA IMPRIMIR / SALVAR PDF OU ENVIAR AO WHATSAPP
+       (Checklist de Documentos + Relato no Papel + Endereço da Defensoria)
+       ===================================================================== -->
+  <div
+    id="modal-resumo-carteira"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-resumo-titulo"
+    hidden
+  >
+    <div class="modal-dialog modal-dialog-wide">
+      <div class="modal-header no-print">
+        <h2 id="modal-resumo-titulo">📄 Meu Resumo de Atendimento (Documentos + Endereço)</h2>
+        <button type="button" id="btn-close-resumo" class="btn-close-modal" aria-label="Fechar resumo">
+          ✕
+        </button>
+      </div>
+
+      <div id="area-impressao-resumo" class="modal-body resumo-printable-body">
+        <!-- Preenchido dinamicamente via JS -->
+      </div>
+
+      <div class="modal-footer resumo-modal-footer no-print">
+        <button type="button" id="btn-resumo-print" class="btn-primary">
+          🖨️ Imprimir / Salvar como PDF
+        </button>
+        <button type="button" id="btn-resumo-whatsapp" class="btn-share share-whatsapp">
+          💬 Enviar para meu WhatsApp
+        </button>
+        <button type="button" id="btn-resumo-copy" class="btn-secondary">
+          📋 Copiar Texto do Resumo
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Leaflet JS -->
   <script
     src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"

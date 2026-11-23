@@ -1065,7 +1065,7 @@ body.high-contrast .processo-card.selected {
   background: var(--bg-surface-alt);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
-  padding: 10px 14px;
+  padding: 12px 14px;
 }
 
 .docs-details summary {
@@ -1073,16 +1073,229 @@ body.high-contrast .processo-card.selected {
   cursor: pointer;
   color: var(--text-primary);
   font-size: 0.92rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
-.docs-list {
-  margin: 10px 0 4px;
-  padding-left: 20px;
+.checklist-progress-pill {
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--color-dpe-bg);
+  color: var(--color-dpe-text);
+  border: 1px solid var(--color-dpe);
+}
+
+.paper-note-tip {
+  margin: 10px 0;
+  padding: 10px 12px;
+  background: #fffbeb;
+  border: 1px solid #f59e0b;
+  border-left: 5px solid #d97706;
+  border-radius: var(--radius-sm);
+  color: #78350f;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+body.high-contrast .paper-note-tip {
+  background: #422006;
+  color: #fef08a;
+  border-color: #facc15;
+}
+
+.interactive-checklist {
+  list-style: none;
+  margin: 10px 0 8px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.checklist-item:hover {
+  border-color: var(--color-accent);
+}
+
+.checklist-item.checked {
+  background: var(--color-success-bg);
+  border-color: var(--color-success);
+}
+
+.checklist-label-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  flex: 1;
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.checklist-label-left input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--color-success);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.checklist-item.checked .checklist-item-text {
+  text-decoration: line-through;
+  opacity: 0.85;
+}
+
+.checklist-status-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.status-ready {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #22c55e;
+}
+
+.status-pending {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f59e0b;
+}
+
+body.high-contrast .status-ready {
+  background: #052e16;
+  color: #4ade80;
+}
+
+body.high-contrast .status-pending {
+  background: #422006;
+  color: #fde047;
+}
+
+.checklist-footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-strong);
+}
+
+/* Modal de Resumo / Carteira para Impressão e WhatsApp */
+.modal-dialog-wide {
+  max-width: 780px;
+}
+
+.resumo-printable-body {
+  font-size: 0.92rem;
+}
+
+.resumo-card-sheet {
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  background: var(--bg-surface);
+}
+
+.resumo-sheet-header {
+  border-bottom: 2px solid var(--color-accent);
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+
+.resumo-sheet-header h3 {
+  margin: 0 0 4px;
+  font-size: 1.25rem;
+}
+
+.resumo-section-box {
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+.resumo-section-box h4 {
+  margin: 0 0 6px;
+  font-size: 0.98rem;
+  color: var(--color-dpe);
+}
+
+.resumo-relato-textarea {
+  width: 100%;
+  min-height: 78px;
+  padding: 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: inherit;
   font-size: 0.9rem;
+  margin-top: 6px;
+  resize: vertical;
 }
 
-.docs-list li {
-  margin-bottom: 6px;
+.resumo-modal-footer {
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+/* Folha de Impressão Limpa (@media print) */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  #modal-resumo-carteira,
+  #modal-resumo-carteira * {
+    visibility: visible !important;
+  }
+
+  #modal-resumo-carteira {
+    position: absolute !important;
+    inset: 0 !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+
+  .modal-dialog-wide {
+    max-width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
 }
 
 .processo-actions {

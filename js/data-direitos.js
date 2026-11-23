@@ -10,6 +10,15 @@
  * 4. Documentos básicos necessários para o primeiro atendimento + Orientações CadÚnico
  */
 
+export const ORIENTACOES_GERAIS_PREPARACAO = {
+  itemEvidencias:
+    'Quaisquer documentos ou dados que comprovem a situação, para embasar em dados e evidências (como prints de conversas, fotos, recibos, protocolos, e-mails, laudos ou nomes e contatos de testemunhas).',
+  dicaRelatoEscrito:
+    '📝 Sugestão importante antes de ir: Escreva num papel, com calma e antes do atendimento, tudo o que você gostaria de expressar na Defensoria (as datas principais, o que aconteceu, nomes das pessoas ou órgãos envolvidos e suas dúvidas). Na hora da conversa é normal ficar nervoso(a) e esquecer detalhes importantes — levar seu relato anotado ajuda muito a defensora ou defensor público a entender e defender seu caso!',
+  itemRelatoChecklist:
+    'Relato escrito num papel com tudo o que você gostaria de expressar na Defensoria (datas, fatos principais e dúvidas) para não esquecer nada durante o atendimento.'
+};
+
 export const CADUNICO_DOCUMENTACAO_INFO = {
   titulo: 'Quem tem Cadastro Único (CadÚnico): Documentação Básica e Vantagens no Atendimento',
   resumo:

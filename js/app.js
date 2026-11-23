@@ -17,7 +17,8 @@ import {
   PUBLICOS_ALVO,
   TIPOS_PROCESSOS,
   ESFERAS_INFO,
-  CADUNICO_DOCUMENTACAO_INFO
+  CADUNICO_DOCUMENTACAO_INFO,
+  ORIENTACOES_GERAIS_PREPARACAO
 } from './data-direitos.js';
 import {
   UNIDADES_DEFENSORIA,
@@ -67,7 +68,12 @@ const state = {
   cepDigitado: '',
   posicaoReferencia: null, // { lat, lng, rotulo }
   unidadesExtrasOSM: [],
-  unidadeDestacadaId: null
+  unidadeDestacadaId: null,
+
+  // Checklist Interativo de Documentos (em memória RAM para privacidade LGPD)
+  // Chave: `${processoId}::${index}` -> boolean (true = "Já tenho em mãos", false = "Falta providenciar")
+  checklistMarcados: {},
+  relatoRascunhoUsuario: ''
 };
 
 let gerenciadorMapa = null;
@@ -150,6 +156,8 @@ function limparTodosOsRastrosLGPD() {
   state.posicaoReferencia = null;
   state.unidadesExtrasOSM = [];
   state.unidadeDestacadaId = null;
+  state.checklistMarcados = {};
+  state.relatoRascunhoUsuario = '';
 
   // Limpa campos de formulário na tela
   const inputBusca = document.getElementById('input-busca-processo');
@@ -636,8 +644,46 @@ function selecionarPublico(id) {
 }
 
 /* ==========================================================================
-   6. Etapa 2: Renderização e Seleção de "2. Tipos de Ações"
+   6. Etapa 2: Renderização e Seleção de "2. Tipos de Ações" + Checklist Interativo
    ========================================================================== */
+/**
+ * Retorna a lista completa de documentos e preparativos para uma ação:
+ * 1. Documentos específicos da ação
+ * 2. Expressão de documentos/dados que comprovem a situação (para embasar em dados e evidências)
+ * 3. Folha Resumo do CadÚnico (se tiver)
+ * 4. Relato escrito num papel com tudo o que a pessoa gostaria de expressar na Defensoria
+ */
+function obterItensChecklistProcesso(proc) {
+  if (!proc) return [];
+  const base = [...(proc.documentosNecessarios || [])];
+
+  // Evita duplicar se já contiver a frase exata
+  const jaTemEvidencia = base.some((d) =>
+    d.toLowerCase().includes('embasar em dados e evidências')
+  );
+  if (!jaTemEvidencia) {
+    base.push(ORIENTACOES_GERAIS_PREPARACAO.itemEvidencias);
+  }
+
+  base.push(
+    'Se tiver Cadastro Único (CadÚnico): Folha Resumo atualizada do CadÚnico / número do NIS para agilizar a comprovação de gratuidade.'
+  );
+  base.push(ORIENTACOES_GERAIS_PREPARACAO.itemRelatoChecklist);
+
+  return base;
+}
+
+function obterProgressoChecklist(proc) {
+  const itens = obterItensChecklistProcesso(proc);
+  let prontos = 0;
+  itens.forEach((_, idx) => {
+    if (state.checklistMarcados[`${proc.id}::${idx}`]) {
+      prontos++;
+    }
+  });
+  return { total: itens.length, prontos, itens };
+}
+
 function obterProcessosFiltrados() {
   const termo = state.termoBuscaProcesso.trim().toLowerCase();
 
@@ -713,6 +759,8 @@ function renderizarProcessos() {
         })
         .filter(Boolean);
 
+      const { total, prontos, itens } = obterProgressoChecklist(proc);
+
       return `
         <article class="processo-card ${selecionado ? 'selected' : ''}" data-processo-card="${proc.id}">
           <div class="processo-header">
@@ -746,39 +794,138 @@ function renderizarProcessos() {
             ${publicosNomes.map((nome) => `<span class="servico-tag">${nome}</span>`).join('')}
           </div>
 
+          <!-- Sugestão de escrever num papel tudo o que gostaria de expressar -->
+          <div class="paper-note-tip">
+            ${ORIENTACOES_GERAIS_PREPARACAO.dicaRelatoEscrito}
+          </div>
+
+          <!-- Checklist Interativo Marcável de Documentos e Evidências -->
           <details class="docs-details" ${selecionado ? 'open' : ''}>
-            <summary>📋 Documentos básicos para levar ao atendimento (${proc.documentosNecessarios.length} itens + CadÚnico se tiver)</summary>
-            <ul class="docs-list">
-              ${proc.documentosNecessarios.map((doc) => `<li>${doc}</li>`).join('')}
-              <li><strong>Se tiver Cadastro Único (CadÚnico):</strong> leve também a Folha Resumo atualizada do CadÚnico / número do NIS para agilizar a comprovação de gratuidade.</li>
+            <summary>
+              <span>☑️ Checklist de Documentos e Evidências para Levar (Toque para marcar o que já tem)</span>
+              <span class="checklist-progress-pill" id="pill-progresso-${proc.id}">
+                ${prontos} de ${total} em mãos
+              </span>
+            </summary>
+
+            <ul class="interactive-checklist" aria-label="Checklist de documentos para ${proc.titulo}">
+              ${itens
+                .map((doc, idx) => {
+                  const chave = `${proc.id}::${idx}`;
+                  const marcado = Boolean(state.checklistMarcados[chave]);
+                  return `
+                    <li
+                      class="checklist-item ${marcado ? 'checked' : ''}"
+                      data-check-row="${chave}"
+                    >
+                      <label class="checklist-label-left">
+                        <input
+                          type="checkbox"
+                          data-check-input="${chave}"
+                          data-check-proc="${proc.id}"
+                          ${marcado ? 'checked' : ''}
+                        />
+                        <span class="checklist-item-text">${doc}</span>
+                      </label>
+                      <span
+                        class="checklist-status-tag ${marcado ? 'status-ready' : 'status-pending'}"
+                        data-check-badge="${chave}"
+                      >
+                        ${marcado ? '✅ Já tenho em mãos' : '⏳ Falta providenciar'}
+                      </span>
+                    </li>
+                  `;
+                })
+                .join('')}
             </ul>
+
+            <div class="checklist-footer-bar">
+              <small style="color:var(--text-secondary);">
+                Marque os documentos que você já separou e gere seu cartão de resumo para imprimir ou salvar no WhatsApp:
+              </small>
+              <button
+                type="button"
+                class="btn-secondary btn-sm"
+                data-abrir-resumo="${proc.id}"
+              >
+                📄 Baixar / Enviar meu Resumo (Documentos + Endereço)
+              </button>
+            </div>
           </details>
 
           <div class="processo-actions">
             <span style="font-size:0.82rem; color:var(--text-muted);">
               Critério: ${esferaInfo.criterioRenda}
             </span>
-            <button
-              type="button"
-              class="btn-primary btn-sm"
-              data-selecionar-processo="${proc.id}"
-            >
-              ${selecionado ? '✅ Ação selecionada • Ver Passos 3 (Mapa) e 4 (Denúncias Digitais) →' : '🗺️ Selecionar ação e ver 3. Aonde resolver + 4. Canais Digitais →'}
-            </button>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button
+                type="button"
+                class="btn-secondary btn-sm"
+                data-abrir-resumo="${proc.id}"
+              >
+                📄 Meu Resumo (PDF / WhatsApp)
+              </button>
+              <button
+                type="button"
+                class="btn-primary btn-sm"
+                data-selecionar-processo="${proc.id}"
+              >
+                ${selecionado ? '✅ Ação selecionada • Ver Passos 3 (Mapa) e 4 (Denúncias Digitais) →' : '🗺️ Selecionar ação e ver 3. Aonde resolver + 4. Canais Digitais →'}
+              </button>
+            </div>
           </div>
         </article>
       `;
     })
     .join('');
 
+  // Eventos de áudio (TTS)
   container.querySelectorAll('[data-tts-processo]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const id = btn.getAttribute('data-tts-processo');
       const proc = TIPOS_PROCESSOS.find((p) => p.id === id);
       if (!proc) return;
       const esferaInfo = ESFERAS_INFO[proc.esfera] || ESFERAS_INFO.DPE;
-      const texto = `${proc.titulo}. Defensoria indicada: ${esferaInfo.nome}. Quando procurar: ${proc.quandoProcurar}. Como a Defensoria age: ${proc.comoFunciona}. Documentos necessários: ${proc.documentosNecessarios.join('. ')}. Se você tiver Cadastro Único, leve também a Folha Resumo do CadÚnico.`;
+      const itens = obterItensChecklistProcesso(proc);
+      const texto = `${proc.titulo}. Defensoria indicada: ${esferaInfo.nome}. Quando procurar: ${proc.quandoProcurar}. Como a Defensoria age: ${proc.comoFunciona}. ${ORIENTACOES_GERAIS_PREPARACAO.dicaRelatoEscrito} Documentos necessários: ${itens.join('. ')}.`;
       lerTextoEmVozAlta(texto);
+    });
+  });
+
+  // Eventos do Checklist Interativo (Marcar "Já tenho em mãos" / "Falta providenciar")
+  container.querySelectorAll('[data-check-input]').forEach((checkbox) => {
+    checkbox.addEventListener('change', (e) => {
+      const chave = e.target.getAttribute('data-check-input');
+      const procId = e.target.getAttribute('data-check-proc');
+      const marcado = Boolean(e.target.checked);
+      state.checklistMarcados[chave] = marcado;
+
+      const row = container.querySelector(`[data-check-row="${chave}"]`);
+      const badge = container.querySelector(`[data-check-badge="${chave}"]`);
+      if (row) row.classList.toggle('checked', marcado);
+      if (badge) {
+        badge.className = `checklist-status-tag ${marcado ? 'status-ready' : 'status-pending'}`;
+        badge.textContent = marcado ? '✅ Já tenho em mãos' : '⏳ Falta providenciar';
+      }
+
+      const procObj = TIPOS_PROCESSOS.find((p) => p.id === procId);
+      if (procObj) {
+        const { total, prontos } = obterProgressoChecklist(procObj);
+        const pill = document.getElementById(`pill-progresso-${procId}`);
+        if (pill) pill.textContent = `${prontos} de ${total} em mãos`;
+      }
+
+      if (state.processoSelecionadoId === procId) {
+        renderizarBannerCasoSelecionado();
+      }
+    });
+  });
+
+  // Eventos de abrir o Modal de Resumo / Carteira (Documentos + Endereço)
+  container.querySelectorAll('[data-abrir-resumo]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-abrir-resumo');
+      abrirModalResumoCarteira(id);
     });
   });
 
@@ -846,21 +993,35 @@ function renderizarBannerCasoSelecionado() {
   }
 
   const esferaInfo = ESFERAS_INFO[proc.esfera] || ESFERAS_INFO.DPE;
+  const { total, prontos } = obterProgressoChecklist(proc);
   banner.hidden = false;
   banner.innerHTML = `
     <div style="display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:12px;">
-      <div>
-        <span class="badge ${esferaInfo.badgeClass}">🏛️ Órgão Indicado: ${esferaInfo.sigla}</span>
+      <div style="flex:1; min-width:260px;">
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <span class="badge ${esferaInfo.badgeClass}">🏛️ Órgão Indicado: ${esferaInfo.sigla}</span>
+          <span class="checklist-progress-pill">☑️ Checklist: ${prontos} de ${total} documentos em mãos</span>
+        </div>
         <strong style="display:block; margin-top:6px; font-size:1.05rem;">Ação selecionada: ${proc.titulo}</strong>
         <p style="margin:4px 0 0; font-size:0.88rem;">
-          O mapa abaixo exibe as unidades da <strong>${esferaInfo.nome}</strong>. E logo abaixo do mapa, no <strong>Passo 4</strong>, você encontra os <strong>Observatórios e Formulários Digitais de Denúncia</strong> para resolver ou denunciar pela internet!
+          O mapa abaixo exibe as unidades da <strong>${esferaInfo.nome}</strong>.
+          <br />📝 <strong>Lembrete:</strong> Escreva num papel tudo o que gostaria de expressar na Defensoria e leve quaisquer documentos ou dados que comprovem a sua situação.
         </p>
       </div>
-      <button type="button" id="btn-alternar-todas-esferas" class="btn-secondary btn-sm">
-        Mostrar DPE + DPU no mapa
-      </button>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <button type="button" id="btn-abrir-resumo-passo3" class="btn-primary btn-sm">
+          📄 Baixar / Enviar meu Resumo (Documentos + Endereço)
+        </button>
+        <button type="button" id="btn-alternar-todas-esferas" class="btn-secondary btn-sm">
+          Mostrar DPE + DPU no mapa
+        </button>
+      </div>
     </div>
   `;
+
+  document.getElementById('btn-abrir-resumo-passo3')?.addEventListener('click', () => {
+    abrirModalResumoCarteira(proc.id);
+  });
 
   document.getElementById('btn-alternar-todas-esferas')?.addEventListener('click', () => {
     state.esferaFiltro = 'TODAS';
@@ -1367,6 +1528,14 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
             >
               🎯 Ver no Mapa
             </button>
+            <button
+              type="button"
+              class="btn-secondary btn-sm"
+              data-resumo-unidade="${u.id}"
+              title="Gerar folha de resumo e checklist com o endereço desta unidade"
+            >
+              📄 Baixar / Enviar Resumo com este Endereço
+            </button>
             <a
               href="${rotaUrl}"
               target="_blank"
@@ -1486,6 +1655,15 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
         gerenciadorMapa?.focarUnidade(unidade);
         document.getElementById('mapa-defensorias')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
+    });
+  });
+
+  // Botões "Baixar / Enviar Resumo com este Endereço" em cada unidade
+  listaEl.querySelectorAll('[data-resumo-unidade]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-resumo-unidade');
+      state.unidadeDestacadaId = id;
+      abrirModalResumoCarteira(state.processoSelecionadoId, id);
     });
   });
 
@@ -1747,6 +1925,196 @@ function renderizarObservatoriosEDenuncias() {
 }
 
 /* ==========================================================================
+   8.5. Modal de Resumo / Carteira para Imprimir (PDF) ou Salvar no WhatsApp
+        (Qual Defensoria ir + Endereço/Telefone + Checklist Marcado + Relato Escrito)
+   ========================================================================== */
+function obterUnidadeParaResumo(unidadeIdOpcional = null) {
+  const filtradas = obterUnidadesFiltradasEOrdenadas();
+  if (unidadeIdOpcional) {
+    const escolhida = filtradas.find((u) => u.id === unidadeIdOpcional) ||
+      UNIDADES_DEFENSORIA.find((u) => u.id === unidadeIdOpcional);
+    if (escolhida) return escolhida;
+  }
+  if (state.unidadeDestacadaId) {
+    const destacada = filtradas.find((u) => u.id === state.unidadeDestacadaId);
+    if (destacada) return destacada;
+  }
+  return filtradas[0] || null;
+}
+
+function abrirModalResumoCarteira(processoIdOpcional = null, unidadeIdOpcional = null) {
+  const modal = document.getElementById('modal-resumo-carteira');
+  const corpo = document.getElementById('area-impressao-resumo');
+  if (!modal || !corpo) return;
+
+  const procId = processoIdOpcional || state.processoSelecionadoId;
+  const proc = TIPOS_PROCESSOS.find((p) => p.id === procId) || TIPOS_PROCESSOS[0];
+  const pub = PUBLICOS_ALVO.find((p) => p.id === state.publicoSelecionadoId);
+  const esferaInfo = ESFERAS_INFO[proc.esfera] || ESFERAS_INFO.DPE;
+  const unidade = obterUnidadeParaResumo(unidadeIdOpcional);
+  const { total, prontos, itens } = obterProgressoChecklist(proc);
+
+  const itensJaTenho = [];
+  const itensFaltaProvidenciar = [];
+  itens.forEach((doc, idx) => {
+    if (state.checklistMarcados[`${proc.id}::${idx}`]) {
+      itensJaTenho.push(doc);
+    } else {
+      itensFaltaProvidenciar.push(doc);
+    }
+  });
+
+  const linksInst = unidade ? obterLinksInstitucionaisUnidade(unidade) : null;
+  const distTexto =
+    unidade && unidade.distanciaKm != null
+      ? ` (Aprox. ${formatarDistancia(unidade.distanciaKm)} de distância)`
+      : '';
+
+  corpo.innerHTML = `
+    <div class="resumo-card-sheet">
+      <div class="resumo-sheet-header">
+        <span class="badge ${esferaInfo.badgeClass}">Defensoria Indicada: ${esferaInfo.sigla}</span>
+        <h3>Resumo para Atendimento na Defensoria Pública</h3>
+        <p style="margin:0; font-size:0.85rem; color:var(--text-secondary);">
+          Gerado em Defensoras Populares • Atendimento 100% Gratuito (Disque 129)
+        </p>
+      </div>
+
+      <div class="resumo-section-box">
+        <h4>1. Qual é o Caso e Qual Defensoria Procurar</h4>
+        ${pub ? `<p style="margin:0 0 4px;"><strong>Público-Alvo:</strong> ${pub.icone} ${pub.nome}</p>` : ''}
+        <p style="margin:0 0 4px;"><strong>Tipo de Ação:</strong> ${proc.titulo} <em>(${proc.termoJuridico})</em></p>
+        <p style="margin:0;"><strong>Órgão Competente:</strong> ${esferaInfo.nome}</p>
+      </div>
+
+      <div class="resumo-section-box">
+        <h4>2. Endereço e Contato da Unidade de Referência</h4>
+        ${
+          unidade
+            ? `
+              <p style="margin:0 0 4px;"><strong>Unidade:</strong> ${unidade.nome}${distTexto}</p>
+              <p style="margin:0 0 4px;"><strong>Instituição:</strong> ${linksInst?.instituicaoNome || unidade.instituicao}</p>
+              <p style="margin:0 0 4px;">📍 <strong>Endereço:</strong> ${unidade.endereco}</p>
+              <p style="margin:0 0 4px;">📞 <strong>Telefone / Disque:</strong> ${unidade.telefone} &nbsp;|&nbsp; 🕒 <strong>Horário:</strong> ${unidade.horario}</p>
+              <p style="margin:0;">🌐 <strong>Site Oficial:</strong> ${unidade.site || linksInst?.siteInstituicao}</p>
+            `
+            : `
+              <p style="margin:0;">Ligue gratuitamente para <strong>129</strong> (Defensorias Estaduais) ou <strong>0800 644 4048 / WhatsApp (61) 3318-7617</strong> (Defensoria da União - DPU) ou selecione sua cidade no Passo 3 para incluir o endereço exato.</p>
+            `
+        }
+      </div>
+
+      <div class="resumo-section-box">
+        <h4>3. Checklist de Documentos e Evidências (${prontos} de ${total} já em mãos)</h4>
+        ${
+          itensFaltaProvidenciar.length > 0
+            ? `
+              <strong style="display:block; color:#b45309; margin:6px 0 4px;">⏳ Falta providenciar / separar (${itensFaltaProvidenciar.length}):</strong>
+              <ul style="margin:0 0 10px; padding-left:20px;">
+                ${itensFaltaProvidenciar.map((d) => `<li>[ ] ${d}</li>`).join('')}
+              </ul>
+            `
+            : `<p style="margin:4px 0; color:var(--color-success); font-weight:700;">🎉 Parabéns! Você marcou que já tem todos os ${total} itens em mãos.</p>`
+        }
+        ${
+          itensJaTenho.length > 0
+            ? `
+              <strong style="display:block; color:var(--color-success); margin:6px 0 4px;">✅ Já tenho em mãos (${itensJaTenho.length}):</strong>
+              <ul style="margin:0; padding-left:20px;">
+                ${itensJaTenho.map((d) => `<li>[x] ${d}</li>`).join('')}
+              </ul>
+            `
+            : ''
+        }
+      </div>
+
+      <div class="resumo-section-box">
+        <h4>4. 📝 Seu Relato Escrito (O que você gostaria de expressar na Defensoria)</h4>
+        <p style="margin:0 0 6px; font-size:0.84rem; color:var(--text-secondary);">
+          Recomendamos escrever num papel antes de ir (ou digitar abaixo para sair na sua impressão/WhatsApp) os fatos principais, datas e tudo o que você deseja explicar ao Defensor Público. <em>(Este texto fica somente no seu aparelho e nunca é enviado a nenhum servidor).</em>
+        </p>
+        <textarea
+          id="textarea-relato-resumo"
+          class="resumo-relato-textarea"
+          placeholder="Opcional: Digite aqui um lembrete com as datas, o que aconteceu e suas dúvidas para imprimir ou enviar para o seu WhatsApp..."
+        >${state.relatoRascunhoUsuario}</textarea>
+      </div>
+    </div>
+  `;
+
+  const textarea = document.getElementById('textarea-relato-resumo');
+  textarea?.addEventListener('input', (e) => {
+    state.relatoRascunhoUsuario = e.target.value;
+  });
+
+  function gerarTextoPlanoResumo() {
+    const linhas = [
+      '⚖️ *MEU RESUMO PARA ATENDIMENTO NA DEFENSORIA PÚBLICA*',
+      '',
+      `*1. Caso:* ${proc.titulo}`,
+      pub ? `*Público-Alvo:* ${pub.nome}` : null,
+      `*Qual Defensoria procurar:* ${esferaInfo.sigla} — ${esferaInfo.nome}`,
+      '',
+      '*2. Onde ser atendido:*',
+      unidade ? `🏛️ ${unidade.nome}${distTexto}` : 'Disque 129 (Estadual) ou (61) 3318-7617 (DPU)',
+      unidade ? `📍 Endereço: ${unidade.endereco}` : null,
+      unidade ? `📞 Telefone: ${unidade.telefone} | 🕒 Horário: ${unidade.horario}` : null,
+      unidade ? `🌐 Site: ${unidade.site}` : null,
+      '',
+      `*3. Checklist de Documentos (${prontos} de ${total} prontos):*`
+    ].filter((l) => l !== null);
+
+    if (itensFaltaProvidenciar.length > 0) {
+      linhas.push('⏳ *Falta separar/providenciar:*');
+      itensFaltaProvidenciar.forEach((d) => linhas.push(`- [ ] ${d}`));
+    }
+    if (itensJaTenho.length > 0) {
+      linhas.push('✅ *Já tenho em mãos:*');
+      itensJaTenho.forEach((d) => linhas.push(`- [x] ${d}`));
+    }
+
+    linhas.push('');
+    linhas.push(
+      '📝 *4. Lembrete Importante:* Leve escrito num papel tudo o que você gostaria de expressar na Defensoria (datas, fatos principais e dúvidas).'
+    );
+    if (state.relatoRascunhoUsuario.trim()) {
+      linhas.push(`*Minhas anotações do caso:* ${state.relatoRascunhoUsuario.trim()}`);
+    }
+
+    return linhas.join('\n');
+  }
+
+  document.getElementById('btn-resumo-print').onclick = () => {
+    window.print();
+  };
+
+  document.getElementById('btn-resumo-whatsapp').onclick = () => {
+    const textoZap = gerarTextoPlanoResumo();
+    abrirLinkExternoBlindado(`https://api.whatsapp.com/send?text=${encodeURIComponent(textoZap)}`);
+  };
+
+  document.getElementById('btn-resumo-copy').onclick = async () => {
+    const texto = gerarTextoPlanoResumo();
+    const btnCopy = document.getElementById('btn-resumo-copy');
+    try {
+      await navigator.clipboard.writeText(texto);
+      if (btnCopy) {
+        const original = btnCopy.textContent;
+        btnCopy.textContent = '✅ Resumo Copiado!';
+        setTimeout(() => {
+          btnCopy.textContent = original;
+        }, 3000);
+      }
+    } catch {
+      alert('Não foi possível copiar automaticamente. Use o botão Imprimir/PDF ou WhatsApp.');
+    }
+  };
+
+  modal.hidden = false;
+  document.getElementById('btn-close-resumo')?.focus();
+}
+
+/* ==========================================================================
    9. Compartilhamento Social Cidadão (Blindado com noopener/noreferrer)
    ========================================================================== */
 function configurarCompartilhamentoSocial() {
@@ -1986,6 +2354,21 @@ function configurarEventos() {
 
   // Compartilhamento social
   configurarCompartilhamentoSocial();
+
+  // Modal de Resumo / Carteira (Documentos + Endereço)
+  const modalResumo = document.getElementById('modal-resumo-carteira');
+  const btnCloseResumo = document.getElementById('btn-close-resumo');
+  btnCloseResumo?.addEventListener('click', () => {
+    if (modalResumo) modalResumo.hidden = true;
+  });
+  modalResumo?.addEventListener('click', (e) => {
+    if (e.target === modalResumo) modalResumo.hidden = true;
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modalResumo && !modalResumo.hidden) {
+      modalResumo.hidden = true;
+    }
+  });
 
   // Modal de Configurações do Aplicativo
   const modal = document.getElementById('modal-configuracoes');
