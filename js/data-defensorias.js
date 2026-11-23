@@ -228,7 +228,7 @@ export const DEFENSORIAS_POR_UF = {
     dpeAtendimentoOnline: 'https://defensoria.ac.def.br/atendimento-virtual/',
     dpeUnidadesInterior: 'https://defensoria.ac.def.br/unidades/',
     dpeTelefone: '(68) 3215-4176 / WhatsApp Atendimento',
-    dpuSite: 'https://www.dpu.def.br/endereco-acre',
+    dpuSite: 'https://www.dpu.def.br/estado-acre',
     dpuAtendimentoOnline: 'https://sisdpu.dpu.def.br'
   },
   AL: {
@@ -237,11 +237,11 @@ export const DEFENSORIAS_POR_UF = {
     capital: 'Maceió',
     dpeSigla: 'DPE-AL',
     dpeNome: 'Defensoria Pública do Estado de Alagoas (DPE-AL)',
-    dpeSite: 'https://www.defensoria.al.def.br',
-    dpeAtendimentoOnline: 'https://www.defensoria.al.def.br/atendimento/',
-    dpeUnidadesInterior: 'https://www.defensoria.al.def.br/locais-de-atendimento/',
+    dpeSite: 'https://defensoria.al.def.br',
+    dpeAtendimentoOnline: 'https://defensoria.al.def.br/index.php/locais-de-atendimento',
+    dpeUnidadesInterior: 'https://defensoria.al.def.br/index.php/locais-de-atendimento',
     dpeTelefone: '129 / (82) 3315-2782',
-    dpuSite: 'https://www.dpu.def.br/endereco-alagoas',
+    dpuSite: 'https://www.dpu.def.br/estado-alagoas',
     dpuAtendimentoOnline: 'https://sisdpu.dpu.def.br'
   },
   AM: {
@@ -250,11 +250,11 @@ export const DEFENSORIAS_POR_UF = {
     capital: 'Manaus',
     dpeSigla: 'DPE-AM',
     dpeNome: 'Defensoria Pública do Estado do Amazonas (DPE-AM)',
-    dpeSite: 'https://www.defensoria.am.def.br',
+    dpeSite: 'https://defensoria.am.def.br',
     dpeAtendimentoOnline: 'https://atendimento.defensoria.am.def.br',
-    dpeUnidadesInterior: 'https://www.defensoria.am.def.br/unidades-de-atendimento/',
+    dpeUnidadesInterior: 'https://defensoria.am.def.br/locais-de-atendimento/',
     dpeTelefone: '129 / (92) 3198-1200',
-    dpuSite: 'https://www.dpu.def.br/endereco-amazonas',
+    dpuSite: 'https://www.dpu.def.br/estado-amazonas',
     dpuAtendimentoOnline: 'https://sisdpu.dpu.def.br'
   },
   AP: {
@@ -264,10 +264,10 @@ export const DEFENSORIAS_POR_UF = {
     dpeSigla: 'DPE-AP',
     dpeNome: 'Defensoria Pública do Estado do Amapá (DPE-AP)',
     dpeSite: 'https://defensoria.ap.def.br',
-    dpeAtendimentoOnline: 'https://defensoria.ap.def.br/atendimento',
-    dpeUnidadesInterior: 'https://defensoria.ap.def.br/unidades',
+    dpeAtendimentoOnline: 'https://defensoria.ap.def.br/',
+    dpeUnidadesInterior: 'https://defensoria.ap.def.br/',
     dpeTelefone: '129 / (96) 98144-7652',
-    dpuSite: 'https://www.dpu.def.br/endereco-amapa',
+    dpuSite: 'https://www.dpu.def.br/estado-amapa',
     dpuAtendimentoOnline: 'https://sisdpu.dpu.def.br'
   },
   BA: {
@@ -278,9 +278,9 @@ export const DEFENSORIAS_POR_UF = {
     dpeNome: 'Defensoria Pública do Estado da Bahia (DPE-BA)',
     dpeSite: 'https://www.defensoria.ba.def.br',
     dpeAtendimentoOnline: 'https://agenda.defensoria.ba.def.br',
-    dpeUnidadesInterior: 'https://www.defensoria.ba.def.br/onde-estamos/',
+    dpeUnidadesInterior: 'https://www.defensoria.ba.def.br/atendimento/postos-de-atendimento/',
     dpeTelefone: '129 / 0800 071 3121',
-    dpuSite: 'https://www.dpu.def.br/endereco-bahia',
+    dpuSite: 'https://www.dpu.def.br/estado-bahia',
     dpuAtendimentoOnline: 'https://sisdpu.dpu.def.br'
   },
   CE: {
@@ -291,9 +291,9 @@ export const DEFENSORIAS_POR_UF = {
     dpeNome: 'Defensoria Pública Geral do Estado do Ceará (DPCE)',
     dpeSite: 'https://www.defensoria.ce.def.br',
     dpeAtendimentoOnline: 'https://www.defensoria.ce.def.br/atendimento/',
-    dpeUnidadesInterior: 'https://www.defensoria.ce.def.br/atendimento/interior/',
+    dpeUnidadesInterior: 'https://www.defensoria.ce.def.br/local-de-atendimento/',
     dpeTelefone: '129 / (85) 3101-3434',
-    dpuSite: 'https://www.dpu.def.br/endereco-ceara',
+    dpuSite: 'https://www.dpu.def.br/estado-ceara',
     dpuAtendimentoOnline: 'https://sisdpu.dpu.def.br'
   },
   DF: {
@@ -303,10 +303,10 @@ export const DEFENSORIAS_POR_UF = {
     dpeSigla: 'DPDF',
     dpeNome: 'Defensoria Pública do Distrito Federal (DPDF)',
     dpeSite: 'https://www.defensoria.df.gov.br',
-    dpeAtendimentoOnline: 'https://www.defensoria.df.gov.br/atendimento-ao-cidadao/',
-    dpeUnidadesInterior: 'https://www.defensoria.df.gov.br/nucleos-de-assistencia-juridica/',
+    dpeAtendimentoOnline: 'https://www.defensoria.df.gov.br/quem-pode-ser-atendido/',
+    dpeUnidadesInterior: 'https://www.defensoria.df.gov.br/nucleos/',
     dpeTelefone: '129 / (61) 2196-4300',
-    dpuSite: 'https://www.dpu.def.br/endereco-distrito-federal',
+    dpuSite: 'https://www.dpu.def.br/estado-distrito-federal',
     dpuAtendimentoOnline: 'https://sisdpu.dpu.def.br'
   },
   ES: {
@@ -316,10 +316,10 @@ export const DEFENSORIAS_POR_UF = {
     dpeSigla: 'DPES',
     dpeNome: 'Defensoria Pública do Estado do Espírito Santo (DPES)',
     dpeSite: 'https://www.defensoria.es.def.br',
-    dpeAtendimentoOnline: 'https://www.defensoria.es.def.br/atendimento-ao-cidadao/',
-    dpeUnidadesInterior: 'https://www.defensoria.es.def.br/enderecos-e-telefones/',
+    dpeAtendimentoOnline: 'https://www.defensoria.es.def.br/atendimento/',
+    dpeUnidadesInterior: 'https://www.defensoria.es.def.br/enderecos/',
     dpeTelefone: '129 / (27) 3198-3300',
-    dpuSite: 'https://www.dpu.def.br/endereco-espirito-santo',
+    dpuSite: 'https://www.dpu.def.br/estado-espirito-santo',
     dpuAtendimentoOnline: 'https://sisdpu.dpu.def.br'
   },
   GO: {
@@ -329,10 +329,10 @@ export const DEFENSORIAS_POR_UF = {
     dpeSigla: 'DPE-GO',
     dpeNome: 'Defensoria Pública do Estado de Goiás (DPE-GO)',
     dpeSite: 'https://www.defensoria.go.def.br',
-    dpeAtendimentoOnline: 'https://www.defensoria.go.def.br/atendimento/',
-    dpeUnidadesInterior: 'https://www.defensoria.go.def.br/unidades-de-atendimento/',
+    dpeAtendimentoOnline: 'https://www2.defensoria.go.def.br/ser-atendido',
+    dpeUnidadesInterior: 'https://www2.defensoria.go.def.br/unidades-de-atendimento',
     dpeTelefone: '129 / (62) 3201-7400',
-    dpuSite: 'https://www.dpu.def.br/endereco-goias',
+    dpuSite: 'https://www.dpu.def.br/estado-goias',
     dpuAtendimentoOnline: 'https://sisdpu.dpu.def.br'
   },
   MA: {
@@ -342,10 +342,10 @@ export const DEFENSORIAS_POR_UF = {
     dpeSigla: 'DPE-MA',
     dpeNome: 'Defensoria Pública do Estado do Maranhão (DPE-MA)',
     dpeSite: 'https://defensoria.ma.def.br',
-    dpeAtendimentoOnline: 'https://defensoria.ma.def.br/atendimento-online',
-    dpeUnidadesInterior: 'https://defensoria.ma.def.br/nucleos-regionais',
+    dpeAtendimentoOnline: 'https://defensoria.ma.def.br/dpema/portal/atendimento',
+    dpeUnidadesInterior: 'https://defensoria.ma.def.br/dpema/portal/locais-de-atendimento',
     dpeTelefone: '129 / (98) 3221-6110',
-    dpuSite: 'https://www.dpu.def.br/endereco-maranhao',
+    dpuSite: 'https://www.dpu.def.br/estado-maranhao',
     dpuAtendimentoOnline: 'https://sisdpu.dpu.def.br'
   },
   MG: {
@@ -358,7 +358,7 @@ export const DEFENSORIAS_POR_UF = {
     dpeAtendimentoOnline: 'https://defensoria.mg.def.br/atendimento/',
     dpeUnidadesInterior: 'https://defensoria.mg.def.br/unidades/',
     dpeTelefone: '129 / (31) 3526-0500',
-    dpuSite: 'https://www.dpu.def.br/endereco-minas-gerais',
+    dpuSite: 'https://www.dpu.def.br/estado-minas-gerais',
     dpuAtendimentoOnline: 'https://sisdpu.dpu.def.br'
   },
   MS: {
@@ -371,7 +371,7 @@ export const DEFENSORIAS_POR_UF = {
     dpeAtendimentoOnline: 'https://www.defensoria.ms.def.br/atendimento/',
     dpeUnidadesInterior: 'https://www.defensoria.ms.def.br/enderecos-e-telefones/',
     dpeTelefone: '129 / (67) 3317-4425',
-    dpuSite: 'https://www.dpu.def.br/endereco-mato-grosso-do-sul',
+    dpuSite: 'https://www.dpu.def.br/estado-mato-grosso-do-sul',
     dpuAtendimentoOnline: 'https://sisdpu.dpu.def.br'
   },
   MT: {
@@ -384,7 +384,7 @@ export const DEFENSORIAS_POR_UF = {
     dpeAtendimentoOnline: 'https://www.defensoria.mt.def.br/atendimento',
     dpeUnidadesInterior: 'https://www.defensoria.mt.def.br/nucleos',
     dpeTelefone: '129 / (65) 99963-4454',
-    dpuSite: 'https://www.dpu.def.br/endereco-mato-grosso',
+    dpuSite: 'https://www.dpu.def.br/estado-mato-grosso',
     dpuAtendimentoOnline: 'https://sisdpu.dpu.def.br'
   },
   PA: {
@@ -394,10 +394,10 @@ export const DEFENSORIAS_POR_UF = {
     dpeSigla: 'DPE-PA',
     dpeNome: 'Defensoria Pública do Estado do Pará (DPE-PA)',
     dpeSite: 'https://www.defensoria.pa.def.br',
-    dpeAtendimentoOnline: 'https://www.defensoria.pa.def.br/atendimento',
-    dpeUnidadesInterior: 'https://www.defensoria.pa.def.br/enderecos',
+    dpeAtendimentoOnline: 'https://www.defensoria.pa.def.br/agende-seu-atendimento',
+    dpeUnidadesInterior: 'https://www.defensoria.pa.def.br/localizar-defensorias',
     dpeTelefone: '129 / (91) 3201-2700',
-    dpuSite: 'https://www.dpu.def.br/endereco-para',
+    dpuSite: 'https://www.dpu.def.br/estado-para',
     dpuAtendimentoOnline: 'https://sisdpu.dpu.def.br'
   },
   PB: {
@@ -410,7 +410,7 @@ export const DEFENSORIAS_POR_UF = {
     dpeAtendimentoOnline: 'https://defensoria.pb.def.br/atendimento/',
     dpeUnidadesInterior: 'https://defensoria.pb.def.br/nucleos-de-atendimento/',
     dpeTelefone: '129 / (83) 3221-6320',
-    dpuSite: 'https://www.dpu.def.br/endereco-paraiba',
+    dpuSite: 'https://www.dpu.def.br/estado-paraiba',
     dpuAtendimentoOnline: 'https://sisdpu.dpu.def.br'
   },
   PE: {
@@ -420,10 +420,10 @@ export const DEFENSORIAS_POR_UF = {
     dpeSigla: 'DPPE',
     dpeNome: 'Defensoria Pública do Estado de Pernambuco (DPPE)',
     dpeSite: 'https://www.defensoria.pe.def.br',
-    dpeAtendimentoOnline: 'https://www.defensoria.pe.def.br/atendimento/',
-    dpeUnidadesInterior: 'https://www.defensoria.pe.def.br/locais-de-atendimento/',
+    dpeAtendimentoOnline: 'https://www.defensoria.pe.def.br/enderecos/',
+    dpeUnidadesInterior: 'https://www.defensoria.pe.def.br/interior/',
     dpeTelefone: '0800 081 0129 / (81) 98255-0852',
-    dpuSite: 'https://www.dpu.def.br/endereco-pernambuco',
+    dpuSite: 'https://www.dpu.def.br/estado-pernambuco',
     dpuAtendimentoOnline: 'https://sisdpu.dpu.def.br'
   },
   PI: {
@@ -433,10 +433,10 @@ export const DEFENSORIAS_POR_UF = {
     dpeSigla: 'DPE-PI',
     dpeNome: 'Defensoria Pública do Estado do Piauí (DPE-PI)',
     dpeSite: 'https://www.defensoria.pi.def.br',
-    dpeAtendimentoOnline: 'https://www.defensoria.pi.def.br/atendimento/',
-    dpeUnidadesInterior: 'https://www.defensoria.pi.def.br/defensorias-regionais/',
+    dpeAtendimentoOnline: 'https://www.defensoria.pi.def.br/atendimento-ao-cidadao/',
+    dpeUnidadesInterior: 'https://www.defensoria.pi.def.br/contatos-atendimento/',
     dpeTelefone: '(86) 3233-9805 / (86) 99476-5262',
-    dpuSite: 'https://www.dpu.def.br/endereco-piaui',
+    dpuSite: 'https://www.dpu.def.br/estado-piaui',
     dpuAtendimentoOnline: 'https://sisdpu.dpu.def.br'
   },
   PR: {
@@ -446,10 +446,10 @@ export const DEFENSORIAS_POR_UF = {
     dpeSigla: 'DPE-PR',
     dpeNome: 'Defensoria Pública do Estado do Paraná (DPE-PR)',
     dpeSite: 'https://www.defensoriapublica.pr.def.br',
-    dpeAtendimentoOnline: 'https://luna.defensoriapublica.pr.def.br',
-    dpeUnidadesInterior: 'https://www.defensoriapublica.pr.def.br/Pagina/Onde-estamos-Sedes',
+    dpeAtendimentoOnline: 'https://www.defensoriapublica.pr.def.br/Pagina/Agendar-atendimento',
+    dpeUnidadesInterior: 'https://www.defensoriapublica.pr.def.br/Pagina/Locais-de-atendimento',
     dpeTelefone: '(41) 3313-7336',
-    dpuSite: 'https://www.dpu.def.br/endereco-parana',
+    dpuSite: 'https://www.dpu.def.br/estado-parana',
     dpuAtendimentoOnline: 'https://sisdpu.dpu.def.br'
   },
   RJ: {
@@ -460,9 +460,9 @@ export const DEFENSORIAS_POR_UF = {
     dpeNome: 'Defensoria Pública do Estado do Rio de Janeiro (DPRJ)',
     dpeSite: 'https://defensoria.rj.def.br',
     dpeAtendimentoOnline: 'https://defensoria.rj.def.br/atendimento',
-    dpeUnidadesInterior: 'https://defensoria.rj.def.br/locais-de-atendimento',
+    dpeUnidadesInterior: 'https://defensoria.rj.def.br/Institucional/atuacao-onde',
     dpeTelefone: '129 / App Defensoria RJ',
-    dpuSite: 'https://www.dpu.def.br/endereco-rio-de-janeiro',
+    dpuSite: 'https://www.dpu.def.br/estado-rio-de-janeiro',
     dpuAtendimentoOnline: 'https://sisdpu.dpu.def.br'
   },
   RN: {
@@ -475,7 +475,7 @@ export const DEFENSORIAS_POR_UF = {
     dpeAtendimentoOnline: 'https://www.defensoria.rn.def.br/atendimento',
     dpeUnidadesInterior: 'https://www.defensoria.rn.def.br/nucleos',
     dpeTelefone: '(84) 3232-9756 / 99931-7902',
-    dpuSite: 'https://www.dpu.def.br/endereco-rio-grande-do-norte',
+    dpuSite: 'https://www.dpu.def.br/estado-rio-grande-do-norte',
     dpuAtendimentoOnline: 'https://sisdpu.dpu.def.br'
   },
   RO: {
@@ -488,7 +488,7 @@ export const DEFENSORIAS_POR_UF = {
     dpeAtendimentoOnline: 'https://www.defensoria.ro.def.br/atendimento-virtual/',
     dpeUnidadesInterior: 'https://www.defensoria.ro.def.br/enderecos-e-telefones/',
     dpeTelefone: '129 / (69) 3217-4717',
-    dpuSite: 'https://www.dpu.def.br/endereco-rondonia',
+    dpuSite: 'https://www.dpu.def.br/estado-rondonia',
     dpuAtendimentoOnline: 'https://sisdpu.dpu.def.br'
   },
   RR: {
@@ -497,11 +497,11 @@ export const DEFENSORIAS_POR_UF = {
     capital: 'Boa Vista',
     dpeSigla: 'DPE-RR',
     dpeNome: 'Defensoria Pública do Estado de Roraima (DPE-RR)',
-    dpeSite: 'https://www.defensoria.rr.def.br',
-    dpeAtendimentoOnline: 'https://www.defensoria.rr.def.br/atendimento/',
-    dpeUnidadesInterior: 'https://www.defensoria.rr.def.br/unidades/',
+    dpeSite: 'https://defensoria.rr.def.br',
+    dpeAtendimentoOnline: 'https://defensoria.rr.def.br/atendimento_presencial/',
+    dpeUnidadesInterior: 'https://defensoria.rr.def.br/atendimento_presencial/',
     dpeTelefone: '129 / (95) 2121-4750',
-    dpuSite: 'https://www.dpu.def.br/endereco-roraima',
+    dpuSite: 'https://www.dpu.def.br/estado-roraima',
     dpuAtendimentoOnline: 'https://sisdpu.dpu.def.br'
   },
   RS: {
@@ -514,7 +514,7 @@ export const DEFENSORIAS_POR_UF = {
     dpeAtendimentoOnline: 'https://www.defensoria.rs.def.br/locais-de-atendimento',
     dpeUnidadesInterior: 'https://www.defensoria.rs.def.br/locais-de-atendimento',
     dpeTelefone: '129 / 0800 644 5556',
-    dpuSite: 'https://www.dpu.def.br/endereco-rio-grande-do-sul',
+    dpuSite: 'https://www.dpu.def.br/estado-rio-grande-do-sul',
     dpuAtendimentoOnline: 'https://sisdpu.dpu.def.br'
   },
   SC: {
@@ -523,11 +523,11 @@ export const DEFENSORIAS_POR_UF = {
     capital: 'Florianópolis',
     dpeSigla: 'DPE-SC',
     dpeNome: 'Defensoria Pública do Estado de Santa Catarina (DPE-SC)',
-    dpeSite: 'https://www.defensoria.sc.def.br',
-    dpeAtendimentoOnline: 'https://www.defensoria.sc.def.br/atendimento/',
-    dpeUnidadesInterior: 'https://www.defensoria.sc.def.br/nucleos-regionais/',
+    dpeSite: 'https://defensoria.sc.def.br',
+    dpeAtendimentoOnline: 'https://defensoria.sc.def.br/',
+    dpeUnidadesInterior: 'https://defensoria.sc.def.br/',
     dpeTelefone: '(48) 3665-6370 / 3665-6589',
-    dpuSite: 'https://www.dpu.def.br/endereco-santa-catarina',
+    dpuSite: 'https://www.dpu.def.br/estado-santa-catarina',
     dpuAtendimentoOnline: 'https://sisdpu.dpu.def.br'
   },
   SE: {
@@ -537,10 +537,10 @@ export const DEFENSORIAS_POR_UF = {
     dpeSigla: 'DPE-SE',
     dpeNome: 'Defensoria Pública do Estado de Sergipe (DPE-SE)',
     dpeSite: 'https://www.defensoria.se.def.br',
-    dpeAtendimentoOnline: 'https://www.defensoria.se.def.br/atendimento/',
-    dpeUnidadesInterior: 'https://www.defensoria.se.def.br/locais-de-atendimento/',
+    dpeAtendimentoOnline: 'https://www.defensoria.se.def.br/',
+    dpeUnidadesInterior: 'https://www.defensoria.se.def.br/',
     dpeTelefone: '129 / (79) 3205-3800',
-    dpuSite: 'https://www.dpu.def.br/endereco-sergipe',
+    dpuSite: 'https://www.dpu.def.br/estado-sergipe',
     dpuAtendimentoOnline: 'https://sisdpu.dpu.def.br'
   },
   SP: {
@@ -551,9 +551,9 @@ export const DEFENSORIAS_POR_UF = {
     dpeNome: 'Defensoria Pública do Estado de São Paulo (DPE-SP)',
     dpeSite: 'https://www.defensoria.sp.def.br',
     dpeAtendimentoOnline: 'https://www.defensoria.sp.def.br/atendimento/agende-seu-atendimento',
-    dpeUnidadesInterior: 'https://www.defensoria.sp.def.br/atendimento/enderecos-e-horarios',
+    dpeUnidadesInterior: 'https://www.defensoria.sp.def.br/institucional/enderecos-e-telefones',
     dpeTelefone: '0800 773 4340 / Assistente Virtual Deia',
-    dpuSite: 'https://www.dpu.def.br/endereco-sao-paulo',
+    dpuSite: 'https://www.dpu.def.br/estado-sao-paulo',
     dpuAtendimentoOnline: 'https://sisdpu.dpu.def.br'
   },
   TO: {
@@ -563,10 +563,10 @@ export const DEFENSORIAS_POR_UF = {
     dpeSigla: 'DPE-TO',
     dpeNome: 'Defensoria Pública do Estado do Tocantins (DPE-TO)',
     dpeSite: 'https://www.defensoria.to.def.br',
-    dpeAtendimentoOnline: 'https://www.defensoria.to.def.br/atendimento',
-    dpeUnidadesInterior: 'https://www.defensoria.to.def.br/locais-de-atendimento',
+    dpeAtendimentoOnline: 'https://www.defensoria.to.def.br/contatos',
+    dpeUnidadesInterior: 'https://www.defensoria.to.def.br/contatos',
     dpeTelefone: '129 / 0800 644 3119',
-    dpuSite: 'https://www.dpu.def.br/endereco-tocantins',
+    dpuSite: 'https://www.dpu.def.br/estado-tocantins',
     dpuAtendimentoOnline: 'https://sisdpu.dpu.def.br'
   }
 };
@@ -585,7 +585,7 @@ export function obterLinksInstitucionaisUnidade(unidade) {
       siteUnidadeLocal: unidade.site || ufInfo.dpuSite || DPU_INSTITUCIONAL.diretorioUnidades,
       siteAtendimentoOnline: DPU_INSTITUCIONAL.atendimentoOnline,
       siteOutrasUnidadesEstado: ufInfo.dpuSite || DPU_INSTITUCIONAL.diretorioUnidades,
-      siteOuvidoriaDenuncia: 'https://www.dpu.def.br/ouvidoria',
+      siteOuvidoriaDenuncia: 'https://www.dpu.def.br/institucional/ouvidoria-dpu',
       isCapital: ufInfo.capital ? unidade.cidade.toLowerCase() === ufInfo.capital.toLowerCase() : true,
       redesSociais: DPU_INSTITUCIONAL.redesSociais
     };
@@ -688,7 +688,7 @@ export const OBSERVATORIOS_E_DENUNCIAS_DIGITAIS = [
     esfera: 'DPU',
     destaque: true,
     tipoCanal: 'Observatório e Canal de Relatos Educacionais / Cotas',
-    url: 'https://direitoshumanos.dpu.def.br/observatorios-em-direitos-humanos/',
+    url: 'https://direitoshumanos.dpu.def.br/',
     publicos: [
       'crianca_adolescente',
       'politicas_etnorraciais',
@@ -715,7 +715,7 @@ export const OBSERVATORIOS_E_DENUNCIAS_DIGITAIS = [
     esfera: 'AMBAS',
     destaque: true,
     tipoCanal: 'Observatório Antirracista e de Diversidade',
-    url: 'https://direitoshumanos.dpu.def.br/observatorios-em-direitos-humanos/',
+    url: 'https://direitoshumanos.dpu.def.br/',
     publicos: [
       'politicas_etnorraciais',
       'lgbtqia',
@@ -874,7 +874,7 @@ export const OBSERVATORIOS_E_DENUNCIAS_DIGITAIS = [
     esfera: 'DPU',
     destaque: false,
     tipoCanal: 'Ouvidoria e Formulário Oficial de Denúncias',
-    url: 'https://www.dpu.def.br/ouvidoria',
+    url: 'https://www.dpu.def.br/institucional/ouvidoria-dpu',
     publicos: [
       'baixa_renda_familia',
       'trabalhador_inss',
@@ -918,18 +918,18 @@ export const OUVIDORIAS_E_DENUNCIAS_DPE_POR_UF = {
   },
   AL: {
     nomeCanal: 'Ouvidoria-Geral e Atendimento Digital DPE-AL',
-    urlOuvidoria: 'https://www.defensoria.al.def.br/ouvidoria/',
-    urlAtendimentoDigital: 'https://www.defensoria.al.def.br/atendimento/'
+    urlOuvidoria: 'https://defensoria.al.def.br/',
+    urlAtendimentoDigital: 'https://defensoria.al.def.br/index.php/locais-de-atendimento'
   },
   AM: {
     nomeCanal: 'Ouvidoria-Geral e Agendamento Digital DPE-AM',
-    urlOuvidoria: 'https://www.defensoria.am.def.br/ouvidoria/',
+    urlOuvidoria: 'https://defensoria.am.def.br/',
     urlAtendimentoDigital: 'https://atendimento.defensoria.am.def.br'
   },
   AP: {
     nomeCanal: 'Ouvidoria e Atendimento Online DPE-AP',
-    urlOuvidoria: 'https://defensoria.ap.def.br/ouvidoria',
-    urlAtendimentoDigital: 'https://defensoria.ap.def.br/atendimento'
+    urlOuvidoria: 'https://defensoria.ap.def.br/',
+    urlAtendimentoDigital: 'https://defensoria.ap.def.br/'
   },
   BA: {
     nomeCanal: 'Ouvidoria Cidadã e Agendamento Online DPE-BA',
@@ -944,22 +944,22 @@ export const OUVIDORIAS_E_DENUNCIAS_DPE_POR_UF = {
   DF: {
     nomeCanal: 'Ouvidoria e Central de Atendimento ao Cidadão DPDF',
     urlOuvidoria: 'https://www.defensoria.df.gov.br/ouvidoria/',
-    urlAtendimentoDigital: 'https://www.defensoria.df.gov.br/atendimento-ao-cidadao/'
+    urlAtendimentoDigital: 'https://www.defensoria.df.gov.br/quem-pode-ser-atendido/'
   },
   ES: {
     nomeCanal: 'Ouvidoria-Geral e Atendimento Online DPES',
-    urlOuvidoria: 'https://www.defensoria.es.def.br/ouvidoria/',
-    urlAtendimentoDigital: 'https://www.defensoria.es.def.br/atendimento-ao-cidadao/'
+    urlOuvidoria: 'https://www.defensoria.es.def.br/institucional/contatos-uteis/',
+    urlAtendimentoDigital: 'https://www.defensoria.es.def.br/atendimento/'
   },
   GO: {
     nomeCanal: 'Ouvidoria-Geral e Formulário Digital DPE-GO',
-    urlOuvidoria: 'https://www.defensoria.go.def.br/ouvidoria/',
-    urlAtendimentoDigital: 'https://www.defensoria.go.def.br/atendimento/'
+    urlOuvidoria: 'https://www2.defensoria.go.def.br/',
+    urlAtendimentoDigital: 'https://www2.defensoria.go.def.br/ser-atendido'
   },
   MA: {
     nomeCanal: 'Ouvidoria Externa e Atendimento Online DPE-MA',
-    urlOuvidoria: 'https://defensoria.ma.def.br/ouvidoria',
-    urlAtendimentoDigital: 'https://defensoria.ma.def.br/atendimento-online'
+    urlOuvidoria: 'https://ouvidoria.ma.def.br/',
+    urlAtendimentoDigital: 'https://defensoria.ma.def.br/dpema/portal/atendimento'
   },
   MG: {
     nomeCanal: 'Ouvidoria-Geral e Portal de Atendimento Digital DPMG',
@@ -979,7 +979,7 @@ export const OUVIDORIAS_E_DENUNCIAS_DPE_POR_UF = {
   PA: {
     nomeCanal: 'Ouvidoria-Geral e Balcão Virtual DPE-PA',
     urlOuvidoria: 'https://www.defensoria.pa.def.br/ouvidoria',
-    urlAtendimentoDigital: 'https://www.defensoria.pa.def.br/atendimento'
+    urlAtendimentoDigital: 'https://www.defensoria.pa.def.br/agende-seu-atendimento'
   },
   PB: {
     nomeCanal: 'Ouvidoria-Geral e Atendimento Online DPE-PB',
@@ -988,22 +988,22 @@ export const OUVIDORIAS_E_DENUNCIAS_DPE_POR_UF = {
   },
   PE: {
     nomeCanal: 'Ouvidoria Cidadã e Atendimento Digital DPPE',
-    urlOuvidoria: 'https://www.defensoria.pe.def.br/ouvidoria/',
-    urlAtendimentoDigital: 'https://www.defensoria.pe.def.br/atendimento/'
+    urlOuvidoria: 'https://www.defensoria.pe.def.br/ouvidoria_externa/',
+    urlAtendimentoDigital: 'https://www.defensoria.pe.def.br/enderecos/'
   },
   PI: {
     nomeCanal: 'Ouvidoria-Geral e Atendimento Online DPE-PI',
     urlOuvidoria: 'https://www.defensoria.pi.def.br/ouvidoria/',
-    urlAtendimentoDigital: 'https://www.defensoria.pi.def.br/atendimento/'
+    urlAtendimentoDigital: 'https://www.defensoria.pi.def.br/atendimento-ao-cidadao/'
   },
   PR: {
     nomeCanal: 'Ouvidoria-Geral e Plataforma Digital Luna DPE-PR',
-    urlOuvidoria: 'https://www.defensoriapublica.pr.def.br/Pagina/Ouvidoria-Geral',
-    urlAtendimentoDigital: 'https://luna.defensoriapublica.pr.def.br'
+    urlOuvidoria: 'https://www.defensoriapublica.pr.def.br/Ouvidoria-Geral',
+    urlAtendimentoDigital: 'https://www.defensoriapublica.pr.def.br/Pagina/Agendar-atendimento'
   },
   RJ: {
     nomeCanal: 'Ouvidoria-Geral e App Defensoria Online DPRJ',
-    urlOuvidoria: 'https://defensoria.rj.def.br/ouvidoria',
+    urlOuvidoria: 'https://defensoria.rj.def.br/Institucional/ouvidoria-acesso',
     urlAtendimentoDigital: 'https://defensoria.rj.def.br/atendimento'
   },
   RN: {
@@ -1018,8 +1018,8 @@ export const OUVIDORIAS_E_DENUNCIAS_DPE_POR_UF = {
   },
   RR: {
     nomeCanal: 'Ouvidoria-Geral e Atendimento Digital DPE-RR',
-    urlOuvidoria: 'https://www.defensoria.rr.def.br/ouvidoria/',
-    urlAtendimentoDigital: 'https://www.defensoria.rr.def.br/atendimento/'
+    urlOuvidoria: 'https://www.portalcr2.com.br/ouvidoria/ouvidoria-defensoria-roraima',
+    urlAtendimentoDigital: 'https://defensoria.rr.def.br/atendimento_presencial/'
   },
   RS: {
     nomeCanal: 'Ouvidoria-Geral e Formulários Digitais DPE-RS',
@@ -1028,13 +1028,13 @@ export const OUVIDORIAS_E_DENUNCIAS_DPE_POR_UF = {
   },
   SC: {
     nomeCanal: 'Ouvidoria-Geral e Atendimento Online DPE-SC',
-    urlOuvidoria: 'https://www.defensoria.sc.def.br/ouvidoria/',
-    urlAtendimentoDigital: 'https://www.defensoria.sc.def.br/atendimento/'
+    urlOuvidoria: 'https://defensoria.sc.def.br/',
+    urlAtendimentoDigital: 'https://defensoria.sc.def.br/'
   },
   SE: {
     nomeCanal: 'Ouvidoria-Geral e Atendimento Digital DPE-SE',
-    urlOuvidoria: 'https://www.defensoria.se.def.br/ouvidoria/',
-    urlAtendimentoDigital: 'https://www.defensoria.se.def.br/atendimento/'
+    urlOuvidoria: 'https://www.defensoria.se.def.br/',
+    urlAtendimentoDigital: 'https://www.defensoria.se.def.br/'
   },
   SP: {
     nomeCanal: 'Ouvidoria-Geral, Núcleos Especializados e Agendamento Digital DPE-SP',
@@ -1043,8 +1043,8 @@ export const OUVIDORIAS_E_DENUNCIAS_DPE_POR_UF = {
   },
   TO: {
     nomeCanal: 'Ouvidoria-Geral e Atendimento Online DPE-TO',
-    urlOuvidoria: 'https://www.defensoria.to.def.br/ouvidoria',
-    urlAtendimentoDigital: 'https://www.defensoria.to.def.br/atendimento'
+    urlOuvidoria: 'https://www.defensoria.to.def.br/denuncias',
+    urlAtendimentoDigital: 'https://www.defensoria.to.def.br/contatos'
   }
 };
 
@@ -1077,7 +1077,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Alvorada, 718 - Bairro Bosque, Rio Branco - AC, 69900-631',
     telefone: '(68) 3212-3800',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-acre',
+    site: 'https://www.dpu.def.br/estado-acre',
     lat: -9.9635,
     lng: -67.8132,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Saúde Federal', 'Caixa Econômica Federal', 'Imigração e Refúgio']
@@ -1093,7 +1093,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. André Araújo, 679 - Aleixo, Manaus - AM, 69060-000',
     telefone: '129 / (92) 3198-1200',
     horario: 'Segunda a Sexta, 08h às 14h',
-    site: 'https://www.defensoria.am.def.br',
+    site: 'https://defensoria.am.def.br',
     lat: -3.1036,
     lng: -59.9975,
     servicos: ['Família', 'Saúde', 'Criminal', 'Direitos da Mulher', 'Moradia', 'Consumidor']
@@ -1109,7 +1109,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Ayrão, 671 - Praça 14 de Janeiro, Manaus - AM, 69020-200',
     telefone: '(92) 3133-1600',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-amazonas',
+    site: 'https://www.dpu.def.br/estado-amazonas',
     lat: -3.1243,
     lng: -60.0148,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Auxílios Federais', 'Comunidades Indígenas', 'Imigração e Refúgio']
@@ -1141,7 +1141,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Ernestino Borges, 535 - Julião Ramos, Macapá - AP, 68908-198',
     telefone: '(96) 3213-3700',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-amapa',
+    site: 'https://www.dpu.def.br/estado-amapa',
     lat: 0.0445,
     lng: -51.0619,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -1173,7 +1173,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Travessa Tuinambás, 461 - Batista Campos, Belém - PA, 66033-815',
     telefone: '(91) 3366-6950',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-para',
+    site: 'https://www.dpu.def.br/estado-para',
     lat: -1.4609,
     lng: -48.4918,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Povos Tradicionais', 'Caixa Econômica Federal']
@@ -1205,7 +1205,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Calama, 2327 - São João Bosco, Porto Velho - RO, 76803-778',
     telefone: '(69) 3219-8300',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-rondonia',
+    site: 'https://www.dpu.def.br/estado-rondonia',
     lat: -8.7568,
     lng: -63.8965,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -1221,7 +1221,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Sebastião Diniz, 1165 - Centro, Boa Vista - RR, 69301-088',
     telefone: '129 / (95) 2121-4750',
     horario: 'Segunda a Sexta, 08h às 14h',
-    site: 'https://www.defensoria.rr.def.br',
+    site: 'https://defensoria.rr.def.br',
     lat: 2.8235,
     lng: -60.6758,
     servicos: ['Família', 'Saúde', 'Criminal', 'Direitos da Mulher', 'Infância']
@@ -1237,7 +1237,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Capitão Ene Garcez, 1696 - São Francisco, Boa Vista - RR, 69305-135',
     telefone: '(95) 3198-4000',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-roraima',
+    site: 'https://www.dpu.def.br/estado-roraima',
     lat: 2.8331,
     lng: -60.6736,
     servicos: ['Imigração e Refúgio', 'INSS e Previdência', 'BPC/LOAS', 'Povos Indígenas']
@@ -1269,7 +1269,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Quadra 104 Norte, Rua NE 07, Conjunto 02, Lote 43 - Plano Diretor Norte, Palmas - TO, 77006-026',
     telefone: '(63) 3212-6500',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-tocantins',
+    site: 'https://www.dpu.def.br/estado-tocantins',
     lat: -10.1802,
     lng: -48.3278,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -1287,7 +1287,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Comendador Leão, 555 - Poço, Maceió - AL, 57025-000',
     telefone: '129 / (82) 3315-2782',
     horario: 'Segunda a Sexta, 08h às 13h30',
-    site: 'https://www.defensoria.al.def.br',
+    site: 'https://defensoria.al.def.br',
     lat: -9.6565,
     lng: -35.7248,
     servicos: ['Família', 'Saúde', 'Criminal', 'Consumidor', 'Direitos da Mulher']
@@ -1303,7 +1303,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Tomás Espíndola, 360 - Farol, Maceió - AL, 57051-000',
     telefone: '(82) 2122-7250',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-alagoas',
+    site: 'https://www.dpu.def.br/estado-alagoas',
     lat: -9.6512,
     lng: -35.7364,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -1335,7 +1335,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Frei Vicente, 12 - Nazaré, Salvador - BA, 40050-260',
     telefone: '(71) 3254-7100',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-bahia',
+    site: 'https://www.dpu.def.br/estado-bahia',
     lat: -12.9794,
     lng: -38.5078,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'FIES e Universidades']
@@ -1351,7 +1351,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Maria Quitéria, 1235 - Ponto Central, Feira de Santana - BA, 44075-005',
     telefone: '129 / 0800 071 3121',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.defensoria.ba.def.br/onde-estamos/',
+    site: 'https://www.defensoria.ba.def.br/atendimento/postos-de-atendimento/',
     lat: -12.2535,
     lng: -38.9554,
     servicos: ['Família', 'Saúde', 'Criminal', 'Consumidor']
@@ -1383,7 +1383,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Marcondes Pereira, 834 - Dionísio Torres, Fortaleza - CE, 60130-060',
     telefone: '(85) 3194-5000',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-ceara',
+    site: 'https://www.dpu.def.br/estado-ceara',
     lat: -3.7495,
     lng: -38.5048,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -1415,7 +1415,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Grande, 83 - Centro, São Luís - MA, 65020-250',
     telefone: '(98) 3131-5600',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-maranhao',
+    site: 'https://www.dpu.def.br/estado-maranhao',
     lat: -2.5305,
     lng: -44.2991,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Comunidades Quilombolas']
@@ -1447,7 +1447,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua das Trincheiras, 174 - Centro, João Pessoa - PB, 58011-000',
     telefone: '(83) 3533-4600',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-paraiba',
+    site: 'https://www.dpu.def.br/estado-paraiba',
     lat: -7.1229,
     lng: -34.8851,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -1479,7 +1479,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Manoel Borba, 640 - Boa Vista, Recife - PE, 50070-000',
     telefone: '(81) 3194-2600',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-pernambuco',
+    site: 'https://www.dpu.def.br/estado-pernambuco',
     lat: -8.0615,
     lng: -34.8891,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -1511,7 +1511,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Nossa Senhora de Fátima, 2125 - Fátima, Teresina - PI, 64048-180',
     telefone: '(86) 3194-3500',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-piaui',
+    site: 'https://www.dpu.def.br/estado-piaui',
     lat: -5.0695,
     lng: -42.7892,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -1543,7 +1543,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Raimundo Chaves, 2005 - Lagoa Nova, Natal - RN, 59064-390',
     telefone: '(84) 3344-5900',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-rio-grande-do-norte',
+    site: 'https://www.dpu.def.br/estado-rio-grande-do-norte',
     lat: -5.8261,
     lng: -35.2098,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -1575,7 +1575,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Beira Mar, 1064 - Treze de Julho, Aracaju - SE, 49020-010',
     telefone: '(79) 3218-8800',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-sergipe',
+    site: 'https://www.dpu.def.br/estado-sergipe',
     lat: -10.9314,
     lng: -37.0481,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -1609,7 +1609,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'QNM 11, Área Especial 01, Fórum de Ceilândia - Ceilândia Centro, Brasília - DF, 72215-110',
     telefone: '129 / (61) 2196-4300',
     horario: 'Segunda a Sexta, 12h às 19h',
-    site: 'https://www.defensoria.df.gov.br/nucleos-de-assistencia-juridica/',
+    site: 'https://www.defensoria.df.gov.br/nucleos/',
     lat: -15.8205,
     lng: -48.1065,
     servicos: ['Família', 'Criminal', 'Violência Doméstica', 'Cível']
@@ -1625,7 +1625,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Setor Bancário Sul (SBS) Quadra 02, Bloco H, Lote 14 - Asa Sul, Brasília - DF, 70070-120',
     telefone: '(61) 3318-0200 / 0800 644 4048',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-distrito-federal',
+    site: 'https://www.dpu.def.br/estado-distrito-federal',
     lat: -15.8002,
     lng: -47.8825,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal', 'Imigração e Refúgio']
@@ -1657,7 +1657,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Olinda, Quadra G, Lote 02, Park Lozandes, Goiânia - GO, 74884-120',
     telefone: '(62) 3235-9400',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-goias',
+    site: 'https://www.dpu.def.br/estado-goias',
     lat: -16.7178,
     lng: -49.2392,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -1689,7 +1689,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Estevão de Mendonça, 830 - Quilombo, Cuiabá - MT, 78043-405',
     telefone: '(65) 3614-1400',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-mato-grosso',
+    site: 'https://www.dpu.def.br/estado-mato-grosso',
     lat: -15.5865,
     lng: -56.1038,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Comunidades Indígenas']
@@ -1721,7 +1721,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Dom Aquino, 2350 - Centro, Campo Grande - MS, 79002-182',
     telefone: '(67) 3323-9800',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-mato-grosso-do-sul',
+    site: 'https://www.dpu.def.br/estado-mato-grosso-do-sul',
     lat: -20.4638,
     lng: -54.6052,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Povos Indígenas']
@@ -1755,7 +1755,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. César Hilal, 1293 - Santa Lúcia, Vitória - ES, 29056-083',
     telefone: '(27) 3334-6100',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-espirito-santo',
+    site: 'https://www.dpu.def.br/estado-espirito-santo',
     lat: -20.3055,
     lng: -40.3005,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -1787,7 +1787,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Pouso Alegre, 1007 - Floresta, Belo Horizonte - MG, 31110-010',
     telefone: '(31) 2123-9200 / (31) 99606-0691',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-minas-gerais',
+    site: 'https://www.dpu.def.br/estado-minas-gerais',
     lat: -19.9114,
     lng: -43.9301,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal', 'Ensino Superior Federal']
@@ -1835,7 +1835,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua da Alfândega, 70 - Centro, Rio de Janeiro - RJ, 20070-004',
     telefone: '(21) 2460-5000',
     horario: 'Segunda a Sexta, 09h às 17h',
-    site: 'https://www.dpu.def.br/endereco-rio-de-janeiro',
+    site: 'https://www.dpu.def.br/estado-rio-de-janeiro',
     lat: -22.9022,
     lng: -43.1795,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Hospitais Federais', 'Imigração e Refúgio']
@@ -1851,7 +1851,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Desembargador Athayde Parreiras, 250 - Fátima, Niterói - RJ, 24070-090',
     telefone: '129',
     horario: 'Segunda a Sexta, 09h às 17h',
-    site: 'https://defensoria.rj.def.br/locais-de-atendimento',
+    site: 'https://defensoria.rj.def.br/Institucional/atuacao-onde',
     lat: -22.8938,
     lng: -43.1128,
     servicos: ['Família', 'Saúde', 'Consumidor', 'Criminal']
@@ -1883,7 +1883,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Sabbado D\'Angelo, 2040 - Itaquera, São Paulo - SP, 08210-790',
     telefone: '0800 773 4340',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.defensoria.sp.def.br/atendimento/enderecos-e-horarios',
+    site: 'https://www.defensoria.sp.def.br/institucional/enderecos-e-telefones',
     lat: -23.5396,
     lng: -46.4494,
     servicos: ['Família', 'Saúde', 'Direitos da Mulher', 'Criminal', 'Cível']
@@ -1899,7 +1899,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Barão do Rio Branco, 289 - Santo Amaro, São Paulo - SP, 04753-000',
     telefone: '0800 773 4340',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.defensoria.sp.def.br/atendimento/enderecos-e-horarios',
+    site: 'https://www.defensoria.sp.def.br/institucional/enderecos-e-telefones',
     lat: -23.6531,
     lng: -46.7069,
     servicos: ['Família', 'Saúde', 'Direitos da Mulher', 'Criminal', 'Cível']
@@ -1915,7 +1915,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Teixeira da Silva, 217 - Paraíso, São Paulo - SP, 04002-030',
     telefone: '(11) 3627-3400',
     horario: 'Segunda a Sexta, 08h às 16h',
-    site: 'https://www.dpu.def.br/endereco-sao-paulo',
+    site: 'https://www.dpu.def.br/estado-sao-paulo',
     lat: -23.5712,
     lng: -46.6448,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Imigração e Refúgio', 'Saúde Federal']
@@ -1931,7 +1931,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Francisco Xavier de Arruda Camargo, 300 - Jardim Santana, Campinas - SP, 13088-658',
     telefone: '0800 773 4340',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.defensoria.sp.def.br/atendimento/enderecos-e-horarios',
+    site: 'https://www.defensoria.sp.def.br/institucional/enderecos-e-telefones',
     lat: -22.8632,
     lng: -47.0442,
     servicos: ['Família', 'Saúde', 'Direitos da Mulher', 'Criminal', 'Infância', 'Moradia']
@@ -1947,7 +1947,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Barão de Jaguara, 655 - Centro, Campinas - SP, 13015-001',
     telefone: '(19) 3731-6550',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-sao-paulo',
+    site: 'https://www.dpu.def.br/estado-sao-paulo',
     lat: -22.9056,
     lng: -47.0586,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -1981,7 +1981,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Voluntários da Pátria, 547 - Centro, Curitiba - PR, 80020-000',
     telefone: '(41) 3304-4320',
     horario: 'Segunda a Sexta, 08h30 às 17h',
-    site: 'https://www.dpu.def.br/endereco-parana',
+    site: 'https://www.dpu.def.br/estado-parana',
     lat: -25.4328,
     lng: -49.2755,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Imigração e Refúgio', 'Saúde Federal']
@@ -1997,7 +1997,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Duque de Caxias, 689 - Centro Cívico, Londrina - PR, 86015-902',
     telefone: '(43) 3344-5082',
     horario: 'Segunda a Sexta, 12h às 17h',
-    site: 'https://www.defensoriapublica.pr.def.br/Pagina/Onde-estamos-Sedes',
+    site: 'https://www.defensoriapublica.pr.def.br/Pagina/Locais-de-atendimento',
     lat: -23.3289,
     lng: -51.1558,
     servicos: ['Família', 'Infância', 'Criminal']
@@ -2013,7 +2013,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Rio Branco, 919 - Centro, Florianópolis - SC, 88015-205',
     telefone: '(48) 3665-6370 / 3665-6589',
     horario: 'Segunda a Sexta, 12h às 19h',
-    site: 'https://www.defensoria.sc.def.br',
+    site: 'https://defensoria.sc.def.br',
     lat: -27.5905,
     lng: -48.5542,
     servicos: ['Família', 'Saúde', 'Direitos da Mulher', 'Criminal', 'Consumidor', 'Moradia']
@@ -2029,7 +2029,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Frei Evaristo, 142 - Centro, Florianópolis - SC, 88015-410',
     telefone: '(48) 3221-0400',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-santa-catarina',
+    site: 'https://www.dpu.def.br/estado-santa-catarina',
     lat: -27.5892,
     lng: -48.5468,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -2061,7 +2061,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Comendador Manoel Pereira, 24 - Centro Histórico, Porto Alegre - RS, 90030-010',
     telefone: '(51) 3216-6900 / 0800 605 5745',
     horario: 'Segunda a Sexta, 08h30 às 17h30',
-    site: 'https://www.dpu.def.br/endereco-rio-grande-do-sul',
+    site: 'https://www.dpu.def.br/estado-rio-grande-do-sul',
     lat: -30.0268,
     lng: -51.2248,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Auxílios Federais', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -2082,7 +2082,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. da Amizade, Centro - Atendimento Fronteira e Povos Indígenas, Tabatinga - AM, 69640-000',
     telefone: '0800 644 4048 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-amazonas',
+    site: 'https://www.dpu.def.br/estado-amazonas',
     lat: -4.2533,
     lng: -69.9381,
     servicos: ['Povos Indígenas', 'Imigração e Refúgio', 'Mulheres em Fronteira', 'INSS e BPC/LOAS', 'Defesa Criminal Federal']
@@ -2098,7 +2098,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'BR-174, Posto de Recepção e Acolhimento na Fronteira Brasil-Venezuela, Pacaraima - RR, 69345-000',
     telefone: '(95) 3198-4000 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-roraima',
+    site: 'https://www.dpu.def.br/estado-roraima',
     lat: 4.4795,
     lng: -61.1477,
     servicos: ['Imigração, Apatridia e Refúgio', 'Crianças Desacompanhadas', 'Combate ao Tráfico de Pessoas', 'Povos Indígenas']
@@ -2114,7 +2114,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Tancredo Neves, Centro, Altamira - PA, 68371-000',
     telefone: '(93) 3515-8200 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-para',
+    site: 'https://www.dpu.def.br/estado-para',
     lat: -3.2041,
     lng: -52.2099,
     servicos: ['Povos Indígenas e Ribeirinhos', 'Conflitos Socioambientais e Fundiários', 'INSS e BPC/LOAS', 'Seguro-Defeso']
@@ -2130,7 +2130,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Mendonça Furtado, Liberdade, Santarém - PA, 68040-050',
     telefone: '(93) 3529-1400 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-para',
+    site: 'https://www.dpu.def.br/estado-para',
     lat: -2.4385,
     lng: -54.7186,
     servicos: ['INSS e BPC/LOAS', 'Povos Indígenas e Quilombolas', 'Observatório do Garimpo (OGES)', 'Seguro-Defeso']
@@ -2146,7 +2146,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Folha 31, Quadra Especial, Nova Marabá, Marabá - PA, 68507-590',
     telefone: '(94) 3322-9100 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-para',
+    site: 'https://www.dpu.def.br/estado-para',
     lat: -5.3686,
     lng: -49.1178,
     servicos: ['Conflitos Fundiários e INCRA', 'Combate ao Trabalho Escravo', 'INSS e BPC/LOAS', 'Povos Indígenas']
@@ -2162,7 +2162,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Cuiabá, Centro, Corumbá - MS, 79302-050',
     telefone: '(67) 3234-7000 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-mato-grosso-do-sul',
+    site: 'https://www.dpu.def.br/estado-mato-grosso-do-sul',
     lat: -19.0088,
     lng: -57.6514,
     servicos: ['Imigração e Fronteira', 'Mulheres Presas e Migrantes', 'Combate ao Tráfico de Pessoas', 'INSS e BPC/LOAS']
@@ -2178,7 +2178,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua João Rosa Góes, 735 - Centro, Dourados - MS, 79804-020',
     telefone: '(67) 3416-7700 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-mato-grosso-do-sul',
+    site: 'https://www.dpu.def.br/estado-mato-grosso-do-sul',
     lat: -22.2231,
     lng: -54.8124,
     servicos: ['Povos Indígenas (Guarani-Kaiowá)', 'INSS e BPC/LOAS', 'Saúde Federal', 'Caixa Econômica Federal']
@@ -2194,7 +2194,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. das Embaúbas, Centro, Sinop - MT, 78550-108',
     telefone: '(65) 3614-1400 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-mato-grosso',
+    site: 'https://www.dpu.def.br/estado-mato-grosso',
     lat: -11.8608,
     lng: -55.5095,
     servicos: ['INSS e BPC/LOAS', 'Povos Indígenas', 'Conflitos Fundiários e INCRA']
@@ -2210,7 +2210,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Getúlio Vargas, Centro, Feira de Santana - BA, 44001-496',
     telefone: '(75) 3602-8800 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-bahia',
+    site: 'https://www.dpu.def.br/estado-bahia',
     lat: -12.2569,
     lng: -38.9585,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -2226,7 +2226,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Olívia Flores, Candeias, Vitória da Conquista - BA, 45028-100',
     telefone: '(77) 3425-9300 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-bahia',
+    site: 'https://www.dpu.def.br/estado-bahia',
     lat: -14.8619,
     lng: -40.8444,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Comunidades Quilombolas', 'Caixa Econômica Federal']
@@ -2242,7 +2242,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Aziz Maron, Góes Calmon, Itabuna - BA, 45605-415',
     telefone: '(73) 3214-8900 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-bahia',
+    site: 'https://www.dpu.def.br/estado-bahia',
     lat: -14.7876,
     lng: -39.2781,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Povos Indígenas (Pataxó/Tupinambá)', 'Seguro-Defeso']
@@ -2258,7 +2258,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Dom José, Centro, Sobral - CE, 62010-290',
     telefone: '(88) 3611-8500 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-ceara',
+    site: 'https://www.dpu.def.br/estado-ceara',
     lat: -3.6889,
     lng: -40.3497,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -2274,7 +2274,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua São Pedro, Centro, Juazeiro do Norte - CE, 63010-010',
     telefone: '(88) 3571-9000 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-ceara',
+    site: 'https://www.dpu.def.br/estado-ceara',
     lat: -7.2131,
     lng: -39.3151,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Ensino Superior Federal (UFCA)']
@@ -2290,7 +2290,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Fernando Góes, Centro, Petrolina - PE, 56304-020',
     telefone: '(87) 3866-7100 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-pernambuco',
+    site: 'https://www.dpu.def.br/estado-pernambuco',
     lat: -9.3986,
     lng: -40.5008,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Trabalhadores Rurais e Ribeirinhos', 'Saúde Federal']
@@ -2306,7 +2306,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Agamenon Magalhães, Maurício de Nassau, Caruaru - PE, 55014-000',
     telefone: '(81) 3725-7400 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-pernambuco',
+    site: 'https://www.dpu.def.br/estado-pernambuco',
     lat: -8.2845,
     lng: -35.9701,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -2322,7 +2322,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Barreto de Menezes, Prazeres, Jaboatão dos Guararapes - PE, 54310-310',
     telefone: '(81) 3194-2600 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-pernambuco',
+    site: 'https://www.dpu.def.br/estado-pernambuco',
     lat: -8.1534,
     lng: -34.9189,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Moradia Federal']
@@ -2338,7 +2338,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Irineu Joffily, 194 - Centro, Campina Grande - PB, 58400-270',
     telefone: '(83) 3310-8400 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-paraiba',
+    site: 'https://www.dpu.def.br/estado-paraiba',
     lat: -7.2206,
     lng: -35.8878,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Ensino Superior Federal (UFCG)']
@@ -2354,7 +2354,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Duodécimo Rosado, Doze Anos, Mossoró - RN, 59603-020',
     telefone: '(84) 3315-8600 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-rio-grande-do-norte',
+    site: 'https://www.dpu.def.br/estado-rio-grande-do-norte',
     lat: -5.1878,
     lng: -37.3442,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Sistema Penitenciário Federal (SPF)', 'Caixa Econômica Federal']
@@ -2370,7 +2370,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Ceará, Juçara, Imperatriz - MA, 65900-420',
     telefone: '(99) 3529-4800 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-maranhao',
+    site: 'https://www.dpu.def.br/estado-maranhao',
     lat: -5.5258,
     lng: -47.4775,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Povos Indígenas e Quilombolas', 'Conflitos Fundiários']
@@ -2386,7 +2386,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Presidente Getúlio Vargas, Centro, Parnaíba - PI, 64200-200',
     telefone: '(86) 3323-9100 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-piaui',
+    site: 'https://www.dpu.def.br/estado-piaui',
     lat: -2.9056,
     lng: -41.7769,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Seguro-Defeso (Pescadores Artesanais)', 'Comunidades Tradicionais']
@@ -2402,7 +2402,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Barão do Rio Branco, 2288 - Centro, Juiz de Fora - MG, 36016-310',
     telefone: '(32) 3313-7800 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-minas-gerais',
+    site: 'https://www.dpu.def.br/estado-minas-gerais',
     lat: -21.7611,
     lng: -43.3496,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -2418,7 +2418,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Arthur Bernardes, 345 - Martins, Uberlândia - MG, 38400-368',
     telefone: '(34) 3221-5600 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-minas-gerais',
+    site: 'https://www.dpu.def.br/estado-minas-gerais',
     lat: -18.9145,
     lng: -48.2812,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -2434,7 +2434,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Dom João Pimenta, 152 - Centro, Montes Claros - MG, 39400-003',
     telefone: '(38) 3218-9500 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-minas-gerais',
+    site: 'https://www.dpu.def.br/estado-minas-gerais',
     lat: -16.7235,
     lng: -43.8647,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Comunidades Quilombolas e Tradicionais', 'Saúde Federal']
@@ -2450,7 +2450,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Marechal Floriano, Centro, Governador Valadares - MG, 35010-141',
     telefone: '(33) 3279-8200 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-minas-gerais',
+    site: 'https://www.dpu.def.br/estado-minas-gerais',
     lat: -18.8545,
     lng: -41.9455,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Comitê Rio Doce / Atingidos por Barragens', 'Assistência Internacional']
@@ -2466,7 +2466,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Edgar Boy Rossi, Centro, Ipatinga - MG, 35160-011',
     telefone: '(31) 3829-6100 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-minas-gerais',
+    site: 'https://www.dpu.def.br/estado-minas-gerais',
     lat: -19.4758,
     lng: -42.5369,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -2482,7 +2482,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Rio Branco, Centro, Varginha - MG, 37002-010',
     telefone: '(35) 3219-4500 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-minas-gerais',
+    site: 'https://www.dpu.def.br/estado-minas-gerais',
     lat: -21.5545,
     lng: -45.4331,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -2498,7 +2498,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. João César de Oliveira, Eldorado, Contagem - MG, 32315-000',
     telefone: '(31) 2123-9200 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-minas-gerais',
+    site: 'https://www.dpu.def.br/estado-minas-gerais',
     lat: -19.9386,
     lng: -44.0531,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal']
@@ -2514,7 +2514,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Doutor Borman, 6 - Centro, Niterói - RJ, 24020-320',
     telefone: '(21) 2460-5000 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 09h às 17h',
-    site: 'https://www.dpu.def.br/endereco-rio-de-janeiro',
+    site: 'https://www.dpu.def.br/estado-rio-de-janeiro',
     lat: -22.8919,
     lng: -43.1238,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -2530,7 +2530,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Ailton da Costa, 115 - Jardim Vinte e Cinco de Agosto, Duque de Caxias - RJ, 25071-160',
     telefone: '(21) 2460-5000 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 09h às 17h',
-    site: 'https://www.dpu.def.br/endereco-rio-de-janeiro',
+    site: 'https://www.dpu.def.br/estado-rio-de-janeiro',
     lat: -22.7858,
     lng: -43.3069,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Moradia Federal']
@@ -2546,7 +2546,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Dr. Thibau, 80 - Centro, Nova Iguaçu - RJ, 26255-160',
     telefone: '(21) 2460-5000 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 09h às 17h',
-    site: 'https://www.dpu.def.br/endereco-rio-de-janeiro',
+    site: 'https://www.dpu.def.br/estado-rio-de-janeiro',
     lat: -22.7556,
     lng: -43.4519,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -2562,7 +2562,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Presidente Lincoln, Jardim Meriti, São João de Meriti - RJ, 25555-200',
     telefone: '(21) 2460-5000 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 09h às 17h',
-    site: 'https://www.dpu.def.br/endereco-rio-de-janeiro',
+    site: 'https://www.dpu.def.br/estado-rio-de-janeiro',
     lat: -22.8038,
     lng: -43.3722,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal']
@@ -2578,7 +2578,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Praça Santíssimo Salvador, 41 - Centro, Campos dos Goytacazes - RJ, 28010-000',
     telefone: '(22) 2737-8500 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 09h às 17h',
-    site: 'https://www.dpu.def.br/endereco-rio-de-janeiro',
+    site: 'https://www.dpu.def.br/estado-rio-de-janeiro',
     lat: -21.7565,
     lng: -41.3248,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Comunidades Quilombolas']
@@ -2594,7 +2594,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Dezesseis, 109 - Vila Santa Cecília, Volta Redonda - RJ, 27260-340',
     telefone: '(24) 3344-7600 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 09h às 17h',
-    site: 'https://www.dpu.def.br/endereco-rio-de-janeiro',
+    site: 'https://www.dpu.def.br/estado-rio-de-janeiro',
     lat: -22.5172,
     lng: -44.1042,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -2610,7 +2610,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua do Imperador, Centro, Petrópolis - RJ, 25620-003',
     telefone: '(24) 2233-5900 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 09h às 17h',
-    site: 'https://www.dpu.def.br/endereco-rio-de-janeiro',
+    site: 'https://www.dpu.def.br/estado-rio-de-janeiro',
     lat: -22.5089,
     lng: -43.1781,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Atingidos por Calamidades / Chuvas', 'Caixa Econômica Federal']
@@ -2626,7 +2626,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Sete de Setembro, 138 - Centro, Guarulhos - SP, 07011-020',
     telefone: '(11) 2442-1950 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-sao-paulo',
+    site: 'https://www.dpu.def.br/estado-sao-paulo',
     lat: -23.4678,
     lng: -46.5311,
     servicos: ['Imigração, Refúgio e Inadmitidos em Aeroporto', 'INSS e Previdência', 'BPC/LOAS', 'Defesa Criminal Federal']
@@ -2642,7 +2642,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. dos Autonomistas, 2689 - Vila Yara, Osasco - SP, 06090-020',
     telefone: '(11) 3651-8050 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-sao-paulo',
+    site: 'https://www.dpu.def.br/estado-sao-paulo',
     lat: -23.5364,
     lng: -46.7745,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -2658,7 +2658,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Coronel Fernando Prestes, 78 - Centro, Santo André - SP, 09020-110',
     telefone: '(11) 4433-6300 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-sao-paulo',
+    site: 'https://www.dpu.def.br/estado-sao-paulo',
     lat: -23.6589,
     lng: -46.5269,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -2674,7 +2674,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Senador Vergueiro, Centro, São Bernardo do Campo - SP, 09750-001',
     telefone: '(11) 4336-8500 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-sao-paulo',
+    site: 'https://www.dpu.def.br/estado-sao-paulo',
     lat: -23.6914,
     lng: -46.5645,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal']
@@ -2690,7 +2690,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Princesa Isabel de Bragança, 235 - Centro, Mogi das Cruzes - SP, 08710-460',
     telefone: '(11) 4798-8400 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-sao-paulo',
+    site: 'https://www.dpu.def.br/estado-sao-paulo',
     lat: -23.5228,
     lng: -46.1883,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -2706,7 +2706,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Amador Bueno, 333 - Centro, Santos - SP, 11013-153',
     telefone: '(13) 3229-9500 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-sao-paulo',
+    site: 'https://www.dpu.def.br/estado-sao-paulo',
     lat: -23.9355,
     lng: -46.3269,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Tribunal Marítimo / Portuários', 'Comunidades Caiçaras e Quilombolas']
@@ -2722,7 +2722,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Lafaiete, 1000 - Centro, Ribeirão Preto - SP, 14015-080',
     telefone: '(16) 3605-8800 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-sao-paulo',
+    site: 'https://www.dpu.def.br/estado-sao-paulo',
     lat: -21.1789,
     lng: -47.8089,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -2738,7 +2738,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua XV de Novembro, Centro, São José do Rio Preto - SP, 15015-110',
     telefone: '(17) 3214-9200 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-sao-paulo',
+    site: 'https://www.dpu.def.br/estado-sao-paulo',
     lat: -20.8113,
     lng: -49.3758,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -2754,7 +2754,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. São João, Jardim Esplanada, São José dos Campos - SP, 12242-840',
     telefone: '(12) 3924-8100 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-sao-paulo',
+    site: 'https://www.dpu.def.br/estado-sao-paulo',
     lat: -23.1995,
     lng: -45.9012,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -2770,7 +2770,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Barão de Tatuí, Jardim Vergueiro, Sorocaba - SP, 18030-000',
     telefone: '(15) 3234-9700 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-sao-paulo',
+    site: 'https://www.dpu.def.br/estado-sao-paulo',
     lat: -23.5062,
     lng: -47.4589,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -2786,7 +2786,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Getúlio Vargas, Jardim Europa, Bauru - SP, 17017-000',
     telefone: '(14) 3235-8400 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-sao-paulo',
+    site: 'https://www.dpu.def.br/estado-sao-paulo',
     lat: -22.3345,
     lng: -49.0581,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -2802,7 +2802,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Sampaio Vidal, Centro, Marília - SP, 17500-020',
     telefone: '(14) 3402-7900 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-sao-paulo',
+    site: 'https://www.dpu.def.br/estado-sao-paulo',
     lat: -22.2171,
     lng: -49.9501,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -2818,7 +2818,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Washington Luiz, Centro, Presidente Prudente - SP, 19010-090',
     telefone: '(18) 3229-6800 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-sao-paulo',
+    site: 'https://www.dpu.def.br/estado-sao-paulo',
     lat: -22.1256,
     lng: -51.3889,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Conflitos Fundiários e INCRA', 'Caixa Econômica Federal']
@@ -2834,7 +2834,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Chiquita Fernandes, Centro, Araçatuba - SP, 16010-240',
     telefone: '(18) 3636-7400 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-sao-paulo',
+    site: 'https://www.dpu.def.br/estado-sao-paulo',
     lat: -21.2089,
     lng: -50.4328,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -2850,7 +2850,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Independência, Alto, Piracicaba - SP, 13419-160',
     telefone: '(19) 3417-8900 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-sao-paulo',
+    site: 'https://www.dpu.def.br/estado-sao-paulo',
     lat: -22.7311,
     lng: -47.6481,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal']
@@ -2866,7 +2866,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Rangel Pestana, Centro, Jundiaí - SP, 13201-000',
     telefone: '(11) 4583-8100 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-sao-paulo',
+    site: 'https://www.dpu.def.br/estado-sao-paulo',
     lat: -23.1857,
     lng: -46.8978,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal']
@@ -2882,7 +2882,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Presidente Vargas, Cidade Nova, Franca - SP, 14401-110',
     telefone: '(16) 3711-8500 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-sao-paulo',
+    site: 'https://www.dpu.def.br/estado-sao-paulo',
     lat: -20.5386,
     lng: -47.4008,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal']
@@ -2898,7 +2898,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Bento de Abreu, Fonte Luminosa, Araraquara - SP, 14802-396',
     telefone: '(16) 3301-8200 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-sao-paulo',
+    site: 'https://www.dpu.def.br/estado-sao-paulo',
     lat: -21.7845,
     lng: -48.1781,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal']
@@ -2914,7 +2914,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Marechal Arthur da Costa e Silva, Centro, Taubaté - SP, 12010-490',
     telefone: '(12) 3625-7800 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-sao-paulo',
+    site: 'https://www.dpu.def.br/estado-sao-paulo',
     lat: -23.0265,
     lng: -45.5558,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal']
@@ -2930,7 +2930,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Edmundo de Barros, 333 - Centro, Foz do Iguaçu - PR, 85851-120',
     telefone: '(45) 3521-7300 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h30 às 17h',
-    site: 'https://www.dpu.def.br/endereco-parana',
+    site: 'https://www.dpu.def.br/estado-parana',
     lat: -25.5428,
     lng: -54.5825,
     servicos: ['Imigração, Refúgio e Fronteira', 'Combate ao Tráfico de Pessoas', 'INSS e BPC/LOAS', 'Povos Indígenas (Avá-Guarani)']
@@ -2946,7 +2946,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Senador Souza Naves, 897 - Centro, Londrina - PR, 86010-160',
     telefone: '(43) 3374-7800 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h30 às 17h',
-    site: 'https://www.dpu.def.br/endereco-parana',
+    site: 'https://www.dpu.def.br/estado-parana',
     lat: -23.3145,
     lng: -51.1592,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -2962,7 +2962,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. XV de Novembro, 722 - Zona 01, Maringá - PR, 87013-230',
     telefone: '(44) 3220-7600 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h30 às 17h',
-    site: 'https://www.dpu.def.br/endereco-parana',
+    site: 'https://www.dpu.def.br/estado-parana',
     lat: -23.4211,
     lng: -51.9331,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -2978,7 +2978,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Paraná, 3000 - Centro, Cascavel - PR, 85810-010',
     telefone: '(45) 3321-7200 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h30 às 17h',
-    site: 'https://www.dpu.def.br/endereco-parana',
+    site: 'https://www.dpu.def.br/estado-parana',
     lat: -24.9555,
     lng: -53.4552,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Sistema Penitenciário Federal (Catanduvas)', 'Conflitos Fundiários']
@@ -2994,7 +2994,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Presidente Castelo Branco, Zona I, Umuarama - PR, 87501-170',
     telefone: '(44) 3621-8100 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h30 às 17h',
-    site: 'https://www.dpu.def.br/endereco-parana',
+    site: 'https://www.dpu.def.br/estado-parana',
     lat: -23.7664,
     lng: -53.3206,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Povos Indígenas', 'Defesa Criminal de Fronteira']
@@ -3010,7 +3010,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Quinze de Novembro, Centro, Ponta Grossa - PR, 84010-020',
     telefone: '(42) 3220-8400 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h30 às 17h',
-    site: 'https://www.dpu.def.br/endereco-parana',
+    site: 'https://www.dpu.def.br/estado-parana',
     lat: -25.0945,
     lng: -50.1633,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal']
@@ -3026,7 +3026,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua do Príncipe, 330 - Centro, Joinville - SC, 89201-000',
     telefone: '(47) 3431-7900 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-santa-catarina',
+    site: 'https://www.dpu.def.br/estado-santa-catarina',
     lat: -26.3044,
     lng: -48.8464,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -3042,7 +3042,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Centenário, Centro, Criciúma - SC, 88801-000',
     telefone: '(48) 3431-6700 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-santa-catarina',
+    site: 'https://www.dpu.def.br/estado-santa-catarina',
     lat: -28.6775,
     lng: -49.3697,
     servicos: ['INSS e Aposentadoria Especial (Mineradores)', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -3058,7 +3058,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua XV de Novembro, Centro, Blumenau - SC, 89010-001',
     telefone: '(47) 3321-8500 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-santa-catarina',
+    site: 'https://www.dpu.def.br/estado-santa-catarina',
     lat: -26.9194,
     lng: -49.0661,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Caixa Econômica Federal', 'Saúde Federal']
@@ -3074,7 +3074,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Lauro Müller, Centro, Itajaí - SC, 88301-400',
     telefone: '(47) 3341-7200 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-santa-catarina',
+    site: 'https://www.dpu.def.br/estado-santa-catarina',
     lat: -26.9078,
     lng: -48.6619,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Seguro-Defeso', 'Caixa Econômica Federal']
@@ -3090,7 +3090,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Getúlio Dorneles Vargas, Centro, Chapecó - SC, 89801-000',
     telefone: '(49) 3321-8800 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.dpu.def.br/endereco-santa-catarina',
+    site: 'https://www.dpu.def.br/estado-santa-catarina',
     lat: -27.1004,
     lng: -52.6152,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Povos Indígenas (Kaingang/Guarani)', 'Imigrantes']
@@ -3106,7 +3106,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua General Bacelar, 372 - Centro, Rio Grande - RS, 96200-370',
     telefone: '(53) 3233-8200 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h30 às 17h30',
-    site: 'https://www.dpu.def.br/endereco-rio-grande-do-sul',
+    site: 'https://www.dpu.def.br/estado-rio-grande-do-sul',
     lat: -32.0351,
     lng: -52.0986,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Seguro-Defeso', 'Ensino Superior Federal (FURG)']
@@ -3122,7 +3122,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Quinze de Novembro, 653 - Centro, Pelotas - RS, 96015-000',
     telefone: '(53) 3227-9100 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h30 às 17h30',
-    site: 'https://www.dpu.def.br/endereco-rio-grande-do-sul',
+    site: 'https://www.dpu.def.br/estado-rio-grande-do-sul',
     lat: -31.7654,
     lng: -52.3376,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Comunidades Quilombolas', 'Caixa Econômica Federal']
@@ -3138,7 +3138,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Alameda Buenos Aires, 101 - Nossa Senhora das Dores, Santa Maria - RS, 97050-545',
     telefone: '(55) 3220-7400 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h30 às 17h30',
-    site: 'https://www.dpu.def.br/endereco-rio-grande-do-sul',
+    site: 'https://www.dpu.def.br/estado-rio-grande-do-sul',
     lat: -29.6868,
     lng: -53.8008,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Justiça Militar da União', 'Ensino Superior Federal (UFSM)']
@@ -3154,7 +3154,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Sete de Setembro, 1111 - Centro, Bagé - RS, 96400-006',
     telefone: '(53) 3240-8500 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h30 às 17h30',
-    site: 'https://www.dpu.def.br/endereco-rio-grande-do-sul',
+    site: 'https://www.dpu.def.br/estado-rio-grande-do-sul',
     lat: -31.3285,
     lng: -54.1072,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Justiça Militar da União', 'Fronteira']
@@ -3170,7 +3170,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Duque de Caxias, 1739 - Centro, Uruguaiana - RS, 97501-560',
     telefone: '(55) 3411-9200 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h30 às 17h30',
-    site: 'https://www.dpu.def.br/endereco-rio-grande-do-sul',
+    site: 'https://www.dpu.def.br/estado-rio-grande-do-sul',
     lat: -29.7547,
     lng: -57.0883,
     servicos: ['Imigração e Fronteira Brasil-Argentina', 'INSS e Previdência', 'BPC/LOAS', 'Defesa Criminal Federal']
@@ -3186,7 +3186,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Silveira Martins, Centro, Santana do Livramento - RS, 97573-512',
     telefone: '(55) 3241-6800 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h30 às 17h30',
-    site: 'https://www.dpu.def.br/endereco-rio-grande-do-sul',
+    site: 'https://www.dpu.def.br/estado-rio-grande-do-sul',
     lat: -30.8908,
     lng: -55.5328,
     servicos: ['Fronteira Brasil-Uruguai / Migrantes', 'INSS e Previdência', 'BPC/LOAS', 'Saúde Federal']
@@ -3202,7 +3202,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Sinimbu, Centro, Caxias do Sul - RS, 95020-001',
     telefone: '(54) 3220-9100 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h30 às 17h30',
-    site: 'https://www.dpu.def.br/endereco-rio-grande-do-sul',
+    site: 'https://www.dpu.def.br/estado-rio-grande-do-sul',
     lat: -29.1678,
     lng: -51.1794,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Combate ao Trabalho Escravo', 'Imigrantes']
@@ -3218,7 +3218,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Morom, Centro, Passo Fundo - RS, 99010-031',
     telefone: '(54) 3311-9400 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h30 às 17h30',
-    site: 'https://www.dpu.def.br/endereco-rio-grande-do-sul',
+    site: 'https://www.dpu.def.br/estado-rio-grande-do-sul',
     lat: -28.2612,
     lng: -52.4083,
     servicos: ['INSS e Previdência', 'BPC/LOAS', 'Povos Indígenas', 'Caixa Econômica Federal']
@@ -3234,7 +3234,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Quinze de Janeiro, Centro, Canoas - RS, 92010-300',
     telefone: '(51) 3216-6900 / WhatsApp (61) 3318-7617',
     horario: 'Segunda a Sexta, 08h30 às 17h30',
-    site: 'https://www.dpu.def.br/endereco-rio-grande-do-sul',
+    site: 'https://www.dpu.def.br/estado-rio-grande-do-sul',
     lat: -29.9189,
     lng: -51.1781,
     servicos: ['Atingidos por Enchentes e Calamidades', 'INSS e BPC/LOAS', 'Caixa Econômica Federal', 'Segurança Alimentar']
@@ -3270,7 +3270,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Jonathas Pedrosa, Centro, Parintins - AM, 69151-030',
     telefone: '129 / (92) 3198-1200',
     horario: 'Segunda a Sexta, 08h às 14h',
-    site: 'https://www.defensoria.am.def.br/unidades-de-atendimento/',
+    site: 'https://defensoria.am.def.br/locais-de-atendimento/',
     lat: -2.6285,
     lng: -56.7358,
     servicos: ['Família', 'Saúde', 'Criminal', 'Comunidades Ribeirinhas']
@@ -3286,7 +3286,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. da Amizade, Centro, Tabatinga - AM, 69640-000',
     telefone: '129 / (92) 3198-1200',
     horario: 'Segunda a Sexta, 08h às 14h',
-    site: 'https://www.defensoria.am.def.br/unidades-de-atendimento/',
+    site: 'https://defensoria.am.def.br/locais-de-atendimento/',
     lat: -4.2512,
     lng: -69.9365,
     servicos: ['Família', 'Direitos da Mulher', 'Criminal', 'Fronteira e Indígenas']
@@ -3302,7 +3302,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Presidente Vargas, Aparecida, Santarém - PA, 68040-060',
     telefone: '129 / (91) 3201-2700',
     horario: 'Segunda a Sexta, 08h às 14h',
-    site: 'https://www.defensoria.pa.def.br/enderecos',
+    site: 'https://www.defensoria.pa.def.br/localizar-defensorias',
     lat: -2.4418,
     lng: -54.7152,
     servicos: ['Família', 'Saúde', 'Criminal', 'Defensoria Agrária e Fundiária']
@@ -3318,7 +3318,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Folha 32, Nova Marabá, Marabá - PA, 68508-000',
     telefone: '129 / (91) 3201-2700',
     horario: 'Segunda a Sexta, 08h às 14h',
-    site: 'https://www.defensoria.pa.def.br/enderecos',
+    site: 'https://www.defensoria.pa.def.br/localizar-defensorias',
     lat: -5.3698,
     lng: -49.1195,
     servicos: ['Família', 'Conflitos Agrários e Fundiários', 'Saúde', 'Criminal']
@@ -3334,7 +3334,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Travessa Comandante Castilho, Centro, Altamira - PA, 68371-050',
     telefone: '129 / (91) 3201-2700',
     horario: 'Segunda a Sexta, 08h às 14h',
-    site: 'https://www.defensoria.pa.def.br/enderecos',
+    site: 'https://www.defensoria.pa.def.br/localizar-defensorias',
     lat: -3.2058,
     lng: -52.2075,
     servicos: ['Família', 'Saúde', 'Direitos Humanos e Ribeirinhos', 'Criminal']
@@ -3366,7 +3366,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Ademar Vicente Ferreira, Centro, Araguaína - TO, 77804-110',
     telefone: '129 / 0800 644 3119',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.defensoria.to.def.br/locais-de-atendimento',
+    site: 'https://www.defensoria.to.def.br/contatos',
     lat: -7.1923,
     lng: -48.2045,
     servicos: ['Família', 'Saúde', 'Moradia e Conflitos Agrários', 'Criminal']
@@ -3382,7 +3382,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Samaritana, Santa Edwiges, Arapiraca - AL, 57310-245',
     telefone: '129 / (82) 3315-2782',
     horario: 'Segunda a Sexta, 08h às 13h30',
-    site: 'https://www.defensoria.al.def.br/locais-de-atendimento/',
+    site: 'https://defensoria.al.def.br/index.php/locais-de-atendimento',
     lat: -9.7548,
     lng: -36.6612,
     servicos: ['Família', 'Saúde', 'Consumidor', 'Criminal']
@@ -3398,7 +3398,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Jorge Teixeira, Candeias, Vitória da Conquista - BA, 45028-536',
     telefone: '129 / 0800 071 3121',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.defensoria.ba.def.br/onde-estamos/',
+    site: 'https://www.defensoria.ba.def.br/atendimento/postos-de-atendimento/',
     lat: -14.8642,
     lng: -40.8421,
     servicos: ['Família', 'Saúde', 'Direitos da Mulher', 'Criminal']
@@ -3414,7 +3414,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Soares Lopes, Centro, Ilhéus - BA, 45653-005',
     telefone: '129 / 0800 071 3121',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.defensoria.ba.def.br/onde-estamos/',
+    site: 'https://www.defensoria.ba.def.br/atendimento/postos-de-atendimento/',
     lat: -14.7936,
     lng: -39.0331,
     servicos: ['Família', 'Saúde', 'Povos Indígenas', 'Criminal']
@@ -3430,7 +3430,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Plácido Aderaldo Castelo, Lagoa Seca, Juazeiro do Norte - CE, 63040-000',
     telefone: '129 / (88) 3512-1044',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.defensoria.ce.def.br/atendimento/interior/',
+    site: 'https://www.defensoria.ce.def.br/local-de-atendimento/',
     lat: -7.2248,
     lng: -39.3136,
     servicos: ['Família', 'Saúde', 'Direitos da Mulher', 'Criminal']
@@ -3446,7 +3446,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Monsenhor Aloísio Pinto, Dom Expedito, Sobral - CE, 62050-255',
     telefone: '129 / (88) 3614-2510',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.defensoria.ce.def.br/atendimento/interior/',
+    site: 'https://www.defensoria.ce.def.br/local-de-atendimento/',
     lat: -3.6912,
     lng: -40.3514,
     servicos: ['Família', 'Saúde', 'Criminal', 'Consumidor']
@@ -3462,7 +3462,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Rui Barbosa, Centro, Imperatriz - MA, 65900-440',
     telefone: '129 / (99) 3525-2211',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://defensoria.ma.def.br/nucleos-regionais',
+    site: 'https://defensoria.ma.def.br/dpema/portal/locais-de-atendimento',
     lat: -5.5269,
     lng: -47.4792,
     servicos: ['Família', 'Saúde', 'Direitos da Mulher', 'Criminal']
@@ -3494,7 +3494,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. José Florêncio Filho, Maurício de Nassau, Caruaru - PE, 55014-315',
     telefone: '0800 081 0129',
     horario: 'Segunda a Sexta, 08h às 16h',
-    site: 'https://www.defensoria.pe.def.br/locais-de-atendimento/',
+    site: 'https://www.defensoria.pe.def.br/interior/',
     lat: -8.2821,
     lng: -35.9718,
     servicos: ['Família', 'Saúde', 'Criminal', 'Direitos da Mulher']
@@ -3510,7 +3510,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Joaquim Nabuco, Centro, Petrolina - PE, 56302-000',
     telefone: '0800 081 0129',
     horario: 'Segunda a Sexta, 08h às 16h',
-    site: 'https://www.defensoria.pe.def.br/locais-de-atendimento/',
+    site: 'https://www.defensoria.pe.def.br/interior/',
     lat: -9.3965,
     lng: -40.5021,
     servicos: ['Família', 'Saúde', 'Criminal', 'Consumidor']
@@ -3542,7 +3542,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Brasil Norte, Cidade Jardim, Anápolis - GO, 75080-240',
     telefone: '129 / (62) 3201-7400',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.defensoria.go.def.br/unidades-de-atendimento/',
+    site: 'https://www2.defensoria.go.def.br/unidades-de-atendimento',
     lat: -16.3285,
     lng: -48.9534,
     servicos: ['Família', 'Saúde', 'Direitos da Mulher', 'Criminal']
@@ -3622,7 +3622,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Treze de Maio, Centro, Campos dos Goytacazes - RJ, 28010-260',
     telefone: '129',
     horario: 'Segunda a Sexta, 09h às 17h',
-    site: 'https://defensoria.rj.def.br/locais-de-atendimento',
+    site: 'https://defensoria.rj.def.br/Institucional/atuacao-onde',
     lat: -21.7582,
     lng: -41.3264,
     servicos: ['Família', 'Saúde', 'Consumidor', 'Criminal']
@@ -3638,7 +3638,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Alice Alem Saadi, 855 - Nova Ribeirânia, Ribeirão Preto - SP, 14096-570',
     telefone: '0800 773 4340',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.defensoria.sp.def.br/atendimento/enderecos-e-horarios',
+    site: 'https://www.defensoria.sp.def.br/institucional/enderecos-e-telefones',
     lat: -21.1895,
     lng: -47.7812,
     servicos: ['Família', 'Saúde', 'Direitos da Mulher', 'Moradia', 'Criminal']
@@ -3654,7 +3654,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua São Francisco, 242 - Centro, Santos - SP, 11013-202',
     telefone: '0800 773 4340',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.defensoria.sp.def.br/atendimento/enderecos-e-horarios',
+    site: 'https://www.defensoria.sp.def.br/institucional/enderecos-e-telefones',
     lat: -23.9369,
     lng: -46.3292,
     servicos: ['Família', 'Saúde', 'Habitação', 'Criminal']
@@ -3670,7 +3670,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Comendador Vicente de Paulo Penido, 376 - Parque Residencial Aquarius, São José dos Campos - SP, 12246-856',
     telefone: '0800 773 4340',
     horario: 'Segunda a Sexta, 08h às 17h',
-    site: 'https://www.defensoria.sp.def.br/atendimento/enderecos-e-horarios',
+    site: 'https://www.defensoria.sp.def.br/institucional/enderecos-e-telefones',
     lat: -23.2189,
     lng: -45.9085,
     servicos: ['Família', 'Saúde', 'Infância', 'Criminal']
@@ -3686,7 +3686,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Pedro Basso, 1001 - Jardim Polo Centro, Foz do Iguaçu - PR, 85863-756',
     telefone: '(45) 3522-4810',
     horario: 'Segunda a Sexta, 12h às 17h',
-    site: 'https://www.defensoriapublica.pr.def.br/Pagina/Onde-estamos-Sedes',
+    site: 'https://www.defensoriapublica.pr.def.br/Pagina/Locais-de-atendimento',
     lat: -25.5172,
     lng: -54.5689,
     servicos: ['Família', 'Infância', 'Criminal e Execução Penal']
@@ -3702,7 +3702,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Av. Tiradentes, 1222 - Zona 01, Maringá - PR, 87013-260',
     telefone: '(44) 3227-1431',
     horario: 'Segunda a Sexta, 12h às 17h',
-    site: 'https://www.defensoriapublica.pr.def.br/Pagina/Onde-estamos-Sedes',
+    site: 'https://www.defensoriapublica.pr.def.br/Pagina/Locais-de-atendimento',
     lat: -23.4238,
     lng: -51.9369,
     servicos: ['Família', 'Infância', 'Criminal']
@@ -3718,7 +3718,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Blumenau, 953 - América, Joinville - SC, 89204-251',
     telefone: '(47) 3481-2185',
     horario: 'Segunda a Sexta, 12h às 19h',
-    site: 'https://www.defensoria.sc.def.br/nucleos-regionais/',
+    site: 'https://defensoria.sc.def.br/',
     lat: -26.2945,
     lng: -48.8512,
     servicos: ['Família', 'Saúde', 'Direitos da Mulher', 'Criminal']
@@ -3734,7 +3734,7 @@ export const UNIDADES_DEFENSORIA_BASE = [
     endereco: 'Rua Marechal Floriano Peixoto, 316-L - Centro, Chapecó - SC, 89801-500',
     telefone: '(49) 2049-7670',
     horario: 'Segunda a Sexta, 12h às 19h',
-    site: 'https://www.defensoria.sc.def.br/nucleos-regionais/',
+    site: 'https://defensoria.sc.def.br/',
     lat: -27.1021,
     lng: -52.6138,
     servicos: ['Família', 'Saúde', 'Criminal', 'Infância']
