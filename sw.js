@@ -1,4 +1,4 @@
-const CACHE_NAME = 'defensoras-populares-v1';
+const CACHE_NAME = 'defensoras-populares-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -31,16 +31,18 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  // Estratégia Network-First para garantir que atualizações de interface apareçam imediatamente
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      return (
-        cached ||
-        fetch(event.request).catch(() => {
-          if (event.request.mode === 'navigate') {
-            return caches.match('./index.html');
-          }
+    fetch(event.request)
+      .then((networkResp) => {
+        const clone = networkResp.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        return networkResp;
+      })
+      .catch(() =>
+        caches.match(event.request).then((cached) => {
+          return cached || (event.request.mode === 'navigate' ? caches.match('./index.html') : undefined);
         })
-      );
-    })
+      )
   );
 });

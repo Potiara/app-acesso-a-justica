@@ -356,6 +356,23 @@ export class GerenciadorMapa {
 
       const linksInst = obterLinksInstitucionaisUnidade(u);
       const urlSitePrincipal = u.site || linksInst.siteInstituicao;
+      const rs = linksInst.redesSociais || {};
+      const socialLinksHtml = [
+        rs.instagram
+          ? `<a href="${rs.instagram}" target="_blank" rel="noopener noreferrer" class="social-chip social-ig" title="Instagram">📸 Instagram</a>`
+          : '',
+        rs.youtube
+          ? `<a href="${rs.youtube}" target="_blank" rel="noopener noreferrer" class="social-chip social-yt" title="YouTube">▶️ YouTube</a>`
+          : '',
+        rs.twitter
+          ? `<a href="${rs.twitter}" target="_blank" rel="noopener noreferrer" class="social-chip social-tw" title="Twitter / X">✖️ Twitter/X</a>`
+          : '',
+        rs.facebook
+          ? `<a href="${rs.facebook}" target="_blank" rel="noopener noreferrer" class="social-chip social-fb" title="Facebook">📘 Facebook</a>`
+          : ''
+      ]
+        .filter(Boolean)
+        .join('');
 
       const popupHtml = `
         <div class="map-popup-card">
@@ -378,6 +395,14 @@ export class GerenciadorMapa {
               🌐 Site
             </a>
           </div>
+          ${
+            socialLinksHtml
+              ? `<details class="popup-social-details">
+                  <summary class="btn-popup-social">📱 Redes Sociais</summary>
+                  <div class="popup-social-links">${socialLinksHtml}</div>
+                </details>`
+              : ''
+          }
         </div>
       `;
 

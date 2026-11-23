@@ -10,18 +10,12 @@ Aplicativo Web Progressivo (**PWA**) voltado à democratização do acesso à Ju
 
 ---
 
-## Modos de Navegação (Web & App)
+## Modos de Navegação (Com Revelação Progressiva em 3 Etapas)
 
-Conforme a proposta de usabilidade e acessibilidade:
-- **Modo Web (Tela Única com Mapa + Filtros)**: Em telas de computador (ou quando selecionado nas configurações), exibe um painel completo com filtros de Público-Alvo, Tipo de Processo, Esfera (DPE/DF ou DPU), Busca por Cidade (IBGE) e Mapa Interativo lado a lado com a lista de unidades e guia jurídico.
-- **Modo Aplicativo (Configurável pelo Usuário)**: Em dispositivos móveis ou no modo App, o usuário pode escolher nas **Configurações** entre:
-  - **Fluxo Guiado (Passo a Passo / Wizard)**:
-    1. *Quem precisa de atendimento?* (Seleção de Público)
-    2. *Qual é a situação ou processo?* (Casos filtrados pelo público e indicação automática entre DPE/DF e DPU + checklist de documentos)
-    3. *Onde ser atendido?* (Unidades mais próximas no mapa com rota e contato)
-  - **Abas Separadas**:
-    - *Aba 1: Guia de Direitos e Processos* (Exploração por público, casos, explicações em linguagem simples e documentos necessários)
-    - *Aba 2: Mapa e Unidades* (Busca por qualquer cidade do Brasil, geolocalização GPS e mapa interativo das Defensorias)
+Em todos os modos (`Painel Web`, `Fluxo Guiado` e `Abas Separadas`), a navegação utiliza 3 botões de mesmo nível com barra de progresso e *Progressive Disclosure* (ocultando a etapa 2 até que a etapa 1 seja escolhida, e ocultando a etapa 3 até que a etapa 2 seja escolhida):
+1. **1. Público - alvo**: Quem precisa de ajuda (incluindo os 15 Grupos de Trabalho da DPU e núcleos das DPEs).
+2. **2. Tipos de Ações**: Situações jurídicas filtradas pelo público, indicando quando procurar a DPE/DF ou a DPU e quais documentos levar (incluindo orientações do CadÚnico).
+3. **3. Aonde resolver isto?**: Busca por GPS, por CEP (com validação inline) ou por qualquer um dos 5.570 municípios (IBGE + OpenStreetMap), com botão `🌐 Site` e botão `📱 Redes Sociais` (Instagram, YouTube, Twitter/X e Facebook) para cada Defensoria.
 
 ---
 

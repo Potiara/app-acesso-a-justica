@@ -1282,6 +1282,92 @@ body.high-contrast .unidade-distancia-pill {
   margin-top: 14px;
 }
 
+/* Gaveta e Chips de Redes Sociais de cada Defensoria */
+.btn-toggle-socials.active {
+  background: var(--color-dpe-bg);
+  border-color: var(--color-accent);
+  color: var(--color-dpe-text);
+}
+
+.unidade-socials-drawer {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  animation: fadeSlideIn 0.2s ease;
+}
+
+.unidade-socials-drawer[hidden] {
+  display: none !important;
+}
+
+.socials-drawer-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.socials-drawer-links,
+.popup-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.popup-social-details {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed #cbd5e1;
+}
+
+.btn-popup-social {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.78rem;
+  color: #0f766e;
+  margin-bottom: 6px;
+}
+
+.social-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: #ffffff !important;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.social-chip:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.social-ig {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
+
+.social-yt {
+  background: #dc2626;
+}
+
+.social-tw {
+  background: #0f172a;
+}
+
+.social-fb {
+  background: #1877f2;
+}
+
 /* ==========================================================================
    Seção de Compartilhamento Cidadão nas Redes Sociais
    ========================================================================== */

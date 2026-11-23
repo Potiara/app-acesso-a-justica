@@ -1091,6 +1091,8 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
       )}`;
       const linksInst = obterLinksInstitucionaisUnidade(u);
       const urlSitePrincipal = u.site || linksInst.siteInstituicao;
+      const rs = linksInst.redesSociais || {};
+      const temRedes = Boolean(rs.instagram || rs.youtube || rs.twitter || rs.facebook);
       const badgeLocalidade = linksInst.isCapital
         ? `<span class="badge badge-neutral">🏙️ Capital (${u.cidade}/${u.uf})</span>`
         : `<span class="badge badge-neutral">🏘️ Regional / Interior (${u.cidade}/${u.uf})</span>`;
@@ -1156,6 +1158,19 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
             >
               🏢 Unidades Capital/Interior (${u.uf})
             </a>
+            ${
+              temRedes
+                ? `<button
+                    type="button"
+                    class="btn-secondary btn-sm btn-toggle-socials"
+                    data-toggle-socials="${u.id}"
+                    aria-expanded="false"
+                    aria-controls="socials-drawer-${u.id}"
+                  >
+                    📱 Redes Sociais
+                  </button>`
+                : ''
+            }
             <button
               type="button"
               class="btn-listen-inline"
@@ -1165,10 +1180,53 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
               🔊 Ouvir Endereço
             </button>
           </div>
+
+          ${
+            temRedes
+              ? `<div id="socials-drawer-${u.id}" class="unidade-socials-drawer" hidden>
+                  <span class="socials-drawer-label">Canais oficiais (${isDPU ? 'DPU @dpuoficial' : 'DPE-' + u.uf}):</span>
+                  <div class="socials-drawer-links">
+                    ${
+                      rs.instagram
+                        ? `<a href="${rs.instagram}" target="_blank" rel="noopener noreferrer" class="social-chip social-ig">📸 Instagram</a>`
+                        : ''
+                    }
+                    ${
+                      rs.youtube
+                        ? `<a href="${rs.youtube}" target="_blank" rel="noopener noreferrer" class="social-chip social-yt">▶️ YouTube</a>`
+                        : ''
+                    }
+                    ${
+                      rs.twitter
+                        ? `<a href="${rs.twitter}" target="_blank" rel="noopener noreferrer" class="social-chip social-tw">✖️ Twitter / X</a>`
+                        : ''
+                    }
+                    ${
+                      rs.facebook
+                        ? `<a href="${rs.facebook}" target="_blank" rel="noopener noreferrer" class="social-chip social-fb">📘 Facebook</a>`
+                        : ''
+                    }
+                  </div>
+                </div>`
+              : ''
+          }
         </article>
       `;
     })
     .join('');
+
+  // Botões "Redes Sociais" de cada Defensoria
+  listaEl.querySelectorAll('[data-toggle-socials]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-toggle-socials');
+      const drawer = document.getElementById(`socials-drawer-${id}`);
+      if (!drawer) return;
+      const abrir = drawer.hidden;
+      drawer.hidden = !abrir;
+      btn.setAttribute('aria-expanded', String(abrir));
+      btn.classList.toggle('active', abrir);
+    });
+  });
 
   // Botões "Ver no Mapa"
   listaEl.querySelectorAll('[data-focar-mapa]').forEach((btn) => {
