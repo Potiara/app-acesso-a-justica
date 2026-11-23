@@ -80,7 +80,7 @@
       <div class="offline-text">
         <strong>Você está sem conexão com a internet (Modo Offline Ativo)</strong>
         <span>
-          Não se preocupe! Toda a consulta de <strong>Públicos-Alvo</strong>, <strong>Tipos de Ações</strong>, <strong>Checklist de Documentos</strong>, <strong>Telefones (Disque 129 e 0800)</strong> e os <strong>170 Endereços das Defensorias das 27 UFs (Capitais, Interior e Fronteiras)</strong> continuam funcionando 100% offline no seu aparelho.
+          Não se preocupe! Toda a consulta de <strong>Públicos-Alvo</strong>, <strong>Tipos de Ações</strong>, <strong>Checklist de Documentos</strong>, <strong>Telefones (Disque 129 e 0800)</strong> e os <strong>543 Endereços das Defensorias das 27 UFs (Capitais, Interior e Fronteiras)</strong> continuam funcionando 100% offline no seu aparelho.
         </span>
       </div>
     </div>
@@ -99,262 +99,154 @@
         </div>
       </div>
 
-      <!-- Seletor Rápido de Modo de Visualização -->
-      <div class="mode-switcher-bar" role="region" aria-label="Modo de navegação atual">
-        <span class="mode-label" id="label-modo-atual">Exibição:</span>
-        <div class="mode-pills" role="group" aria-labelledby="label-modo-atual">
-          <button type="button" class="mode-pill" data-set-mode="web" title="Revela cada etapa progressivamente na mesma tela">
-            🖥️ Painel Web
-          </button>
-          <button type="button" class="mode-pill" data-set-mode="wizard" title="Passo a passo: 1. Público - alvo -> 2. Tipos de Ações -> 3. Aonde resolver isto? -> 4. Denúncias e Observatórios -> 5. Documentos e Resumo">
-            🧭 Fluxo Guiado
-          </button>
-          <button type="button" class="mode-pill" data-set-mode="tabs" title="Abas do mesmo nível para cada etapa">
-            🗂️ Abas Separadas
-          </button>
-        </div>
+      <!-- Acesso rápido à Introdução do Projeto -->
+      <div class="header-actions-clean">
+        <button type="button" id="btn-ver-intro" class="btn-secondary btn-sm" title="Ler a introdução, função e intenções do projeto">
+          ℹ️ Sobre o Projeto
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- Conteúdo Principal -->
-  <main id="conteudo-principal" class="container main-content">
-    <!-- Guia Rápido Colapsável (DPE vs DPU, CadÚnico e Segurança/LGPD) -->
-    <section class="intro-clean-bar" aria-label="Informações gerais sobre as Defensorias, Cadastro Único e Privacidade LGPD">
-      <details class="clean-accordion">
-        <summary>
-          <span>🏛️ <strong>Entenda a diferença:</strong> Quando procurar a Defensoria Estadual (DPE/DF) ou a da União (DPU)?</span>
-          <span class="accordion-hint">Toque para ler ou ouvir</span>
-        </summary>
-        <div class="esferas-banner">
-          <div class="esfera-card esfera-dpe">
-            <div class="esfera-header">
-              <span class="badge badge-dpe">DPE / DPDF</span>
-              <h2>Defensoria Pública Estadual ou do DF</h2>
-              <button type="button" class="btn-listen-inline" data-tts-text="Defensoria Pública Estadual ou do Distrito Federal. Atua na Justiça Estadual em causas de Família como pensão, divórcio e guarda, saúde municipal e estadual, vagas em creche, moradia, violência doméstica, consumidor e defesa criminal estadual." aria-label="Ouvir explicação sobre Defensoria Estadual">
-                🔊 Ouvir
-              </button>
-            </div>
-            <p>
-              <strong>Quando procurar:</strong> Pensão alimentícia, divórcio, guarda, violência doméstica (Maria da Penha), remédios/cirurgias do Município ou Estado, vaga em creche/escola, despejo/moradia, água/luz e defesa criminal estadual.
-            </p>
-          </div>
-
-          <div class="esfera-card esfera-dpu">
-            <div class="esfera-header">
-              <span class="badge badge-dpu">DPU</span>
-              <h2>Defensoria Pública da União (Federal)</h2>
-              <button type="button" class="btn-listen-inline" data-tts-text="Defensoria Pública da União. Atua na Justiça Federal contra órgãos federais: INSS para aposentadoria, auxílio-doença e BPC LOAS de idoso ou pessoa com deficiência, Caixa Econômica Federal, Bolsa Família, FIES, ENEM, garimpo ilegal, trabalho escravo, tráfico de pessoas e imigração." aria-label="Ouvir explicação sobre Defensoria da União">
-                🔊 Ouvir
-              </button>
-            </div>
-            <p>
-              <strong>Quando procurar:</strong> Benefícios negados pelo <strong>INSS</strong> (aposentadoria, auxílio-doença, <strong>BPC/LOAS</strong>, Seguro-Defeso), <strong>Caixa Econômica Federal</strong>, Bolsa Família, FGTS, FIES/ENEM/Cotas, trabalho escravo, tráfico de pessoas, povos indígenas/quilombolas e migração.
-            </p>
-          </div>
-        </div>
-      </details>
-
-      <!-- Seção Especial: Pessoas com Cadastro Único (CadÚnico) -->
-      <details class="clean-accordion cadunico-accordion">
-        <summary>
-          <span>🪪 <strong>Tem Cadastro Único (CadÚnico)?</strong> Veja a documentação básica e como ele agiliza seu atendimento</span>
-          <span class="accordion-hint">Ver documentos</span>
-        </summary>
-        <div id="box-cadunico-info" class="cadunico-box">
-          <!-- Preenchido via JS a partir de CADUNICO_DOCUMENTACAO_INFO -->
-        </div>
-      </details>
-
-      <!-- Seção Especial: E se minha cidade não tiver prédio da Defensoria? (Interior, Convênio OAB/Dativo e Balcão Virtual) -->
-      <details class="clean-accordion sem-sede-accordion">
-        <summary>
-          <span>🏢 <strong>E se minha cidade não tiver prédio da Defensoria?</strong> Veja como funciona o atendimento remoto e o Convênio OAB/Dativos</span>
-          <span class="accordion-hint">Atendimento no interior</span>
-        </summary>
-        <div id="box-comarca-sem-sede-topo" class="cadunico-box">
-          <!-- Preenchido via JS a partir de ORIENTACAO_COMARCAS_SEM_SEDE -->
-        </div>
-      </details>
-
-      <!-- Seção Especial: Compromisso de Privacidade, Segurança Digital e LGPD -->
-      <details class="clean-accordion lgpd-accordion">
-        <summary>
-          <span>🔒 <strong>Segurança e Privacidade (LGPD):</strong> Sua consulta é 100% anônima e invisível para outros sites</span>
-          <span class="accordion-hint">Como protegemos você</span>
-        </summary>
-        <div class="cadunico-box">
-          <h3>Proteção Total de Dados e Isolamento contra Rastreamento (LGPD — Lei nº 13.709/2018)</h3>
-          <ul>
-            <li><strong>Zero Coleta de Dados Pessoais:</strong> Este aplicativo funciona inteiramente no seu navegador. Nós não possuímos banco de dados de usuários, não pedimos nome ou CPF e não usamos cookies de rastreamento ou publicidade.</li>
-            <li><strong>Invisibilidade para Outros Sites (Política Estrita <code>no-referrer</code> e Isolamento de Contexto):</strong> Todos os links para sites externos e redes sociais utilizam bloqueio de cabeçalho de referência (<code>referrerpolicy="no-referrer"</code> e <code>rel="noopener noreferrer"</code>). Isso garante tecnicamente que <strong>nenhum site externo saiba que você estava nesta página ou qual problema jurídico/denúncia você consultou</strong>.</li>
-            <li><strong>Geolocalização e CEP Locais:</strong> Sua coordenada de GPS ou CEP é usada apenas instantaneamente para calcular a distância em linha reta até as Defensorias e nunca é gravada ou vinculada à sua identidade.</li>
-            <li><strong>Respeito aos Servidores Voluntários do OpenStreetMap e Tecnologias Utilizadas:</strong> Este projeto cumpre rigorosamente a <em>OSMF Tile Usage Policy</em> e a <em>Nominatim Usage Policy</em>: limite máximo de 1 requisição por segundo com fila serial, zero uso de autocomplete no Nominatim (a lista de cidades utiliza cache da API de Dados Abertos do IBGE), carregamento de blocos do mapa sob demanda apenas quando a Etapa 3 é aberta, cache de sessão para evitar consultas repetidas, respeito aos cabeçalhos HTTP de cache originais no Service Worker e atribuição visível aos contribuidores do OpenStreetMap (licença ODbL) e Leaflet (BSD-2-Clause).</li>
-            <li><strong>Botão "🧹 Limpar Meus Rastros":</strong> Se estiver usando um celular ou computador compartilhado (importante em casos de violência doméstica, denúncia de garimpo ou trabalho escravo), toque em <em>"Limpar Meus Rastros"</em> no topo da tela para zerar toda a sessão imediatamente.</li>
-          </ul>
-        </div>
-      </details>
-    </section>
-
+  <!-- Conteúdo Principal Centralizado (Passo Único — FSM + Revelação Progressiva) -->
+  <main id="conteudo-principal" class="container main-content fsm-main">
     <!-- =====================================================================
-         BARRA DE PROGRESSO + 5 BOTÕES DE MESMO NÍVEL E TIPO
-         ("1. Público - alvo" | "2. Tipos de Ações" | "3. Aonde resolver isto?" | "4. Denúncias e Observatórios" | "5. Documentos e Resumo")
+         BARRA DE PROGRESSO DISCRETA + BOTÃO VOLTAR (Renderizada condicionalmente
+         apenas durante os Passos 1 a 5 — zero botões desabilitados!)
          ===================================================================== -->
-    <nav class="journey-nav-card" aria-label="Progresso e Etapas da Consulta">
-      <div class="progress-header">
-        <span id="progress-status-text" class="progress-status-text">
-          Etapa 1 de 5: Escolha o público-alvo para desbloquear os tipos de ações
-        </span>
-        <span id="progress-percent-badge" class="progress-percent-badge">Passo 1 de 5 (20%)</span>
-      </div>
-
-      <div class="progress-track-wrapper">
-        <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" id="journey-progressbar">
-          <div id="progress-fill" class="progress-fill" style="width: 20%;"></div>
-        </div>
-        <div class="progress-milestones" aria-hidden="true">
-          <span class="progress-milestone active" data-milestone="1">1. Público-alvo</span>
-          <span class="progress-milestone" data-milestone="2">2. Tipos de Ações</span>
-          <span class="progress-milestone" data-milestone="3">3. Aonde resolver</span>
-          <span class="progress-milestone" data-milestone="4">4. Denúncias</span>
-          <span class="progress-milestone" data-milestone="5">5. Documentos</span>
+    <nav id="fsm-topbar" class="fsm-topbar" aria-label="Progresso da triagem jurídica" hidden>
+      <div class="fsm-topbar-row">
+        <button type="button" id="btn-fsm-voltar" class="btn-fsm-back" aria-label="Voltar para a etapa anterior">
+          ← Voltar
+        </button>
+        <div class="fsm-step-meta">
+          <span id="progress-status-text" class="fsm-step-label">Passo 1 de 5</span>
+          <span id="progress-percent-badge" class="fsm-percent-badge">20%</span>
         </div>
       </div>
 
-      <!-- Os 5 botões do mesmo nível e tipo para todos os modos -->
-      <div class="unified-step-buttons" role="tablist" aria-label="Etapas do atendimento">
-        <button
-          type="button"
-          role="tab"
-          id="nav-btn-step-1"
-          class="unified-step-btn active"
-          data-step-target="1"
-          aria-selected="true"
-          aria-controls="secao-publico"
-        >
-          <span class="unified-step-number">1</span>
-          <span class="unified-step-content">
-            <span class="unified-step-title">1. Público - alvo</span>
-            <small id="step1-summary" class="unified-step-sub">Escolha quem precisa de ajuda</small>
-          </span>
-        </button>
-
-        <button
-          type="button"
-          role="tab"
-          id="nav-btn-step-2"
-          class="unified-step-btn locked"
-          data-step-target="2"
-          aria-selected="false"
-          aria-disabled="true"
-          aria-controls="secao-processos"
-          disabled
-        >
-          <span class="unified-step-number">2</span>
-          <span class="unified-step-content">
-            <span class="unified-step-title">2. Tipos de Ações</span>
-            <small id="step2-summary" class="unified-step-sub">🔒 Escolha o público no passo 1</small>
-          </span>
-        </button>
-
-        <button
-          type="button"
-          role="tab"
-          id="nav-btn-step-3"
-          class="unified-step-btn locked"
-          data-step-target="3"
-          aria-selected="false"
-          aria-disabled="true"
-          aria-controls="secao-mapa-passo3"
-          disabled
-        >
-          <span class="unified-step-number">3</span>
-          <span class="unified-step-content">
-            <span class="unified-step-title">3. Aonde resolver isto?</span>
-            <small id="step3-summary" class="unified-step-sub">🔒 Escolha a ação no passo 2</small>
-          </span>
-        </button>
-
-        <button
-          type="button"
-          role="tab"
-          id="nav-btn-step-4"
-          class="unified-step-btn locked"
-          data-step-target="4"
-          aria-selected="false"
-          aria-disabled="true"
-          aria-controls="secao-denuncias-passo4"
-          disabled
-        >
-          <span class="unified-step-number">4</span>
-          <span class="unified-step-content">
-            <span class="unified-step-title">4. Denúncias e Observatórios</span>
-            <small id="step4-summary" class="unified-step-sub">🔒 Vinculado aos passos 1 e 2</small>
-          </span>
-        </button>
-
-        <button
-          type="button"
-          role="tab"
-          id="nav-btn-step-5"
-          class="unified-step-btn locked"
-          data-step-target="5"
-          aria-selected="false"
-          aria-disabled="true"
-          aria-controls="secao-documentos-passo5"
-          disabled
-        >
-          <span class="unified-step-number">5</span>
-          <span class="unified-step-content">
-            <span class="unified-step-title">5. Documentos e Resumo</span>
-            <small id="step5-summary" class="unified-step-sub">🔒 Checklist + WhatsApp/PDF</small>
-          </span>
-        </button>
+      <div class="fsm-progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" id="journey-progressbar" aria-label="Progresso da triagem">
+        <div id="progress-fill" class="fsm-progress-fill" style="width: 20%;"></div>
       </div>
+
+      <!-- Trilha condicional: exibe APENAS os passos já desbloqueados (nunca botões bloqueados) -->
+      <div id="fsm-breadcrumbs" class="fsm-breadcrumbs" role="navigation" aria-label="Etapas desbloqueadas"></div>
     </nav>
 
     <!-- =====================================================================
-         CONTEÚDO DAS 5 ETAPAS (PROGRESSIVE DISCLOSURE:
-         Passo 2 fica oculto até Passo 1 ser escolhido;
-         Passos 3, 4 e 5 ficam ocultos até Passo 2 ser escolhido)
+         PALCO CENTRAL DE PASSO ÚNICO (MÁQUINA DE ESTADOS FINITOS)
+         Apenas a etapa do estado atual é renderizada e exibida por vez.
          ===================================================================== -->
-    <div id="workspace-grid" class="workspace-grid mode-web">
-      <!-- COLUNA / ÁREA DE DIREITOS (PASSOS 1 E 2) -->
-      <div id="col-guia-direitos" class="panel-column">
-        <!-- PASSO 1: 1. PÚBLICO - ALVO -->
-        <section id="secao-publico" class="card-section step-panel" aria-labelledby="titulo-passo-1">
+    <div id="workspace-grid" class="workspace-grid fsm-stage">
+      <!-- ESTADO 0: INTRODUÇÃO DO PROJETO (Função, Intenções Cívicas e Início da Triagem) -->
+      <section id="secao-intro" class="card-section step-panel intro-hero-panel" aria-labelledby="titulo-intro">
+        <div id="conteudo-intro">
+          <!-- Renderizado condicionalmente via JS quando estado === 'INTRO' -->
+        </div>
+
+        <!-- Guias de Apoio Opcional (colapsados para baixa carga cognitiva) -->
+        <div class="intro-support-accordions" aria-label="Informações complementares">
+          <details class="clean-accordion">
+            <summary>
+              <span>🏛️ <strong>Entenda a diferença:</strong> Quando procurar a Defensoria Estadual (DPE/DF) ou a da União (DPU)?</span>
+              <span class="accordion-hint">Ler ou ouvir</span>
+            </summary>
+            <div class="esferas-banner">
+              <div class="esfera-card esfera-dpe">
+                <div class="esfera-header">
+                  <span class="badge badge-dpe">DPE / DPDF</span>
+                  <h3>Defensoria Pública Estadual ou do DF</h3>
+                  <button type="button" class="btn-listen-inline" data-tts-text="Defensoria Pública Estadual ou do Distrito Federal. Atua na Justiça Estadual em causas de Família como pensão, divórcio e guarda, saúde municipal e estadual, vagas em creche, moradia, violência doméstica, consumidor e defesa criminal estadual." aria-label="Ouvir explicação sobre Defensoria Estadual">
+                    🔊 Ouvir
+                  </button>
+                </div>
+                <p>
+                  <strong>Quando procurar:</strong> Pensão alimentícia, divórcio, guarda, violência doméstica (Maria da Penha), remédios/cirurgias do Município ou Estado, vaga em creche/escola, despejo/moradia, água/luz e defesa criminal estadual.
+                </p>
+              </div>
+
+              <div class="esfera-card esfera-dpu">
+                <div class="esfera-header">
+                  <span class="badge badge-dpu">DPU</span>
+                  <h3>Defensoria Pública da União (Federal)</h3>
+                  <button type="button" class="btn-listen-inline" data-tts-text="Defensoria Pública da União. Atua na Justiça Federal contra órgãos federais: INSS para aposentadoria, auxílio-doença e BPC LOAS de idoso ou pessoa com deficiência, Caixa Econômica Federal, Bolsa Família, FIES, ENEM, garimpo ilegal, trabalho escravo, tráfico de pessoas e imigração." aria-label="Ouvir explicação sobre Defensoria da União">
+                    🔊 Ouvir
+                  </button>
+                </div>
+                <p>
+                  <strong>Quando procurar:</strong> Benefícios negados pelo <strong>INSS</strong> (aposentadoria, auxílio-doença, <strong>BPC/LOAS</strong>, Seguro-Defeso), <strong>Caixa Econômica Federal</strong>, Bolsa Família, FGTS, FIES/ENEM/Cotas, trabalho escravo, tráfico de pessoas, povos indígenas/quilombolas e migração.
+                </p>
+              </div>
+            </div>
+          </details>
+
+          <details class="clean-accordion cadunico-accordion">
+            <summary>
+              <span>🪪 <strong>Tem Cadastro Único (CadÚnico)?</strong> Veja como ele agiliza seu atendimento</span>
+              <span class="accordion-hint">Ver documentos</span>
+            </summary>
+            <div id="box-cadunico-info" class="cadunico-box"></div>
+          </details>
+
+          <details class="clean-accordion sem-sede-accordion">
+            <summary>
+              <span>🏢 <strong>E se minha cidade não tiver prédio da Defensoria?</strong> Atendimento remoto e Convênio OAB</span>
+              <span class="accordion-hint">Ver opções</span>
+            </summary>
+            <div id="box-comarca-sem-sede-topo" class="cadunico-box"></div>
+          </details>
+
+          <details class="clean-accordion lgpd-accordion">
+            <summary>
+              <span>🔒 <strong>Segurança, Privacidade (LGPD) e Políticas do OpenStreetMap</strong></span>
+              <span class="accordion-hint">Como protegemos você</span>
+            </summary>
+            <div class="cadunico-box">
+              <h3>Proteção Total de Dados e Isolamento contra Rastreamento (LGPD — Lei nº 13.709/2018)</h3>
+              <ul>
+                <li><strong>Zero Coleta de Dados Pessoais:</strong> Este aplicativo funciona inteiramente no seu navegador. Não possuímos banco de dados de usuários, não pedimos nome ou CPF e não usamos cookies de rastreamento.</li>
+                <li><strong>Invisibilidade para Outros Sites:</strong> Todos os links externos utilizam <code>referrerpolicy="no-referrer"</code> e <code>rel="noopener noreferrer"</code>.</li>
+                <li><strong>Respeito aos Servidores Voluntários do OpenStreetMap:</strong> Cumprimento integral da <em>OSMF Tile Usage Policy</em> e <em>Nominatim Usage Policy</em> (fila serial &ge; 1.150 ms, zero autocomplete no Nominatim, mapa carregado apenas no Passo 3, créditos ODbL visíveis).</li>
+                <li><strong>Botão "🧹 Limpar Meus Rastros":</strong> Apaga imediatamente toda a consulta da memória do navegador.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- COLUNA / ÁREA DE DIREITOS (ESTADOS: PUBLICO e ACAO) -->
+      <div id="col-guia-direitos" class="panel-column" hidden>
+        <!-- PASSO 1: PUBLICO -->
+        <section id="secao-publico" class="card-section step-panel" aria-labelledby="titulo-passo-1" hidden>
           <div class="section-header">
             <div>
-              <span class="section-kicker">Etapa 1 de 5</span>
-              <h2 id="titulo-passo-1" class="section-title">1. Público - alvo</h2>
+              <span class="section-kicker">Etapa 1 de 5 • Triagem Inicial</span>
+              <h2 id="titulo-passo-1" class="section-title" tabindex="-1">Quem precisa de ajuda jurídica gratuita hoje?</h2>
             </div>
             <button type="button" id="btn-limpar-publico" class="btn-secondary btn-sm" hidden>
-              🔄 Trocar público / Reiniciar
+              🔄 Reiniciar triagem
             </button>
           </div>
           <p class="section-help">
-            Quem será beneficiado pelo atendimento gratuito? Selecione uma opção abaixo para revelar os <strong>Tipos de Ações</strong> correspondentes:
+            Selecione o perfil que melhor descreve a pessoa ou família. A próxima pergunta será montada apenas com base na sua escolha:
           </p>
 
           <div id="grid-publicos" class="publicos-grid" role="listbox" aria-label="Lista de públicos atendidos pela Defensoria">
-            <!-- Renderizado via JS -->
+            <!-- Renderizado condicionalmente via JS -->
           </div>
         </section>
 
-        <!-- PASSO 2: 2. TIPOS DE AÇÕES (Oculto até o Passo 1 estar determinado) -->
+        <!-- PASSO 2: ACAO -->
         <section id="secao-processos" class="card-section step-panel" aria-labelledby="titulo-passo-2" hidden>
           <div class="section-header">
             <div>
-              <span class="section-kicker">Etapa 2 de 5</span>
-              <h2 id="titulo-passo-2" class="section-title">2. Tipos de Ações</h2>
+              <span class="section-kicker">Etapa 2 de 5 • Identificação do Caso</span>
+              <h2 id="titulo-passo-2" class="section-title" tabindex="-1">Qual situação ou tipo de ação melhor descreve o caso?</h2>
             </div>
-            <button type="button" class="btn-secondary btn-sm" data-step-go="1">
-              ← Alterar Público - alvo
-            </button>
           </div>
 
           <p class="section-help">
-            Veja em quais casos a Defensoria Pública age para o público escolhido. Selecione o seu caso para desbloquear o <strong>Mapa (Passo 3)</strong>, os <strong>Observatórios Digitais (Passo 4)</strong> e a <strong>Lista de Documentos + Envio no WhatsApp (Passo 5)</strong>:
+            Mostramos apenas as ações ligadas ao perfil escolhido. Selecione o seu caso para prosseguir:
           </p>
 
           <!-- Filtros de busca de processos e esfera -->
@@ -391,22 +283,19 @@
 
       <!-- COLUNA DIREITA: PASSO 3 (MAPA E UNIDADES) + PASSO 4 ABAIXO DO MAPA (DENÚNCIAS, FORMULÁRIOS E OBSERVATÓRIOS) -->
       <div id="col-mapa-unidades" class="panel-column" hidden>
-        <!-- PASSO 3: 3. AONDE RESOLVER ISTO? -->
-        <section id="secao-mapa-passo3" class="card-section step-panel" aria-labelledby="titulo-passo-3">
+        <!-- PASSO 3: LOCALIZACAO -->
+        <section id="secao-mapa-passo3" class="card-section step-panel" aria-labelledby="titulo-passo-3" hidden>
           <div class="section-header">
             <div>
-              <span class="section-kicker">Etapa 3 de 5</span>
-              <h2 id="titulo-passo-3" class="section-title">3. Aonde resolver isto?</h2>
+              <span class="section-kicker">Etapa 3 de 5 • Localização</span>
+              <h2 id="titulo-passo-3" class="section-title" tabindex="-1">Onde você está ou em qual cidade precisa de atendimento?</h2>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <button type="button" class="btn-secondary btn-sm" data-step-go="2">
-                ← Alterar Ação
-              </button>
               <button type="button" class="btn-secondary btn-sm" data-step-go="4">
-                4. Denúncias e Observatórios ↓
+                4. Canais Digitais →
               </button>
               <button type="button" class="btn-primary btn-sm" data-step-go="5">
-                5. Ver Documentos + Enviar WhatsApp →
+                5. Documentos + WhatsApp →
               </button>
             </div>
           </div>
@@ -538,16 +427,13 @@
              PASSO 4 (ÁREA ABAIXO DO MAPA VINCULADA AOS PASSOS 1 E 2):
              4. DENÚNCIAS, FORMULÁRIOS DIGITAIS E OBSERVATÓRIOS DAS DEFENSORIAS
              ================================================================= -->
-        <section id="secao-denuncias-passo4" class="card-section step-panel observatorios-section" aria-labelledby="titulo-passo-4">
+        <section id="secao-denuncias-passo4" class="card-section step-panel observatorios-section" aria-labelledby="titulo-passo-4" hidden>
           <div class="section-header">
             <div>
               <span class="section-kicker">Etapa 4 de 5 • Vinculada ao Público-Alvo (Passo 1) e Tipo de Ação (Passo 2)</span>
-              <h2 id="titulo-passo-4" class="section-title">4. Denúncias, Formulários Digitais e Observatórios</h2>
+              <h2 id="titulo-passo-4" class="section-title" tabindex="-1">Deseja registrar denúncia online ou acessar observatórios?</h2>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <button type="button" class="btn-secondary btn-sm" data-step-go="3">
-                ↑ Voltar ao Mapa
-              </button>
               <button type="button" class="btn-primary btn-sm" data-step-go="5">
                 Avançar para 5. Documentos e Resumo →
               </button>
@@ -590,10 +476,10 @@
           <div class="section-header">
             <div>
               <span class="section-kicker">Etapa 5 de 5 • Checklist de Documentos + Endereço Localizado</span>
-              <h2 id="titulo-passo-5" class="section-title">5. Documentos Necessários e Resumo para Atendimento</h2>
+              <h2 id="titulo-passo-5" class="section-title" tabindex="-1">Quais documentos separar e como salvar seu resumo?</h2>
             </div>
             <button type="button" class="btn-secondary btn-sm" data-step-go="3">
-              ← Trocar Endereço no Passo 3
+              📍 Trocar Endereço no Passo 3
             </button>
           </div>
 

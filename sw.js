@@ -1,9 +1,10 @@
-const CACHE_NAME = 'defensoras-populares-v14';
+const CACHE_NAME = 'defensoras-populares-v15';
 const ASSETS = [
   './',
   './index.html',
   './css/styles.css',
   './js/app.js',
+  './js/fsm-triagem.js',
   './js/data-direitos.js',
   './js/data-defensorias.js',
   './js/data-dpe-interior.js',

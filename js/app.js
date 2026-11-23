@@ -45,14 +45,20 @@ import {
   GerenciadorMapa
 } from './map-service.js';
 import { SOCIAL_ICONS_SVG } from './social-icons.js';
+import {
+  TriagemFSM,
+  INTRODUCAO_PROJETO,
+  STEP_NUMBER_TO_STATE
+} from './fsm-triagem.js';
 
-const STORAGE_KEY = 'defensoras_populares_prefs_v3';
+const STORAGE_KEY = 'defensoras_populares_prefs_v4';
+const fsm = new TriagemFSM();
 
 // Estado Global da Aplicação (Mantido apenas em memória RAM durante a sessão; preferências visuais opcionais)
 const state = {
-  // Preferências visuais e de modo
-  appMode: window.innerWidth < 860 ? 'wizard' : 'web', // 'web' | 'wizard' | 'tabs'
-  activeStep: 1, // 1 | 2 | 3 | 4 | 5
+  // Preferências visuais e de modo (padrão estrito: Passo Único centralizado via FSM)
+  appMode: 'wizard',
+  activeStep: 0, // 0 = INTRO | 1..5 = Passos da FSM
   fontScale: 1,
   highContrast: false,
   reduceMotion: false,
@@ -157,10 +163,11 @@ function limparTodosOsRastrosLGPD() {
     // ignora se bloqueado
   }
 
-  // Reseta completamente o estado em memória
+  // Reseta completamente o estado em memória e a Máquina de Estados Finitos
   state.publicoSelecionadoId = null;
   state.processoSelecionadoId = null;
-  state.activeStep = 1;
+  state.activeStep = 0;
+  fsm.reiniciar(true);
   state.esferaFiltro = 'TODAS';
   state.termoBuscaProcesso = '';
   state.ufSelecionada = '';
@@ -371,22 +378,110 @@ function configurarMonitoramentoOffline() {
 }
 
 /* ==========================================================================
-   4. Progressive Disclosure, Barra de Progresso e 5 Botões Unificados
-      ("1. Público - alvo" | "2. Tipos de Ações" | "3. Aonde resolver isto?" |
-       "4. Denúncias e Observatórios" | "5. Documentos e Resumo")
+   4. Máquina de Estados Finitos (FSM), Tela de Introdução e Renderização
+      Condicional Estrita (Passo Único Centralizado — Design Cívico WCAG AA)
    ========================================================================== */
-function aplicarModoEProgresso() {
-  const step1Done = Boolean(state.publicoSelecionadoId);
-  const step2Done = Boolean(step1Done && state.processoSelecionadoId);
+function renderizarIntroducao() {
+  const container = document.getElementById('conteudo-intro');
+  if (!container) return;
 
-  // Garante que activeStep nunca aponte para uma etapa bloqueada
-  if (!step1Done) {
-    state.activeStep = 1;
-  } else if (!step2Done && (state.activeStep === 3 || state.activeStep === 4 || state.activeStep === 5)) {
-    state.activeStep = 2;
+  const jaIniciou = Boolean(state.publicoSelecionadoId);
+  const textoBtnInicio = jaIniciou
+    ? '▶️ Continuar minha triagem →'
+    : 'Iniciar Triagem Gratuita →';
+
+  container.innerHTML = `
+    <div class="intro-badge-row">
+      <span class="badge badge-dpe">${INTRODUCAO_PROJETO.selo}</span>
+    </div>
+    <h2 id="titulo-intro" class="intro-title" tabindex="-1">${INTRODUCAO_PROJETO.titulo}</h2>
+    <p class="intro-lead">${INTRODUCAO_PROJETO.subtitulo}</p>
+
+    <div class="intro-cta-row">
+      <button type="button" id="btn-iniciar-triagem" class="btn-primary btn-start-triage">
+        ${textoBtnInicio}
+      </button>
+      <button type="button" id="btn-tts-intro" class="btn-listen-inline" aria-label="Ouvir a introdução do projeto">
+        🔊 Ouvir Introdução
+      </button>
+    </div>
+
+    <div class="intro-mission-box">
+      <h3>${INTRODUCAO_PROJETO.funcaoTitulo}</h3>
+      <p>${INTRODUCAO_PROJETO.funcaoTexto}</p>
+    </div>
+
+    <h3 style="margin:0 0 8px; font-size:1.05rem;">${INTRODUCAO_PROJETO.intencoesTitulo}</h3>
+    <div class="intro-intentions-grid">
+      ${INTRODUCAO_PROJETO.intencoes
+        .map(
+          (item) => `
+        <article class="intro-intention-card">
+          <strong>${item.icone} ${item.titulo}</strong>
+          <p>${item.texto}</p>
+        </article>
+      `
+        )
+        .join('')}
+    </div>
+
+    <div class="intro-steps-preview">
+      <strong>🗺️ Como funciona (uma pergunta por vez, sem burocracia):</strong>
+      <ol>
+        ${INTRODUCAO_PROJETO.comoFunciona.map((passo) => `<li>${passo}</li>`).join('')}
+      </ol>
+    </div>
+  `;
+
+  document.getElementById('btn-iniciar-triagem')?.addEventListener('click', () => {
+    const destino = state.processoSelecionadoId
+      ? 'LOCALIZACAO'
+      : state.publicoSelecionadoId
+      ? 'ACAO'
+      : 'PUBLICO';
+    fsm.transicionar(destino, state);
+    aplicarModoEProgresso(true);
+  });
+
+  document.getElementById('btn-tts-intro')?.addEventListener('click', () => {
+    const fala = `${INTRODUCAO_PROJETO.titulo}. ${INTRODUCAO_PROJETO.subtitulo} ${INTRODUCAO_PROJETO.funcaoTitulo}: ${INTRODUCAO_PROJETO.funcaoTexto}`;
+    lerTextoEmVozAlta(fala);
+  });
+}
+
+function limparNosInativosDOM(estadoAtivo) {
+  // Renderização Condicional Estrita: desmonta os conteúdos dinâmicos de nós inativos
+  // para que nunca ocupem espaço ou poluam a árvore de acessibilidade.
+  if (estadoAtivo !== 'INTRO') {
+    const cIntro = document.getElementById('conteudo-intro');
+    if (cIntro) cIntro.innerHTML = '';
   }
+  if (estadoAtivo !== 'PUBLICO') {
+    const cPub = document.getElementById('grid-publicos');
+    if (cPub) cPub.innerHTML = '';
+  }
+  if (estadoAtivo !== 'ACAO') {
+    const cProc = document.getElementById('lista-processos');
+    if (cProc) cProc.innerHTML = '';
+  }
+  if (estadoAtivo !== 'OBSERVATORIOS') {
+    const cObs = document.getElementById('lista-observatorios-denuncias');
+    if (cObs) cObs.innerHTML = '';
+  }
+  if (estadoAtivo !== 'DOCUMENTOS_RESUMO') {
+    const cDoc = document.getElementById('conteudo-passo5-documentos');
+    if (cDoc) cDoc.innerHTML = '';
+  }
+}
 
-  const grid = document.getElementById('workspace-grid');
+function aplicarModoEProgresso(moverFoco = false) {
+  // Revalida o estado atual na Máquina de Estados Finitos
+  const estadoAtual = fsm.revalidarEstado(state);
+  const noAtual = fsm.getNoAtual();
+  state.activeStep = noAtual.stepNumber;
+
+  const topbar = document.getElementById('fsm-topbar');
+  const secaoIntro = document.getElementById('secao-intro');
   const colDireitos = document.getElementById('col-guia-direitos');
   const secaoPublico = document.getElementById('secao-publico');
   const secaoProcessos = document.getElementById('secao-processos');
@@ -395,236 +490,102 @@ function aplicarModoEProgresso() {
   const secaoDenunciasPasso4 = document.getElementById('secao-denuncias-passo4');
   const secaoDocumentosPasso5 = document.getElementById('secao-documentos-passo5');
 
-  // Atualiza pílulas do seletor de modo no cabeçalho
-  document.querySelectorAll('[data-set-mode]').forEach((btn) => {
-    const isAtivo = btn.getAttribute('data-set-mode') === state.appMode;
-    btn.classList.toggle('active', isAtivo);
-    btn.setAttribute('aria-pressed', String(isAtivo));
-  });
+  // 1. Barra de progresso discreta e botão Voltar (renderizados apenas nos Passos 1 a 5)
+  const mostrarTopbar = estadoAtual !== 'INTRO';
+  if (topbar) topbar.hidden = !mostrarTopbar;
 
-  grid.classList.remove('mode-web', 'mode-wizard', 'mode-tabs', 'has-step-3');
-  grid.classList.add(`mode-${state.appMode}`);
+  if (mostrarTopbar) {
+    const progressFill = document.getElementById('progress-fill');
+    const progressText = document.getElementById('progress-status-text');
+    const progressPercent = document.getElementById('progress-percent-badge');
+    const progressBar = document.getElementById('journey-progressbar');
+    const breadcrumbsEl = document.getElementById('fsm-breadcrumbs');
 
-  // Atualiza barra de progresso e textos (5 etapas)
-  const progressFill = document.getElementById('progress-fill');
-  const progressText = document.getElementById('progress-status-text');
-  const progressPercent = document.getElementById('progress-percent-badge');
-  const progressBar = document.getElementById('journey-progressbar');
-
-  let percent = 20;
-  let stepNow = 1;
-  let msgProgresso = 'Etapa 1 de 5: Selecione o público-alvo para revelar os Tipos de Ações';
-
-  if (step1Done && !step2Done) {
-    percent = 40;
-    stepNow = 2;
-    msgProgresso =
-      'Etapa 2 de 5: Agora selecione o Tipo de Ação para revelar o Mapa (Passo 3), Observatórios (Passo 4) e Documentos (Passo 5)';
-  } else if (step1Done && step2Done && state.activeStep === 3) {
-    percent = 60;
-    stepNow = 3;
-    msgProgresso =
-      'Etapa 3 de 5: Localize a Defensoria mais próxima de você para incluí-la automaticamente nos Documentos / WhatsApp (Passo 5)';
-  } else if (step1Done && step2Done && state.activeStep === 4) {
-    percent = 80;
-    stepNow = 4;
-    msgProgresso =
-      'Etapa 4 de 5: Acesse os Formulários Digitais de Denúncia, Ouvidorias e Observatórios ou avance para o Passo 5 (Documentos e Resumo)';
-  } else if (step1Done && step2Done && state.activeStep === 5) {
-    percent = 100;
-    stepNow = 5;
-    msgProgresso =
-      'Etapa 5 de 5: Marque os documentos que você já tem e envie o checklist junto com o endereço da Defensoria para o seu WhatsApp ou PDF';
-  }
-
-  if (progressFill) progressFill.style.width = `${percent}%`;
-  if (progressText) progressText.textContent = msgProgresso;
-  if (progressPercent) progressPercent.textContent = `Passo ${stepNow} de 5 (${percent}%)`;
-  if (progressBar) progressBar.setAttribute('aria-valuenow', String(stepNow));
-
-  // Atualiza os 5 marcos visuais (milestones) abaixo da trilha da barra de progresso
-  document.querySelectorAll('[data-milestone]').forEach((el) => {
-    const m = Number(el.getAttribute('data-milestone'));
-    const isAtivo = m === state.activeStep;
-    const isDesbloqueado =
-      m === 1 || (m === 2 && step1Done) || ((m === 3 || m === 4 || m === 5) && step2Done);
-    el.classList.toggle('active', isAtivo);
-    el.classList.toggle('unlocked', isDesbloqueado);
-  });
-
-  // Atualiza os 5 botões unificados
-  const btnStep1 = document.getElementById('nav-btn-step-1');
-  const btnStep2 = document.getElementById('nav-btn-step-2');
-  const btnStep3 = document.getElementById('nav-btn-step-3');
-  const btnStep4 = document.getElementById('nav-btn-step-4');
-  const btnStep5 = document.getElementById('nav-btn-step-5');
-
-  if (btnStep1) {
-    const isAtivo = state.activeStep === 1;
-    btnStep1.classList.toggle('active', isAtivo);
-    btnStep1.classList.toggle('completed', step1Done);
-    btnStep1.setAttribute('aria-selected', String(isAtivo));
-  }
-
-  if (btnStep2) {
-    const isAtivo = state.activeStep === 2;
-    btnStep2.disabled = !step1Done;
-    btnStep2.setAttribute('aria-disabled', String(!step1Done));
-    btnStep2.classList.toggle('locked', !step1Done);
-    btnStep2.classList.toggle('active', isAtivo);
-    btnStep2.classList.toggle('completed', step2Done);
-    btnStep2.setAttribute('aria-selected', String(isAtivo));
-  }
-
-  if (btnStep3) {
-    const isAtivo = state.activeStep === 3;
-    btnStep3.disabled = !step2Done;
-    btnStep3.setAttribute('aria-disabled', String(!step2Done));
-    btnStep3.classList.toggle('locked', !step2Done);
-    btnStep3.classList.toggle('active', isAtivo);
-    btnStep3.classList.toggle('completed', step2Done);
-    btnStep3.setAttribute('aria-selected', String(isAtivo));
-  }
-
-  if (btnStep4) {
-    const isAtivo = state.activeStep === 4;
-    btnStep4.disabled = !step2Done;
-    btnStep4.setAttribute('aria-disabled', String(!step2Done));
-    btnStep4.classList.toggle('locked', !step2Done);
-    btnStep4.classList.toggle('active', isAtivo);
-    btnStep4.classList.toggle('completed', step2Done);
-    btnStep4.setAttribute('aria-selected', String(isAtivo));
-  }
-
-  if (btnStep5) {
-    const isAtivo = state.activeStep === 5;
-    btnStep5.disabled = !step2Done;
-    btnStep5.setAttribute('aria-disabled', String(!step2Done));
-    btnStep5.classList.toggle('locked', !step2Done);
-    btnStep5.classList.toggle('active', isAtivo);
-    btnStep5.classList.toggle('completed', step2Done);
-    btnStep5.setAttribute('aria-selected', String(isAtivo));
-  }
-
-  // Visibilidade das seções com Progressive Disclosure estrito:
-  // - Passo 2 fica oculto até o Passo 1 estar determinado (step1Done)
-  // - Passos 3, 4 e 5 ficam ocultos até o Passo 2 estar determinado (step2Done)
-  if (state.appMode === 'web') {
-    // No modo Painel Web: revela progressivamente cada etapa na coluna direita (Passos 3, 4 e 5)
-    colDireitos.hidden = false;
-    secaoPublico.hidden = false;
-    secaoProcessos.hidden = !step1Done;
-    colMapa.hidden = !step2Done;
-    if (secaoMapaPasso3) secaoMapaPasso3.hidden = !step2Done;
-    if (secaoDenunciasPasso4) secaoDenunciasPasso4.hidden = !step2Done;
-    if (secaoDocumentosPasso5) secaoDocumentosPasso5.hidden = !step2Done;
-
-    if (step2Done) {
-      grid.classList.add('has-step-3');
-      gerenciadorMapa?.atualizarTamanho();
+    if (progressFill) progressFill.style.width = `${noAtual.progressPercent}%`;
+    if (progressText) {
+      progressText.textContent = `Passo ${noAtual.stepNumber} de ${noAtual.totalSteps} — ${noAtual.labelCurto}`;
     }
-  } else {
-    // Nos modos Fluxo Guiado ('wizard') e Abas Separadas ('tabs'):
-    if (state.activeStep === 1) {
-      colDireitos.hidden = false;
-      secaoPublico.hidden = false;
-      secaoProcessos.hidden = true;
-      colMapa.hidden = true;
-    } else if (state.activeStep === 2 && step1Done) {
-      colDireitos.hidden = false;
-      secaoPublico.hidden = true;
-      secaoProcessos.hidden = false;
-      colMapa.hidden = true;
-    } else if (state.activeStep === 3 && step2Done) {
-      colDireitos.hidden = true;
-      secaoPublico.hidden = true;
-      secaoProcessos.hidden = true;
-      colMapa.hidden = false;
-      if (secaoMapaPasso3) secaoMapaPasso3.hidden = false;
-      if (secaoDenunciasPasso4) secaoDenunciasPasso4.hidden = true;
-      if (secaoDocumentosPasso5) secaoDocumentosPasso5.hidden = true;
-      gerenciadorMapa?.atualizarTamanho();
-    } else if (state.activeStep === 4 && step2Done) {
-      colDireitos.hidden = true;
-      secaoPublico.hidden = true;
-      secaoProcessos.hidden = true;
-      colMapa.hidden = false;
-      if (secaoMapaPasso3) secaoMapaPasso3.hidden = true;
-      if (secaoDenunciasPasso4) secaoDenunciasPasso4.hidden = false;
-      if (secaoDocumentosPasso5) secaoDocumentosPasso5.hidden = true;
-    } else if (state.activeStep === 5 && step2Done) {
-      colDireitos.hidden = true;
-      secaoPublico.hidden = true;
-      secaoProcessos.hidden = true;
-      colMapa.hidden = false;
-      if (secaoMapaPasso3) secaoMapaPasso3.hidden = true;
-      if (secaoDenunciasPasso4) secaoDenunciasPasso4.hidden = true;
-      if (secaoDocumentosPasso5) secaoDocumentosPasso5.hidden = false;
+    if (progressPercent) progressPercent.textContent = `${noAtual.progressPercent}%`;
+    if (progressBar) progressBar.setAttribute('aria-valuenow', String(noAtual.stepNumber));
+
+    // Renderização Condicional Estrita da trilha: exibe SOMENTE nós já desbloqueados (zero botões disabled!)
+    if (breadcrumbsEl) {
+      const nosDesbloqueados = fsm.obterNosDesbloqueados(state);
+      breadcrumbsEl.innerHTML = nosDesbloqueados
+        .map((no) => {
+          const isAtual = no.id === estadoAtual;
+          return `
+            <button
+              type="button"
+              class="fsm-crumb-btn ${isAtual ? 'active' : ''}"
+              data-fsm-state="${no.id}"
+              ${isAtual ? 'aria-current="step"' : ''}
+            >
+              ${no.labelCurto}
+            </button>
+          `;
+        })
+        .join('');
+
+      breadcrumbsEl.querySelectorAll('[data-fsm-state]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const destino = btn.getAttribute('data-fsm-state');
+          if (destino && fsm.transicionar(destino, state)) {
+            aplicarModoEProgresso(true);
+          }
+        });
+      });
     }
   }
 
-  atualizarResumosDos4Botoes();
+  // 2. Oculta todas as seções e limpa nós inativos do DOM (Renderização Condicional Estrita)
+  if (secaoIntro) secaoIntro.hidden = estadoAtual !== 'INTRO';
+  if (colDireitos) colDireitos.hidden = estadoAtual !== 'PUBLICO' && estadoAtual !== 'ACAO';
+  if (secaoPublico) secaoPublico.hidden = estadoAtual !== 'PUBLICO';
+  if (secaoProcessos) secaoProcessos.hidden = estadoAtual !== 'ACAO';
+  if (colMapa) {
+    colMapa.hidden =
+      estadoAtual !== 'LOCALIZACAO' &&
+      estadoAtual !== 'OBSERVATORIOS' &&
+      estadoAtual !== 'DOCUMENTOS_RESUMO';
+  }
+  if (secaoMapaPasso3) secaoMapaPasso3.hidden = estadoAtual !== 'LOCALIZACAO';
+  if (secaoDenunciasPasso4) secaoDenunciasPasso4.hidden = estadoAtual !== 'OBSERVATORIOS';
+  if (secaoDocumentosPasso5) secaoDocumentosPasso5.hidden = estadoAtual !== 'DOCUMENTOS_RESUMO';
+
+  limparNosInativosDOM(estadoAtual);
+
+  // 3. Renderiza sob demanda APENAS o nó do estado atual da FSM
+  if (estadoAtual === 'INTRO') {
+    renderizarIntroducao();
+  } else if (estadoAtual === 'PUBLICO') {
+    renderizarPublicos();
+  } else if (estadoAtual === 'ACAO') {
+    renderizarProcessos();
+  } else if (estadoAtual === 'LOCALIZACAO') {
+    renderizarBannerCasoSelecionado();
+    renderizarCardOrientacaoEstadual();
+    renderizarUnidadesEMapa(false);
+    setTimeout(() => gerenciadorMapa?.atualizarTamanho(), 60);
+  } else if (estadoAtual === 'OBSERVATORIOS') {
+    renderizarObservatoriosEDenuncias();
+  } else if (estadoAtual === 'DOCUMENTOS_RESUMO') {
+    renderizarPasso5Documentos();
+  }
+
+  // 4. Gerenciamento de foco e leitura ARIA (WCAG 2.1 AA)
+  if (moverFoco) {
+    window.scrollTo({ top: 0, behavior: state.reduceMotion ? 'auto' : 'smooth' });
+    setTimeout(() => {
+      const heading = document.getElementById(noAtual.headingId);
+      heading?.focus({ preventScroll: true });
+    }, 60);
+    anunciarAria(`${noAtual.labelCurto}: ${noAtual.pergunta}`);
+  }
 }
 
 function atualizarResumosDos4Botoes() {
-  const s1 = document.getElementById('step1-summary');
-  const s2 = document.getElementById('step2-summary');
-  const s3 = document.getElementById('step3-summary');
-  const s4 = document.getElementById('step4-summary');
-  const s5 = document.getElementById('step5-summary');
-
-  const pub = PUBLICOS_ALVO.find((p) => p.id === state.publicoSelecionadoId);
-  const proc = TIPOS_PROCESSOS.find((p) => p.id === state.processoSelecionadoId);
-
-  if (s1) {
-    s1.textContent = pub ? `✅ ${pub.nome}` : 'Toque para escolher quem precisa de ajuda';
-  }
-
-  if (s2) {
-    if (!pub) {
-      s2.textContent = '🔒 Escolha o público no passo 1 primeiro';
-    } else if (proc) {
-      s2.textContent = `✅ ${proc.esfera === 'DPU' ? 'DPU (Federal)' : 'DPE/DF (Estadual)'} • ${proc.area}`;
-    } else {
-      s2.textContent = 'Desbloqueado! Escolha o tipo de ação';
-    }
-  }
-
-  if (s3) {
-    if (!proc) {
-      s3.textContent = '🔒 Escolha o tipo de ação no passo 2 primeiro';
-    } else if (state.cepDigitado) {
-      s3.textContent = `✅ Próximo ao CEP ${state.cepDigitado}`;
-    } else if (state.cidadeSelecionada && state.ufSelecionada) {
-      s3.textContent = `✅ ${state.cidadeSelecionada} - ${state.ufSelecionada}`;
-    } else if (state.ufSelecionada) {
-      s3.textContent = `✅ Estado: ${state.ufSelecionada}`;
-    } else if (state.posicaoReferencia) {
-      s3.textContent = '✅ Ordenado por GPS';
-    } else {
-      s3.textContent = 'Desbloqueado! Veja o mapa e endereços';
-    }
-  }
-
-  if (s4) {
-    if (!proc) {
-      s4.textContent = '🔒 Vinculado aos passos 1 e 2';
-    } else {
-      const qtdVinculados = obterObservatoriosCorrelacionados().filter((o) => o.vinculado).length;
-      s4.textContent = `✅ ${qtdVinculados} canal(is) para seu público e ação`;
-    }
-  }
-
-  if (s5) {
-    if (!proc) {
-      s5.textContent = '🔒 Checklist + WhatsApp/PDF';
-    } else {
-      const { total, prontos } = obterProgressoChecklist(proc);
-      const unidade = obterUnidadeParaResumo();
-      const localTxt = unidade ? `${unidade.cidade}/${unidade.uf}` : 'WhatsApp/PDF';
-      s5.textContent = `✅ ${prontos}/${total} docs • ${localTxt}`;
-    }
-  }
+  // Mantido como no-op compatível: a barra condicional da FSM é atualizada por aplicarModoEProgresso()
 }
 
 /* ==========================================================================
@@ -677,29 +638,8 @@ function selecionarPublico(id) {
     }
   }
 
-  state.activeStep = 2;
-
-  const pub = PUBLICOS_ALVO.find((p) => p.id === state.publicoSelecionadoId);
-  if (pub) {
-    anunciarAria(
-      `Passo 1 concluído: ${pub.nome}. Passo 2 desbloqueado: escolha agora entre os Tipos de Ações.`
-    );
-  }
-
-  renderizarPublicos();
-  renderizarProcessos();
-  renderizarBannerCasoSelecionado();
-  renderizarObservatoriosEDenuncias();
-  renderizarPasso5Documentos();
-  aplicarModoEProgresso();
-
-  if (state.appMode === 'web') {
-    setTimeout(() => {
-      document.getElementById('secao-processos')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 60);
-  } else {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
+  fsm.transicionar('ACAO', state);
+  aplicarModoEProgresso(true);
 }
 
 /* ==========================================================================
@@ -921,28 +861,12 @@ function selecionarProcessoParaMapa(processoId) {
 
   if (state.autoTts) {
     lerTextoEmVozAlta(
-      `Ação selecionada: ${proc.titulo}. Etapas 3, 4 e 5 desbloqueadas: localize a ${esferaInfo.nome} no Passo 3 e veja os documentos necessários com envio para WhatsApp no Passo 5.`
+      `Ação selecionada: ${proc.titulo}. Agora informe sua localização para encontrarmos a ${esferaInfo.nome} mais próxima.`
     );
   }
 
-  anunciarAria(
-    `Passo 2 concluído: ${proc.titulo}. Passos 3, 4 e 5 desbloqueados: localize a unidade no mapa e confira os documentos no Passo 5.`
-  );
-
-  renderizarProcessos();
-  renderizarBannerCasoSelecionado();
-  renderizarObservatoriosEDenuncias();
-  renderizarUnidadesEMapa(true);
-  renderizarPasso5Documentos();
-  aplicarModoEProgresso();
-
-  if (state.appMode === 'web') {
-    setTimeout(() => {
-      document.getElementById('col-mapa-unidades')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 80);
-  } else {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
+  fsm.transicionar('LOCALIZACAO', state);
+  aplicarModoEProgresso(true);
 }
 
 function renderizarBannerCasoSelecionado() {
@@ -1956,23 +1880,9 @@ function renderizarObservatoriosEDenuncias() {
          Checklist Marcado + Relato Escrito -> WhatsApp / PDF / Copiar)
    ========================================================================== */
 function irParaPasso(stepAlvo) {
-  state.activeStep = stepAlvo;
-  aplicarModoEProgresso();
-
-  if (state.appMode === 'web') {
-    const elAlvo =
-      stepAlvo === 1
-        ? document.getElementById('secao-publico')
-        : stepAlvo === 2
-        ? document.getElementById('secao-processos')
-        : stepAlvo === 3
-        ? document.getElementById('secao-mapa-passo3')
-        : stepAlvo === 4
-        ? document.getElementById('secao-denuncias-passo4')
-        : document.getElementById('secao-documentos-passo5');
-    elAlvo?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  } else {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const estadoDestino = STEP_NUMBER_TO_STATE[stepAlvo];
+  if (estadoDestino && fsm.transicionar(estadoDestino, state)) {
+    aplicarModoEProgresso(true);
   }
 }
 
@@ -2587,13 +2497,16 @@ function configurarEventos() {
     });
   });
 
-  // Os 5 botões unificados de etapas
-  document.querySelectorAll('[data-step-target]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      if (btn.disabled) return;
-      const stepAlvo = Number(btn.getAttribute('data-step-target'));
-      irParaPasso(stepAlvo);
-    });
+  // Botão "← Voltar" da barra superior da FSM
+  document.getElementById('btn-fsm-voltar')?.addEventListener('click', () => {
+    fsm.voltar(state);
+    aplicarModoEProgresso(true);
+  });
+
+  // Botão "ℹ️ Sobre o Projeto" no cabeçalho (leva ao estado INTRO)
+  document.getElementById('btn-ver-intro')?.addEventListener('click', () => {
+    fsm.transicionar('INTRO', state);
+    aplicarModoEProgresso(true);
   });
 
   // Botões auxiliares de avançar/voltar etapa
@@ -2608,14 +2521,9 @@ function configurarEventos() {
   document.getElementById('btn-limpar-publico')?.addEventListener('click', () => {
     state.publicoSelecionadoId = null;
     state.processoSelecionadoId = null;
-    state.activeStep = 1;
-    renderizarPublicos();
-    renderizarProcessos();
-    renderizarBannerCasoSelecionado();
-    renderizarObservatoriosEDenuncias();
-    renderizarPasso5Documentos();
-    aplicarModoEProgresso();
-    anunciarAria('Consulta reiniciada. Escolha novamente o público-alvo na Etapa 1.');
+    fsm.reiniciar(false);
+    aplicarModoEProgresso(true);
+    anunciarAria('Triagem reiniciada. Escolha quem precisa de ajuda jurídica gratuita.');
   });
 
   // Botão LGPD "🧹 Limpar Meus Rastros"
@@ -2812,13 +2720,9 @@ function inicializarApp() {
   // pois o Passo 3 (Mapa) inicia oculto (Progressive Disclosure). O mapa só é inicializado e os tiles só são
   // baixados dos servidores voluntários do OpenStreetMap quando o usuário chega ao Passo 3!
 
-  renderizarPublicos();
-  renderizarProcessos();
-  renderizarUnidadesEMapa(false);
-  renderizarObservatoriosEDenuncias();
-  renderizarPasso5Documentos();
+  // Renderização Condicional Estrita: inicia no estado INTRO da FSM sem pré-montar nós inativos
   configurarEventos();
-  aplicarModoEProgresso();
+  aplicarModoEProgresso(false);
 
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});

@@ -1,0 +1,257 @@
+/**
+ * Máquina de Estados Finitos (Finite State Machine — FSM) e Árvore JSON de Decisão
+ * Defensoras Populares — Design Cívico, Baixa Carga Cognitiva e Acessibilidade WCAG 2.1 AA
+ *
+ * Princípios aplicados:
+ * 1. Interface de Passo Único: apenas uma pergunta principal centralizada por estado.
+ * 2. Revelação Progressiva (Progressive Disclosure): os próximos nós só são gerados
+ *    e renderizados com base no estado atual das respostas anteriores.
+ * 3. Renderização Condicional Estrita: nenhum botão bloqueado, campo desabilitado ou
+ *    etapa futura ocupa espaço visual no DOM antes de sua guarda ser satisfeita.
+ */
+
+export const INTRODUCAO_PROJETO = {
+  selo: 'Serviço Público de Orientação Cívica • 100% Gratuito • Privacidade LGPD',
+  titulo: 'Bem-vinda e bem-vindo ao Defensoras Populares',
+  subtitulo:
+    'Um guia passo a passo, em linguagem simples e acessível, para ajudar você a defender seus direitos gratuitamente nas Defensorias Públicas do Brasil.',
+  funcaoTitulo: '🎯 Qual é a função deste projeto?',
+  funcaoTexto:
+    'Muitas pessoas deixam de buscar seus direitos por não saberem se o problema é da Defensoria Estadual (DPE/DF) ou da Defensoria da União (DPU), por não saberem onde fica a unidade mais próxima da sua cidade ou por receio de não levar os documentos certos. O Defensoras Populares conduz você por uma triagem simples — uma pergunta por vez — e entrega ao final o endereço da Defensoria, as leis e prazos aplicáveis, os canais digitais de denúncia e o checklist de documentos pronto para enviar ao seu WhatsApp ou imprimir em PDF.',
+  intencoesTitulo: '🤝 Nossas intenções e compromissos cívicos',
+  intencoes: [
+    {
+      icone: '⚖️',
+      titulo: 'Democratizar o Acesso à Justiça',
+      texto:
+        'Efetivar o direito constitucional à assistência jurídica integral e gratuita (CF/88 art. 5º, LXXIV e art. 134), traduzindo o "juridiquês" em orientações claras para todas as pessoas.'
+    },
+    {
+      icone: '🛡️',
+      titulo: 'Proteger Vítimas e Evitar Revitimização',
+      texto:
+        'Informar leis de proteção, prazos críticos, atendimento de saúde sem exigência de B.O. e canais seguros de denúncia digital (como o OGES/DPU e Ouvidorias) sem sobrecarregar quem está em situação de vulnerabilidade.'
+    },
+    {
+      icone: '🔒',
+      titulo: 'Privacidade Absoluta (LGPD)',
+      texto:
+        'Nenhum dado pessoal, CEP, relato ou escolha sua é enviado ou gravado em servidor. Todos os links externos bloqueiam o rastreamento de origem (no-referrer) e você pode apagar tudo em 1 toque.'
+    },
+    {
+      icone: '📡',
+      titulo: 'Inclusão Digital, Acessibilidade e Modo Offline',
+      texto:
+        'Projetado conforme WCAG 2.1 AA com leitura em voz alta, alto contraste, ajuste de fonte e funcionamento 100% offline para territórios rurais, ribeirinhos, quilombolas e indígenas.'
+    }
+  ],
+  comoFunciona: [
+    '1. Escolha quem precisa de ajuda (Público-alvo)',
+    '2. Escolha o tipo de ação ou situação jurídica',
+    '3. Localize a Defensoria mais próxima (GPS, CEP ou 5.570 cidades)',
+    '4. Acesse denúncias digitais e observatórios vinculados ao seu caso',
+    '5. Separe os documentos no checklist e envie tudo (com o endereço) para o seu WhatsApp ou PDF'
+  ]
+};
+
+/**
+ * Árvore JSON de Decisão da Triagem Jurídica (Finite State Machine)
+ * Cada nó define: id, stepNumber (1..5 ou 0 para INTRO), progresso, pergunta principal,
+ * subtítulo, estado de retorno (backTarget), próximo estado (nextTarget) e guarda de entrada.
+ */
+export const TRIAGEM_DECISION_TREE = {
+  initialState: 'INTRO',
+  states: {
+    INTRO: {
+      id: 'INTRO',
+      stepNumber: 0,
+      totalSteps: 5,
+      progressPercent: 0,
+      sectionId: 'secao-intro',
+      headingId: 'titulo-intro',
+      labelCurto: 'Introdução',
+      pergunta: 'Bem-vinda e bem-vindo ao Defensoras Populares',
+      subtitulo: 'Entenda a função do projeto e inicie sua triagem jurídica gratuita em 5 passos.',
+      backTarget: null,
+      nextTarget: 'PUBLICO',
+      requires: []
+    },
+    PUBLICO: {
+      id: 'PUBLICO',
+      stepNumber: 1,
+      totalSteps: 5,
+      progressPercent: 20,
+      sectionId: 'secao-publico',
+      headingId: 'titulo-passo-1',
+      labelCurto: '1. Público-alvo',
+      pergunta: 'Quem precisa de ajuda jurídica gratuita hoje?',
+      subtitulo:
+        'Escolha o perfil que melhor representa a pessoa ou família. Os próximos passos serão montados apenas para a sua escolha.',
+      backTarget: 'INTRO',
+      nextTarget: 'ACAO',
+      requires: []
+    },
+    ACAO: {
+      id: 'ACAO',
+      stepNumber: 2,
+      totalSteps: 5,
+      progressPercent: 40,
+      sectionId: 'secao-processos',
+      headingId: 'titulo-passo-2',
+      labelCurto: '2. Tipo de Ação',
+      pergunta: 'Qual situação ou tipo de ação melhor descreve o caso?',
+      subtitulo:
+        'Exibimos apenas as ações vinculadas ao público escolhido, já indicando a Defensoria competente, a base legal e os prazos-limites.',
+      backTarget: 'PUBLICO',
+      nextTarget: 'LOCALIZACAO',
+      requires: ['publicoSelecionadoId']
+    },
+    LOCALIZACAO: {
+      id: 'LOCALIZACAO',
+      stepNumber: 3,
+      totalSteps: 5,
+      progressPercent: 60,
+      sectionId: 'secao-mapa-passo3',
+      headingId: 'titulo-passo-3',
+      labelCurto: '3. Localização',
+      pergunta: 'Onde você está ou em qual cidade precisa de atendimento?',
+      subtitulo:
+        'Use GPS, CEP ou escolha sua cidade para localizarmos a Defensoria mais próxima. Esse endereço irá automaticamente para o seu resumo do WhatsApp/PDF.',
+      backTarget: 'ACAO',
+      nextTarget: 'OBSERVATORIOS',
+      requires: ['publicoSelecionadoId', 'processoSelecionadoId']
+    },
+    OBSERVATORIOS: {
+      id: 'OBSERVATORIOS',
+      stepNumber: 4,
+      totalSteps: 5,
+      progressPercent: 80,
+      sectionId: 'secao-denuncias-passo4',
+      headingId: 'titulo-passo-4',
+      labelCurto: '4. Canais Digitais',
+      pergunta: 'Deseja registrar denúncia online ou acessar observatórios?',
+      subtitulo:
+        'Canais digitais oficiais das Defensorias e Ouvidorias selecionados especificamente para o público e a ação escolhidos.',
+      backTarget: 'LOCALIZACAO',
+      nextTarget: 'DOCUMENTOS_RESUMO',
+      requires: ['publicoSelecionadoId', 'processoSelecionadoId']
+    },
+    DOCUMENTOS_RESUMO: {
+      id: 'DOCUMENTOS_RESUMO',
+      stepNumber: 5,
+      totalSteps: 5,
+      progressPercent: 100,
+      sectionId: 'secao-documentos-passo5',
+      headingId: 'titulo-passo-5',
+      labelCurto: '5. Documentos e Resumo',
+      pergunta: 'Quais documentos separar e como salvar seu resumo?',
+      subtitulo:
+        'Marque o que já tem em mãos, confira seus direitos e envie a lista junto com o endereço da Defensoria para o seu WhatsApp ou PDF.',
+      backTarget: 'OBSERVATORIOS',
+      nextTarget: null,
+      requires: ['publicoSelecionadoId', 'processoSelecionadoId']
+    }
+  }
+};
+
+export const STEP_NUMBER_TO_STATE = {
+  0: 'INTRO',
+  1: 'PUBLICO',
+  2: 'ACAO',
+  3: 'LOCALIZACAO',
+  4: 'OBSERVATORIOS',
+  5: 'DOCUMENTOS_RESUMO'
+};
+
+/**
+ * Motor da Máquina de Estados Finitos (FSM) da Triagem Jurídica
+ */
+export class TriagemFSM {
+  constructor(tree = TRIAGEM_DECISION_TREE) {
+    this.tree = tree;
+    this.currentState = tree.initialState;
+    this.history = [];
+  }
+
+  getEstadoAtual() {
+    return this.currentState;
+  }
+
+  getNoAtual() {
+    return this.tree.states[this.currentState];
+  }
+
+  /**
+   * Verifica se todas as guardas (respostas anteriores) exigidas pelo estado de destino estão satisfeitas.
+   */
+  podeEntrar(estadoDestino, contexto) {
+    const no = this.tree.states[estadoDestino];
+    if (!no) return false;
+    return (no.requires || []).every((chave) => Boolean(contexto && contexto[chave]));
+  }
+
+  /**
+   * Realiza uma transição validada na FSM, registrando histórico para o botão Voltar.
+   */
+  transicionar(estadoDestino, contexto, { registrarHistorico = true } = {}) {
+    if (!this.podeEntrar(estadoDestino, contexto)) {
+      return false;
+    }
+    if (registrarHistorico && this.currentState !== estadoDestino) {
+      this.history.push(this.currentState);
+    }
+    this.currentState = estadoDestino;
+    return true;
+  }
+
+  /**
+   * Retorna para o estado anterior da árvore de decisão.
+   */
+  voltar(contexto) {
+    const noAtual = this.getNoAtual();
+    const destinoPadrao = noAtual?.backTarget;
+    if (destinoPadrao && this.podeEntrar(destinoPadrao, contexto)) {
+      this.currentState = destinoPadrao;
+      return true;
+    }
+    while (this.history.length > 0) {
+      const anterior = this.history.pop();
+      if (this.podeEntrar(anterior, contexto)) {
+        this.currentState = anterior;
+        return true;
+      }
+    }
+    this.currentState = this.tree.initialState;
+    return true;
+  }
+
+  /**
+   * Garante que o estado atual permanece válido caso o usuário altere uma resposta anterior.
+   */
+  revalidarEstado(contexto) {
+    if (!this.podeEntrar(this.currentState, contexto)) {
+      if (contexto?.publicoSelecionadoId) {
+        this.currentState = 'ACAO';
+      } else {
+        this.currentState = 'PUBLICO';
+      }
+    }
+    return this.currentState;
+  }
+
+  /**
+   * Retorna SOMENTE os nós que podem ser visitados no estado atual (Renderização Condicional Estrita:
+   * nenhum botão bloqueado ou desabilitado é retornado).
+   */
+  obterNosDesbloqueados(contexto) {
+    const ordem = ['PUBLICO', 'ACAO', 'LOCALIZACAO', 'OBSERVATORIOS', 'DOCUMENTOS_RESUMO'];
+    return ordem
+      .filter((id) => this.podeEntrar(id, contexto))
+      .map((id) => this.tree.states[id]);
+  }
+
+  reiniciar(irParaIntro = true) {
+    this.history = [];
+    this.currentState = irParaIntro ? 'INTRO' : 'PUBLICO';
+  }
+}
