@@ -45,6 +45,7 @@ import {
   GerenciadorMapa
 } from './map-service.js';
 import { SOCIAL_ICONS_SVG } from './social-icons.js';
+import { ODS_VISUAL_BADGES } from './ods-icons.js';
 import {
   TriagemFSM,
   INTRODUCAO_PROJETO,
@@ -461,6 +462,16 @@ function renderizarIntroducao() {
     <section class="intro-mission-box" style="border-left-color: #0284c7;" aria-labelledby="titulo-ods-onu">
       <h3 id="titulo-ods-onu">${INTRODUCAO_PROJETO.odsOnu.titulo}</h3>
       <p style="margin-bottom:10px;">${INTRODUCAO_PROJETO.odsOnu.resumo}</p>
+      <div class="ods-visual-gallery" role="list" aria-label="Selos oficiais dos Objetivos de Desenvolvimento Sustentável (ODS) da ONU atendidos por este projeto">
+        ${ODS_VISUAL_BADGES.map(
+          (ods) => `
+          <figure class="ods-badge-card" role="listitem" title="${ods.codigo} — ${ods.titulo}">
+            <div class="ods-svg-tile">${ods.svg}</div>
+            <figcaption class="ods-badge-caption">${ods.codigo}<br/>${ods.titulo}</figcaption>
+          </figure>
+        `
+        ).join('')}
+      </div>
       <div class="intro-intentions-grid" style="margin:8px 0 12px;">
         ${INTRODUCAO_PROJETO.odsOnu.metas
           .map(
@@ -1059,6 +1070,7 @@ function renderizarBannerCasoSelecionado() {
 
   const esferaInfo = ESFERAS_INFO[proc.esfera] || ESFERAS_INFO.DPE;
   const { total, prontos } = obterProgressoChecklist(proc);
+  const unidadeSel = state.unidadeDestacadaId ? obterUnidadeParaResumo(state.unidadeDestacadaId) : null;
   banner.hidden = false;
   banner.innerHTML = `
     <div style="display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:12px;">
@@ -1069,10 +1081,20 @@ function renderizarBannerCasoSelecionado() {
         </div>
         <strong style="display:block; margin-top:6px; font-size:1.05rem;">Ação selecionada: ${proc.titulo}</strong>
         <p style="margin:4px 0 0; font-size:0.88rem;">
-          Busque sua cidade, CEP ou GPS abaixo para encontrar a <strong>${esferaInfo.nome}</strong> mais próxima. O endereço localizado será levado automaticamente para o <strong>Passo 5 (Documentos + WhatsApp)</strong>.
+          Busque sua cidade, CEP ou GPS abaixo e clique em <strong>"✅ Selecionar esta Unidade para as Próximas Etapas"</strong> no cartão desejado para levá-la automaticamente aos <strong>Passos 4 (Canais Digitais)</strong> e <strong>5 (Documentos + WhatsApp/PDF)</strong>.
         </p>
+        ${
+          unidadeSel
+            ? `<div class="selected-unit-banner-pill" role="status">
+                ✅ <span>Unidade selecionada para Etapas 4 e 5: <strong>${unidadeSel.nome}</strong> (${unidadeSel.cidade}/${unidadeSel.uf})</span>
+              </div>`
+            : ''
+        }
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <button type="button" id="btn-ir-passo4-banner" class="btn-secondary btn-sm">
+          📡 Ir para 4. Canais Digitais →
+        </button>
         <button type="button" id="btn-ir-passo5-banner" class="btn-primary btn-sm">
           📋 Ir para 5. Documentos + WhatsApp →
         </button>
@@ -1088,6 +1110,10 @@ function renderizarBannerCasoSelecionado() {
       </div>
     </div>
   `;
+
+  document.getElementById('btn-ir-passo4-banner')?.addEventListener('click', () => {
+    irParaPasso(4);
+  });
 
   document.getElementById('btn-ir-passo5-banner')?.addEventListener('click', () => {
     irParaPasso(5);
@@ -1647,10 +1673,14 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
           : '';
 
       const badgeEsferaClass = isAmb ? 'badge-dpe' : isMP ? 'badge-ambas' : isDPU ? 'badge-dpu' : 'badge-dpe';
+      const isSelecionada = u.id === state.unidadeDestacadaId;
+      const badgeSelecionada = isSelecionada
+        ? '<span class="badge badge-dpe">✅ Selecionada para Etapas 4 e 5</span>'
+        : '';
 
       return `
         <article
-          class="unidade-card ${isMaisProxima || u.id === state.unidadeDestacadaId ? 'highlighted' : ''}"
+          class="unidade-card ${isMaisProxima || isSelecionada ? 'highlighted' : ''}"
           id="card-unidade-${u.id}"
         >
           <div class="unidade-card-top">
@@ -1658,6 +1688,7 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
               <span class="badge ${badgeEsferaClass}">${sigla}</span>
               ${badgeLocalidade}
               ${badgeMaisProxima}
+              ${badgeSelecionada}
             </div>
             ${u.distanciaKm != null
           ? `<span class="unidade-distancia-pill">📏 ${formatarDistancia(u.distanciaKm)}</span>`
@@ -1692,6 +1723,15 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
           <div class="unidade-actions">
             <button
               type="button"
+              class="btn-sm ${isSelecionada ? 'btn-select-unit-active' : 'btn-select-unit'}"
+              data-selecionar-unidade="${u.id}"
+              aria-pressed="${isSelecionada ? 'true' : 'false'}"
+              title="Fixar esta unidade como escolhida para os Passos 4 (Canais Digitais) e 5 (Documentos + WhatsApp/PDF)"
+            >
+              ${isSelecionada ? '✓ Unidade Selecionada para Etapas 4 e 5' : '✅ Selecionar esta Unidade para as Próximas Etapas'}
+            </button>
+            <button
+              type="button"
               class="btn-primary btn-sm"
               data-focar-mapa="${u.id}"
             >
@@ -1701,9 +1741,9 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
               type="button"
               class="btn-secondary btn-sm"
               data-resumo-unidade="${u.id}"
-              title="Escolher esta Defensoria e ir para o Passo 5 (Documentos + Enviar WhatsApp/PDF)"
+              title="Escolher esta unidade e avançar direto para o Passo 5 (Documentos + Enviar WhatsApp/PDF)"
             >
-              📋 Escolher este Endereço e ir para 5. Documentos/WhatsApp →
+              📋 Ir direto para 5. Documentos/WhatsApp →
             </button>
             <a
               href="${rotaUrl}"
@@ -1740,9 +1780,9 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
               rel="noopener noreferrer"
               referrerpolicy="no-referrer"
               class="btn-secondary btn-sm"
-              title="${isMP ? 'Diretório Nacional de Ouvidorias do CNMP' : 'Lista oficial de unidades da capital e do interior em ' + u.uf}"
+              title="${isAmb ? 'Portal Fala.BR / Denúncia Ambiental Federal' : isMP ? 'Diretório Nacional de Ouvidorias do CNMP' : 'Lista oficial de unidades da capital e do interior em ' + u.uf}"
             >
-              ${isMP ? '🏛️ Todas Ouvidorias (CNMP)' : `🏢 Unidades Capital/Interior (${u.uf})`}
+              ${isAmb ? '🌳 Fala.BR / Denúncia Ambiental' : isMP ? '🏛️ Todas Ouvidorias (CNMP)' : `🏢 Unidades Capital/Interior (${u.uf})`}
             </a>
             ${
               isMP && u.meioAmbiente?.url
@@ -1818,6 +1858,33 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
     });
   });
 
+  // Botões "Selecionar esta Unidade para as Próximas Etapas" (Propaga para Etapas 4 e 5)
+  listaEl.querySelectorAll('[data-selecionar-unidade]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-selecionar-unidade');
+      const unidade = unidades.find((item) => item.id === id);
+      if (!unidade) return;
+
+      state.unidadeDestacadaId = unidade.id;
+      if (unidade.uf && unidade.uf !== 'BR' && !state.ufSelecionada) {
+        state.ufSelecionada = unidade.uf;
+        const selectUf = document.getElementById('select-uf');
+        if (selectUf) selectUf.value = unidade.uf;
+      }
+
+      gerenciadorMapa?.focarUnidade(unidade);
+      renderizarBannerCasoSelecionado();
+      renderizarCardOrientacaoEstadual();
+      renderizarUnidadesEMapa(false);
+      renderizarObservatoriosEDenuncias();
+      renderizarPasso5Documentos();
+      atualizarResumosDos4Botoes();
+      anunciarAria(
+        `Unidade selecionada para as próximas etapas: ${unidade.nome} em ${unidade.cidade}/${unidade.uf}.`
+      );
+    });
+  });
+
   // Botões "Ver no Mapa"
   listaEl.querySelectorAll('[data-focar-mapa]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -1837,7 +1904,15 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
   listaEl.querySelectorAll('[data-resumo-unidade]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const id = btn.getAttribute('data-resumo-unidade');
+      const unidade = unidades.find((item) => item.id === id);
       state.unidadeDestacadaId = id;
+      if (unidade?.uf && unidade.uf !== 'BR' && !state.ufSelecionada) {
+        state.ufSelecionada = unidade.uf;
+        const selectUf = document.getElementById('select-uf');
+        if (selectUf) selectUf.value = unidade.uf;
+      }
+      renderizarBannerCasoSelecionado();
+      renderizarObservatoriosEDenuncias();
       renderizarPasso5Documentos();
       irParaPasso(5);
     });
@@ -2189,7 +2264,7 @@ function renderizarObservatoriosEDenuncias() {
         <article class="observatorio-card ${obs.vinculado ? 'recommended' : ''}">
           <div class="observatorio-card-top">
             <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-              <span class="badge ${isDPU ? 'badge-dpu' : obs.esfera === 'DPE' ? 'badge-dpe' : 'badge-ambas'}">${siglaEsfera}</span>
+              <span class="badge ${isDPU ? 'badge-dpu' : obs.esfera === 'DPE' || obs.esfera === 'AMBIENTAL' ? 'badge-dpe' : 'badge-ambas'}">${siglaEsfera}</span>
               <span class="badge badge-neutral">📡 ${obs.tipoCanal}</span>
               ${obs.matchProcesso
           ? '<span class="badge badge-urgente">⭐ Canal Específico para esta Ação</span>'
@@ -2249,10 +2324,15 @@ function renderizarObservatoriosEDenuncias() {
     })
     .join('');
 
+  const todosCanaisTts = [
+    ...OBSERVATORIOS_E_DENUNCIAS_DIGITAIS,
+    ...CANAIS_DIGITAIS_MP,
+    ...CANAIS_AMBIENTAIS_FEDERAIS
+  ];
   container.querySelectorAll('[data-tts-observatorio]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const id = btn.getAttribute('data-tts-observatorio');
-      const obs = OBSERVATORIOS_E_DENUNCIAS_DIGITAIS.find((o) => o.id === id);
+      const obs = todosCanaisTts.find((o) => o.id === id);
       if (!obs) return;
       lerTextoEmVozAlta(
         `${obs.titulo}. Órgão responsável: ${obs.orgao}. ${obs.motivoCorrelacao || ''} ${obs.descricao}`
@@ -2285,7 +2365,12 @@ function obterUnidadeParaResumo(unidadeIdOpcional = null) {
     if (escolhida) return escolhida;
   }
   if (state.unidadeDestacadaId) {
-    const destacada = filtradas.find((u) => u.id === state.unidadeDestacadaId);
+    const destacada =
+      filtradas.find((u) => u.id === state.unidadeDestacadaId) ||
+      UNIDADES_DEFENSORIA.find((u) => u.id === state.unidadeDestacadaId) ||
+      UNIDADES_MP_BRASIL.find((u) => u.id === state.unidadeDestacadaId) ||
+      UNIDADES_AMBIENTAIS_BRASIL.find((u) => u.id === state.unidadeDestacadaId) ||
+      state.unidadesExtrasOSM.find((u) => u.id === state.unidadeDestacadaId);
     if (destacada) return destacada;
   }
   return filtradas[0] || null;
@@ -2822,11 +2907,12 @@ function configurarCompartilhamentoSocial() {
     // Usa sempre a URL raiz limpa (sem parâmetros de consulta) para nunca vazar o que o usuário estava olhando
     const url = window.location.href.startsWith('http')
       ? window.location.origin + window.location.pathname
-      : 'https://potiara.github.io/Defensoras_Populares/';
+      : '';
     const titulo = 'Acesso à Justiça — Guia, Mapa das Defensorias, Jus Postulandi (PJe) e Observatórios';
     const texto =
-      'Conheça o Acesso à Justiça (resultado do Projeto Defensoras Populares — SAJU/MJSP, Fiocruz e IFF): guia gratuito passo a passo sobre Defensorias Públicas, Jus Postulandi no PJe e canais de denúncia:';
-    return { url, titulo, texto, textoCompleto: `${texto} ${url}` };
+      'Conheça o Acesso à Justiça (resultado do Projeto Defensoras Populares — SAJU/MJSP, Fiocruz e IFF): guia gratuito passo a passo sobre Defensorias Públicas, Ministério Público, Órgãos Ambientais e Jus Postulandi no PJe.';
+    const textoCompleto = url ? `${texto} ${url}` : texto;
+    return { url, titulo, texto, textoCompleto };
   }
 
   function mostrarAvisoShare(msg) {

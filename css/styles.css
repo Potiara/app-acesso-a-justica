@@ -2699,6 +2699,101 @@ body.high-contrast .env-organs-tag {
 }
 
 /* ==========================================================================
+   Galeria Visual das ODS da ONU (Página Inicial — 100% Offline)
+   ========================================================================== */
+.ods-visual-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(106px, 1fr));
+  gap: 10px;
+  margin: 12px 0 14px;
+}
+
+.ods-badge-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ods-badge-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.ods-svg-tile {
+  width: 92px;
+  height: 92px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+  flex-shrink: 0;
+}
+
+.ods-badge-caption {
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Botão de Seleção Persistente de Unidade (Passo 3 -> Etapas 4 e 5)
+   ========================================================================== */
+.btn-select-unit {
+  background: var(--color-dpe-bg);
+  color: var(--color-dpe-text);
+  border: 2px solid var(--color-dpe);
+  font-weight: 800;
+}
+
+.btn-select-unit:hover {
+  background: var(--color-dpe);
+  color: #ffffff;
+}
+
+.btn-select-unit-active {
+  background: var(--color-dpe);
+  color: #ffffff;
+  border: 2px solid var(--color-dpe);
+  font-weight: 800;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.22);
+}
+
+.selected-unit-banner-pill {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--color-dpe-bg);
+  border: 1.5px solid var(--color-dpe);
+  color: var(--color-dpe-text);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+body.high-contrast .btn-select-unit,
+body.high-contrast .selected-unit-banner-pill {
+  background: #141414;
+  color: #facc15;
+  border-color: #facc15;
+}
+
+body.high-contrast .btn-select-unit-active {
+  background: #facc15;
+  color: #000000;
+  border-color: #facc15;
+}
+
+/* ==========================================================================
    Responsividade Mobile / Tablet
    ========================================================================== */
 @media (max-width: 1120px) {

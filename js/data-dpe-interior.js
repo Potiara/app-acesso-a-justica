@@ -452,43 +452,43 @@ export const POLOS_INTERIOR_POR_UF = {
 export function gerarUnidadesDpeInterior(defensoriasPorUf) {
   return Object.entries(POLOS_INTERIOR_POR_UF).flatMap(([uf, lista]) => {
     const infoUf = defensoriasPorUf[uf] || {};
-    const siglaDpe = infoUf.dpeSigla || `DPE-${uf}`;
-    const nomeInst = infoUf.dpeNome || `Defensoria Pública do Estado (${uf})`;
-    const siteInterior = infoUf.dpeUnidadesInterior || infoUf.dpeSite || 'https://www.anadep.org.br';
-    const telPadrao = infoUf.dpeTelefone || 'Disque 129';
+  const siglaDpe = infoUf.dpeSigla || `DPE-${uf}`;
+  const nomeInst = infoUf.dpeNome || `Defensoria Pública do Estado (${uf})`;
+  const siteInterior = infoUf.dpeUnidadesInterior || infoUf.dpeSite || 'https://www.anadep.org.br';
+  const telPadrao = infoUf.dpeTelefone || 'Disque 129';
 
-    return lista.map((polo) => {
-      const slug = polo.cidade
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-z0-9]+/g, '');
+  return lista.map((polo) => {
+    const slug = polo.cidade
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, '');
 
-      return {
-        id: `dpe-${uf.toLowerCase()}-int-${slug}`,
-        nome: `${siglaDpe} — Unidade Regional de ${polo.cidade} (${polo.regiao})`,
-        instituicao: nomeInst,
-        esfera: 'DPE',
-        uf,
-        cidade: polo.cidade,
-        regiaoAtendida: polo.regiao,
-        isCapital: false,
-        endereco: `Núcleo Regional da ${siglaDpe} na Comarca de ${polo.cidade} (${polo.regiao}), ${polo.cidade} - ${uf} (Consulte endereço atualizado da comarca no link Unidades Capital/Interior ou Disque 129)`,
-        telefone: telPadrao,
-        horario: 'Segunda a Sexta (Atendimento presencial e Balcão Virtual da Regional)',
-        site: siteInterior,
-        lat: polo.lat,
-        lng: polo.lng,
-        servicos: [
-          'Família e Sucessões',
-          'Saúde Pública (SUS)',
-          'Direitos da Mulher',
-          'Infância e Educação',
-          'Moradia e Cível',
-          'Defesa Criminal e Execução Penal',
-          'Consumidor'
-        ]
-      };
-    });
+    return {
+      id: `dpe-${uf.toLowerCase()}-int-${slug}`,
+      nome: `${siglaDpe} — Unidade Regional de ${polo.cidade} (${polo.regiao})`,
+      instituicao: nomeInst,
+      esfera: 'DPE',
+      uf,
+      cidade: polo.cidade,
+      regiaoAtendida: polo.regiao,
+      isCapital: false,
+      endereco: `Núcleo Regional da ${siglaDpe} na Comarca de ${polo.cidade} (${polo.regiao}), ${polo.cidade} - ${uf} (Consulte endereço atualizado da comarca no link Unidades Capital/Interior ou Disque 129)`,
+      telefone: telPadrao,
+      horario: 'Segunda a Sexta (Atendimento presencial e Balcão Virtual da Regional)',
+      site: siteInterior,
+      lat: polo.lat,
+      lng: polo.lng,
+      servicos: [
+        'Família e Sucessões',
+        'Saúde Pública (SUS)',
+        'Direitos da Mulher',
+        'Infância e Educação',
+        'Moradia e Cível',
+        'Defesa Criminal e Execução Penal',
+        'Consumidor'
+      ]
+    };
   });
+});
 }
