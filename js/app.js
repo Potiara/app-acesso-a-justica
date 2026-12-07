@@ -1088,6 +1088,9 @@ function renderizarBannerCasoSelecionado() {
   const esferaInfo = ESFERAS_INFO[proc.esfera] || ESFERAS_INFO.DPE;
   const { total, prontos } = obterProgressoChecklist(proc);
   const unidadeSel = state.unidadeDestacadaId ? obterUnidadeParaResumo(state.unidadeDestacadaId) : null;
+  const isCasoAmbiental =
+    state.publicoSelecionadoId === 'natureza_meio_ambiente' ||
+    Boolean(ORGAOS_POR_ACAO_AMBIENTAL[proc.id]);
   banner.hidden = false;
   banner.innerHTML = `
     <div style="display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:12px;">
@@ -1115,14 +1118,18 @@ function renderizarBannerCasoSelecionado() {
         <button type="button" id="btn-ir-passo5-banner" class="btn-primary btn-sm">
           📋 Ir para 4. Documentos + WhatsApp →
         </button>
-        <button type="button" id="btn-mostrar-so-amb" class="btn-secondary btn-sm" title="Ver IBAMA, ICMBio e Órgãos Ambientais Estaduais (OEMAs) no mapa">
-          🌳 Ver IBAMA, ICMBio e Órgãos Ambientais
-        </button>
-        <button type="button" id="btn-mostrar-so-mp" class="btn-secondary btn-sm" title="Ver Ministérios Públicos Estaduais, MPF (Meio Ambiente/Indígenas) e MPT (Trabalho)">
+        ${
+          isCasoAmbiental
+            ? `<button type="button" id="btn-mostrar-so-amb" class="btn-secondary btn-sm" title="Ver IBAMA, ICMBio e Órgãos Ambientais Estaduais (OEMAs) no mapa">
+                🌳 Ver IBAMA, ICMBio e Órgãos Ambientais
+              </button>`
+            : ''
+        }
+        <button type="button" id="btn-mostrar-so-mp" class="btn-secondary btn-sm" title="Ver Ministérios Públicos Estaduais, MPF e MPT">
           🏛️ Ver Ministério Público
         </button>
         <button type="button" id="btn-alternar-todas-esferas" class="btn-secondary btn-sm">
-          Mostrar Todos (DPE + DPU + MP + Ambiental)
+          ${isCasoAmbiental ? 'Mostrar Todos (DPE + DPU + MP + Ambiental)' : 'Mostrar Todos (DPE + DPU + MP)'}
         </button>
       </div>
     </div>
