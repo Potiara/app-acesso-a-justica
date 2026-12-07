@@ -91,11 +91,11 @@ export const PUBLICOS_ALVO = [
   },
   {
     id: 'mulheres',
-    nome: 'Mulheres e Vítimas de Violência de Gênero (GT Mulheres)',
+    nome: 'Mulheres Cis, Trans e Travestis e Vítimas de Violência de Gênero (GT Mulheres)',
     icone: '💜',
-    descricaoCurta: 'Medidas protetivas (Lei Maria da Penha), violência política de gênero, mulheres presas/migrantes, divórcio e guarda.',
+    descricaoCurta: 'Medidas protetivas (Lei Maria da Penha), proteção contra violência transfóbica e política de gênero, retificação gratuita de nome e gênero, divórcio e guarda.',
     explicacaoSimples:
-      'O GT Mulheres da DPU e os NUDEMs das Defensorias Estaduais atuam na defesa dos direitos econômicos, sociais e culturais das mulheres, no enfrentamento à violência doméstica e política de gênero e na assistência a mulheres em fronteiras ou privadas de liberdade.',
+      'O GT Mulheres da DPU e os NUDEMs das Defensorias Estaduais atuam na defesa integral de mulheres cis, trans e travestis — abrangendo medidas protetivas contra violência doméstica e transfóbica, violência política de gênero, retificação gratuita de prenome e gênero em cartório e assistência a mulheres migrantes ou privadas de liberdade. Além deste perfil, demandas de família, pensão, saúde/SUS, creche, moradia, segurança alimentar, catadoras, indígenas, quilombolas e defesa ambiental também atravessam o cotidiano das mulheres nos territórios.',
     destaque: true
   },
   {
@@ -477,14 +477,14 @@ export const TIPOS_PROCESSOS = [
   // ================= MULHERES E VIOLÊNCIA DE GÊNERO (DPE / DPU) =================
   {
     id: 'medida_protetiva_maria_da_penha',
-    titulo: 'Medida Protetiva de Urgência, Violência Doméstica e Violência Política de Gênero',
-    termoJuridico: 'Medidas Protetivas (Lei Maria da Penha) / Atuação GT Mulheres (DPU) e NUDEM (DPE)',
+    titulo: 'Medida Protetiva de Urgência (Mulheres Cis, Trans e Travestis), Violência Doméstica, Transfóbica e Política de Gênero',
+    termoJuridico: 'Medidas Protetivas (Lei Maria da Penha — aplicável a mulheres cis, trans e travestis conforme STJ) / GT Mulheres (DPU) e NUDEM (DPE)',
     esfera: 'AMBAS',
     publicos: ['mulheres', 'lgbtqia'],
     area: 'Direitos das Mulheres',
     urgente: true,
     quandoProcurar:
-      'Em qualquer situação de violência física, psicológica, moral, sexual ou patrimonial cometida por parceiro/familiar (DPE/NUDEM), ou em casos federais envolvendo violência política de gênero, mulheres migrantes em fronteira e mulheres custodiadas em presídios/tráfico internacional (GT Mulheres/DPU).',
+      'Em qualquer situação de violência física, psicológica, moral, sexual, patrimonial ou transfóbica contra mulheres cis, trans e travestis cometida por parceiro/familiar (DPE/NUDEM), ou em casos federais envolvendo violência política de gênero, mulheres migrantes em fronteira e mulheres custodiadas em presídios/tráfico internacional (GT Mulheres/DPU).',
     comoFunciona:
       'A Defensoria pede imediatamente ao juiz o afastamento do agressor do lar, proibição de aproximação e contato, pensão provisória e encaminhamento para a rede de proteção — mesmo sem Boletim de Ocorrência prévio.',
     documentosNecessarios: [
@@ -822,7 +822,7 @@ export const TIPOS_PROCESSOS = [
     titulo: '2ª Via Gratuita de Certidões (Físicas e Digitais), Regularização de CPF e Retificação de Nome/Gênero (GT Rua / GT LGBTQIA+)',
     termoJuridico: 'Acesso à Documentação Civil Básica / Provimento CNJ 149/2023 / Regularização na Receita Federal',
     esfera: 'AMBAS',
-    publicos: ['situacao_rua', 'lgbtqia', 'baixa_renda_familia', 'militares_eleitoral_cpf', 'povos_indigenas'],
+    publicos: ['situacao_rua', 'lgbtqia', 'mulheres', 'baixa_renda_familia', 'militares_eleitoral_cpf', 'povos_indigenas'],
     area: 'Documentação Civil, CPF e Cidadania',
     urgente: false,
     quandoProcurar:
@@ -912,6 +912,7 @@ export const PRIORIDADE_ACOES_POR_PUBLICO = {
   ],
   mulheres: [
     'medida_protetiva_maria_da_penha',
+    'retificacao_nome_genero_documentos_rua',
     'pensao_alimenticia',
     'divorcio_uniao_estavel',
     'guarda_regulamentacao_visitas',

@@ -2927,7 +2927,7 @@ function configurarCompartilhamentoSocial() {
       : '';
     const titulo = 'Acesso à Justiça — Guia, Mapa das Defensorias, Jus Postulandi (PJe) e Observatórios';
     const texto =
-      'Conheça o Acesso à Justiça (resultado do Projeto Defensoras Populares — SAJU/MJSP, Fiocruz e IFF): guia gratuito passo a passo sobre Defensorias Públicas, Ministério Público, Órgãos Ambientais e Jus Postulandi no PJe.';
+      'Conheça o Acesso à Justiça (Projeto Defensoras Populares / Antes que Aconteça — SAJU/MJSP, Fiocruz, SUS/MS e Governo do Brasil): guia gratuito passo a passo sobre Defensorias Públicas, Ministério Público, Órgãos Ambientais e Jus Postulandi no PJe.';
     const textoCompleto = url ? `${texto} ${url}` : texto;
     return { url, titulo, texto, textoCompleto };
   }

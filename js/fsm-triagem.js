@@ -17,10 +17,10 @@ export const INTRODUCAO_PROJETO = {
     'Um guia passo a passo, em linguagem simples e acessível, para orientar você sobre seus direitos, o atendimento gratuito nas Defensorias Públicas e o acesso autônomo à Justiça pelo Jus Postulandi e PJe.',
   origemInstitucionalTitulo: '🏛️ Realização e Parceria Institucional',
   origemInstitucionalTexto:
-    'Este projeto é resultado do Projeto Defensoras Populares, da Secretaria Nacional de Acesso à Justiça (SAJU/MJSP), em parceria com a Coordenação de Cooperação Social da Fundação Oswaldo Cruz (Fiocruz) e o Instituto Nacional de Saúde da Mulher, da Criança e do Adolescente Fernandes Figueira (IFF/Fiocruz).',
-  funcaoTitulo: '🎯 Qual é a função deste projeto?',
+    'Este projeto é resultado do Projeto Defensoras Populares, integrado à rede Antes que Aconteça (Combate à Violência contra a Mulher), realizado pela Secretaria Nacional de Acesso à Justiça (SAJU) do Ministério da Justiça e Segurança Pública (MJSP), em parceria com a Fundação Oswaldo Cruz (Fiocruz — Coordenação de Cooperação Social e Instituto Nacional Fernandes Figueira / IFF), SUS (35 Anos), Ministério da Saúde e Governo do Brasil.',
+  funcaoTitulo: '🎯 Qual é a função deste projeto e seu olhar interseccional?',
   funcaoTexto:
-    'Muitas pessoas deixam de buscar seus direitos por não saberem se o problema é da Defensoria Estadual (DPE/DF) ou da Defensoria da União (DPU), por desconhecerem em quais casos podem agir diretamente na Justiça sem advogado (Jus Postulandi), por não saberem onde fica a unidade mais próxima da sua cidade ou quais documentos levar. O Acesso à Justiça conduz você por uma triagem simples — uma pergunta por vez — e entrega ao final o endereço da Defensoria, as leis e prazos aplicáveis, os canais digitais de denúncia e o checklist de documentos pronto para enviar ao seu WhatsApp ou imprimir em PDF.',
+    'Pensado para acolher mulheres cis, trans e travestis — incluindo proteção contra violência doméstica, política de gênero e transfóbica e acesso gratuito à retificação de nome e gênero — o Acesso à Justiça adota uma visão interseccional e abrangente: os demais perfis do guia (família, pensão, saúde/SUS, creche, moradia, segurança alimentar, catadoras, povos indígenas, quilombolas e defesa ambiental) também atravessam diretamente a vida das mulheres nos territórios, que são as mais impactadas pela sobrecarga de cuidado, pela insegurança alimentar e pelos desastres socioambientais. Em 5 passos simples, o sistema indica o órgão certo (DPE, DPU, MP, órgãos ambientais ou Jus Postulandi/PJe), localiza a unidade mais próxima e entrega o checklist pronto para WhatsApp ou PDF.',
   intencoesTitulo: '🤝 Nossas intenções e compromissos cívicos',
   intencoes: [
     {
