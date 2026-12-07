@@ -1,8 +1,98 @@
 /**
  * Base JSON Local de Instituições Federais e Estaduais para Denúncias Ambientais ("Natureza")
- * Cobertura completa: Órgãos Federais (IBAMA, Fala.BR, ICMBio, ANA, ANM, FUNAI, Polícia Federal)
+ * Cobertura completa: Matriz de Competência Ambiental (LC nº 140/2011 e CF/88 art. 225),
+ * Atuação Ambiental das Defensorias Públicas (DPE e DPU — Lei nº 7.347/1985 e ADI 3.943/STF),
+ * Órgãos Federais (IBAMA, Fala.BR, ICMBio, ANA, ANM, FUNAI, Polícia Federal)
  * e Órgãos Estaduais de Meio Ambiente (OEMAs) das 27 Unidades Federativas — 100% offline.
  */
+
+/**
+ * Matriz de Competência Jurídico-Ambiental:
+ * "Qual órgão jurídico/ambiental deve receber qual tipo de denúncia ambiental?"
+ * Fundamentada na CF/88 (arts. 23 e 225), Lei Complementar nº 140/2011, Lei nº 9.605/1998 e LACP (Lei nº 7.347/1985).
+ */
+export const MATRIZ_COMPETENCIA_AMBIENTAL = {
+  titulo: '⚖️ Qual órgão jurídico ou ambiental deve receber cada tipo de denúncia?',
+  baseLegal: 'CF/88 arts. 23 e 225 • Lei Complementar nº 140/2011 • Lei de Crimes Ambientais nº 9.605/1998 • LACP nº 7.347/1985',
+  regras: [
+    {
+      icone: '🌲',
+      tipoDenuncia: 'Desmatamento em áreas federais, Parques Nacionais, fronteiras, mar territorial ou Terras Indígenas',
+      orgaos: 'IBAMA (0800 061 8080 / Fala.BR), ICMBio, FUNAI, Polícia Federal e MPF (4ª e 6ª CCR)',
+      quandoDefensoria: 'Acione também a DPU (OGES e GT Povos Indígenas) quando houver comunidades tradicionais ou indígenas afetadas.'
+    },
+    {
+      icone: '⛏️',
+      tipoDenuncia: 'Garimpo ilegal, mineração clandestina e risco/rompimento de barragens de rejeitos',
+      orgaos: 'ANM, OGES/DPU (oges.dpu.def.br), MPF (4ª CCR), Polícia Federal, IBAMA e ANA (segurança de barragens)',
+      quandoDefensoria: 'DPU e Núcleos de Desastres das DPEs atuam na reparação, auxílio emergencial e reassentamento das famílias atingidas (Lei nº 14.755/2023).'
+    },
+    {
+      icone: '🏭',
+      tipoDenuncia: 'Poluição de rios locais, ar, esgoto, lixo clandestino, agrotóxicos ou obras sem licença no Estado/Município',
+      orgaos: 'Órgão Ambiental Estadual (OEMA: CETESB, INEA, SEMAD, FEPAM, INEMA, etc.), Secretaria Municipal e Ministério Público Estadual (CAOMA/GAEMA — Disque 127)',
+      quandoDefensoria: 'Acione os Núcleos Ambientais / Tutela Coletiva da DPE quando moradores de baixa renda sofrem intoxicação, enchentes ou racismo ambiental.'
+    },
+    {
+      icone: '🐾',
+      tipoDenuncia: 'Maus-tratos a animais domésticos vs. Caça ilegal e tráfico de fauna silvestre',
+      orgaos: 'Domésticos: Polícia Militar (190), Polícia Civil (197) e MPE. Silvestres/Pesca predatória: IBAMA (0800 061 8080), ICMBio, Polícia Federal e MPF/MPE',
+      quandoDefensoria: 'Em flagrante, priorize 190/197 e IBAMA; o Ministério Público (Disque 127) promove a responsabilização penal (Lei Sansão nº 14.064/2020).'
+    }
+  ]
+};
+
+/**
+ * Guia de Acesso às Defensorias Públicas na Questão Ambiental (DPEs e DPU)
+ * Legitimidade Constitucional confirmada pelo STF na ADI 3.943 (Ação Civil Pública Ambiental)
+ */
+export const DEFENSORIAS_ATUACAO_AMBIENTAL = {
+  titulo: '🛡️ Como as Defensorias Públicas (DPE e DPU) atuam na defesa da Natureza e de atingidos',
+  resumo:
+    'Pela Lei nº 7.347/1985 (art. 5º, II) e decisão do STF (ADI 3.943), as Defensorias Públicas têm poder legal para propor Ação Civil Pública Ambiental gratuita sempre que um dano ambiental, desastre climático, obra irregular, agrotóxico ou garimpo atingir populações vulneráveis (justiça ambiental e combate ao racismo ambiental).',
+  nucleos: [
+    {
+      esfera: 'DPU (Federal)',
+      nome: 'OGES/DPU + Grupos de Trabalho Socioambientais (GTPI, GTCT, GTGSAN, GTM e GTC)',
+      atuacao:
+        'Recebe denúncias de garimpo ilegal no OGES (oges.dpu.def.br), defende povos indígenas, quilombolas, ribeirinhos, catadores de recicláveis e atingidos por desastres climáticos/barragens na Justiça Federal.',
+      acesso: 'https://oges.dpu.def.br/ | SISDPU: https://sisdpu.dpu.def.br | WhatsApp DPU: (61) 3318-7617'
+    },
+    {
+      esfera: 'DPEs / DPDF (Estaduais)',
+      nome: 'Núcleos Especializados de Defesa Ambiental, Agrária, Moradia e Desastres Socioambientais',
+      atuacao:
+        'Atuam nos Estados (ex.: NUDEAM, Núcleos de Habitação/Urbanismo e Tutela Coletiva de MG, SP, RJ, PR, RS, PA, AM, BA e demais UFs) em ações contra poluição urbana/rural, rompimento de barragens, saneamento, áreas de risco e indenização de famílias atingidas.',
+      acesso: 'Disque 129 (gratuito) ou selecione sua cidade/Estado no Passo 3 para ver a unidade e o site da DPE local.'
+    }
+  ]
+};
+
+/**
+ * Órgãos jurídicos e ambientais recomendados especificamente para cada ação ambiental do Passo 2
+ */
+export const ORGAOS_POR_ACAO_AMBIENTAL = {
+  denuncia_desmatamento_garimpo_queimadas:
+    'IBAMA (0800 061 8080 / Fala.BR) • ICMBio • ANM • OGES/DPU • MPF (4ª CCR) • Polícia Federal • OEMA e MPE (Disque 127)',
+  poluicao_agua_ar_agrotoxicos_residuos:
+    'OEMA Estadual (CETESB/INEA/SEMAD/etc.) • IBAMA • ANA (Rios Federais) • MPE (CAOMA/GAEMA) • MPF (4ª CCR) • Núcleo Ambiental da DPE',
+  maus_tratos_animais_trafico_fauna:
+    'Flagrante: PM (190) / Polícia Civil (197) • Fauna Silvestre: IBAMA (0800 061 8080 / Fala.BR) • ICMBio • Polícia Federal • MPE',
+  licenciamento_obras_impacto_ambiental:
+    'OEMA Estadual • IBAMA (obras federais) • MPE (CAOMA/Urbanismo) • MPF (4ª CCR) • Núcleo Ambiental / Tutela Coletiva da DPE ou DPU',
+  desastres_barragens_racismo_ambiental:
+    'Núcleos de Desastres/Ambientais da DPE e DPU • ANM • ANA • Defesa Civil (199) • MPF (4ª CCR) • MPE (CAOMA)',
+  poluicao_sonora_arborizacao_esgoto_urbano:
+    'Prefeitura / Secretaria Municipal de Meio Ambiente • OEMA Estadual • MPE (CAOMA — Disque 127) • DPE (Tutela Coletiva / Moradia)',
+  direitos_povos_indigenas_territorio:
+    'OGES/DPU • GT Povos Indígenas (DPU) • FUNAI • MPF (6ª e 4ª CCR) • IBAMA • Polícia Federal',
+  direitos_comunidades_tradicionais_quilombolas:
+    'GT Comunidades Tradicionais (DPU) • OGES/DPU • MPF (6ª CCR) • ICMBio (RESEX) • DPE Estadual',
+  seguranca_alimentar_desastres_calamidades:
+    'GT Segurança Alimentar e Desastres (DPU) • DPE Estadual (Núcleo de Desastres) • Defesa Civil (199) • MPF / MPE',
+  direitos_catadores_materiais_reciclaveis:
+    'GT Catadores (DPU) • DPE Estadual • MPT (Meio Ambiente do Trabalho) • MPE (CAOMA — Política de Resíduos Sólidos)'
+};
 
 export const CANAIS_AMBIENTAIS_FEDERAIS = [
   {
@@ -21,6 +111,8 @@ export const CANAIS_AMBIENTAIS_FEDERAIS = [
       'denuncia_desmatamento_garimpo_queimadas',
       'poluicao_agua_ar_agrotoxicos_residuos',
       'maus_tratos_animais_trafico_fauna',
+      'licenciamento_obras_impacto_ambiental',
+      'desastres_barragens_racismo_ambiental',
       'direitos_povos_indigenas_territorio',
       'direitos_comunidades_tradicionais_quilombolas'
     ],
@@ -43,6 +135,9 @@ export const CANAIS_AMBIENTAIS_FEDERAIS = [
       'denuncia_desmatamento_garimpo_queimadas',
       'poluicao_agua_ar_agrotoxicos_residuos',
       'maus_tratos_animais_trafico_fauna',
+      'licenciamento_obras_impacto_ambiental',
+      'desastres_barragens_racismo_ambiental',
+      'poluicao_sonora_arborizacao_esgoto_urbano',
       'direitos_povos_indigenas_territorio',
       'seguranca_alimentar_desastres_calamidades'
     ],
@@ -83,6 +178,7 @@ export const CANAIS_AMBIENTAIS_FEDERAIS = [
     publicos: ['natureza_meio_ambiente', 'seguranca_alimentar_calamidades', 'comunidades_tradicionais'],
     processos: [
       'poluicao_agua_ar_agrotoxicos_residuos',
+      'desastres_barragens_racismo_ambiental',
       'seguranca_alimentar_desastres_calamidades'
     ],
     motivoCorrelacao:
@@ -103,6 +199,7 @@ export const CANAIS_AMBIENTAIS_FEDERAIS = [
     processos: [
       'denuncia_desmatamento_garimpo_queimadas',
       'poluicao_agua_ar_agrotoxicos_residuos',
+      'desastres_barragens_racismo_ambiental',
       'direitos_povos_indigenas_territorio'
     ],
     motivoCorrelacao:

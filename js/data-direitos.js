@@ -318,6 +318,57 @@ export const TIPOS_PROCESSOS = [
       'Fotos, vídeos, prints de anúncios de venda ilegal ou relato de testemunhas (sempre preservando sua segurança pessoal)'
     ]
   },
+  {
+    id: 'licenciamento_obras_impacto_ambiental',
+    titulo: 'Obras sem Licença Ambiental, Supressão de APP/Mangues/Praias e Falta de Consulta Prévia',
+    termoJuridico: 'Ação Civil Pública / Nulidade de Licenciamento Irregular (LC nº 140/2011 e Res. CONAMA 237/1997)',
+    esfera: 'AMBAS',
+    publicos: ['natureza_meio_ambiente', 'comunidades_tradicionais', 'povos_indigenas', 'moradia_terra'],
+    area: 'Natureza, Licenciamento e Direito Urbanístico',
+    urgente: true,
+    quandoProcurar:
+      'Quando grandes obras, loteamentos, portos, rodovias, aterros ou empreendimentos começam sem licença ambiental (EIA/RIMA), destroem Áreas de Preservação Permanente (margens de rios, nascentes, manguezais, restingas ou Mata Atlântica) ou ignoram audiência pública e consulta prévia às comunidades.',
+    comoFunciona:
+      'A denúncia ao Órgão Ambiental Estadual (OEMA) ou IBAMA pode embargar a obra administrativamente; já o Ministério Público (MPE/MPF) e os Núcleos Ambientais das Defensorias Públicas (DPE/DPU) podem pedir liminar judicial para suspender a obra até a regularização e proteção da comunidade.',
+    documentosNecessarios: [
+      'Localização da obra/loteamento, nome da empresa ou placa da obra (se houver número de licença ambiental, fotografe a placa)',
+      'Fotos da área afetada (nascente, mata, mangue, praia ou encosta) e relato dos impactos já percebidos pelos moradores'
+    ]
+  },
+  {
+    id: 'desastres_barragens_racismo_ambiental',
+    titulo: 'Risco ou Rompimento de Barragens, Racismo Ambiental e Reparação de Comunidades Atingidas',
+    termoJuridico: 'Tutela de Populações Atingidas por Barragens e Desastres Climáticos (Lei nº 14.755/2023 - PNAB)',
+    esfera: 'AMBAS',
+    publicos: ['natureza_meio_ambiente', 'seguranca_alimentar_calamidades', 'moradia_terra', 'comunidades_tradicionais', 'politicas_etnorraciais'],
+    area: 'Natureza, Barragens e Justiça Climática',
+    urgente: true,
+    quandoProcurar:
+      'Quando comunidades periféricas, rurais, ribeirinhas ou tradicionais sofrem risco ou rompimento de barragem de mineração/água, enchentes agravadas por omissão pública, contaminação de solo/água ou exclusão de indenizações, assessoria técnica independente e auxílio emergencial (racismo ambiental).',
+    comoFunciona:
+      'Os Núcleos de Desastres Socioambientais das Defensorias Públicas (DPE e DPU), o MPF, o MPE, a ANM e a ANA atuam para exigir evacuação segura, auxílio emergencial, Assessoria Técnica Independente (ATI) custeada pelo poluidor e reparação integral conforme a Lei nº 14.755/2023.',
+    documentosNecessarios: [
+      'Documentos pessoais (RG/CPF — se perdidos no desastre, a Defensoria atende mesmo sem eles) e comprovante de moradia ou atividade (pesca, agricultura, comércio)',
+      'Fotos dos danos na casa/lavoura/rio, laudo da Defesa Civil e protocolos de atendimento ou cadastro da empresa responsável'
+    ]
+  },
+  {
+    id: 'poluicao_sonora_arborizacao_esgoto_urbano',
+    titulo: 'Poluição Sonora Grave, Corte Irregular de Árvores Urbanas, Esgoto a Céu Aberto e Lixões',
+    termoJuridico: 'Tutela do Meio Ambiente Urbano e Saneamento Básico (Lei nº 9.605/1998 e Lei nº 11.445/2007)',
+    esfera: 'DPE',
+    publicos: ['natureza_meio_ambiente', 'baixa_renda_familia', 'moradia_terra', 'idosos_pcd'],
+    area: 'Natureza e Meio Ambiente Urbano',
+    urgente: false,
+    quandoProcurar:
+      'Quando há despejo contínuo de esgoto a céu aberto no bairro, lixões ou bota-foras clandestinos, corte ilegal de árvores/praças protegidas ou poluição sonora industrial/comercial grave que afeta a saúde e o sossego de moradores, idosos e crianças.',
+    comoFunciona:
+      'Acione a fiscalização municipal de meio ambiente, o Órgão Ambiental Estadual (OEMA) e o Ministério Público Estadual (Disque 127). Quando o problema atinge moradores de baixa renda ou exige obrigação judicial contra a prefeitura/concessionária, a DPE (Núcleo de Tutela Coletiva/Ambiental) atua gratuitamente.',
+    documentosNecessarios: [
+      'Endereço exato do ponto de esgoto, lixão, corte de árvores ou foco de poluição sonora, com datas e horários recorrentes',
+      'Protocolos de reclamação na Prefeitura/concessionária de água e esgoto, fotos/vídeos e abaixo-assinado ou contato de vizinhos'
+    ]
+  },
 
   // ================= FAMÍLIA E SUCESSÕES (DPE) =================
   {
@@ -918,6 +969,27 @@ export const BASE_LEGAL_POR_PROCESSO = {
       'URGENTE: em flagrante, ligue 190 (PM) ou 197 (Polícia Civil). A Lei Sansão (Lei nº 14.064/2020) elevou a pena de maus-tratos a cães e gatos para 2 a 5 anos de reclusão, com prescrição penal de 12 anos (CP art. 109).',
     esclarecimento:
       'Maus-tratos, abandono e tráfico de fauna silvestre são crimes de ação penal pública incondicionada: qualquer pessoa pode denunciar e a autoridade tem o dever legal de apurar.'
+  },
+  licenciamento_obras_impacto_ambiental: {
+    leis: 'CF/88 art. 225, §1º, IV • LC nº 140/2011 • Resoluções CONAMA nº 01/1986 e 237/1997 • Lei da Mata Atlântica (Lei nº 11.428/2006) • Convenção nº 169 OIT',
+    prazoLimite:
+      'URGENTE: denuncie ANTES da conclusão do desmatamento ou obra para permitir embargo liminar. A reparação do dano ambiental é IMPRESCRITÍVEL (Tema 999 do STF).',
+    esclarecimento:
+      'Obras potencialmente causadoras de significativa degradação exigem Estudo Prévio de Impacto Ambiental (EIA/RIMA) e publicidade. Pela LC nº 140/2011, obras locais/estaduais são fiscalizadas pela OEMA Estadual e obras federais/em áreas da União pelo IBAMA.'
+  },
+  desastres_barragens_racismo_ambiental: {
+    leis: 'Lei nº 14.755/2023 (Política Nacional de Direitos das Populações Atingidas por Barragens - PNAB) • Lei nº 12.334/2010 (alterada pela Lei nº 14.066/2020) • Tema 999 STF',
+    prazoLimite:
+      'A reparação ambiental coletiva é IMPRESCRITÍVEL (Tema 999 STF). Pedidos individuais de indenização civil têm prazo geral de 3 anos (CC art. 206, §3º, V) a contar da ciência inequívoca do dano — procure os Núcleos de Desastres da DPE/DPU o quanto antes.',
+    esclarecimento:
+      'A Lei nº 14.755/2023 assegura às populações atingidas por barragens o direito à Assessoria Técnica Independente (ATI) paga pelo empreendedor, auxílio emergencial, reassentamento coletivo e reparação integral.'
+  },
+  poluicao_sonora_arborizacao_esgoto_urbano: {
+    leis: 'CF/88 art. 225 • Lei nº 9.605/1998 (art. 54) • Marco do Saneamento (Lei nº 11.445/2007) • PNRS (Lei nº 12.305/2010) • NBR 10.151 (Ruído)',
+    prazoLimite:
+      'Enquanto persistir a poluição, esgoto ou ruído contínuo, a violação se renova diariamente (dano continuado) e pode ser objeto de liminar imediata contra o poluidor ou Município.',
+    esclarecimento:
+      'Saneamento básico e equilíbrio ambiental urbano são direitos fundamentais. Guarde os protocolos de reclamação na Prefeitura/concessionária para embasar a atuação do MPE e do Núcleo de Tutela Coletiva da DPE.'
   },
   pensao_alimenticia: {
     leis: 'CF/88 art. 227 • Código Civil arts. 1.694 a 1.710 • Lei nº 5.478/1968 (Lei de Alimentos) • Lei nº 11.804/2008 (Alimentos Gravídicos) • CPC art. 528',

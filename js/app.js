@@ -59,6 +59,9 @@ import {
   CANAIS_DIGITAIS_MP
 } from './data-mp.js';
 import {
+  MATRIZ_COMPETENCIA_AMBIENTAL,
+  DEFENSORIAS_ATUACAO_AMBIENTAL,
+  ORGAOS_POR_ACAO_AMBIENTAL,
   CANAIS_AMBIENTAIS_FEDERAIS,
   ORGAOS_AMBIENTAIS_POR_UF
 } from './data-ambiental.js';
@@ -654,14 +657,17 @@ function renderizarPublicos() {
     btnLimpar.hidden = !state.publicoSelecionadoId;
   }
 
-  container.innerHTML = PUBLICOS_ALVO.map((p) => {
+  const perfilNatureza = PUBLICOS_ALVO.find((p) => p.id === 'natureza_meio_ambiente');
+  const perfisPessoas = PUBLICOS_ALVO.filter((p) => p.id !== 'natureza_meio_ambiente');
+
+  const renderCard = (p, extraClass = '') => {
     const selecionado = p.id === state.publicoSelecionadoId;
     return `
       <button
         type="button"
         role="option"
         aria-selected="${selecionado}"
-        class="publico-card ${selecionado ? 'selected' : ''}"
+        class="publico-card ${extraClass} ${selecionado ? 'selected' : ''}"
         data-publico-id="${p.id}"
       >
         <div class="publico-card-top">
@@ -671,7 +677,89 @@ function renderizarPublicos() {
         <p class="publico-desc">${p.descricaoCurta}</p>
       </button>
     `;
-  }).join('');
+  };
+
+  container.classList.remove('publicos-grid');
+  container.classList.add('publicos-sectors-wrapper');
+
+  container.innerHTML = `
+    ${
+      perfilNatureza
+        ? `<div class="etapa1-sector-box natureza-sector">
+            <div class="sector-header-row">
+              <div>
+                <span class="badge badge-dpe">Setor Ambiental • CF/88 art. 225 &amp; LC nº 140/2011</span>
+                <h3 class="sector-title">🌳 Proteção da Natureza e Denúncias Ambientais</h3>
+              </div>
+            </div>
+
+            ${renderCard(perfilNatureza, 'natureza-card-featured')}
+
+            <div class="sector-env-guides">
+              <details class="clean-accordion">
+                <summary>
+                  <span>${MATRIZ_COMPETENCIA_AMBIENTAL.titulo}</span>
+                  <span class="accordion-hint">Ver divisão de órgãos</span>
+                </summary>
+                <div class="cadunico-box">
+                  <p style="margin:0 0 8px; font-size:0.84rem; color:var(--text-secondary);">
+                    <strong>Base Legal:</strong> ${MATRIZ_COMPETENCIA_AMBIENTAL.baseLegal}
+                  </p>
+                  <div class="victim-rights-grid">
+                    ${MATRIZ_COMPETENCIA_AMBIENTAL.regras
+                      .map(
+                        (r) => `
+                      <div class="victim-right-item">
+                        <strong>${r.icone} ${r.tipoDenuncia}</strong>
+                        <span><strong>Órgãos competentes:</strong> ${r.orgaos}</span>
+                        <span class="victim-right-law">🛡️ Defensoria: ${r.quandoDefensoria}</span>
+                      </div>
+                    `
+                      )
+                      .join('')}
+                  </div>
+                </div>
+              </details>
+
+              <details class="clean-accordion">
+                <summary>
+                  <span>${DEFENSORIAS_ATUACAO_AMBIENTAL.titulo}</span>
+                  <span class="accordion-hint">DPE e DPU Ambiental</span>
+                </summary>
+                <div class="cadunico-box">
+                  <p style="margin:0 0 8px; font-size:0.86rem;">${DEFENSORIAS_ATUACAO_AMBIENTAL.resumo}</p>
+                  <div class="victim-rights-grid">
+                    ${DEFENSORIAS_ATUACAO_AMBIENTAL.nucleos
+                      .map(
+                        (n) => `
+                      <div class="victim-right-item">
+                        <strong>🏛️ ${n.esfera} — ${n.nome}</strong>
+                        <span>${n.atuacao}</span>
+                        <span class="victim-right-law">📞 ${n.acesso}</span>
+                      </div>
+                    `
+                      )
+                      .join('')}
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>`
+        : ''
+    }
+
+    <div class="etapa1-sector-box">
+      <div class="sector-header-row">
+        <div>
+          <span class="badge badge-neutral">Atendimento a Cidadãs, Cidadãos e Grupos</span>
+          <h3 class="sector-title">👥 Pessoas, Famílias e Grupos Sociais</h3>
+        </div>
+      </div>
+      <div class="publicos-grid">
+        ${perfisPessoas.map((p) => renderCard(p)).join('')}
+      </div>
+    </div>
+  `;
 
   container.querySelectorAll('[data-publico-id]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -768,13 +856,40 @@ function renderizarProcessos() {
   const pubObj = PUBLICOS_ALVO.find((p) => p.id === state.publicoSelecionadoId);
 
   if (pubObj) {
+    const isNatureza = pubObj.id === 'natureza_meio_ambiente';
     statusEl.innerHTML = `
       <div>
-        <strong>${pubObj.icone} Público-alvo selecionado: ${pubObj.nome}</strong>
+        <strong>${pubObj.icone} Destinatário selecionado: ${pubObj.nome}</strong>
         <p style="margin:4px 0 0;">${pubObj.explicacaoSimples}</p>
         <p style="margin:6px 0 0; font-weight:700;">
-          Encontramos ${filtrados.length} tipo(s) de ação para este público. Selecione a ação desejada para liberar o Mapa (Passo 3), os Observatórios (Passo 4) e o Checklist de Documentos + WhatsApp (Passo 5):
+          Encontramos ${filtrados.length} tipo(s) de ação para este perfil. Selecione o caso desejado para avançar para Localização (Passo 3), Canais Digitais / Órgãos Ambientais (Passo 4) e Documentos + WhatsApp/PDF (Passo 5):
         </p>
+        ${
+          isNatureza
+            ? `<details class="clean-accordion" style="margin-top:10px;">
+                <summary>
+                  <span>${DEFENSORIAS_ATUACAO_AMBIENTAL.titulo}</span>
+                  <span class="accordion-hint">Ver núcleos ambientais da DPE e DPU</span>
+                </summary>
+                <div class="cadunico-box">
+                  <p style="margin:0 0 8px; font-size:0.86rem;">${DEFENSORIAS_ATUACAO_AMBIENTAL.resumo}</p>
+                  <div class="victim-rights-grid">
+                    ${DEFENSORIAS_ATUACAO_AMBIENTAL.nucleos
+                      .map(
+                        (n) => `
+                      <div class="victim-right-item">
+                        <strong>🏛️ ${n.esfera} — ${n.nome}</strong>
+                        <span>${n.atuacao}</span>
+                        <span class="victim-right-law">📞 ${n.acesso}</span>
+                      </div>
+                    `
+                      )
+                      .join('')}
+                  </div>
+                </div>
+              </details>`
+            : ''
+        }
       </div>
     `;
   } else {
@@ -837,8 +952,13 @@ function renderizarProcessos() {
           <p class="processo-legal-term">Nome técnico da ação: ${proc.termoJuridico}</p>
 
           <div class="processo-body">
-            <p><strong>Quando a Defensoria é indicada:</strong> ${proc.quandoProcurar}</p>
-            <p><strong>Como a Defensoria age:</strong> ${proc.comoFunciona}</p>
+            <p><strong>Quando procurar orientação/denúncia:</strong> ${proc.quandoProcurar}</p>
+            <p><strong>Como os órgãos atuam:</strong> ${proc.comoFunciona}</p>
+            ${
+              ORGAOS_POR_ACAO_AMBIENTAL[proc.id]
+                ? `<div class="env-organs-tag"><strong>🎯 Órgãos Jurídicos e Ambientais Indicados:</strong> ${ORGAOS_POR_ACAO_AMBIENTAL[proc.id]}</div>`
+                : ''
+            }
             ${BASE_LEGAL_POR_PROCESSO[proc.id]
           ? `<div class="legal-basis-tag">
                     <div><strong>⚖️ Base Legal:</strong> ${BASE_LEGAL_POR_PROCESSO[proc.id].leis}</div>
