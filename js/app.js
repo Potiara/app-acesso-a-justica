@@ -435,7 +435,7 @@ function renderizarIntroducao() {
       <h3>${INTRODUCAO_PROJETO.funcaoTitulo}</h3>
       <p>${INTRODUCAO_PROJETO.funcaoTexto}</p>
       <p style="margin-top:8px; font-size:0.88rem;">
-        💡 <strong>Acesso autônomo (Jus Postulandi e PJe):</strong> No <strong>Passo 4 (Canais Digitais)</strong>, explicamos em quais situações você pode abrir processo diretamente pelo PJe sem advogado (e incluímos essa orientação no seu PDF final quando aplicável ao seu caso).
+        💡 <strong>Acesso autônomo (Jus Postulandi e PJe):</strong> No <strong>Passo 3.2 (Canais Digitais)</strong>, explicamos em quais situações você pode abrir processo diretamente pelo PJe sem advogado (e incluímos essa orientação no seu PDF final quando aplicável ao seu caso).
       </p>
     </div>
 
@@ -575,7 +575,7 @@ function aplicarModoEProgresso(moverFoco = false) {
 
     if (progressFill) progressFill.style.width = `${noAtual.progressPercent}%`;
     if (progressText) {
-      progressText.textContent = `Passo ${noAtual.stepNumber} de ${noAtual.totalSteps} — ${noAtual.labelCurto}`;
+      progressText.textContent = `Passo ${noAtual.stepLabel || noAtual.stepNumber} de ${noAtual.totalSteps} — ${noAtual.labelCurto}`;
     }
     if (progressPercent) progressPercent.textContent = `${noAtual.progressPercent}%`;
     if (progressBar) progressBar.setAttribute('aria-valuenow', String(noAtual.stepNumber));
@@ -891,7 +891,7 @@ function renderizarProcessos() {
         <strong>${pubObj.icone} Destinatário selecionado: ${pubObj.nome}</strong>
         <p style="margin:4px 0 0;">${pubObj.explicacaoSimples}</p>
         <p style="margin:6px 0 0; font-weight:700;">
-          Encontramos ${filtrados.length} tipo(s) de ação para este perfil. Selecione o caso desejado para avançar para Localização (Passo 3), Canais Digitais / Órgãos Ambientais (Passo 4) e Documentos + WhatsApp/PDF (Passo 5):
+          Encontramos ${filtrados.length} tipo(s) de ação para este perfil. Selecione o caso desejado para avançar para Localização (Passo 3.1), Canais Digitais / Órgãos Ambientais (Passo 3.2) e Documentos + WhatsApp/PDF (Passo 4):
         </p>
         ${
           isNatureza
@@ -1008,14 +1008,14 @@ function renderizarProcessos() {
 
           <div class="processo-actions">
             <span style="font-size:0.82rem; color:var(--text-muted);">
-              Critério: ${esferaInfo.criterioRenda} • 📋 Lista de documentos disponível no Passo 5
+              Critério: ${esferaInfo.criterioRenda} • 📋 Lista de documentos disponível no Passo 4
             </span>
             <button
               type="button"
               class="btn-primary btn-sm"
               data-selecionar-processo="${proc.id}"
             >
-              ${selecionado ? '✅ Ação selecionada • Ver Mapa (Passo 3) e Documentos (Passo 5) →' : '🗺️ Selecionar ação e avançar para 3. Aonde resolver →'}
+              ${selecionado ? '✅ Ação selecionada • Ver Mapa (Passo 3.1) e Documentos (Passo 4) →' : '🗺️ Selecionar ação e avançar para 3.1 Localização →'}
             </button>
           </div>
         </article>
@@ -1094,26 +1094,26 @@ function renderizarBannerCasoSelecionado() {
       <div style="flex:1; min-width:260px;">
         <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
           <span class="badge ${esferaInfo.badgeClass}">🏛️ Órgão Indicado: ${esferaInfo.sigla}</span>
-          <span class="checklist-progress-pill">☑️ Passo 5: ${prontos} de ${total} documentos marcados</span>
+          <span class="checklist-progress-pill">☑️ Passo 4: ${prontos} de ${total} documentos marcados</span>
         </div>
         <strong style="display:block; margin-top:6px; font-size:1.05rem;">Ação selecionada: ${proc.titulo}</strong>
         <p style="margin:4px 0 0; font-size:0.88rem;">
-          Busque sua cidade, CEP ou GPS abaixo e clique em <strong>"✅ Selecionar esta Unidade para as Próximas Etapas"</strong> no cartão desejado para levá-la automaticamente aos <strong>Passos 4 (Canais Digitais)</strong> e <strong>5 (Documentos + WhatsApp/PDF)</strong>.
+          Busque sua cidade, CEP ou GPS abaixo e clique em <strong>"✅ Selecionar esta Unidade para as Próximas Etapas"</strong> no cartão desejado para levá-la automaticamente aos <strong>Passos 3.2 (Canais Digitais)</strong> e <strong>4 (Documentos + WhatsApp/PDF)</strong>.
         </p>
         ${
           unidadeSel
             ? `<div class="selected-unit-banner-pill" role="status">
-                ✅ <span>Unidade selecionada para Etapas 4 e 5: <strong>${unidadeSel.nome}</strong> (${unidadeSel.cidade}/${unidadeSel.uf})</span>
+                ✅ <span>Unidade selecionada para Etapas 3.2 e 4: <strong>${unidadeSel.nome}</strong> (${unidadeSel.cidade}/${unidadeSel.uf})</span>
               </div>`
             : ''
         }
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:8px;">
         <button type="button" id="btn-ir-passo4-banner" class="btn-secondary btn-sm">
-          📡 Ir para 4. Canais Digitais →
+          📡 Ir para 3.2 Canais Digitais →
         </button>
         <button type="button" id="btn-ir-passo5-banner" class="btn-primary btn-sm">
-          📋 Ir para 5. Documentos + WhatsApp →
+          📋 Ir para 4. Documentos + WhatsApp →
         </button>
         <button type="button" id="btn-mostrar-so-amb" class="btn-secondary btn-sm" title="Ver IBAMA, ICMBio e Órgãos Ambientais Estaduais (OEMAs) no mapa">
           🌳 Ver IBAMA, ICMBio e Órgãos Ambientais
@@ -1692,7 +1692,7 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
       const badgeEsferaClass = isAmb ? 'badge-dpe' : isMP ? 'badge-ambas' : isDPU ? 'badge-dpu' : 'badge-dpe';
       const isSelecionada = u.id === state.unidadeDestacadaId;
       const badgeSelecionada = isSelecionada
-        ? '<span class="badge badge-dpe">✅ Selecionada para Etapas 4 e 5</span>'
+        ? '<span class="badge badge-dpe">✅ Selecionada para Etapas 3.2 e 4</span>'
         : '';
 
       return `
@@ -1745,7 +1745,7 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
               aria-pressed="${isSelecionada ? 'true' : 'false'}"
               title="Fixar esta unidade como escolhida para os Passos 4 (Canais Digitais) e 5 (Documentos + WhatsApp/PDF)"
             >
-              ${isSelecionada ? '✓ Unidade Selecionada para Etapas 4 e 5' : '✅ Selecionar esta Unidade para as Próximas Etapas'}
+              ${isSelecionada ? '✓ Unidade Selecionada para Etapas 3.2 e 4' : '✅ Selecionar esta Unidade para as Próximas Etapas'}
             </button>
             <button
               type="button"
@@ -1758,9 +1758,9 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
               type="button"
               class="btn-secondary btn-sm"
               data-resumo-unidade="${u.id}"
-              title="Escolher esta unidade e avançar direto para o Passo 5 (Documentos + Enviar WhatsApp/PDF)"
+              title="Escolher esta unidade e avançar direto para o Passo 4 (Documentos + Enviar WhatsApp/PDF)"
             >
-              📋 Ir direto para 5. Documentos/WhatsApp →
+              📋 Ir direto para 4. Documentos/WhatsApp →
             </button>
             <a
               href="${rotaUrl}"
@@ -2143,7 +2143,7 @@ function renderizarObservatoriosEDenuncias() {
                 <strong>✅ A ação selecionada no Passo 2 admite resolução pelo Jus Postulandi (sem advogado)!</strong>
                 <div style="margin-top:4px;"><strong>Via legal:</strong> ${jusDoCaso.via}</div>
                 <div style="margin-top:4px;">${jusDoCaso.orientacao}</div>
-                <div style="margin-top:4px; font-size:0.82rem; color:var(--text-secondary);">📄 Esta orientação do Jus Postulandi/PJe será incluída automaticamente no seu PDF e resumo do Passo 5.</div>
+                <div style="margin-top:4px; font-size:0.82rem; color:var(--text-secondary);">📄 Esta orientação do Jus Postulandi/PJe será incluída automaticamente no seu PDF e resumo do Passo 4.</div>
               </div>`
         : `<p style="margin:0 0 10px; font-size:0.88rem; color:var(--text-secondary);">
                 ℹ️ Para a ação escolhida no Passo 2, recomenda-se a representação técnica gratuita da Defensoria Pública. Ainda assim, conheça abaixo quando você pode postular diretamente sem advogado (<strong>Jus Postulandi</strong>) pelo PJe:

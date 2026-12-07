@@ -225,7 +225,7 @@
         <section id="secao-publico" class="card-section step-panel" aria-labelledby="titulo-passo-1" hidden>
           <div class="section-header">
             <div>
-              <span class="section-kicker">Etapa 1 de 5 • Triagem Inicial</span>
+              <span class="section-kicker">Etapa 1 de 4 • Triagem Inicial</span>
               <h2 id="titulo-passo-1" class="section-title" tabindex="-1">A quem se destina a orientação jurídica?</h2>
             </div>
             <button type="button" id="btn-limpar-publico" class="btn-secondary btn-sm" hidden>
@@ -245,7 +245,7 @@
         <section id="secao-processos" class="card-section step-panel" aria-labelledby="titulo-passo-2" hidden>
           <div class="section-header">
             <div>
-              <span class="section-kicker">Etapa 2 de 5 • Identificação do Caso</span>
+              <span class="section-kicker">Etapa 2 de 4 • Identificação do Caso</span>
               <h2 id="titulo-passo-2" class="section-title" tabindex="-1">Qual situação ou tipo de ação melhor descreve o caso?</h2>
             </div>
           </div>
@@ -288,19 +288,19 @@
 
       <!-- COLUNA DIREITA: PASSO 3 (MAPA E UNIDADES) + PASSO 4 ABAIXO DO MAPA (DENÚNCIAS, FORMULÁRIOS E OBSERVATÓRIOS) -->
       <div id="col-mapa-unidades" class="panel-column" hidden>
-        <!-- PASSO 3: LOCALIZACAO -->
+        <!-- PASSO 3.1: LOCALIZACAO -->
         <section id="secao-mapa-passo3" class="card-section step-panel" aria-labelledby="titulo-passo-3" hidden>
           <div class="section-header">
             <div>
-              <span class="section-kicker">Etapa 3 de 5 • Localização</span>
+              <span class="section-kicker">Etapa 3.1 de 4 • Localização</span>
               <h2 id="titulo-passo-3" class="section-title" tabindex="-1">Onde você está ou em qual cidade precisa de atendimento?</h2>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
               <button type="button" class="btn-secondary btn-sm" data-step-go="4">
-                4. Canais Digitais →
+                3.2 Canais Digitais →
               </button>
               <button type="button" class="btn-primary btn-sm" data-step-go="5">
-                5. Documentos + WhatsApp →
+                4. Documentos + WhatsApp →
               </button>
             </div>
           </div>
@@ -431,20 +431,28 @@
         </section>
 
         <!-- =================================================================
-             PASSO 4 (ÁREA ABAIXO DO MAPA VINCULADA AOS PASSOS 1 E 2):
-             4. DENÚNCIAS, FORMULÁRIOS DIGITAIS E OBSERVATÓRIOS DAS DEFENSORIAS
+             PASSO 3.2 (ÁREA ABAIXO DO MAPA VINCULADA AOS PASSOS 1 E 2):
+             3.2 DENÚNCIAS, FORMULÁRIOS DIGITAIS E OBSERVATÓRIOS DAS DEFENSORIAS
              ================================================================= -->
         <section id="secao-denuncias-passo4" class="card-section step-panel observatorios-section" aria-labelledby="titulo-passo-4" hidden>
           <div class="section-header">
             <div>
-              <span class="section-kicker">Etapa 4 de 5 • Vinculada ao Público-Alvo (Passo 1) e Tipo de Ação (Passo 2)</span>
+              <span class="section-kicker">Etapa 3.2 de 4 • Vinculada ao Público-Alvo (Passo 1) e Tipo de Ação (Passo 2)</span>
               <h2 id="titulo-passo-4" class="section-title" tabindex="-1">Deseja registrar denúncia online ou acessar observatórios?</h2>
+              <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;" role="group" aria-label="Escolha se deseja registrar denúncia online ou avançar para Documentos e Resumo">
+                <button type="button" id="btn-canais-sim" class="btn-primary btn-sm" aria-pressed="true">
+                  Sim, desejo
+                </button>
+                <button type="button" id="btn-canais-nao" class="btn-secondary btn-sm" data-step-go="5">
+                  Não
+                </button>
+              </div>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
               <button type="button" class="btn-primary btn-sm" data-step-go="5">
-                Avançar para 5. Documentos e Resumo →
+                Avançar para 4. Documentos e Resumo →
               </button>
-            </div>.
+            </div>
           </div>
 
           <!-- Painel de Vínculo Direto com o Passo 1 (Público-Alvo) e Passo 2 (Tipo de Ação) -->
@@ -460,8 +468,8 @@
                 <option value="VINCULADOS">🎯 Mostrar apenas canais vinculados ao Público (Passo 1) e Ação (Passo 2) escolhidos</option>
                 <option value="TODOS">🌐 Mostrar todos os 12 Observatórios e Formulários Nacionais (DPU + DPEs)</option>
               </select>
-            </div>.
-          </div>como 
+            </div>
+          </div>
 
           <!-- Card de Ouvidoria e Atendimento Digital específico do Estado (UF) selecionado -->
           <div id="box-ouvidoria-uf-passo4" class="uf-remote-card" hidden>
@@ -470,7 +478,7 @@
 
           <!-- Guia de Acesso Autônomo: Jus Postulandi e PJe (Processo Judicial Eletrônico) -->
           <div id="box-jus-postulandi-passo4" aria-live="polite">
-            <!-- Renderizado via JS no Passo 4 (Canais Digitais) -->
+            <!-- Renderizado via JS no Passo 3.2 (Canais Digitais) -->
           </div>
 
           <!-- Lista de Observatórios e Formulários de Denúncia Correlacionados -->
@@ -480,18 +488,18 @@
         </section>
 
         <!-- =================================================================
-             PASSO 5 (NOVA ETAPA DEDICADA PARA LIMPAR A INTERFACE):
-             5. DOCUMENTOS NECESSÁRIOS, RELATO NO PAPEL E RESUMO (WHATSAPP / PDF)
-             COM O ENDEREÇO DA DEFENSORIA LOCALIZADA NO PASSO 3
+             PASSO 4 (ETAPA DEDICADA PARA LIMPAR A INTERFACE):
+             4. DOCUMENTOS NECESSÁRIOS, RELATO NO PAPEL E RESUMO (WHATSAPP / PDF)
+             COM O ENDEREÇO DA DEFENSORIA LOCALIZADA NO PASSO 3.1
              ================================================================= -->
         <section id="secao-documentos-passo5" class="card-section step-panel documentos-passo5-section" aria-labelledby="titulo-passo-5" hidden>
           <div class="section-header">
             <div>
-              <span class="section-kicker">Etapa 5 de 5 • Checklist de Documentos + Endereço Localizado</span>
+              <span class="section-kicker">Etapa 4 de 4 • Checklist de Documentos + Endereço Localizado</span>
               <h2 id="titulo-passo-5" class="section-title" tabindex="-1">Quais documentos separar e como salvar seu resumo?</h2>
             </div>
             <button type="button" class="btn-secondary btn-sm" data-step-go="3">
-              📍 Trocar Endereço no Passo 3
+              📍 Trocar Endereço no Passo 3.1
             </button>
           </div>
 

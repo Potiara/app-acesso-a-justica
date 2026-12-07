@@ -49,11 +49,11 @@ export const INTRODUCAO_PROJETO = {
     }
   ],
   comoFunciona: [
-    '1. Escolha quem precisa de ajuda (Público-alvo)',
+    '1. Escolha quem precisa de ajuda (Público-alvo ou Natureza)',
     '2. Escolha o tipo de ação ou situação jurídica',
-    '3. Localize a Defensoria mais próxima (GPS, CEP ou 5.570 cidades)',
-    '4. Acesse denúncias digitais e observatórios vinculados ao seu caso',
-    '5. Separe os documentos no checklist e envie tudo (com o endereço) para o seu WhatsApp ou PDF'
+    '3.1 Localize a Defensoria, MP ou Órgão Ambiental mais próximo (GPS, CEP ou 5.570 cidades)',
+    '3.2 Acesse canais digitais de denúncia, observatórios e Jus Postulandi (PJe)',
+    '4. Separe os documentos no checklist e envie tudo (com o endereço) para o seu WhatsApp ou PDF'
   ],
   odsOnu: {
     titulo: '🌍 Alinhamento aos Objetivos de Desenvolvimento Sustentável da ONU (Agenda 2030 — Justiça & Meio Ambiente)',
@@ -250,8 +250,9 @@ export const TRIAGEM_DECISION_TREE = {
     PUBLICO: {
       id: 'PUBLICO',
       stepNumber: 1,
-      totalSteps: 5,
-      progressPercent: 20,
+      stepLabel: '1',
+      totalSteps: 4,
+      progressPercent: 25,
       sectionId: 'secao-publico',
       headingId: 'titulo-passo-1',
       labelCurto: '1. Destinatário / Natureza',
@@ -265,8 +266,9 @@ export const TRIAGEM_DECISION_TREE = {
     ACAO: {
       id: 'ACAO',
       stepNumber: 2,
-      totalSteps: 5,
-      progressPercent: 40,
+      stepLabel: '2',
+      totalSteps: 4,
+      progressPercent: 50,
       sectionId: 'secao-processos',
       headingId: 'titulo-passo-2',
       labelCurto: '2. Tipo de Ação',
@@ -280,11 +282,12 @@ export const TRIAGEM_DECISION_TREE = {
     LOCALIZACAO: {
       id: 'LOCALIZACAO',
       stepNumber: 3,
-      totalSteps: 5,
-      progressPercent: 60,
+      stepLabel: '3.1',
+      totalSteps: 4,
+      progressPercent: 70,
       sectionId: 'secao-mapa-passo3',
       headingId: 'titulo-passo-3',
-      labelCurto: '3. Localização',
+      labelCurto: '3.1 Localização',
       pergunta: 'Onde você está ou em qual cidade precisa de atendimento?',
       subtitulo:
         'Use GPS, CEP ou escolha sua cidade para localizarmos a Defensoria mais próxima. Esse endereço irá automaticamente para o seu resumo do WhatsApp/PDF.',
@@ -295,11 +298,12 @@ export const TRIAGEM_DECISION_TREE = {
     OBSERVATORIOS: {
       id: 'OBSERVATORIOS',
       stepNumber: 4,
-      totalSteps: 5,
-      progressPercent: 80,
+      stepLabel: '3.2',
+      totalSteps: 4,
+      progressPercent: 85,
       sectionId: 'secao-denuncias-passo4',
       headingId: 'titulo-passo-4',
-      labelCurto: '4. Canais Digitais',
+      labelCurto: '3.2 Canais Digitais',
       pergunta: 'Deseja registrar denúncia online ou acessar observatórios?',
       subtitulo:
         'Canais digitais oficiais das Defensorias e Ouvidorias selecionados especificamente para o público e a ação escolhidos.',
@@ -310,11 +314,12 @@ export const TRIAGEM_DECISION_TREE = {
     DOCUMENTOS_RESUMO: {
       id: 'DOCUMENTOS_RESUMO',
       stepNumber: 5,
-      totalSteps: 5,
+      stepLabel: '4',
+      totalSteps: 4,
       progressPercent: 100,
       sectionId: 'secao-documentos-passo5',
       headingId: 'titulo-passo-5',
-      labelCurto: '5. Documentos e Resumo',
+      labelCurto: '4. Documentos e Resumo',
       pergunta: 'Quais documentos separar e como salvar seu resumo?',
       subtitulo:
         'Marque o que já tem em mãos, confira seus direitos e envie a lista junto com o endereço da Defensoria para o seu WhatsApp ou PDF.',
