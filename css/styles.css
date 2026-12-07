@@ -1574,6 +1574,10 @@ body.high-contrast .selected-case-banner {
   background: #1d4ed8;
 }
 
+.dot-mp {
+  background: #7c3aed;
+}
+
 .dot-user {
   background: #dc2626;
 }
@@ -1612,6 +1616,10 @@ body.high-contrast .selected-case-banner {
 
 .marker-pin-dpu {
   background: #1d4ed8;
+}
+
+.marker-pin-mp {
+  background: #7c3aed;
 }
 
 .marker-pin-user {

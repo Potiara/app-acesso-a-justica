@@ -52,6 +52,12 @@ import {
   JUS_POSTULANDI_POR_PROCESSO,
   STEP_NUMBER_TO_STATE
 } from './fsm-triagem.js';
+import {
+  MP_INSTITUCIONAL,
+  MINISTERIOS_PUBLICOS_POR_UF,
+  UNIDADES_MP_BRASIL,
+  CANAIS_DIGITAIS_MP
+} from './data-mp.js';
 
 const STORAGE_KEY = 'acesso_a_justica_prefs_v4';
 const fsm = new TriagemFSM();
@@ -941,8 +947,11 @@ function renderizarBannerCasoSelecionado() {
         <button type="button" id="btn-ir-passo5-banner" class="btn-primary btn-sm">
           📋 Ir para 5. Documentos + WhatsApp →
         </button>
+        <button type="button" id="btn-mostrar-so-mp" class="btn-secondary btn-sm" title="Ver Ministérios Públicos Estaduais, MPF (Meio Ambiente/Indígenas) e MPT (Trabalho)">
+          🏛️ Ver Ministério Público (Meio Ambiente / Idoso / PcD)
+        </button>
         <button type="button" id="btn-alternar-todas-esferas" class="btn-secondary btn-sm">
-          Mostrar DPE + DPU no mapa
+          Mostrar DPE + DPU + MP no mapa
         </button>
       </div>
     </div>
@@ -950,6 +959,12 @@ function renderizarBannerCasoSelecionado() {
 
   document.getElementById('btn-ir-passo5-banner')?.addEventListener('click', () => {
     irParaPasso(5);
+  });
+
+  document.getElementById('btn-mostrar-so-mp')?.addEventListener('click', () => {
+    state.esferaFiltro = 'MP';
+    renderizarUnidadesEMapa(true);
+    renderizarPasso5Documentos();
   });
 
   document.getElementById('btn-alternar-todas-esferas')?.addEventListener('click', () => {
@@ -1374,7 +1389,7 @@ function renderizarCardOrientacaoEstadual() {
 }
 
 function obterUnidadesFiltradasEOrdenadas() {
-  const todas = [...UNIDADES_DEFENSORIA, ...state.unidadesExtrasOSM];
+  const todas = [...UNIDADES_DEFENSORIA, ...UNIDADES_MP_BRASIL, ...state.unidadesExtrasOSM];
 
   let filtradas = todas.filter((u) => {
     if (state.esferaFiltro !== 'TODAS' && u.esfera !== state.esferaFiltro) {
@@ -1441,22 +1456,36 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
   listaEl.innerHTML = unidades
     .map((u, idx) => {
       const isDPU = u.esfera === 'DPU';
-      const sigla = isDPU
-        ? 'DPU (Justiça Federal)'
-        : u.uf === 'DF'
-          ? 'DPDF (Distrito Federal)'
-          : `DPE-${u.uf} (Justiça Estadual)`;
+      const isMP = u.esfera === 'MP';
+      const sigla = isMP
+        ? `Ministério Público (${u.ramoMp || 'MP'})`
+        : isDPU
+          ? 'DPU (Justiça Federal)'
+          : u.uf === 'DF'
+            ? 'DPDF (Distrito Federal)'
+            : `DPE-${u.uf} (Justiça Estadual)`;
       const isMaisProxima = state.posicaoReferencia && idx === 0;
       const rotaUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
         `${u.lat},${u.lng}`
       )}`;
-      const linksInst = obterLinksInstitucionaisUnidade(u);
+      const linksInst = isMP
+        ? {
+            instituicaoNome: u.instituicao || u.nome,
+            siteInstituicao: u.site,
+            siteOuvidoriaDenuncia: u.ouvidoriaUrl || u.site,
+            siteOutrasUnidadesEstado: MP_INSTITUCIONAL.cnmpUrl,
+            redesSociais: {},
+            isCapital: true
+          }
+        : obterLinksInstitucionaisUnidade(u);
       const urlSitePrincipal = u.site || linksInst.siteInstituicao;
       const rs = linksInst.redesSociais || {};
       const temRedes = Boolean(rs.instagram || rs.youtube || rs.twitter || rs.facebook);
-      const badgeLocalidade = linksInst.isCapital
-        ? `<span class="badge badge-neutral">🏙️ Capital (${u.cidade}/${u.uf})</span>`
-        : `<span class="badge badge-neutral">🏘️ Regional / Interior (${u.cidade}/${u.uf})</span>`;
+      const badgeLocalidade = isMP
+        ? `<span class="badge badge-neutral">🏛️ ${u.cidade}/${u.uf} (Sem Limite de Renda)</span>`
+        : linksInst.isCapital
+          ? `<span class="badge badge-neutral">🏙️ Capital (${u.cidade}/${u.uf})</span>`
+          : `<span class="badge badge-neutral">🏘️ Regional / Interior (${u.cidade}/${u.uf})</span>`;
 
       const isCidadeVizinhaMaisProxima =
         isMaisProxima &&
@@ -1464,10 +1493,12 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
         u.cidade.toLowerCase() !== state.cidadeSelecionada.toLowerCase();
 
       const badgeMaisProxima = isCidadeVizinhaMaisProxima
-        ? `<span class="badge badge-urgente">⭐ Defensoria Mais Próxima de ${state.cidadeSelecionada} (fica em ${u.cidade}/${u.uf})</span>`
+        ? `<span class="badge badge-urgente">⭐ Unidade Mais Próxima de ${state.cidadeSelecionada} (fica em ${u.cidade}/${u.uf})</span>`
         : isMaisProxima
           ? '<span class="badge badge-urgente">⭐ Mais Próxima de Você</span>'
           : '';
+
+      const badgeEsferaClass = isMP ? 'badge-ambas' : isDPU ? 'badge-dpu' : 'badge-dpe';
 
       return `
         <article
@@ -1476,7 +1507,7 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
         >
           <div class="unidade-card-top">
             <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-              <span class="badge ${isDPU ? 'badge-dpu' : 'badge-dpe'}">${sigla}</span>
+              <span class="badge ${badgeEsferaClass}">${sigla}</span>
               ${badgeLocalidade}
               ${badgeMaisProxima}
             </div>
@@ -1488,12 +1519,23 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
 
           <h4 class="unidade-nome">${u.nome}</h4>
           ${isCidadeVizinhaMaisProxima
-          ? `<p class="unidade-meta" style="color:var(--color-dpe-text); font-weight:700;">🎯 Polo Regional mais próximo para atender moradores de ${state.cidadeSelecionada}/${u.uf} (distância em linha reta: ${formatarDistancia(u.distanciaKm)}).</p>`
+          ? `<p class="unidade-meta" style="color:var(--color-dpe-text); font-weight:700;">🎯 Unidade mais próxima para atender moradores de ${state.cidadeSelecionada}/${u.uf} (distância em linha reta: ${formatarDistancia(u.distanciaKm)}).</p>`
           : ''
         }
           <p class="unidade-meta">🏛️ <strong>Instituição:</strong> ${linksInst.instituicaoNome}</p>
           <p class="unidade-meta">📍 <strong>Endereço:</strong> ${u.endereco}</p>
           <p class="unidade-meta">📞 <strong>Telefone / Disque:</strong> ${u.telefone} &nbsp;|&nbsp; 🕒 <strong>Horário:</strong> ${u.horario}</p>
+          ${u.email ? `<p class="unidade-meta">✉️ <strong>E-mail / Canal:</strong> ${u.email}</p>` : ''}
+          ${
+            isMP && u.meioAmbiente
+              ? `<p class="unidade-meta">🌳 <strong>Meio Ambiente:</strong> ${u.meioAmbiente.nome}</p>`
+              : ''
+          }
+          ${
+            isMP && u.idosoPcd
+              ? `<p class="unidade-meta">♿👵 <strong>Pessoa Idosa e PcD:</strong> ${u.idosoPcd.nome}</p>`
+              : ''
+          }
 
           <div class="unidade-servicos">
             ${(u.servicos || []).map((s) => `<span class="servico-tag">${s}</span>`).join('')}
@@ -1550,10 +1592,20 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
               rel="noopener noreferrer"
               referrerpolicy="no-referrer"
               class="btn-secondary btn-sm"
-              title="Lista oficial de unidades da capital e do interior em ${u.uf}"
+              title="${isMP ? 'Diretório Nacional de Ouvidorias do CNMP' : 'Lista oficial de unidades da capital e do interior em ' + u.uf}"
             >
-              🏢 Unidades Capital/Interior (${u.uf})
+              ${isMP ? '🏛️ Todas Ouvidorias (CNMP)' : `🏢 Unidades Capital/Interior (${u.uf})`}
             </a>
+            ${
+              isMP && u.meioAmbiente?.url
+                ? `<a href="${u.meioAmbiente.url}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">🌳 Meio Ambiente</a>`
+                : ''
+            }
+            ${
+              isMP && u.idosoPcd?.url
+                ? `<a href="${u.idosoPcd.url}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">♿👵 Idoso / PcD</a>`
+                : ''
+            }
             ${temRedes
           ? `<button
                     type="button"
@@ -1664,8 +1716,9 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
 function obterObservatoriosCorrelacionados() {
   const pubAtual = PUBLICOS_ALVO.find((p) => p.id === state.publicoSelecionadoId);
   const procAtual = TIPOS_PROCESSOS.find((p) => p.id === state.processoSelecionadoId);
+  const todosCanais = [...OBSERVATORIOS_E_DENUNCIAS_DIGITAIS, ...CANAIS_DIGITAIS_MP];
 
-  const lista = OBSERVATORIOS_E_DENUNCIAS_DIGITAIS.map((item) => {
+  const lista = todosCanais.map((item) => {
     const matchProcesso = Boolean(
       procAtual && item.processos.includes(procAtual.id)
     );
@@ -1676,6 +1729,7 @@ function obterObservatoriosCorrelacionados() {
       procAtual &&
       (procAtual.esfera === 'AMBAS' ||
         item.esfera === 'AMBAS' ||
+        item.esfera === 'MP' ||
         item.esfera === procAtual.esfera)
     );
 
@@ -1753,26 +1807,45 @@ function renderizarObservatoriosEDenuncias() {
     if (state.ufSelecionada && DEFENSORIAS_POR_UF[state.ufSelecionada]) {
       const infoUf = DEFENSORIAS_POR_UF[state.ufSelecionada];
       const ouvUf = OUVIDORIAS_E_DENUNCIAS_DPE_POR_UF[state.ufSelecionada];
+      const mpUf = MINISTERIOS_PUBLICOS_POR_UF[state.ufSelecionada];
       boxUf.hidden = false;
       boxUf.innerHTML = `
-        <h4>🏛️ Formulários Digitais e Ouvidoria em ${infoUf.estado} (${infoUf.uf}) para este Caso</h4>
+        <h4>🏛️ Formulários Digitais, Ouvidoria e Ministério Público em ${infoUf.estado} (${infoUf.uf})</h4>
         <p style="margin:0 0 8px;">
-          Para peticionar online ou registrar denúncia diretamente na <strong>${infoUf.dpeNome}</strong> (Justiça Estadual) ou na <strong>DPU em ${infoUf.uf}</strong> (Justiça Federal):
+          Para peticionar online ou registrar denúncia na <strong>${infoUf.dpeNome}</strong>, na <strong>DPU em ${infoUf.uf}</strong> ou no <strong>${mpUf ? mpUf.nome : 'Ministério Público'}</strong> (inclusive <strong>Meio Ambiente</strong>, <strong>Pessoa Idosa</strong> e <strong>PcD</strong> — sem limite de renda):
         </p>
         <div class="uf-remote-links">
           ${ouvUf
           ? `<a href="${ouvUf.urlAtendimentoDigital}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-primary btn-sm">
-                  💻 Atendimento Digital ${infoUf.dpeSigla} (Abrir Caso Online)
+                  💻 Atendimento Digital ${infoUf.dpeSigla}
                 </a>
                 <a href="${ouvUf.urlOuvidoria}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">
-                  📢 ${ouvUf.nomeCanal} (Denúncias / Ouvidoria)
+                  📢 ${ouvUf.nomeCanal}
                 </a>`
           : ''
         }
           <a href="${DPU_INSTITUCIONAL.atendimentoOnline}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">
-            🇧🇷 Atendimento Digital Federal (SISDPU)
+            🇧🇷 Atendimento Federal (SISDPU)
           </a>
+          ${mpUf
+          ? `<a href="${mpUf.ouvidoriaUrl}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">
+                  ⚖️ Ouvidoria ${mpUf.sigla} (Disque 127)
+                </a>
+                <a href="${mpUf.meioAmbiente.url}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">
+                  🌳 ${mpUf.sigla} — Meio Ambiente
+                </a>
+                <a href="${mpUf.idosoPcd.url}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">
+                  ♿👵 ${mpUf.sigla} — Idoso / PcD
+                </a>`
+          : ''
+        }
         </div>
+        ${mpUf
+          ? `<p style="margin:8px 0 0; font-size:0.83rem; color:var(--text-secondary);">
+                <strong>${mpUf.nome}:</strong> 📍 ${mpUf.endereco} • 📞 ${mpUf.telefone} • ✉️ ${mpUf.email}
+              </p>`
+          : ''
+        }
       `;
     } else if (procAtual && (procAtual.esfera === 'DPE' || procAtual.esfera === 'AMBAS')) {
       boxUf.hidden = false;
@@ -1911,11 +1984,13 @@ function renderizarObservatoriosEDenuncias() {
     .map((obs) => {
       const isDPU = obs.esfera === 'DPU';
       const siglaEsfera =
-        obs.esfera === 'DPU'
-          ? 'DPU (Federal)'
-          : obs.esfera === 'DPE'
-            ? 'DPE / DPDF (Estadual)'
-            : 'DPU + DPEs (Conjunto)';
+        obs.esfera === 'MP'
+          ? 'Ministério Público (MPF / MPT / CNMP)'
+          : obs.esfera === 'DPU'
+            ? 'DPU (Federal)'
+            : obs.esfera === 'DPE'
+              ? 'DPE / DPDF (Estadual)'
+              : 'DPU + DPEs (Conjunto)';
 
       // Monta as tags explícitas de correlação com o Passo 1 e o Passo 2
       const tagsCorrelacao = [];
@@ -2027,7 +2102,8 @@ function obterUnidadeParaResumo(unidadeIdOpcional = null) {
   if (unidadeIdOpcional) {
     const escolhida =
       filtradas.find((u) => u.id === unidadeIdOpcional) ||
-      UNIDADES_DEFENSORIA.find((u) => u.id === unidadeIdOpcional);
+      UNIDADES_DEFENSORIA.find((u) => u.id === unidadeIdOpcional) ||
+      UNIDADES_MP_BRASIL.find((u) => u.id === unidadeIdOpcional);
     if (escolhida) return escolhida;
   }
   if (state.unidadeDestacadaId) {

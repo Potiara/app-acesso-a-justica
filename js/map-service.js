@@ -476,8 +476,9 @@ export class GerenciadorMapa {
       if (typeof u.lat !== 'number' || typeof u.lng !== 'number') return;
 
       const isDPU = u.esfera === 'DPU';
-      const corClasse = isDPU ? 'marker-pin-dpu' : 'marker-pin-dpe';
-      const sigla = isDPU ? 'DPU' : u.uf === 'DF' ? 'DPDF' : 'DPE';
+      const isMP = u.esfera === 'MP';
+      const corClasse = isMP ? 'marker-pin-mp' : isDPU ? 'marker-pin-dpu' : 'marker-pin-dpe';
+      const sigla = isMP ? (u.ramoMp || 'MP') : isDPU ? 'DPU' : u.uf === 'DF' ? 'DPDF' : 'DPE';
 
       const icon = window.L.divIcon({
         className: 'custom-map-marker',
@@ -496,7 +497,14 @@ export class GerenciadorMapa {
         `${u.lat},${u.lng}`
       )}`;
 
-      const linksInst = obterLinksInstitucionaisUnidade(u);
+      const linksInst = isMP
+        ? {
+            instituicaoNome: u.instituicao || u.nome,
+            siteInstituicao: u.site,
+            siteOuvidoriaDenuncia: u.ouvidoriaUrl || u.site,
+            redesSociais: {}
+          }
+        : obterLinksInstitucionaisUnidade(u);
       const urlSitePrincipal = u.site || linksInst.siteInstituicao;
       const rs = linksInst.redesSociais || {};
       const socialLinksHtml = [
@@ -516,11 +524,16 @@ export class GerenciadorMapa {
         .filter(Boolean)
         .join('');
 
+      const badgeClass = isMP ? 'badge-ambas' : isDPU ? 'badge-dpu' : 'badge-dpe';
+      const badgeLabel = isMP
+        ? `Ministério Público (${sigla})`
+        : isDPU
+        ? 'Justiça Federal (DPU)'
+        : `Justiça Estadual/DF (${sigla})`;
+
       const popupHtml = `
         <div class="map-popup-card">
-          <span class="badge ${isDPU ? 'badge-dpu' : 'badge-dpe'}">${
-        isDPU ? 'Justiça Federal (DPU)' : 'Justiça Estadual/DF (' + sigla + ')'
-      }</span>
+          <span class="badge ${badgeClass}">${badgeLabel}</span>
           <h4 class="popup-title">${u.nome}</h4>
           <p class="popup-inst" style="margin:2px 0 6px; font-size:0.78rem; color:#334155;">
             🏛️ <strong>Instituição:</strong> ${linksInst.instituicaoNome}
@@ -528,6 +541,7 @@ export class GerenciadorMapa {
           ${distTexto}
           <p class="popup-address">📍 ${u.endereco}</p>
           <p class="popup-phone">📞 <strong>${u.telefone}</strong></p>
+          ${u.email ? `<p class="popup-phone">✉️ ${u.email}</p>` : ''}
           <p class="popup-hours">🕒 ${u.horario}</p>
           <div class="popup-actions">
             <a href="${rotaUrl}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-popup-route">
@@ -539,6 +553,11 @@ export class GerenciadorMapa {
             <a href="${linksInst.siteOuvidoriaDenuncia}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-popup-site">
               📢 Ouvidoria / Denúncia
             </a>
+            ${
+              u.meioAmbiente?.url
+                ? `<a href="${u.meioAmbiente.url}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-popup-site">🌳 Meio Ambiente</a>`
+                : ''
+            }
           </div>
           ${
             socialLinksHtml
