@@ -1,0 +1,261 @@
+================================================================================
+ACESSO À JUSTIÇA — PROJETO DEFENSORAS POPULARES
+DOCUMENTO DE APRESENTAÇÃO PRÉVIA PARA REUNIÃO
+================================================================================
+
+Tipo de solução: Protótipo Simplificado Funcional (Aplicativo Web Progressivo — PWA)
+Origem Institucional: Resultado do Projeto Defensoras Populares — parceria da
+Secretaria de Acesso à Justiça do Ministério da Justiça e Segurança Pública
+(SAJU/MJSP), Coordenação de Cooperação Social da Fiocruz e Instituto Nacional de
+Saúde da Mulher, da Criança e do Adolescente Fernandes Figueira (IFF/Fiocruz).
+Licenciamento/Acesso: 100% gratuito, aberto, acessível (WCAG 2.1 AA), com
+privacidade LGPD (Zero-Tracking) e funcionamento Offline e Online.
+
+--------------------------------------------------------------------------------
+1. RESUMO EXECUTIVO E NATUREZA DO PROTÓTIPO
+--------------------------------------------------------------------------------
+O sistema "Acesso à Justiça" é um PROTÓTIPO SIMPLIFICADO e funcional, projetado
+para demonstrar, na prática, como a tecnologia cívica de baixo custo pode reduzir
+barreiras informacionais e aproximar a população brasileira — especialmente grupos
+vulnerabilizados e defensores do meio ambiente — dos canais gratuitos de justiça
+e proteção de direitos.
+
+Por se tratar de um protótipo simplificado:
+- Funciona diretamente no navegador de celulares e computadores (sem precisar
+  instalar loja de aplicativos ou criar conta/senha).
+- Opera com base de dados local estruturada (657 unidades georreferenciadas em
+  todos os 27 Estados + DF), garantindo funcionamento mesmo SEM INTERNET após o
+  primeiro carregamento.
+- Utiliza arquitetura de Máquina de Estados Finitos (passo a passo centralizado,
+  uma pergunta por vez) para evitar sobrecarga cognitiva em cidadãos com baixa
+  familiaridade digital.
+- Serve como prova de conceito validável em campo e base modular pronta para
+  expansão institucional, integração com APIs oficiais e escala nacional.
+
+--------------------------------------------------------------------------------
+2. JUSTIFICATIVA
+--------------------------------------------------------------------------------
+No Brasil, milhões de pessoas deixam de acessar direitos básicos não apenas pela
+escassez de serviços, mas por desconhecimento de QUAL órgão procurar (Defensoria
+Estadual, Defensoria da União, Ministério Público, IBAMA, ICMBio, OEMA ou
+Juizados Especiais), QUAIS documentos e provas reunir e ONDE encontrar atendimento
+gratuito perto de casa.
+
+Os principais gargalos enfrentados hoje pela população são:
+1. Fragmentação institucional: o cidadão raramente sabe diferenciar competência
+   estadual (DPE) de federal (DPU), nem quando acionar o Ministério Público ou
+   órgãos ambientais (LC nº 140/2011).
+2. Desinformação documental e perda de prazos: pessoas comparecem ao atendimento
+   sem documentos básicos, sem provas preservadas (cadeia de custódia) ou após
+   o vencimento de prazos legais.
+3. Barreiras de acessibilidade e conectividade: portais jurídicos costumam usar
+   linguagem técnica excessiva, exigir login complexo e não funcionam offline ou
+   em conexões móveis precárias.
+4. Invisibilidade da defesa ambiental cidadã: comunidades atingidas por
+   desmatamento, queimadas, poluição de rios, agrotóxicos ou barragens muitas
+   vezes desconhecem que podem denunciar gratuitamente, sem limite de renda e
+   até de forma anônima.
+
+--------------------------------------------------------------------------------
+3. OBJETIVOS GERAIS E ESPECÍFICOS
+--------------------------------------------------------------------------------
+OBJETIVO GERAL:
+Democratizar e simplificar o acesso à informação jurídica e socioambiental no
+Brasil por meio de uma ferramenta digital gratuita, acessível e orientativa que
+conduz o cidadão, passo a passo, da identificação do seu problema até o órgão
+competente e a preparação organizada do seu atendimento ou denúncia.
+
+OBJETIVOS ESPECÍFICOS:
+1. Traduzir direitos, competências institucionais e fundamentação legal para
+   linguagem cidadã clara, com leitura em voz alta (TTS) e alto contraste.
+2. Direcionar cada perfil de usuário aos tipos de ação prioritários para sua
+   realidade (21 perfis e 27 tipos de ação mapeados e priorizados).
+3. Georreferenciar unidades físicas de atendimento gratuito em todo o Brasil
+   (543 Defensorias Estaduais/Capital/Interior e DPU, 55 unidades do Ministério
+   Público e 59 unidades ambientais: 27 OEMAs, 27 IBAMAs e 5 ICMBios).
+4. Orientar sobre canais digitais de denúncia, observatórios (OGES/DPU, MP,
+   Fala.BR, portais estaduais) e acesso autônomo à Justiça via Jus Postulandi /
+   PJe quando cabível.
+5. Permitir que o cidadão saia da consulta com um checklist interativo de
+   documentos/provas (inclusive evidências científicas ambientais) e um resumo
+   claro e EXPORTÁVEL (PDF A4 limpo, WhatsApp ou texto copiado).
+6. Garantir privacidade absoluta (LGPD Zero-Tracking: nenhum dado pessoal é
+   enviado ou armazenado em servidores externos, com botão "Limpar Meus Rastros").
+
+--------------------------------------------------------------------------------
+4. VÍNCULO COM OS OBJETIVOS DE DESENVOLVIMENTO SUSTENTÁVEL (ODS — ONU 2030)
+--------------------------------------------------------------------------------
+O projeto alinha-se diretamente a 7 ODS da Agenda 2030 das Nações Unidas (cujos
+selos visuais oficiais constam na página inicial do sistema):
+
+- ODS 16 — Paz, Justiça e Instituições Eficazes (Meta 16.3 e 16.6):
+  Promover o Estado de Direito e garantir a igualdade de acesso à justiça para
+  todos, fortalecendo instituições transparentes e acessíveis.
+- ODS 15 — Vida Terrestre:
+  Combate ao desmatamento ilegal, queimadas, garimpo clandestino e tráfico de
+  fauna silvestre, facilitando denúncias qualificadas.
+- ODS 13 — Ação Contra a Mudança Global do Clima:
+  Apoio a comunidades atingidas por desastres climáticos, enchentes, secas
+  extremas e justiça climática.
+- ODS 6 — Água Potável e Saneamento:
+  Defesa contra poluição de rios, nascentes, esgoto a céu aberto e contaminação
+  por agrotóxicos ou rejeitos.
+- ODS 14 — Vida na Água:
+  Proteção de zonas costeiras, manguezais, praias, rios e combate à pesca
+  predatória.
+- ODS 10 — Redução das Desigualdades:
+  Inclusão jurídica de populações vulnerabilizadas, povos indígenas, quilombolas,
+  população em situação de rua, migrantes, pessoas idosas e PcD.
+- ODS 5 — Igualdade de Gênero:
+  Acesso rápido a medidas protetivas (Lei Maria da Penha), combate à violência
+  política de gênero e rede de apoio (Disque 180 e NUDEMs).
+
+--------------------------------------------------------------------------------
+5. PÚBLICOS-ALVO DIVERSIFICADOS (21 PERFIS MAPEADOS)
+--------------------------------------------------------------------------------
+Na Etapa 1 ("A quem se destina a orientação jurídica?"), o sistema organiza o
+atendimento em 21 perfis distintos — contemplando tanto a população em geral
+quanto os Grupos de Trabalho (GTs) da DPU, núcleos especializados das DPEs e um
+setor dedicado exclusivamente à Natureza:
+
+1.  Natureza (Meio Ambiente, Florestas, Águas e Fauna) — setor individualizado
+    com Matriz de Competência Ambiental (LC nº 140/2011) e atuação ambiental
+    das Defensorias Públicas (ADI 3.943/STF).
+2.  Famílias e Pessoas de Baixa Renda (pensão, divórcio, guarda, aluguel).
+3.  Mulheres e Vítimas de Violência de Gênero (GT Mulheres / NUDEM).
+4.  Segurados do INSS, Pescadores (Seguro-Defeso) e Trabalhadores.
+5.  Pessoas Idosas e Pessoas com Deficiência (GT Pessoa Idosa e PcD).
+6.  Pacientes do SUS e Assistência Terapêutica (GT Saúde / NNIS).
+7.  Catadoras e Catadores de Materiais Recicláveis (GT Catadores).
+8.  Trabalhadores Resgatados de Trabalho Escravo Contemporâneo (GTCEC).
+9.  Vítimas de Tráfico de Pessoas Nacional e Internacional (GTTP).
+10. Famílias em Insegurança Alimentar ou Atingidas por Desastres (GTGSAN).
+11. Povos Indígenas (GT Povos Indígenas).
+12. Quilombolas, Ciganos, Caiçaras e Povos de Terreiro (GT Comunidades Tradicionais).
+13. Migrantes, Apátridas e Refugiados (GT Migrações).
+14. População Negra e Vítimas de Racismo (GT Políticas Etnorraciais).
+15. População LGBTQIA+ (GT LGBTQIA+).
+16. Moradores, Inquilinos e Trabalhadores Rurais Sem Terra (GT Moradia).
+17. Pessoas em Situação de Prisão e Enfrentamento à Tortura (GTPSP).
+18. Pessoas em Situação de Rua (GT Rua).
+19. Militares, Concursandos, Contribuintes (CPF/Receita) e Justiça Eleitoral.
+20. Crianças, Adolescentes e Estudantes (Creche/Escola, ENEM, FIES, ProUni, Cotas).
+21. Consumidores e Pessoas Superendividadas.
+
+Cada perfil prioriza automaticamente, em primeiro lugar, o tipo de ação que mais
+diretamente responde à sua necessidade, evitando ruído e perda de tempo.
+
+--------------------------------------------------------------------------------
+6. JUS POSTULANDI E PJe (ACESSO AUTÔNOMO SEM ADVOGADO)
+--------------------------------------------------------------------------------
+No Passo 4 (Canais Digitais), o sistema educa o cidadão sobre o direito do
+Jus Postulandi — a possibilidade legal de ingressar com ação judicial
+diretamente, sem precisar de advogado ou espera na fila, nos casos admitidos em
+lei:
+- Juizados Especiais Cíveis Estaduais (causas de até 20 salários mínimos —
+  Lei nº 9.099/1995).
+- Juizados Especiais Federais (causas de até 60 salários mínimos contra INSS,
+  Caixa e União — Lei nº 10.259/2001).
+- Justiça do Trabalho (reclamações trabalhistas na 1ª e 2ª instâncias —
+  CLT art. 791).
+- Habeas Corpus (qualquer cidadão, em qualquer instância — CF/88).
+
+Orientações práticas integradas sobre o PJe (Processo Judicial Eletrônico):
+- Explica os requisitos de acesso: conta Gov.br (Prata/Ouro) ou Certificado
+  Digital ICP-Brasil, além da alternativa presencial/online de Atermação
+  gratuita nos Juizados para quem não possui certificado digital.
+- Fornece links diretos oficiais (Manual/Ajuda PJe e Portal Jus.br do CNJ).
+- Inclusão inteligente no PDF e WhatsApp finais: sempre que o tipo de ação
+  escolhido no Passo 2 admitir resolução via Jus Postulandi, o sistema inclui
+  automaticamente o bloco explicativo específico no documento exportado.
+
+--------------------------------------------------------------------------------
+7. FLUXO DE USO DO SISTEMA (TELAS PRINCIPAIS)
+--------------------------------------------------------------------------------
+Topo de Emergência Permanente:
+Acesso rápido em 1 clique aos Disques 129 (Defensoria), 100 (Direitos Humanos),
+180 (Mulher), 188 (CVV — Valorização da Vida), 192 (SAMU) e 197 (Polícia Civil),
+além de controles de fonte, alto contraste, leitura em voz alta e "Limpar Rastros".
+
+- TELA INICIAL (Introdução):
+  Apresenta a origem institucional (SAJU/MJSP, Fiocruz e IFF/Fiocruz), o
+  funcionamento em 5 passos e a galeria visual das 7 ODS da ONU.
+- PASSO 1 (Público-Alvo):
+  Pergunta "A quem se destina a orientação jurídica?", destacando o setor
+  Natureza (com Matriz de Competência Ambiental) e os 21 perfis.
+- PASSO 2 (Tipos de Ação):
+  Exibe as ações ordenadas por prioridade direta para o perfil escolhido, com
+  selo "Mais Prioritário para este Perfil", esfera indicada (DPE, DPU ou Ambas),
+  base legal, prazos-limites e órgãos ambientais competentes.
+- PASSO 3 (Aonde Resolver Isto? — Mapa e 657 Unidades):
+  Busca por GPS, CEP (ViaCEP) ou Município (IBGE 5.570 cidades) com mapa
+  interativo (OpenStreetMap/Leaflet). Cada cartão de unidade possui o botão
+  "Selecionar esta Unidade para as Próximas Etapas", que fixa o local escolhido
+  e propaga automaticamente UF, endereço e contatos para os Passos 4 e 5.
+- PASSO 4 (Canais Digitais, Observatórios e Jus Postulandi/PJe):
+  Reúne OGES/DPU, Ouvidorias Estaduais, Ministério Público (CNMP/MPF/MPEs),
+  Fala.BR/IBAMA/ICMBio/OEMAs (ex.: eco-ui MG) e orientações de PJe.
+- PASSO 5 (Documentos, Provas e Exportação):
+  Checklist interativo de documentos (com ênfase em provas científicas e cadeia
+  de custódia — CPP art. 158-A e Súmula 618 STJ no perfil Natureza), campo para
+  anotar o relato do caso, resumo da unidade selecionada e exportação imediata.
+
+--------------------------------------------------------------------------------
+8. RESULTADOS ESPERADOS (DADOS CLAROS E EXPORTÁVEIS)
+--------------------------------------------------------------------------------
+Ao concluir a jornada (em cerca de 3 a 5 minutos), espera-se que o cidadão ou
+agente comunitário obtenha:
+
+1. Clareza imediata sobre o caminho correto:
+   Saber exatamente se deve procurar DPE, DPU, Ministério Público, IBAMA/ICMBio,
+   OEMA ou Juizado Especial (Jus Postulandi), evitando peregrinação entre órgãos.
+2. Dados estruturados, claros e 100% EXPORTÁVEIS:
+   - Exportação em PDF A4 limpo (pronto para imprimir ou anexar em petições e
+     protocolos digitais, sem páginas em branco).
+   - Envio direto pelo WhatsApp em formato organizado (ideal para compartilhar
+     com familiares, agentes comunitários de saúde ou defensoras populares).
+   - Cópia rápida para a área de transferência (texto plano limpo).
+   O pacote exportado reúne: caso escolhido, base legal e prazo-limite, dados
+   completos da unidade selecionada (endereço, telefone, horário e site),
+   checklist separando "Já tenho em mãos" vs. "Falta providenciar", anotações
+   pessoais do relato e orientações de Jus Postulandi/PJe quando aplicável.
+3. Redução de retrabalho nas Defensorias e Órgãos Públicos:
+   Cidadãos chegam ao primeiro atendimento mais bem informados, com documentos
+   e provas organizados (incluindo evidências georreferenciadas em casos
+   ambientais).
+4. Segurança, inclusão e privacidade:
+   Nenhum dado sensível fica salvo em servidores externos; tudo ocorre na
+   memória do dispositivo do usuário, com opção de limpeza instantânea.
+
+--------------------------------------------------------------------------------
+9. IDEIAS PARA EXPANSÃO (ROADMAP FUTURO DO PROTÓTIPO)
+--------------------------------------------------------------------------------
+Por ser um protótipo simplificado modular (HTML/CSS/JS puro + PWA), o sistema
+pode evoluir facilmente em etapas futuras:
+
+1. Integração com APIs Oficiais e Agendamento Direto:
+   Conectar-se aos sistemas de pré-agendamento das DPEs, DPU, Fala.BR e PJe
+   para protocolar atendimentos ou denúncias diretamente a partir do resumo.
+2. Painel de Atualização Colaborativa da Base de Dados:
+   Criar um backend leve/CMS institucional para que ouvidorias, Defensorias e
+   Ministérios Públicos atualizem endereços, telefones, mutirões e plantões em
+   tempo real.
+3. Expansão Multilíngue e Libras (Acessibilidade Plena):
+   Integrar VLibras, tradução para línguas indígenas, espanhol, francês/crioulo
+   haitiano e inglês (apoiando diretamente migrantes, refugiados e povos
+   originários).
+4. Modo Agente Comunitário / Defensora Popular:
+   Permitir o atendimento assistido em mutirões presenciais em territórios sem
+   internet, gerando múltiplos resumos em lote (PDF/impressão térmica/WhatsApp)
+   sem cruzar dados entre atendidos.
+5. Assistente Conversacional Orientado por Linguagem Natural:
+   Adicionar busca semântica por voz ("fale o que aconteceu com suas palavras")
+   mantendo as regras jurídicas auditáveis e determinísticas do motor atual.
+6. Indicadores Agregados Anônimos (Opcional / Opt-in Institucional):
+   Caso hospedado por órgão público, gerar mapas de calor anônimos de demandas
+   por região para apoiar o planejamento de políticas públicas e mutirões da
+   Defensoria e da Fiocruz.
+
+================================================================================
+Fim do Documento de Apresentação Prévia — Acesso à Justiça (Defensoras Populares)
+================================================================================
