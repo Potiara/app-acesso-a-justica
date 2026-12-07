@@ -69,6 +69,46 @@ export const DEFENSORIAS_ATUACAO_AMBIENTAL = {
 };
 
 /**
+ * Protocolo de Produção de Provas Científicas e Preservação de Evidências Ambientais
+ * (Cadeia de Custódia — CPP art. 158-A, Princípio da Precaução e Súmula 618 do STJ)
+ */
+export const PRODUCAO_PROVAS_CIENTIFICAS_AMBIENTAIS = {
+  titulo: '🔬 Como Produzir Provas Ambientais com Base Técnico-Científica (Validade Judicial)',
+  resumo:
+    'Em denúncias ambientais (como incêndios/fogo, desmatamento, poluição de rios ou maus-tratos), provas bem preservadas aceleram embargos liminares e perícias oficiais:',
+  pilares: [
+    {
+      icone: '🎥',
+      titulo: 'Vídeos Contínuos e Metadados Originais (Cadeia de Custódia)',
+      texto:
+        'Ao filmar fogo, fumaça, poluição ou maquinário, faça um vídeo contínuo (sem cortes) narrando data, hora, município e ponto de referência. Guarde o arquivo ORIGINAL no aparelho ou nuvem (pois o envio comum por WhatsApp comprime o arquivo e apaga os metadados EXIF de data e GPS).',
+      base: 'CPP arts. 158-A a 158-F • CPC art. 369'
+    },
+    {
+      icone: '🛰️',
+      titulo: 'Georreferenciamento (GPS) e Monitoramento por Satélite',
+      texto:
+        'Anote latitude e longitude do ponto (ou da visada segura). Para fogo e desmatamento, cruzar seu vídeo com dados públicos de satélite do INPE (BDQueimadas / TerraBrasilis) ou MapBiomas Alerta fornece lastro científico robusto para o MPF, MPE e IBAMA.',
+      base: 'INPE / MapBiomas / SICAR (CAR)'
+    },
+    {
+      icone: '🧪',
+      titulo: 'Laudos Técnicos e Inversão do Ônus da Prova',
+      texto:
+        'Laudos médicos/SUS, veterinários (CRMV), análises laboratoriais de água/solo ou pareceres de universidades fortalecem a liminar. E lembre-se: pela Súmula 618 do STJ, em ações de degradação ambiental cabe ao poluidor provar que NÃO causou o dano.',
+      base: 'Súmula 618 do STJ • Princípio da Precaução'
+    },
+    {
+      icone: '🛡️',
+      titulo: 'Segurança Física e Denúncia Anônima',
+      texto:
+        'Jamais invada áreas privadas nem confronte garimpeiros, madeireiros ou incendiários. Registre vídeos/fotos a distância segura e utilize o Fala.BR/IBAMA para denunciar de forma 100% anônima quando houver risco.',
+      base: 'Proteção ao Denunciante • LGPD'
+    }
+  ]
+};
+
+/**
  * Órgãos jurídicos e ambientais recomendados especificamente para cada ação ambiental do Passo 2
  */
 export const ORGAOS_POR_ACAO_AMBIENTAL = {

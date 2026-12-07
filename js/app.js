@@ -61,6 +61,7 @@ import {
 import {
   MATRIZ_COMPETENCIA_AMBIENTAL,
   DEFENSORIAS_ATUACAO_AMBIENTAL,
+  PRODUCAO_PROVAS_CIENTIFICAS_AMBIENTAIS,
   ORGAOS_POR_ACAO_AMBIENTAL,
   CANAIS_AMBIENTAIS_FEDERAIS,
   ORGAOS_AMBIENTAIS_POR_UF,
@@ -2409,6 +2410,30 @@ function renderizarPasso5Documentos() {
       : ''
     }
     </div>
+
+    ${
+      state.publicoSelecionadoId === 'natureza_meio_ambiente' || ORGAOS_POR_ACAO_AMBIENTAL[proc.id]
+        ? `<details class="victim-rights-box" style="border-left-color: #15803d;" open>
+            <summary>${PRODUCAO_PROVAS_CIENTIFICAS_AMBIENTAIS.titulo}</summary>
+            <p style="margin:8px 0 0; font-size:0.86rem; color:var(--text-secondary);">
+              ${PRODUCAO_PROVAS_CIENTIFICAS_AMBIENTAIS.resumo}
+            </p>
+            <div class="victim-rights-grid">
+              ${PRODUCAO_PROVAS_CIENTIFICAS_AMBIENTAIS.pilares
+                .map(
+                  (p) => `
+                <div class="victim-right-item">
+                  <strong>${p.icone} ${p.titulo}</strong>
+                  <span>${p.texto}</span>
+                  <span class="victim-right-law">🔬 ${p.base}</span>
+                </div>
+              `
+                )
+                .join('')}
+            </div>
+          </details>`
+        : ''
+    }
 
     <details class="victim-rights-box">
       <summary>${DIREITOS_VITIMA_E_LEIS.titulo} (Toque para ler)</summary>

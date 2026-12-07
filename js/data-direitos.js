@@ -277,10 +277,11 @@ export const TIPOS_PROCESSOS = [
     comoFunciona:
       'Qualquer cidadã ou cidadão pode denunciar gratuitamente — inclusive de forma anônima e sem limite de renda — ao IBAMA (Linha Verde 0800 061 8080 / Fala.BR), ICMBio, ANM, OGES/DPU, Ministério Público Federal (4ª CCR) e Ministério Público/Órgão Ambiental do seu Estado para embargo imediato e responsabilização.',
     documentosNecessarios: [
-      'Localização aproximada do crime ambiental (município, comunidade, rio/estrada próxima ou coordenada GPS se tiver)',
-      'Descrição do que está acontecendo e desde quando (desmatamento, máquinas, balsas de garimpo, fogo ou invasão)',
-      'Fotos, vídeos, placas de veículos ou embarcações — SOMENTE se puder registrar em total segurança, sem jamais confrontar os infratores',
-      'Importante: No Fala.BR / IBAMA é possível fazer denúncia 100% anônima (sem informar seu nome ou CPF)'
+      'Vídeos contínuos (sem cortes) e fotografias originais do foco de fogo/fumaça, desmatamento ou maquinário/balsas — preservando os arquivos originais no aparelho com metadados EXIF (data, hora e GPS), sem depender apenas de cópias comprimidas de WhatsApp (Cadeia de Custódia — CPP art. 158-A)',
+      'Georreferenciamento preciso: coordenadas GPS (latitude e longitude) do local ou do ponto de observação, município, estrada/rio de referência e direção do vento/propagação do fogo',
+      'Evidência científica/satelital complementar (quando possível): print ou relatório de alertas oficiais do INPE (BDQueimadas / TerraBrasilis), MapBiomas Alerta ou consulta do CAR (SICAR) mostrando o antes e depois da área',
+      'Anotação segura de data/horário de início, placas de veículos, prefixos de aeronaves/embarcações e nomes de testemunhas — SOMENTE a distância segura, sem jamais confrontar os infratores',
+      'Importante: No Fala.BR / IBAMA é possível fazer denúncia 100% anônima (sem informar seu nome ou CPF), e pela Súmula 618 do STJ o ônus da prova pode ser invertido contra o poluidor'
     ]
   },
   {
@@ -296,9 +297,10 @@ export const TIPOS_PROCESSOS = [
     comoFunciona:
       'Os Órgãos Ambientais Estaduais (OEMAs como CETESB, INEA, SEMAD, FEPAM, etc.), o IBAMA, a ANA, o Ministério Público (CAOMA/GAEMA e MPF 4ª CCR) e a Defensoria Pública podem interditar a fonte poluidora, exigir perícia e cobrar reparação integral à comunidade e à natureza.',
     documentosNecessarios: [
-      'Endereço, nome do rio/córrego/bairro afetado e data/horário em que a poluição ou pulverização ocorreu',
-      'Fotos ou vídeos da água alterada, fumaça, mortandade de peixes, embalagens de agrotóxicos ou descarte irregular',
-      'Laudos médicos ou receitas se moradores tiveram intoxicação ou problemas respiratórios/de pele'
+      'Vídeos contínuos e fotos originais com metadados (data, hora e GPS) da alteração de cor/espuma da água, mortandade de peixes, fumaça densa, nuvem de pulverização de agrotóxicos ou tubulação de despejo',
+      'Dados de localização científica: coordenada GPS exata, nome da bacia/rio/nascente afetada, direção do vento e distância aproximada de residências, escolas ou captação de água',
+      'Evidências técnico-científicas e de saúde (quando disponíveis): laudo laboratorial de qualidade da água/solo (universidades, Fiocruz, vigilância sanitária), laudos médicos/prontuários do SUS com CID de intoxicação ou problemas respiratórios/dermatológicos',
+      'Registro fotográfico (sem contato físico com substâncias tóxicas!) de embalagens de agrotóxicos, prefixo de avião agrícola ou identificação da empresa/duto responsável'
     ]
   },
   {
@@ -314,8 +316,10 @@ export const TIPOS_PROCESSOS = [
     comoFunciona:
       'Em flagrante, acione imediatamente a Polícia Militar (190) ou Polícia Civil (197). Para fauna silvestre e tráfico de animais, denuncie também ao IBAMA (0800 061 8080 / Fala.BR), ICMBio, Polícia Federal e ao Ministério Público Estadual (CAOMA).',
     documentosNecessarios: [
-      'Endereço exato ou ponto de referência onde o animal está sofrendo maus-tratos ou sendo mantido ilegalmente',
-      'Fotos, vídeos, prints de anúncios de venda ilegal ou relato de testemunhas (sempre preservando sua segurança pessoal)'
+      'Vídeos sem cortes e fotos originais com metadados (data, hora e GPS) comprovando lesões, confinamento inadequado, abandono, cativeiro ilegal ou apetrechos de caça/pesca predatória',
+      'Prova técnico-científica (quando aplicável): laudo médico-veterinário (CRMV) ou parecer de biólogo atestando maus-tratos, intoxicação, espécie silvestre ameaçada e nexo causal',
+      'Provas digitais preservadas (CPP art. 158-A): prints completos de anúncios de venda ilegal ou conversas mostrando URL, perfil, número de telefone, data e hora',
+      'Endereço exato ou coordenada GPS do local e nome/contato de testemunhas (sempre preservando sua segurança pessoal)'
     ]
   },
   {
@@ -331,8 +335,9 @@ export const TIPOS_PROCESSOS = [
     comoFunciona:
       'A denúncia ao Órgão Ambiental Estadual (OEMA) ou IBAMA pode embargar a obra administrativamente; já o Ministério Público (MPE/MPF) e os Núcleos Ambientais das Defensorias Públicas (DPE/DPU) podem pedir liminar judicial para suspender a obra até a regularização e proteção da comunidade.',
     documentosNecessarios: [
-      'Localização da obra/loteamento, nome da empresa ou placa da obra (se houver número de licença ambiental, fotografe a placa)',
-      'Fotos da área afetada (nascente, mata, mangue, praia ou encosta) e relato dos impactos já percebidos pelos moradores'
+      'Vídeos e fotos georreferenciados (com metadados originais) da supressão de vegetação, aterro de mangue/nascente ou movimentação de máquinas, além de foto nítida da placa da obra (CNPJ, responsável técnico e número de licença, se houver)',
+      'Evidência cartográfica/satelital comparativa: print de imagem de satélite histórica (Google Earth, MapBiomas ou SICAR) demonstrando a cobertura vegetal original antes da intervenção',
+      'Parecer técnico (universidades, biólogos, engenheiros ambientais) ou protocolo de pedido de acesso à informação (LAI — Lei 12.527/2011) comprovando ausência de EIA/RIMA, licença válida ou Consulta Prévia (Convenção 169 OIT)'
     ]
   },
   {
@@ -348,8 +353,9 @@ export const TIPOS_PROCESSOS = [
     comoFunciona:
       'Os Núcleos de Desastres Socioambientais das Defensorias Públicas (DPE e DPU), o MPF, o MPE, a ANM e a ANA atuam para exigir evacuação segura, auxílio emergencial, Assessoria Técnica Independente (ATI) custeada pelo poluidor e reparação integral conforme a Lei nº 14.755/2023.',
     documentosNecessarios: [
-      'Documentos pessoais (RG/CPF — se perdidos no desastre, a Defensoria atende mesmo sem eles) e comprovante de moradia ou atividade (pesca, agricultura, comércio)',
-      'Fotos dos danos na casa/lavoura/rio, laudo da Defesa Civil e protocolos de atendimento ou cadastro da empresa responsável'
+      'Vídeos contínuos e fotos originais com metadados (data, hora e GPS) de rachaduras, vazamentos, lama/rejeitos, marcas do nível de inundação e danos em casas, lavouras e cursos d’água',
+      'Provas técnico-científicas oficiais: laudos da Defesa Civil, relatórios de Assessoria Técnica Independente (ATI — Lei 14.755/2023), análises de contaminação de solo/água e prontuários médicos/psicológicos dos moradores atingidos',
+      'Documentos pessoais (RG/CPF — se perdidos no desastre, a Defensoria atende mesmo sem eles), comprovante de moradia/atividade econômica (pesca, agricultura, comércio) e protocolos da empresa responsável'
     ]
   },
   {
@@ -365,8 +371,9 @@ export const TIPOS_PROCESSOS = [
     comoFunciona:
       'Acione a fiscalização municipal de meio ambiente, o Órgão Ambiental Estadual (OEMA) e o Ministério Público Estadual (Disque 127). Quando o problema atinge moradores de baixa renda ou exige obrigação judicial contra a prefeitura/concessionária, a DPE (Núcleo de Tutela Coletiva/Ambiental) atua gratuitamente.',
     documentosNecessarios: [
-      'Endereço exato do ponto de esgoto, lixão, corte de árvores ou foco de poluição sonora, com datas e horários recorrentes',
-      'Protocolos de reclamação na Prefeitura/concessionária de água e esgoto, fotos/vídeos e abaixo-assinado ou contato de vizinhos'
+      'Vídeos contínuos com áudio (em diferentes dias e horários, inclusive noturnos) e, se possível, registro indicativo de decibéis (dB) para embasar pedido de perícia oficial com decibelímetro calibrado (ABNT NBR 10.151)',
+      'Fotos e vídeos georreferenciados (com metadados originais) do ponto de esgoto a céu aberto, lixão clandestino ou corte irregular de árvores urbanas (mostrando localização e ausência de autorização)',
+      'Protocolos de reclamação na Prefeitura/concessionária de saneamento, laudos médicos (se houver impacto à saúde de idosos, crianças ou pessoas com TEA/hipersensibilidade) e abaixo-assinado ou contato de vizinhos'
     ]
   },
 
