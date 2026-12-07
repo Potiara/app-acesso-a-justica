@@ -23,7 +23,8 @@ import {
   ORIENTACOES_GERAIS_PREPARACAO,
   DIREITOS_VITIMA_E_LEIS,
   CRITERIOS_RENDA_DEFENSORIAS,
-  BASE_LEGAL_POR_PROCESSO
+  BASE_LEGAL_POR_PROCESSO,
+  PRIORIDADE_ACOES_POR_PUBLICO
 } from './data-direitos.js';
 import {
   UNIDADES_DEFENSORIA,
@@ -841,9 +842,10 @@ function obterProgressoChecklist(proc) {
 
 function obterProcessosFiltrados() {
   const termo = state.termoBuscaProcesso.trim().toLowerCase();
+  const pubId = state.publicoSelecionadoId;
 
-  return TIPOS_PROCESSOS.filter((proc) => {
-    if (state.publicoSelecionadoId && !proc.publicos.includes(state.publicoSelecionadoId)) {
+  const filtrados = TIPOS_PROCESSOS.filter((proc) => {
+    if (pubId && !proc.publicos.includes(pubId)) {
       return false;
     }
     if (state.esferaFiltro !== 'TODAS') {
@@ -859,6 +861,19 @@ function obterProcessosFiltrados() {
     }
     return true;
   });
+
+  if (pubId) {
+    const listaPrioridade = PRIORIDADE_ACOES_POR_PUBLICO[pubId] || [];
+    const obterPeso = (proc) => {
+      const idxExplicito = listaPrioridade.indexOf(proc.id);
+      if (idxExplicito !== -1) return idxExplicito;
+      const idxNoPublico = proc.publicos.indexOf(pubId);
+      return 100 + (idxNoPublico !== -1 ? idxNoPublico : 99);
+    };
+    filtrados.sort((a, b) => obterPeso(a) - obterPeso(b));
+  }
+
+  return filtrados;
 }
 
 function renderizarProcessos() {
@@ -930,9 +945,10 @@ function renderizarProcessos() {
   }
 
   container.innerHTML = filtrados
-    .map((proc) => {
+    .map((proc, idx) => {
       const esferaInfo = ESFERAS_INFO[proc.esfera] || ESFERAS_INFO.DPE;
       const selecionado = proc.id === state.processoSelecionadoId;
+      const isMaisPrioritario = idx === 0 && Boolean(state.publicoSelecionadoId) && !state.termoBuscaProcesso.trim();
 
       const publicosNomes = proc.publicos
         .map((pid) => {
@@ -945,6 +961,7 @@ function renderizarProcessos() {
         <article class="processo-card ${selecionado ? 'selected' : ''}" data-processo-card="${proc.id}">
           <div class="processo-header">
             <div class="processo-badges">
+              ${isMaisPrioritario ? '<span class="badge badge-dpe">⭐ Mais Prioritário para este Perfil</span>' : ''}
               <span class="badge ${esferaInfo.badgeClass}" title="${esferaInfo.nome}">
                 🏛️ Indicado: ${esferaInfo.sigla} (${proc.esfera === 'DPU' ? 'Justiça Federal' : proc.esfera === 'DPE' ? 'Justiça Estadual/DF' : 'Estadual ou Federal'})
               </span>

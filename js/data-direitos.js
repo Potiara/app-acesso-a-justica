@@ -269,7 +269,7 @@ export const TIPOS_PROCESSOS = [
     titulo: 'Denúncia de Desmatamento Ilegal, Garimpo Clandestino, Queimadas e Invasão de Áreas Protegidas',
     termoJuridico: 'Notícia de Fato Ambiental / Ação Civil Pública Ambiental (Lei nº 9.605/1998 e CF/88 art. 225)',
     esfera: 'AMBAS',
-    publicos: ['natureza_meio_ambiente', 'povos_indigenas', 'comunidades_tradicionais', 'seguranca_alimentar_calamidades'],
+    publicos: ['natureza_meio_ambiente', 'povos_indigenas', 'comunidades_tradicionais'],
     area: 'Natureza e Direito Ambiental',
     urgente: true,
     quandoProcurar:
@@ -308,7 +308,7 @@ export const TIPOS_PROCESSOS = [
     titulo: 'Maus-Tratos a Animais, Caça Ilegal, Pesca Predatória e Tráfico de Fauna Silvestre',
     termoJuridico: 'Crime contra a Fauna (Lei nº 9.605/1998, arts. 29 a 32 e Lei Sansão nº 14.064/2020)',
     esfera: 'AMBAS',
-    publicos: ['natureza_meio_ambiente', 'baixa_renda_familia'],
+    publicos: ['natureza_meio_ambiente'],
     area: 'Natureza e Proteção Animal / Fauna',
     urgente: true,
     quandoProcurar:
@@ -363,7 +363,7 @@ export const TIPOS_PROCESSOS = [
     titulo: 'Poluição Sonora Grave, Corte Irregular de Árvores Urbanas, Esgoto a Céu Aberto e Lixões',
     termoJuridico: 'Tutela do Meio Ambiente Urbano e Saneamento Básico (Lei nº 9.605/1998 e Lei nº 11.445/2007)',
     esfera: 'DPE',
-    publicos: ['natureza_meio_ambiente', 'baixa_renda_familia', 'moradia_terra', 'idosos_pcd'],
+    publicos: ['natureza_meio_ambiente', 'moradia_terra'],
     area: 'Natureza e Meio Ambiente Urbano',
     urgente: false,
     quandoProcurar:
@@ -872,6 +872,189 @@ export const TIPOS_PROCESSOS = [
     ]
   }
 ];
+
+/**
+ * Matriz de Prioridade Direta de Tipos de Ação por Perfil (Passo 1 -> Passo 2)
+ * Garante que a primeira ação exibida seja SEMPRE a que mais prioritária e diretamente
+ * atende o perfil escolhido na Etapa 1, seguida das ações complementares em ordem decrescente.
+ */
+export const PRIORIDADE_ACOES_POR_PUBLICO = {
+  natureza_meio_ambiente: [
+    'denuncia_desmatamento_garimpo_queimadas',
+    'poluicao_agua_ar_agrotoxicos_residuos',
+    'maus_tratos_animais_trafico_fauna',
+    'licenciamento_obras_impacto_ambiental',
+    'desastres_barragens_racismo_ambiental',
+    'poluicao_sonora_arborizacao_esgoto_urbano',
+    'direitos_povos_indigenas_territorio',
+    'direitos_comunidades_tradicionais_quilombolas',
+    'direitos_catadores_materiais_reciclaveis',
+    'seguranca_alimentar_desastres_calamidades'
+  ],
+  baixa_renda_familia: [
+    'pensao_alimenticia',
+    'divorcio_uniao_estavel',
+    'guarda_regulamentacao_visitas',
+    'investigacao_paternidade',
+    'bolsa_familia_auxilios_fgts_caixa',
+    'bpc_loas_idoso_pcd',
+    'medicamentos_cirurgia_uti_sus',
+    'despejo_usucapiao_moradia_incra',
+    'consumidor_agua_luz_superendividamento',
+    'vaga_creche_escola_apoio_escolar',
+    'inventario_alvara_falecimento',
+    'auxilio_doenca_aposentadoria_seguro_defeso_inss',
+    'seguranca_alimentar_desastres_calamidades',
+    'retificacao_nome_genero_documentos_rua',
+    'defesa_criminal_prisao_tortura',
+    'enem_fies_prouni_universidade_concursos_federais',
+    'cpf_receita_federal_militar_eleitoral'
+  ],
+  mulheres: [
+    'medida_protetiva_maria_da_penha',
+    'pensao_alimenticia',
+    'divorcio_uniao_estavel',
+    'guarda_regulamentacao_visitas',
+    'investigacao_paternidade',
+    'vaga_creche_escola_apoio_escolar',
+    'auxilio_doenca_aposentadoria_seguro_defeso_inss',
+    'protecao_vitimas_trafico_pessoas',
+    'imigracao_refugio_apatridia_internacional',
+    'defesa_criminal_prisao_tortura'
+  ],
+  trabalhador_inss: [
+    'auxilio_doenca_aposentadoria_seguro_defeso_inss',
+    'bpc_loas_idoso_pcd',
+    'bolsa_familia_auxilios_fgts_caixa',
+    'resgate_trabalho_escravo_contemporaneo',
+    'direitos_catadores_materiais_reciclaveis',
+    'direitos_comunidades_tradicionais_quilombolas',
+    'cpf_receita_federal_militar_eleitoral'
+  ],
+  idosos_pcd: [
+    'bpc_loas_idoso_pcd',
+    'cancelamento_plano_saude_pcd_idoso',
+    'medicamentos_cirurgia_uti_sus',
+    'auxilio_doenca_aposentadoria_seguro_defeso_inss',
+    'consumidor_agua_luz_superendividamento',
+    'vaga_creche_escola_apoio_escolar',
+    'inventario_alvara_falecimento',
+    'despejo_usucapiao_moradia_incra',
+    'enem_fies_prouni_universidade_concursos_federais'
+  ],
+  paciente_saude: [
+    'medicamentos_cirurgia_uti_sus',
+    'cancelamento_plano_saude_pcd_idoso',
+    'poluicao_agua_ar_agrotoxicos_residuos'
+  ],
+  catadores_reciclaveis: [
+    'direitos_catadores_materiais_reciclaveis',
+    'auxilio_doenca_aposentadoria_seguro_defeso_inss',
+    'poluicao_agua_ar_agrotoxicos_residuos'
+  ],
+  escravidao_contemporanea: [
+    'resgate_trabalho_escravo_contemporaneo'
+  ],
+  vitimas_trafico_pessoas: [
+    'protecao_vitimas_trafico_pessoas',
+    'imigracao_refugio_apatridia_internacional'
+  ],
+  seguranca_alimentar_calamidades: [
+    'seguranca_alimentar_desastres_calamidades',
+    'bolsa_familia_auxilios_fgts_caixa',
+    'desastres_barragens_racismo_ambiental',
+    'poluicao_agua_ar_agrotoxicos_residuos',
+    'direitos_povos_indigenas_territorio'
+  ],
+  povos_indigenas: [
+    'direitos_povos_indigenas_territorio',
+    'denuncia_desmatamento_garimpo_queimadas',
+    'licenciamento_obras_impacto_ambiental',
+    'seguranca_alimentar_desastres_calamidades',
+    'bpc_loas_idoso_pcd',
+    'auxilio_doenca_aposentadoria_seguro_defeso_inss',
+    'defesa_criminal_prisao_tortura',
+    'resgate_trabalho_escravo_contemporaneo',
+    'retificacao_nome_genero_documentos_rua',
+    'enem_fies_prouni_universidade_concursos_federais'
+  ],
+  comunidades_tradicionais: [
+    'direitos_comunidades_tradicionais_quilombolas',
+    'desastres_barragens_racismo_ambiental',
+    'licenciamento_obras_impacto_ambiental',
+    'denuncia_desmatamento_garimpo_queimadas',
+    'poluicao_agua_ar_agrotoxicos_residuos',
+    'combate_racismo_intolerancia_patrimonio',
+    'despejo_usucapiao_moradia_incra',
+    'seguranca_alimentar_desastres_calamidades',
+    'auxilio_doenca_aposentadoria_seguro_defeso_inss',
+    'bpc_loas_idoso_pcd',
+    'enem_fies_prouni_universidade_concursos_federais'
+  ],
+  migrantes_refugiados_apatridas: [
+    'imigracao_refugio_apatridia_internacional',
+    'protecao_vitimas_trafico_pessoas',
+    'resgate_trabalho_escravo_contemporaneo'
+  ],
+  politicas_etnorraciais: [
+    'combate_racismo_intolerancia_patrimonio',
+    'enem_fies_prouni_universidade_concursos_federais',
+    'direitos_comunidades_tradicionais_quilombolas',
+    'desastres_barragens_racismo_ambiental'
+  ],
+  lgbtqia: [
+    'retificacao_nome_genero_documentos_rua',
+    'combate_racismo_intolerancia_patrimonio',
+    'medida_protetiva_maria_da_penha',
+    'divorcio_uniao_estavel',
+    'enem_fies_prouni_universidade_concursos_federais'
+  ],
+  moradia_terra: [
+    'despejo_usucapiao_moradia_incra',
+    'bolsa_familia_auxilios_fgts_caixa',
+    'desastres_barragens_racismo_ambiental',
+    'licenciamento_obras_impacto_ambiental',
+    'direitos_comunidades_tradicionais_quilombolas',
+    'poluicao_sonora_arborizacao_esgoto_urbano'
+  ],
+  acusado_preso_familia: [
+    'defesa_criminal_prisao_tortura',
+    'auxilio_doenca_aposentadoria_seguro_defeso_inss',
+    'direitos_povos_indigenas_territorio'
+  ],
+  situacao_rua: [
+    'retificacao_nome_genero_documentos_rua',
+    'seguranca_alimentar_desastres_calamidades',
+    'bolsa_familia_auxilios_fgts_caixa',
+    'bpc_loas_idoso_pcd',
+    'despejo_usucapiao_moradia_incra',
+    'defesa_criminal_prisao_tortura',
+    'combate_racismo_intolerancia_patrimonio',
+    'cpf_receita_federal_militar_eleitoral',
+    'imigracao_refugio_apatridia_internacional'
+  ],
+  militares_eleitoral_cpf: [
+    'cpf_receita_federal_militar_eleitoral',
+    'defesa_criminal_prisao_tortura',
+    'enem_fies_prouni_universidade_concursos_federais',
+    'retificacao_nome_genero_documentos_rua'
+  ],
+  crianca_adolescente: [
+    'vaga_creche_escola_apoio_escolar',
+    'pensao_alimenticia',
+    'guarda_regulamentacao_visitas',
+    'investigacao_paternidade',
+    'enem_fies_prouni_universidade_concursos_federais',
+    'medicamentos_cirurgia_uti_sus',
+    'cancelamento_plano_saude_pcd_idoso',
+    'bpc_loas_idoso_pcd',
+    'protecao_vitimas_trafico_pessoas'
+  ],
+  consumidor_endividado: [
+    'consumidor_agua_luz_superendividamento',
+    'cancelamento_plano_saude_pcd_idoso'
+  ]
+};
 
 /**
  * Esclarecimentos Jurídicos Essenciais e Proteção às Vítimas
