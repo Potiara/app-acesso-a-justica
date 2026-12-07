@@ -468,3 +468,199 @@ export const ORGAOS_AMBIENTAIS_POR_UF = {
     site: 'https://www.to.gov.br/naturatins'
   }
 };
+
+/**
+ * Sistemas Estaduais Diretos de Denúncia Ambiental (similares ao EcoSistemas de MG)
+ */
+export const DENUNCIA_AMBIENTAL_DIRETA_POR_UF = {
+  AM: 'https://www.ipaam.am.gov.br/denuncias/',
+  DF: 'https://www.participa.df.gov.br/',
+  ES: 'https://iema.es.gov.br/ouvidoria',
+  GO: 'https://goias.gov.br/meioambiente/ouvidoria-semad/',
+  MG: 'https://ecosistemas.meioambiente.mg.gov.br/eco-ui',
+  MS: 'https://www.imasul.ms.gov.br/fale-conosco/',
+  PA: 'https://portal-servicos-sistemas.semas.pa.gov.br/denuncias-ambientais',
+  PB: 'https://sudema.pb.gov.br/fiscalizacao-e-controle',
+  PE: 'https://www2.cprh.pe.gov.br/canal/ouvidoria/',
+  PR: 'https://www.iat.pr.gov.br/Pagina/Fale-Conosco',
+  RJ: 'https://www.inea.rj.gov.br/ouvidoria-2/',
+  RS: 'https://www.fepam.rs.gov.br/denuncias',
+  SC: 'https://www.ima.sc.gov.br/informacoes-fiscalizacao/',
+  SP: 'https://e.ambiente.sp.gov.br/atendimento/'
+};
+
+/**
+ * Coordenadas das Capitais para georreferenciamento das 27 OEMAs e 27 Superintendências do IBAMA no Mapa
+ */
+const CAPITAIS_COORD_AMB = {
+  AC: { cidade: 'Rio Branco', estado: 'Acre', lat: -9.9747, lng: -67.8106 },
+  AL: { cidade: 'Maceió', estado: 'Alagoas', lat: -9.6659, lng: -35.7351 },
+  AM: { cidade: 'Manaus', estado: 'Amazonas', lat: -3.119, lng: -60.0217 },
+  AP: { cidade: 'Macapá', estado: 'Amapá', lat: 0.0349, lng: -51.0694 },
+  BA: { cidade: 'Salvador', estado: 'Bahia', lat: -12.9714, lng: -38.5014 },
+  CE: { cidade: 'Fortaleza', estado: 'Ceará', lat: -3.7319, lng: -38.5267 },
+  DF: { cidade: 'Brasília', estado: 'Distrito Federal', lat: -15.7939, lng: -47.8828 },
+  ES: { cidade: 'Vitória', estado: 'Espírito Santo', lat: -20.3155, lng: -40.3128 },
+  GO: { cidade: 'Goiânia', estado: 'Goiás', lat: -16.6869, lng: -49.2648 },
+  MA: { cidade: 'São Luís', estado: 'Maranhão', lat: -2.5307, lng: -44.3068 },
+  MG: { cidade: 'Belo Horizonte', estado: 'Minas Gerais', lat: -19.9167, lng: -43.9345 },
+  MS: { cidade: 'Campo Grande', estado: 'Mato Grosso do Sul', lat: -20.4697, lng: -54.6201 },
+  MT: { cidade: 'Cuiabá', estado: 'Mato Grosso', lat: -15.6014, lng: -56.0979 },
+  PA: { cidade: 'Belém', estado: 'Pará', lat: -1.4558, lng: -48.5044 },
+  PB: { cidade: 'João Pessoa', estado: 'Paraíba', lat: -7.1195, lng: -34.845 },
+  PE: { cidade: 'Recife', estado: 'Pernambuco', lat: -8.0476, lng: -34.877 },
+  PI: { cidade: 'Teresina', estado: 'Piauí', lat: -5.0892, lng: -42.8019 },
+  PR: { cidade: 'Curitiba', estado: 'Paraná', lat: -25.4284, lng: -49.2733 },
+  RJ: { cidade: 'Rio de Janeiro', estado: 'Rio de Janeiro', lat: -22.9068, lng: -43.1729 },
+  RN: { cidade: 'Natal', estado: 'Rio Grande do Norte', lat: -5.7945, lng: -35.211 },
+  RO: { cidade: 'Porto Velho', estado: 'Rondônia', lat: -8.7612, lng: -63.9039 },
+  RR: { cidade: 'Boa Vista', estado: 'Roraima', lat: 2.8235, lng: -60.6758 },
+  RS: { cidade: 'Porto Alegre', estado: 'Rio Grande do Sul', lat: -30.0346, lng: -51.2177 },
+  SC: { cidade: 'Florianópolis', estado: 'Santa Catarina', lat: -27.5954, lng: -48.548 },
+  SE: { cidade: 'Aracaju', estado: 'Sergipe', lat: -10.9472, lng: -37.0731 },
+  SP: { cidade: 'São Paulo', estado: 'São Paulo', lat: -23.5505, lng: -46.6333 },
+  TO: { cidade: 'Palmas', estado: 'Tocantins', lat: -10.184, lng: -48.3336 }
+};
+
+/**
+ * Gera a lista completa de 59 unidades ambientais georreferenciadas para o Mapa (Passo 3):
+ * - 27 Órgãos Ambientais Estaduais (OEMAs) com link direto de denúncia (ex.: EcoSistemas MG)
+ * - 27 Superintendências Estaduais do IBAMA (Linha Verde 0800 061 8080 + Fala.BR)
+ * - 5 Gerências Regionais / Sede do ICMBio (cobrindo todos os biomas do Brasil)
+ */
+export function gerarUnidadesAmbientaisMapa() {
+  const lista = [];
+
+  Object.values(ORGAOS_AMBIENTAIS_POR_UF).forEach((oema) => {
+    const cap = CAPITAIS_COORD_AMB[oema.uf];
+    if (!cap) return;
+    const denunciaUrl = DENUNCIA_AMBIENTAL_DIRETA_POR_UF[oema.uf] || oema.site;
+
+    // 1. Órgão Ambiental Estadual (OEMA)
+    lista.push({
+      id: `oema-${oema.uf.toLowerCase()}`,
+      esfera: 'AMBIENTAL',
+      siglaCurta: 'OEMA',
+      uf: oema.uf,
+      cidade: cap.cidade,
+      nome: `${oema.nome} — Canal de Denúncias Ambientais`,
+      instituicao: oema.nome,
+      endereco: `Sede Estadual em ${cap.cidade}/${oema.uf} (Denúncia Ambiental Online 24h)`,
+      telefone: oema.telefone,
+      email: oema.email,
+      horario: 'Denúncias online 24h e atendimento telefônico/presencial estadual',
+      site: oema.site,
+      denunciaUrl,
+      lat: Number((cap.lat - 0.015).toFixed(4)),
+      lng: Number((cap.lng - 0.015).toFixed(4)),
+      servicos: [
+        '🌳 Denúncia Ambiental Estadual (Desmatamento, Poluição, Obras sem Licença)',
+        '💧 Fiscalização de Rios, Esgoto e Agrotóxicos',
+        `🚨 Portal Direto: ${oema.sigla}`
+      ]
+    });
+
+    // 2. Superintendência do IBAMA no Estado
+    lista.push({
+      id: `ibama-${oema.uf.toLowerCase()}`,
+      esfera: 'AMBIENTAL',
+      siglaCurta: 'IBAMA',
+      uf: oema.uf,
+      cidade: cap.cidade,
+      nome: `IBAMA — Superintendência em ${cap.estado} (${oema.uf}) • Linha Verde`,
+      instituicao: 'Instituto Brasileiro do Meio Ambiente (IBAMA)',
+      endereco: `Superintendência do IBAMA em ${cap.cidade}/${oema.uf} (Denúncia Anônima via Fala.BR e 0800)`,
+      telefone: '0800 061 8080 (Linha Verde Gratuita)',
+      email: 'linhaverde.sede@ibama.gov.br',
+      horario: 'Denúncia anônima 24h via Fala.BR e Linha Verde gratuita',
+      site: 'https://www.gov.br/ibama/pt-br',
+      denunciaUrl: 'https://falabr.cgu.gov.br/web/home',
+      lat: Number((cap.lat + 0.018).toFixed(4)),
+      lng: Number((cap.lng - 0.018).toFixed(4)),
+      servicos: [
+        '🔥 Desmatamento, Queimadas e Garimpo Ilegal',
+        '🦜 Tráfico de Fauna Silvestre e Pesca Predatória',
+        '🔒 Aceita Denúncia 100% Anônima (Fala.BR)'
+      ]
+    });
+  });
+
+  // 3. ICMBio — Sede Nacional e Gerências Regionais (5 Regiões / Biomas do Brasil)
+  const icmbioUnidades = [
+    {
+      id: 'icmbio-df-sede',
+      uf: 'DF',
+      cidade: 'Brasília',
+      lat: -15.7795,
+      lng: -47.9292,
+      nome: 'ICMBio — Sede Nacional & Gerência Centro-Oeste (Cerrado / Pantanal)',
+      endereco: 'EQSW 103/104, Bloco C, Complexo Administrativo, Sudoeste, Brasília - DF'
+    },
+    {
+      id: 'icmbio-am-norte',
+      uf: 'AM',
+      cidade: 'Manaus',
+      lat: -3.0892,
+      lng: -60.0415,
+      nome: 'ICMBio — Gerência Regional Norte (Amazônia — Parques e RESEX)',
+      endereco: 'Av. André Araújo, Manaus - AM (Unidades de Conservação da Amazônia)'
+    },
+    {
+      id: 'icmbio-pe-nordeste',
+      uf: 'PE',
+      cidade: 'Recife',
+      lat: -8.0345,
+      lng: -34.9012,
+      nome: 'ICMBio — Gerência Regional Nordeste (Caatinga, Mata Atlântica e Zona Costeira)',
+      endereco: 'Recife - PE (Unidades de Conservação Federais do Nordeste)'
+    },
+    {
+      id: 'icmbio-rj-sudeste',
+      uf: 'RJ',
+      cidade: 'Rio de Janeiro',
+      lat: -22.9658,
+      lng: -43.2245,
+      nome: 'ICMBio — Gerência Regional Sudeste (Mata Atlântica e Parques Nacionais)',
+      endereco: 'Rio de Janeiro - RJ (Unidades de Conservação Federais do Sudeste)'
+    },
+    {
+      id: 'icmbio-sc-sul',
+      uf: 'SC',
+      cidade: 'Florianópolis',
+      lat: -27.5812,
+      lng: -48.5198,
+      nome: 'ICMBio — Gerência Regional Sul (Pampa, Araucárias e Reservas Marinhas)',
+      endereco: 'Florianópolis - SC (Unidades de Conservação Federais do Sul)'
+    }
+  ];
+
+  icmbioUnidades.forEach((icm) => {
+    lista.push({
+      id: icm.id,
+      esfera: 'AMBIENTAL',
+      siglaCurta: 'ICMBio',
+      uf: icm.uf,
+      cidade: icm.cidade,
+      nome: icm.nome,
+      instituicao: 'Instituto Chico Mendes de Conservação da Biodiversidade (ICMBio)',
+      endereco: icm.endereco,
+      telefone: '(61) 2028-9000 / Fala.BR',
+      email: 'ouvidoria@icmbio.gov.br',
+      horario: 'Denúncia anônima 24h via Fala.BR e Ouvidoria ICMBio',
+      site: 'https://www.gov.br/icmbio/pt-br',
+      denunciaUrl: 'https://falabr.cgu.gov.br/web/home',
+      lat: icm.lat,
+      lng: icm.lng,
+      servicos: [
+        '🏞️ Parques Nacionais, RESEX, FLONAs e APAs Federais',
+        '🦜 Combate à Caça Ilegal e Invasão de Reservas',
+        '🔒 Aceita Denúncia Anônima (Fala.BR)'
+      ]
+    });
+  });
+
+  return lista;
+}
+
+export const UNIDADES_AMBIENTAIS_BRASIL = gerarUnidadesAmbientaisMapa();
+

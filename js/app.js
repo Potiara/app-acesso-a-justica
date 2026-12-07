@@ -63,7 +63,9 @@ import {
   DEFENSORIAS_ATUACAO_AMBIENTAL,
   ORGAOS_POR_ACAO_AMBIENTAL,
   CANAIS_AMBIENTAIS_FEDERAIS,
-  ORGAOS_AMBIENTAIS_POR_UF
+  ORGAOS_AMBIENTAIS_POR_UF,
+  DENUNCIA_AMBIENTAL_DIRETA_POR_UF,
+  UNIDADES_AMBIENTAIS_BRASIL
 } from './data-ambiental.js';
 
 const STORAGE_KEY = 'acesso_a_justica_prefs_v4';
@@ -1019,7 +1021,9 @@ function selecionarProcessoParaMapa(processoId) {
   state.processoSelecionadoId = proc.id;
   state.activeStep = 3;
 
-  if (proc.esfera === 'DPE' || proc.esfera === 'DPU') {
+  if (state.publicoSelecionadoId === 'natureza_meio_ambiente' || ORGAOS_POR_ACAO_AMBIENTAL[proc.id]) {
+    state.esferaFiltro = 'AMBIENTAL';
+  } else if (proc.esfera === 'DPE' || proc.esfera === 'DPU') {
     state.esferaFiltro = proc.esfera;
     const selectEsfera = document.getElementById('select-filtro-esfera');
     if (selectEsfera) selectEsfera.value = proc.esfera;
@@ -1071,11 +1075,14 @@ function renderizarBannerCasoSelecionado() {
         <button type="button" id="btn-ir-passo5-banner" class="btn-primary btn-sm">
           📋 Ir para 5. Documentos + WhatsApp →
         </button>
+        <button type="button" id="btn-mostrar-so-amb" class="btn-secondary btn-sm" title="Ver IBAMA, ICMBio e Órgãos Ambientais Estaduais (OEMAs) no mapa">
+          🌳 Ver IBAMA, ICMBio e Órgãos Ambientais
+        </button>
         <button type="button" id="btn-mostrar-so-mp" class="btn-secondary btn-sm" title="Ver Ministérios Públicos Estaduais, MPF (Meio Ambiente/Indígenas) e MPT (Trabalho)">
-          🏛️ Ver Ministério Público (Meio Ambiente / Idoso / PcD)
+          🏛️ Ver Ministério Público
         </button>
         <button type="button" id="btn-alternar-todas-esferas" class="btn-secondary btn-sm">
-          Mostrar DPE + DPU + MP no mapa
+          Mostrar Todos (DPE + DPU + MP + Ambiental)
         </button>
       </div>
     </div>
@@ -1083,6 +1090,12 @@ function renderizarBannerCasoSelecionado() {
 
   document.getElementById('btn-ir-passo5-banner')?.addEventListener('click', () => {
     irParaPasso(5);
+  });
+
+  document.getElementById('btn-mostrar-so-amb')?.addEventListener('click', () => {
+    state.esferaFiltro = 'AMBIENTAL';
+    renderizarUnidadesEMapa(true);
+    renderizarPasso5Documentos();
   });
 
   document.getElementById('btn-mostrar-so-mp')?.addEventListener('click', () => {
@@ -1513,7 +1526,12 @@ function renderizarCardOrientacaoEstadual() {
 }
 
 function obterUnidadesFiltradasEOrdenadas() {
-  const todas = [...UNIDADES_DEFENSORIA, ...UNIDADES_MP_BRASIL, ...state.unidadesExtrasOSM];
+  const todas = [
+    ...UNIDADES_DEFENSORIA,
+    ...UNIDADES_MP_BRASIL,
+    ...UNIDADES_AMBIENTAIS_BRASIL,
+    ...state.unidadesExtrasOSM
+  ];
 
   let filtradas = todas.filter((u) => {
     if (state.esferaFiltro !== 'TODAS' && u.esfera !== state.esferaFiltro) {
@@ -1581,23 +1599,26 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
     .map((u, idx) => {
       const isDPU = u.esfera === 'DPU';
       const isMP = u.esfera === 'MP';
-      const sigla = isMP
-        ? `Ministério Público (${u.ramoMp || 'MP'})`
-        : isDPU
-          ? 'DPU (Justiça Federal)'
-          : u.uf === 'DF'
-            ? 'DPDF (Distrito Federal)'
-            : `DPE-${u.uf} (Justiça Estadual)`;
+      const isAmb = u.esfera === 'AMBIENTAL';
+      const sigla = isAmb
+        ? `🌳 Defesa Ambiental (${u.siglaCurta || 'AMB'})`
+        : isMP
+          ? `Ministério Público (${u.ramoMp || 'MP'})`
+          : isDPU
+            ? 'DPU (Justiça Federal)'
+            : u.uf === 'DF'
+              ? 'DPDF (Distrito Federal)'
+              : `DPE-${u.uf} (Justiça Estadual)`;
       const isMaisProxima = state.posicaoReferencia && idx === 0;
       const rotaUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
         `${u.lat},${u.lng}`
       )}`;
-      const linksInst = isMP
+      const linksInst = isMP || isAmb
         ? {
             instituicaoNome: u.instituicao || u.nome,
             siteInstituicao: u.site,
-            siteOuvidoriaDenuncia: u.ouvidoriaUrl || u.site,
-            siteOutrasUnidadesEstado: MP_INSTITUCIONAL.cnmpUrl,
+            siteOuvidoriaDenuncia: u.denunciaUrl || u.ouvidoriaUrl || u.site,
+            siteOutrasUnidadesEstado: isAmb ? 'https://falabr.cgu.gov.br/web/home' : MP_INSTITUCIONAL.cnmpUrl,
             redesSociais: {},
             isCapital: true
           }
@@ -1605,11 +1626,13 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
       const urlSitePrincipal = u.site || linksInst.siteInstituicao;
       const rs = linksInst.redesSociais || {};
       const temRedes = Boolean(rs.instagram || rs.youtube || rs.twitter || rs.facebook);
-      const badgeLocalidade = isMP
-        ? `<span class="badge badge-neutral">🏛️ ${u.cidade}/${u.uf} (Sem Limite de Renda)</span>`
-        : linksInst.isCapital
-          ? `<span class="badge badge-neutral">🏙️ Capital (${u.cidade}/${u.uf})</span>`
-          : `<span class="badge badge-neutral">🏘️ Regional / Interior (${u.cidade}/${u.uf})</span>`;
+      const badgeLocalidade = isAmb
+        ? `<span class="badge badge-neutral">🌿 ${u.cidade}/${u.uf} (Denúncia Ambiental Gratuita)</span>`
+        : isMP
+          ? `<span class="badge badge-neutral">🏛️ ${u.cidade}/${u.uf} (Sem Limite de Renda)</span>`
+          : linksInst.isCapital
+            ? `<span class="badge badge-neutral">🏙️ Capital (${u.cidade}/${u.uf})</span>`
+            : `<span class="badge badge-neutral">🏘️ Regional / Interior (${u.cidade}/${u.uf})</span>`;
 
       const isCidadeVizinhaMaisProxima =
         isMaisProxima &&
@@ -1622,7 +1645,7 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
           ? '<span class="badge badge-urgente">⭐ Mais Próxima de Você</span>'
           : '';
 
-      const badgeEsferaClass = isMP ? 'badge-ambas' : isDPU ? 'badge-dpu' : 'badge-dpe';
+      const badgeEsferaClass = isAmb ? 'badge-dpe' : isMP ? 'badge-ambas' : isDPU ? 'badge-dpu' : 'badge-dpe';
 
       return `
         <article
@@ -1970,8 +1993,8 @@ function renderizarObservatoriosEDenuncias() {
           : ''
         }
           ${ambUf
-          ? `<a href="${ambUf.site}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">
-                  🌿 Denúncia Ambiental (${ambUf.sigla})
+          ? `<a href="${DENUNCIA_AMBIENTAL_DIRETA_POR_UF[state.ufSelecionada] || ambUf.site}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">
+                  🚨 Denúncia Ambiental Direta (${ambUf.sigla})
                 </a>`
           : ''
         }
@@ -2256,7 +2279,8 @@ function obterUnidadeParaResumo(unidadeIdOpcional = null) {
     const escolhida =
       filtradas.find((u) => u.id === unidadeIdOpcional) ||
       UNIDADES_DEFENSORIA.find((u) => u.id === unidadeIdOpcional) ||
-      UNIDADES_MP_BRASIL.find((u) => u.id === unidadeIdOpcional);
+      UNIDADES_MP_BRASIL.find((u) => u.id === unidadeIdOpcional) ||
+      UNIDADES_AMBIENTAIS_BRASIL.find((u) => u.id === unidadeIdOpcional);
     if (escolhida) return escolhida;
   }
   if (state.unidadeDestacadaId) {

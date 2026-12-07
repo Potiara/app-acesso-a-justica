@@ -56,27 +56,33 @@ export const INTRODUCAO_PROJETO = {
     '5. Separe os documentos no checklist e envie tudo (com o endereço) para o seu WhatsApp ou PDF'
   ],
   odsOnu: {
-    titulo: '🌍 Alinhamento aos Objetivos de Desenvolvimento Sustentável da ONU (Agenda 2030)',
+    titulo: '🌍 Alinhamento aos Objetivos de Desenvolvimento Sustentável da ONU (Agenda 2030 — Justiça & Meio Ambiente)',
     resumo:
-      'Este projeto contribui diretamente para a Agenda 2030 das Nações Unidas (ONU), em especial para o ODS 16 — Paz, Justiça e Instituições Eficazes, que reconhece o acesso igualitário à Justiça como pilar da cidadania e dos direitos humanos:',
+      'Este projeto contribui diretamente para a Agenda 2030 das Nações Unidas (ONU), integrando o acesso igualitário à Justiça (ODS 16) à defesa dos direitos ambientais, climáticos e dos ecossistemas (ODS 6, 13, 14 e 15):',
     metas: [
       {
-        codigo: 'ODS 16 • Meta 16.3',
-        titulo: 'Igualdade de Acesso à Justiça para Todas as Pessoas',
+        codigo: 'ODS 16 • Metas 16.3, 16.6, 16.9 e 16.10',
+        titulo: 'Paz, Justiça e Instituições Eficazes',
         texto:
-          'Promover o Estado de Direito e garantir que toda cidadã e todo cidadão tenha acesso igualitário à Justiça, independentemente de renda, território ou escolaridade.'
+          'Garantir igualdade de acesso à Justiça para todas as pessoas, instituições transparentes (Defensorias, MP e Ouvidorias), identidade legal gratuita (certidões/CPF) e acesso público à informação jurídica.'
       },
       {
-        codigo: 'ODS 16 • Metas 16.6, 16.9 e 16.10',
-        titulo: 'Instituições Transparentes, Identidade Legal e Acesso à Informação',
+        codigo: 'ODS 6 e ODS 14 • Águas e Vida na Água',
+        titulo: 'Água Potável, Saneamento e Proteção de Rios, Mangues e Oceanos',
         texto:
-          'Aproximar a população das Defensorias Públicas e Ouvidorias, apoiar o acesso gratuito à documentação civil básica (certidões e CPF) e assegurar informação jurídica clara e acessível.'
+          'Facilitar denúncias contra poluição hídrica, esgoto irregular, contaminação por agrotóxicos/rejeitos e pesca predatória junto à ANA, IBAMA, MP e Órgãos Ambientais Estaduais.'
       },
       {
-        codigo: 'ODS 5 e ODS 10',
+        codigo: 'ODS 13 e ODS 15 • Clima e Vida Terrestre',
+        titulo: 'Ação Climática, Florestas, Biomas e Combate a Crimes Ambientais',
+        texto:
+          'Apoiar o combate ao desmatamento, queimadas, garimpo ilegal e tráfico de fauna silvestre (IBAMA, ICMBio, OGES/DPU e MPF 4ª CCR), além de orientar comunidades atingidas por desastres climáticos e barragens.'
+      },
+      {
+        codigo: 'ODS 5 e ODS 10 • Igualdade e Justiça Climática',
         titulo: 'Igualdade de Gênero e Redução das Desigualdades',
         texto:
-          'Fortalecer a proteção de mulheres vítimas de violência (ODS 5) e reduzir barreiras enfrentadas por pessoas de baixa renda, idosos, pessoas com deficiência, povos indígenas, quilombolas, migrantes e população em situação de rua (ODS 10).'
+          'Fortalecer a proteção de mulheres vítimas de violência (ODS 5) e combater o racismo ambiental e barreiras enfrentadas por povos indígenas, quilombolas, idosos, PcDs, migrantes e pessoas de baixa renda (ODS 10).'
       }
     ],
     urlOficial: 'https://brasil.un.org/pt-br/sdgs/16'

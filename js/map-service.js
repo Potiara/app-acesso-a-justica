@@ -477,8 +477,23 @@ export class GerenciadorMapa {
 
       const isDPU = u.esfera === 'DPU';
       const isMP = u.esfera === 'MP';
-      const corClasse = isMP ? 'marker-pin-mp' : isDPU ? 'marker-pin-dpu' : 'marker-pin-dpe';
-      const sigla = isMP ? (u.ramoMp || 'MP') : isDPU ? 'DPU' : u.uf === 'DF' ? 'DPDF' : 'DPE';
+      const isAmb = u.esfera === 'AMBIENTAL';
+      const corClasse = isAmb
+        ? 'marker-pin-amb'
+        : isMP
+          ? 'marker-pin-mp'
+          : isDPU
+            ? 'marker-pin-dpu'
+            : 'marker-pin-dpe';
+      const sigla = isAmb
+        ? (u.siglaCurta || 'AMB')
+        : isMP
+          ? (u.ramoMp || 'MP')
+          : isDPU
+            ? 'DPU'
+            : u.uf === 'DF'
+              ? 'DPDF'
+              : 'DPE';
 
       const icon = window.L.divIcon({
         className: 'custom-map-marker',
@@ -497,11 +512,11 @@ export class GerenciadorMapa {
         `${u.lat},${u.lng}`
       )}`;
 
-      const linksInst = isMP
+      const linksInst = isMP || isAmb
         ? {
             instituicaoNome: u.instituicao || u.nome,
             siteInstituicao: u.site,
-            siteOuvidoriaDenuncia: u.ouvidoriaUrl || u.site,
+            siteOuvidoriaDenuncia: u.denunciaUrl || u.ouvidoriaUrl || u.site,
             redesSociais: {}
           }
         : obterLinksInstitucionaisUnidade(u);
@@ -524,12 +539,14 @@ export class GerenciadorMapa {
         .filter(Boolean)
         .join('');
 
-      const badgeClass = isMP ? 'badge-ambas' : isDPU ? 'badge-dpu' : 'badge-dpe';
-      const badgeLabel = isMP
-        ? `Ministério Público (${sigla})`
-        : isDPU
-        ? 'Justiça Federal (DPU)'
-        : `Justiça Estadual/DF (${sigla})`;
+      const badgeClass = isAmb ? 'badge-dpe' : isMP ? 'badge-ambas' : isDPU ? 'badge-dpu' : 'badge-dpe';
+      const badgeLabel = isAmb
+        ? `🌳 Defesa Ambiental (${sigla})`
+        : isMP
+          ? `Ministério Público (${sigla})`
+          : isDPU
+            ? 'Justiça Federal (DPU)'
+            : `Justiça Estadual/DF (${sigla})`;
 
       const popupHtml = `
         <div class="map-popup-card">
@@ -551,7 +568,7 @@ export class GerenciadorMapa {
               🌐 Site
             </a>
             <a href="${linksInst.siteOuvidoriaDenuncia}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-popup-site">
-              📢 Ouvidoria / Denúncia
+              ${isAmb ? '🚨 Denunciar Crime Ambiental' : '📢 Ouvidoria / Denúncia'}
             </a>
             ${
               u.meioAmbiente?.url
