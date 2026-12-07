@@ -58,6 +58,10 @@ import {
   UNIDADES_MP_BRASIL,
   CANAIS_DIGITAIS_MP
 } from './data-mp.js';
+import {
+  CANAIS_AMBIENTAIS_FEDERAIS,
+  ORGAOS_AMBIENTAIS_POR_UF
+} from './data-ambiental.js';
 
 const STORAGE_KEY = 'acesso_a_justica_prefs_v4';
 const fsm = new TriagemFSM();
@@ -1716,7 +1720,11 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
 function obterObservatoriosCorrelacionados() {
   const pubAtual = PUBLICOS_ALVO.find((p) => p.id === state.publicoSelecionadoId);
   const procAtual = TIPOS_PROCESSOS.find((p) => p.id === state.processoSelecionadoId);
-  const todosCanais = [...OBSERVATORIOS_E_DENUNCIAS_DIGITAIS, ...CANAIS_DIGITAIS_MP];
+  const todosCanais = [
+    ...OBSERVATORIOS_E_DENUNCIAS_DIGITAIS,
+    ...CANAIS_DIGITAIS_MP,
+    ...CANAIS_AMBIENTAIS_FEDERAIS
+  ];
 
   const lista = todosCanais.map((item) => {
     const matchProcesso = Boolean(
@@ -1730,6 +1738,7 @@ function obterObservatoriosCorrelacionados() {
       (procAtual.esfera === 'AMBAS' ||
         item.esfera === 'AMBAS' ||
         item.esfera === 'MP' ||
+        item.esfera === 'AMBIENTAL' ||
         item.esfera === procAtual.esfera)
     );
 
@@ -1808,11 +1817,12 @@ function renderizarObservatoriosEDenuncias() {
       const infoUf = DEFENSORIAS_POR_UF[state.ufSelecionada];
       const ouvUf = OUVIDORIAS_E_DENUNCIAS_DPE_POR_UF[state.ufSelecionada];
       const mpUf = MINISTERIOS_PUBLICOS_POR_UF[state.ufSelecionada];
+      const ambUf = ORGAOS_AMBIENTAIS_POR_UF[state.ufSelecionada];
       boxUf.hidden = false;
       boxUf.innerHTML = `
-        <h4>🏛️ Formulários Digitais, Ouvidoria e Ministério Público em ${infoUf.estado} (${infoUf.uf})</h4>
+        <h4>🏛️ Canais Digitais: Defensoria, Ministério Público e Órgão Ambiental em ${infoUf.estado} (${infoUf.uf})</h4>
         <p style="margin:0 0 8px;">
-          Para peticionar online ou registrar denúncia na <strong>${infoUf.dpeNome}</strong>, na <strong>DPU em ${infoUf.uf}</strong> ou no <strong>${mpUf ? mpUf.nome : 'Ministério Público'}</strong> (inclusive <strong>Meio Ambiente</strong>, <strong>Pessoa Idosa</strong> e <strong>PcD</strong> — sem limite de renda):
+          Canais oficiais do seu Estado para atendimento, ouvidoria e <strong>denúncias ambientais</strong> (sem limite de renda no MP e Órgão Ambiental):
         </p>
         <div class="uf-remote-links">
           ${ouvUf
@@ -1839,10 +1849,22 @@ function renderizarObservatoriosEDenuncias() {
                 </a>`
           : ''
         }
+          ${ambUf
+          ? `<a href="${ambUf.site}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">
+                  🌿 Denúncia Ambiental (${ambUf.sigla})
+                </a>`
+          : ''
+        }
         </div>
         ${mpUf
           ? `<p style="margin:8px 0 0; font-size:0.83rem; color:var(--text-secondary);">
                 <strong>${mpUf.nome}:</strong> 📍 ${mpUf.endereco} • 📞 ${mpUf.telefone} • ✉️ ${mpUf.email}
+              </p>`
+          : ''
+        }
+        ${ambUf
+          ? `<p style="margin:4px 0 0; font-size:0.83rem; color:var(--text-secondary);">
+                <strong>🌿 ${ambUf.nome}:</strong> 📞 ${ambUf.telefone} • ✉️ ${ambUf.email}
               </p>`
           : ''
         }
@@ -1984,13 +2006,15 @@ function renderizarObservatoriosEDenuncias() {
     .map((obs) => {
       const isDPU = obs.esfera === 'DPU';
       const siglaEsfera =
-        obs.esfera === 'MP'
-          ? 'Ministério Público (MPF / MPT / CNMP)'
-          : obs.esfera === 'DPU'
-            ? 'DPU (Federal)'
-            : obs.esfera === 'DPE'
-              ? 'DPE / DPDF (Estadual)'
-              : 'DPU + DPEs (Conjunto)';
+        obs.esfera === 'AMBIENTAL'
+          ? '🌳 Órgão Ambiental Federal'
+          : obs.esfera === 'MP'
+            ? 'Ministério Público (MPF / MPT / CNMP)'
+            : obs.esfera === 'DPU'
+              ? 'DPU (Federal)'
+              : obs.esfera === 'DPE'
+                ? 'DPE / DPDF (Estadual)'
+                : 'DPU + DPEs (Conjunto)';
 
       // Monta as tags explícitas de correlação com o Passo 1 e o Passo 2
       const tagsCorrelacao = [];
@@ -2054,6 +2078,15 @@ function renderizarObservatoriosEDenuncias() {
         }
 
           <p class="observatorio-desc">${obs.descricao}</p>
+          ${
+            obs.telefone || obs.email
+              ? `<p style="margin:0 0 10px; font-size:0.84rem; color:var(--text-primary);">
+                  ${obs.telefone ? `📞 <strong>Telefone:</strong> ${obs.telefone}` : ''}
+                  ${obs.telefone && obs.email ? ' &nbsp;|&nbsp; ' : ''}
+                  ${obs.email ? `✉️ <strong>E-mail:</strong> ${obs.email}` : ''}
+                </p>`
+              : ''
+          }
 
           <div class="observatorio-actions">
             <span class="observatorio-url-tag">🔒 ${obs.url}</span>

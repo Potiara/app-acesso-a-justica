@@ -744,6 +744,7 @@ export const CANAIS_DIGITAIS_MP = [
     descricao:
       'Recebe denúncias online (com opção de sigilo) sobre desmatamento, garimpo ilegal, poluição de rios federais, crimes em Terras Indígenas, Unidades de Conservação federais, comunidades quilombolas e violações graves de direitos humanos (4ª CCR, 6ª CCR e PFDC).',
     publicos: [
+      'natureza_meio_ambiente',
       'povos_indigenas',
       'comunidades_tradicionais',
       'seguranca_alimentar_calamidades',
@@ -753,6 +754,9 @@ export const CANAIS_DIGITAIS_MP = [
       'catadores_reciclaveis'
     ],
     processos: [
+      'denuncia_desmatamento_garimpo_queimadas',
+      'poluicao_agua_ar_agrotoxicos_residuos',
+      'maus_tratos_animais_trafico_fauna',
       'direitos_povos_indigenas_territorio',
       'direitos_comunidades_tradicionais_quilombolas',
       'seguranca_alimentar_desastres_calamidades',

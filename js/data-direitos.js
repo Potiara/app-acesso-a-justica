@@ -72,6 +72,15 @@ export const ESFERAS_INFO = {
 
 export const PUBLICOS_ALVO = [
   {
+    id: 'natureza_meio_ambiente',
+    nome: 'Natureza (Meio Ambiente, Florestas, Águas e Fauna)',
+    icone: '🌳',
+    descricaoCurta: 'Desmatamento ilegal, garimpo, queimadas, poluição de rios/ar, agrotóxicos, barragens, maus-tratos a animais e defesa de biomas.',
+    explicacaoSimples:
+      'A Constituição Federal (art. 225) reconhece o direito ao meio ambiente ecologicamente equilibrado como bem de uso comum. Qualquer pessoa pode denunciar crimes e danos ambientais — inclusive de forma anônima e sem limite de renda — junto ao IBAMA (0800 061 8080), ICMBio, MPF (4ª CCR), Ministérios Públicos Estaduais (CAOMA/GAEMA), OGES/DPU e Órgãos Ambientais Estaduais (OEMAs).',
+    destaque: true
+  },
+  {
     id: 'baixa_renda_familia',
     nome: 'Famílias e Pessoas de Baixa Renda',
     icone: '👨‍👩‍👧‍👦',
@@ -254,6 +263,62 @@ export const PUBLICOS_ALVO = [
 ];
 
 export const TIPOS_PROCESSOS = [
+  // ================= NATUREZA E MEIO AMBIENTE (IBAMA / ICMBio / MPF / MPE / OGES-DPU / OEMAs) =================
+  {
+    id: 'denuncia_desmatamento_garimpo_queimadas',
+    titulo: 'Denúncia de Desmatamento Ilegal, Garimpo Clandestino, Queimadas e Invasão de Áreas Protegidas',
+    termoJuridico: 'Notícia de Fato Ambiental / Ação Civil Pública Ambiental (Lei nº 9.605/1998 e CF/88 art. 225)',
+    esfera: 'AMBAS',
+    publicos: ['natureza_meio_ambiente', 'povos_indigenas', 'comunidades_tradicionais', 'seguranca_alimentar_calamidades'],
+    area: 'Natureza e Direito Ambiental',
+    urgente: true,
+    quandoProcurar:
+      'Sempre que presenciar ou souber de desmatamento ilegal, extração irregular de madeira, garimpo clandestino, incêndios/queimadas criminosas ou invasão de Parques Nacionais, Reservas, Áreas de Preservação Permanente (APP) e Terras Indígenas/Quilombolas.',
+    comoFunciona:
+      'Qualquer cidadã ou cidadão pode denunciar gratuitamente — inclusive de forma anônima e sem limite de renda — ao IBAMA (Linha Verde 0800 061 8080 / Fala.BR), ICMBio, ANM, OGES/DPU, Ministério Público Federal (4ª CCR) e Ministério Público/Órgão Ambiental do seu Estado para embargo imediato e responsabilização.',
+    documentosNecessarios: [
+      'Localização aproximada do crime ambiental (município, comunidade, rio/estrada próxima ou coordenada GPS se tiver)',
+      'Descrição do que está acontecendo e desde quando (desmatamento, máquinas, balsas de garimpo, fogo ou invasão)',
+      'Fotos, vídeos, placas de veículos ou embarcações — SOMENTE se puder registrar em total segurança, sem jamais confrontar os infratores',
+      'Importante: No Fala.BR / IBAMA é possível fazer denúncia 100% anônima (sem informar seu nome ou CPF)'
+    ]
+  },
+  {
+    id: 'poluicao_agua_ar_agrotoxicos_residuos',
+    titulo: 'Poluição de Rios, Praias, Ar, Contaminação por Agrotóxicos, Barragens e Lixo/Esgoto Irregular',
+    termoJuridico: 'Tutela Ambiental de Recursos Hídricos, Saneamento e Combate à Poluição (Lei nº 6.938/1981 e Lei nº 9.433/1997)',
+    esfera: 'AMBAS',
+    publicos: ['natureza_meio_ambiente', 'seguranca_alimentar_calamidades', 'paciente_saude', 'comunidades_tradicionais', 'catadores_reciclaveis'],
+    area: 'Natureza, Águas e Saúde Ambiental',
+    urgente: true,
+    quandoProcurar:
+      'Em casos de despejo de esgoto ou rejeitos industriais/minerários em rios, lagos ou praias, pulverização irregular de agrotóxicos perto de casas/escolas/nascentes, poluição atmosférica intensa, risco em barragens ou lixões clandestinos.',
+    comoFunciona:
+      'Os Órgãos Ambientais Estaduais (OEMAs como CETESB, INEA, SEMAD, FEPAM, etc.), o IBAMA, a ANA, o Ministério Público (CAOMA/GAEMA e MPF 4ª CCR) e a Defensoria Pública podem interditar a fonte poluidora, exigir perícia e cobrar reparação integral à comunidade e à natureza.',
+    documentosNecessarios: [
+      'Endereço, nome do rio/córrego/bairro afetado e data/horário em que a poluição ou pulverização ocorreu',
+      'Fotos ou vídeos da água alterada, fumaça, mortandade de peixes, embalagens de agrotóxicos ou descarte irregular',
+      'Laudos médicos ou receitas se moradores tiveram intoxicação ou problemas respiratórios/de pele'
+    ]
+  },
+  {
+    id: 'maus_tratos_animais_trafico_fauna',
+    titulo: 'Maus-Tratos a Animais, Caça Ilegal, Pesca Predatória e Tráfico de Fauna Silvestre',
+    termoJuridico: 'Crime contra a Fauna (Lei nº 9.605/1998, arts. 29 a 32 e Lei Sansão nº 14.064/2020)',
+    esfera: 'AMBAS',
+    publicos: ['natureza_meio_ambiente', 'baixa_renda_familia'],
+    area: 'Natureza e Proteção Animal / Fauna',
+    urgente: true,
+    quandoProcurar:
+      'Quando houver abandono, espancamento, envenenamento ou maus-tratos contra cães, gatos ou outros animais domésticos, ou em casos de caça ilegal, cativeiro irregular, pesca predatória e tráfico de aves e animais silvestres.',
+    comoFunciona:
+      'Em flagrante, acione imediatamente a Polícia Militar (190) ou Polícia Civil (197). Para fauna silvestre e tráfico de animais, denuncie também ao IBAMA (0800 061 8080 / Fala.BR), ICMBio, Polícia Federal e ao Ministério Público Estadual (CAOMA).',
+    documentosNecessarios: [
+      'Endereço exato ou ponto de referência onde o animal está sofrendo maus-tratos ou sendo mantido ilegalmente',
+      'Fotos, vídeos, prints de anúncios de venda ilegal ou relato de testemunhas (sempre preservando sua segurança pessoal)'
+    ]
+  },
+
   // ================= FAMÍLIA E SUCESSÕES (DPE) =================
   {
     id: 'pensao_alimenticia',
@@ -514,7 +579,7 @@ export const TIPOS_PROCESSOS = [
     titulo: 'Defesa de Catadoras e Catadores de Materiais Recicláveis, Cooperativas e Inclusão na Coleta Seletiva (GTC)',
     termoJuridico: 'Tutela Coletiva e Individual de Catadoras e Catadores (Lei nº 12.305/2010 - PNRS)',
     esfera: 'AMBAS',
-    publicos: ['catadores_reciclaveis', 'trabalhador_inss', 'baixa_renda_familia'],
+    publicos: ['catadores_reciclaveis', 'trabalhador_inss', 'baixa_renda_familia', 'natureza_meio_ambiente'],
     area: 'Inclusão Socioeconômica e Direitos Trabalhistas/Previdenciários',
     urgente: false,
     quandoProcurar:
@@ -532,7 +597,7 @@ export const TIPOS_PROCESSOS = [
     titulo: 'Garantia à Segurança Alimentar, Cestas Básicas e Auxílio em Enchentes ou Desastres Naturais (GTGSAN)',
     termoJuridico: 'Tutela do Direito Fundamental à Alimentação Adequada e Assistência em Calamidade Pública',
     esfera: 'AMBAS',
-    publicos: ['seguranca_alimentar_calamidades', 'situacao_rua', 'povos_indigenas', 'comunidades_tradicionais', 'baixa_renda_familia'],
+    publicos: ['seguranca_alimentar_calamidades', 'situacao_rua', 'povos_indigenas', 'comunidades_tradicionais', 'baixa_renda_familia', 'natureza_meio_ambiente'],
     area: 'Segurança Alimentar e Emergências Climáticas',
     urgente: true,
     quandoProcurar:
@@ -549,7 +614,7 @@ export const TIPOS_PROCESSOS = [
     titulo: 'Defesa dos Povos Indígenas: Território, Combate ao Garimpo Ilegal, Saúde Indígena e Defesa Penal (GTPI)',
     termoJuridico: 'Tutela Coletiva e Individual dos Direitos Indígenas (Arts. 231 e 232 da Constituição Federal)',
     esfera: 'DPU',
-    publicos: ['povos_indigenas', 'seguranca_alimentar_calamidades', 'acusado_preso_familia'],
+    publicos: ['povos_indigenas', 'seguranca_alimentar_calamidades', 'acusado_preso_familia', 'natureza_meio_ambiente'],
     area: 'Direitos dos Povos Indígenas',
     urgente: true,
     quandoProcurar:
@@ -566,7 +631,7 @@ export const TIPOS_PROCESSOS = [
     titulo: 'Quilombolas, Ciganos, Caiçaras e Povos de Terreiro: Titulação no INCRA, Território e INSS (GTCT)',
     termoJuridico: 'Defesa dos Territórios Tradicionais (Decreto 6.040/2007 e Portaria DIRBEN/INSS nº 1.209/2024)',
     esfera: 'DPU',
-    publicos: ['comunidades_tradicionais', 'politicas_etnorraciais', 'moradia_terra', 'trabalhador_inss'],
+    publicos: ['comunidades_tradicionais', 'politicas_etnorraciais', 'moradia_terra', 'trabalhador_inss', 'natureza_meio_ambiente'],
     area: 'Comunidades Tradicionais e Quilombolas',
     urgente: true,
     quandoProcurar:
@@ -833,6 +898,27 @@ export const CRITERIOS_RENDA_DEFENSORIAS = {
  * Fundamentação Legal, Prazo-Limite Aplicável e Alerta Prático para cada Tipo de Ação
  */
 export const BASE_LEGAL_POR_PROCESSO = {
+  denuncia_desmatamento_garimpo_queimadas: {
+    leis: 'CF/88 art. 225 • Lei de Crimes Ambientais (Lei nº 9.605/1998) • Código Florestal (Lei nº 12.651/2012) • Lei do SNUC (Lei nº 9.985/2000) • Tema 999 do STF',
+    prazoLimite:
+      'A ação civil de reparação de dano ambiental é IMPRESCRITÍVEL (Tema 999 do STF — nunca caduca!). Para conter desmatamento, fogo ou garimpo em andamento, denuncie imediatamente ao IBAMA (0800 061 8080), Fala.BR, OGES/DPU e MPF/MPE.',
+    esclarecimento:
+      'A responsabilidade civil ambiental é objetiva e propter rem (independe de culpa). Denúncias ambientais podem ser feitas de forma anônima no Fala.BR/IBAMA e sem qualquer limite de renda no Ministério Público.'
+  },
+  poluicao_agua_ar_agrotoxicos_residuos: {
+    leis: 'CF/88 art. 225 • Política Nacional do Meio Ambiente (Lei nº 6.938/1981) • Lei das Águas (Lei nº 9.433/1997) • Lei nº 12.305/2010 (PNRS) • Tema 999 do STF',
+    prazoLimite:
+      'A obrigação de reparar danos ambientais é IMPRESCRITÍVEL (Tema 999 do STF). Para pedidos individuais de indenização por intoxicação ou danos materiais pessoais, o prazo prescricional é de 3 a 5 anos.',
+    esclarecimento:
+      'Poluir rios, lençóis freáticos ou o ar em níveis que causem dano à saúde humana ou mortandade de animais é crime ambiental (Lei 9.605/1998, art. 54). Acione o Órgão Ambiental Estadual (OEMA), o IBAMA, a ANA e o Ministério Público.'
+  },
+  maus_tratos_animais_trafico_fauna: {
+    leis: 'CF/88 art. 225, §1º, VII • Lei de Crimes Ambientais (Lei nº 9.605/1998, arts. 29 e 32) • Lei Sansão (Lei nº 14.064/2020)',
+    prazoLimite:
+      'URGENTE: em flagrante, ligue 190 (PM) ou 197 (Polícia Civil). A Lei Sansão (Lei nº 14.064/2020) elevou a pena de maus-tratos a cães e gatos para 2 a 5 anos de reclusão, com prescrição penal de 12 anos (CP art. 109).',
+    esclarecimento:
+      'Maus-tratos, abandono e tráfico de fauna silvestre são crimes de ação penal pública incondicionada: qualquer pessoa pode denunciar e a autoridade tem o dever legal de apurar.'
+  },
   pensao_alimenticia: {
     leis: 'CF/88 art. 227 • Código Civil arts. 1.694 a 1.710 • Lei nº 5.478/1968 (Lei de Alimentos) • Lei nº 11.804/2008 (Alimentos Gravídicos) • CPC art. 528',
     prazoLimite:

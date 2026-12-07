@@ -1,4 +1,4 @@
-const CACHE_NAME = 'acesso-a-justica-v21';
+const CACHE_NAME = 'acesso-a-justica-v22';
 const ASSETS = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ const ASSETS = [
   './js/data-defensorias.js',
   './js/data-dpe-interior.js',
   './js/data-mp.js',
+  './js/data-ambiental.js',
   './js/map-service.js',
   './js/social-icons.js',
   './manifest.webmanifest',

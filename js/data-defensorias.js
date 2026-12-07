@@ -611,12 +611,15 @@ export const OBSERVATORIOS_E_DENUNCIAS_DIGITAIS = [
     tipoCanal: 'Observatório e Formulário de Denúncias (Aceita relato anônimo)',
     url: 'https://oges.dpu.def.br/',
     publicos: [
+      'natureza_meio_ambiente',
       'povos_indigenas',
       'comunidades_tradicionais',
       'escravidao_contemporanea',
       'seguranca_alimentar_calamidades'
     ],
     processos: [
+      'denuncia_desmatamento_garimpo_queimadas',
+      'poluicao_agua_ar_agrotoxicos_residuos',
       'direitos_povos_indigenas_territorio',
       'direitos_comunidades_tradicionais_quilombolas',
       'resgate_trabalho_escravo_contemporaneo',

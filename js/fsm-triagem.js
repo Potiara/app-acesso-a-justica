@@ -248,10 +248,10 @@ export const TRIAGEM_DECISION_TREE = {
       progressPercent: 20,
       sectionId: 'secao-publico',
       headingId: 'titulo-passo-1',
-      labelCurto: '1. Público-alvo',
-      pergunta: 'Quem precisa de ajuda jurídica gratuita hoje?',
+      labelCurto: '1. Destinatário / Natureza',
+      pergunta: 'A quem se destina a orientação jurídica?',
       subtitulo:
-        'Escolha o perfil que melhor representa a pessoa ou família. Os próximos passos serão montados apenas para a sua escolha.',
+        'Escolha o público ou o perfil Natureza (Meio Ambiente) para receber orientações jurídicas e canais de denúncia específicos.',
       backTarget: 'INTRO',
       nextTarget: 'ACAO',
       requires: []
