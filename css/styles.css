@@ -206,6 +206,52 @@ body {
   background: #dc2626;
 }
 
+.btn-phones-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #1d4ed8;
+  color: #ffffff;
+  border: 1px solid #60a5fa;
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.btn-phones-toggle:hover {
+  background: #2563eb;
+}
+
+.phones-toggle-hint {
+  font-weight: 600;
+  font-size: 0.78rem;
+  opacity: 0.92;
+}
+
+.disque-129-highlight {
+  background: rgba(15, 118, 110, 0.25);
+  border: 1.5px solid #2dd4bf;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.disque-129-highlight code {
+  background: rgba(255, 255, 255, 0.14);
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+body.high-contrast .btn-phones-toggle {
+  background: #141414;
+  color: #facc15;
+  border-color: #facc15;
+}
+
 .emergency-toggle-hint {
   font-weight: 600;
   font-size: 0.78rem;

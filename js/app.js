@@ -3678,17 +3678,31 @@ function configurarEventos() {
 
   document.getElementById('btn-tts-stop')?.addEventListener('click', pararLeituraVozAlta);
 
-  // Faixa de Emergência expansível (agrupada por situação)
+  // Faixa de Emergência e Lista Completa de Telefones expansíveis
   const btnToggleEmergency = document.getElementById('btn-toggle-emergency');
   const emergencyPanel = document.getElementById('emergency-panel');
   const btnCloseEmergency = document.getElementById('btn-close-emergency');
+  const btnTogglePhones = document.getElementById('btn-toggle-phones');
+  const phonesPanel = document.getElementById('phones-panel');
+  const btnClosePhones = document.getElementById('btn-close-phones');
+
+  const setPhonesOpen = (abrir) => {
+    if (!phonesPanel || !btnTogglePhones) return;
+    phonesPanel.hidden = !abrir;
+    btnTogglePhones.setAttribute('aria-expanded', String(abrir));
+    const hint = btnTogglePhones.querySelector('.phones-toggle-hint');
+    if (hint) hint.textContent = abrir ? 'Ocultar lista ▴' : 'Lista completa ▾';
+  };
+
   const setEmergencyOpen = (abrir) => {
     if (!emergencyPanel || !btnToggleEmergency) return;
+    if (abrir) setPhonesOpen(false);
     emergencyPanel.hidden = !abrir;
     btnToggleEmergency.setAttribute('aria-expanded', String(abrir));
     const hint = btnToggleEmergency.querySelector('.emergency-toggle-hint');
-    if (hint) hint.textContent = abrir ? 'Ocultar telefones ▴' : 'Ver telefones por situação ▾';
+    if (hint) hint.textContent = abrir ? 'Ocultar ▴' : 'Ver por situação ▾';
   };
+
   btnToggleEmergency?.addEventListener('click', () => {
     setEmergencyOpen(Boolean(emergencyPanel?.hidden));
   });
@@ -3696,10 +3710,27 @@ function configurarEventos() {
     setEmergencyOpen(false);
     btnToggleEmergency?.focus();
   });
+
+  btnTogglePhones?.addEventListener('click', () => {
+    const abrir = Boolean(phonesPanel?.hidden);
+    if (abrir) setEmergencyOpen(false);
+    setPhonesOpen(abrir);
+  });
+  btnClosePhones?.addEventListener('click', () => {
+    setPhonesOpen(false);
+    btnTogglePhones?.focus();
+  });
+
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && emergencyPanel && !emergencyPanel.hidden) {
-      setEmergencyOpen(false);
-      btnToggleEmergency?.focus();
+    if (e.key === 'Escape') {
+      if (emergencyPanel && !emergencyPanel.hidden) {
+        setEmergencyOpen(false);
+        btnToggleEmergency?.focus();
+      }
+      if (phonesPanel && !phonesPanel.hidden) {
+        setPhonesOpen(false);
+        btnTogglePhones?.focus();
+      }
     }
   });
 
