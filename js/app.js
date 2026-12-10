@@ -52,6 +52,8 @@ import {
   INTRODUCAO_PROJETO,
   JUS_POSTULANDI_PJE_INFO,
   JUS_POSTULANDI_POR_PROCESSO,
+  SISTEMAS_JUDICIAIS_INFO,
+  SISTEMA_JUDICIAL_POR_UF,
   STEP_NUMBER_TO_STATE
 } from './fsm-triagem.js';
 import {
@@ -2132,28 +2134,85 @@ function renderizarObservatoriosEDenuncias() {
     }
   }
 
-  // 2.5. Bloco de Jus Postulandi e Acesso Direto via PJe (integrado ao Passo 4 — Canais Digitais)
+  // 2.5. Bloco de Jus Postulandi e Sistemas Digitais (PJe, eproc, e-SAJ e PROJUDI) conectado à UF do usuário
   const boxJus = document.getElementById('box-jus-postulandi-passo4');
   if (boxJus) {
     const jusDoCaso = procAtual ? JUS_POSTULANDI_POR_PROCESSO[procAtual.id] : null;
+    const unidadeAtual = state.unidadeDestacadaId ? obterUnidadeParaResumo(state.unidadeDestacadaId) : null;
+    const ufJudicial =
+      (state.ufSelecionada && SISTEMA_JUDICIAL_POR_UF[state.ufSelecionada] ? state.ufSelecionada : '') ||
+      (unidadeAtual?.uf && SISTEMA_JUDICIAL_POR_UF[unidadeAtual.uf] ? unidadeAtual.uf : '');
+    const sysUf = ufJudicial ? SISTEMA_JUDICIAL_POR_UF[ufJudicial] : null;
+    const opcoesUfSelect = Object.entries(SISTEMA_JUDICIAL_POR_UF)
+      .map(
+        ([sigla, item]) =>
+          `<option value="${sigla}" ${sigla === ufJudicial ? 'selected' : ''}>${sigla} — ${item.estado}</option>`
+      )
+      .join('');
+
+    const cardGeoSistema = sysUf
+      ? `
+        <div style="margin:0 0 12px; padding:12px 14px; background:var(--color-dpu-bg); border:1.5px solid var(--color-dpu); border-left:5px solid var(--color-dpu); border-radius:10px; font-size:0.89rem;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+            <strong style="color:var(--color-dpu-text); font-size:0.96rem;">📍 Sistema Digital Judicial na sua Localização (${sysUf.estado} — ${ufJudicial})</strong>
+            <label style="font-size:0.8rem; display:inline-flex; align-items:center; gap:6px;">
+              <span>Trocar UF:</span>
+              <select id="select-uf-judicial-passo4" style="padding:3px 6px; border-radius:6px; border:1px solid var(--border-strong); background:var(--bg-surface); color:var(--text-primary); font-size:0.8rem;">
+                <option value="">Selecione...</option>
+                ${opcoesUfSelect}
+              </select>
+            </label>
+          </div>
+          <ul style="margin:0 0 8px; padding-left:18px; line-height:1.45;">
+            <li><strong>Justiça Estadual / Juizados Especiais (${sysUf.tjSigla}):</strong> ${sysUf.tjSistemas}</li>
+            <li><strong>Justiça Federal / JEF — INSS, Caixa e União (${sysUf.trfSigla}):</strong> ${sysUf.trfSistema}</li>
+            <li><strong>Justiça do Trabalho (TRT):</strong> PJe-JT (100% dos Estados e DF)</li>
+          </ul>
+          <p style="margin:0 0 8px; font-size:0.84rem; color:var(--text-secondary);">💡 <strong>Como usar em ${ufJudicial}:</strong> ${sysUf.dicaAcesso}</p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <a href="${sysUf.tjUrl}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-primary btn-sm">
+              🏛️ Portal ${sysUf.tjSigla} (${ufJudicial}) →
+            </a>
+            <a href="${sysUf.trfUrl}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">
+              🇧🇷 Portal ${sysUf.trfSigla} (Justiça Federal) →
+            </a>
+          </div>
+        </div>
+      `
+      : `
+        <div style="margin:0 0 12px; padding:11px 13px; background:var(--bg-surface-alt); border:1.5px dashed var(--color-dpu); border-radius:10px; font-size:0.87rem;">
+          <strong style="display:block; margin-bottom:6px; color:var(--color-dpu-text);">📍 Descubra automaticamente qual sistema usar no seu Estado (PJe, eproc, e-SAJ ou PROJUDI):</strong>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+            <label for="select-uf-judicial-passo4" style="font-size:0.84rem;">Escolha seu Estado (UF):</label>
+            <select id="select-uf-judicial-passo4" style="padding:5px 8px; border-radius:6px; border:1px solid var(--border-strong); background:var(--bg-surface); color:var(--text-primary); font-size:0.84rem;">
+              <option value="">Selecione um Estado...</option>
+              ${opcoesUfSelect}
+            </select>
+            <button type="button" class="btn-secondary btn-sm" data-step-go="3">📍 Ou usar GPS/CEP no Passo 3.1</button>
+          </div>
+        </div>
+      `;
+
     boxJus.innerHTML = `
       <section class="jus-postulandi-box" aria-labelledby="titulo-jus-postulandi-p4">
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
           <h3 id="titulo-jus-postulandi-p4" style="margin:0;">${JUS_POSTULANDI_PJE_INFO.titulo}</h3>
-          <button type="button" id="btn-tts-jus-postulandi-p4" class="btn-listen-inline" aria-label="Ouvir explicação sobre Jus Postulandi e PJe">
-            🔊 Ouvir sobre Jus Postulandi e PJe
+          <button type="button" id="btn-tts-jus-postulandi-p4" class="btn-listen-inline" aria-label="Ouvir explicação sobre Jus Postulandi, PJe, eproc, e-SAJ e PROJUDI">
+            🔊 Ouvir sobre Jus Postulandi e Sistemas
           </button>
         </div>
+
+        ${cardGeoSistema}
 
         ${jusDoCaso
         ? `<div style="margin:0 0 12px; padding:10px 12px; background:var(--color-success-bg); border:1px solid var(--color-success); border-left:5px solid var(--color-success); border-radius:8px; font-size:0.9rem;">
                 <strong>✅ A ação selecionada no Passo 2 admite resolução pelo Jus Postulandi (sem advogado)!</strong>
                 <div style="margin-top:4px;"><strong>Via legal:</strong> ${jusDoCaso.via}</div>
                 <div style="margin-top:4px;">${jusDoCaso.orientacao}</div>
-                <div style="margin-top:4px; font-size:0.82rem; color:var(--text-secondary);">📄 Esta orientação do Jus Postulandi/PJe será incluída automaticamente no seu PDF e resumo do Passo 4.</div>
+                <div style="margin-top:4px; font-size:0.82rem; color:var(--text-secondary);">📄 Esta orientação (incluindo o sistema judicial do seu Estado) será incluída automaticamente no seu PDF e resumo do Passo 4.</div>
               </div>`
         : `<p style="margin:0 0 10px; font-size:0.88rem; color:var(--text-secondary);">
-                ℹ️ Para a ação escolhida no Passo 2, recomenda-se a representação técnica gratuita da Defensoria Pública. Ainda assim, conheça abaixo quando você pode postular diretamente sem advogado (<strong>Jus Postulandi</strong>) pelo PJe:
+                ℹ️ Para a ação escolhida no Passo 2, recomenda-se a representação técnica gratuita da Defensoria Pública. Ainda assim, conheça abaixo quando você pode postular diretamente sem advogado (<strong>Jus Postulandi</strong>) no PJe, eproc, e-SAJ ou PROJUDI:
               </p>`
       }
 
@@ -2163,10 +2222,25 @@ function renderizarObservatoriosEDenuncias() {
 
         <details class="clean-accordion" ${jusDoCaso ? 'open' : ''}>
           <summary>
-            <span>📂 <strong>Ver tipos de processos permitidos no PJe, diferenças por Estado/DF e links de ajuda</strong></span>
-            <span class="accordion-hint">Expandir guia PJe</span>
+            <span>📂 <strong>Ver guia completo: PJe, eproc, e-SAJ e PROJUDI por Estado/TRF + processos permitidos</strong></span>
+            <span class="accordion-hint">Expandir guia</span>
           </summary>
           <div style="padding-top:10px;">
+            <strong style="display:block; font-size:0.92rem; margin-bottom:6px;">💻 Sistemas Judiciais no Brasil (Onde cada um é usado e como acessar para Jus Postulandi):</strong>
+            <div class="jus-situations-grid" style="margin-bottom:12px;">
+              ${SISTEMAS_JUDICIAIS_INFO.map(
+                (sys) => `
+                <article class="jus-situation-card">
+                  <strong>${sys.icone} ${sys.nome}</strong>
+                  <span style="font-size:0.8rem; font-weight:700; color:var(--color-dpu-text);">${sys.esferaResumo}</span>
+                  <span><strong>Onde é usado:</strong> ${sys.estadosUso}</span>
+                  <span><strong>Como acessar:</strong> ${sys.comoAcessar}</span>
+                  <a href="${sys.urlAjuda}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="victim-right-law" style="text-decoration:underline;">🔗 Ajuda / Portal oficial →</a>
+                </article>
+              `
+              ).join('')}
+            </div>
+
             <strong style="display:block; font-size:0.9rem; margin-bottom:6px;">${JUS_POSTULANDI_PJE_INFO.situacoesTitulo}</strong>
             <div class="jus-situations-grid">
               ${JUS_POSTULANDI_PJE_INFO.situacoes
@@ -2233,8 +2307,31 @@ function renderizarObservatoriosEDenuncias() {
       </section>
     `;
 
+    document.getElementById('select-uf-judicial-passo4')?.addEventListener('change', (e) => {
+      const novaUf = e.target.value;
+      if (novaUf) {
+        state.ufSelecionada = novaUf;
+        const selectUfMapa = document.getElementById('select-uf');
+        if (selectUfMapa) selectUfMapa.value = novaUf;
+        renderizarCardOrientacaoEstadual();
+        renderizarUnidadesEMapa(false);
+        renderizarObservatoriosEDenuncias();
+        renderizarPasso5Documentos();
+      }
+    });
+
+    boxJus.querySelectorAll('[data-step-go]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const alvo = Number(btn.getAttribute('data-step-go'));
+        if (alvo) irParaPasso(alvo);
+      });
+    });
+
     document.getElementById('btn-tts-jus-postulandi-p4')?.addEventListener('click', () => {
-      const falaJus = `${JUS_POSTULANDI_PJE_INFO.titulo}. ${jusDoCaso ? `Esta ação permite Jus Postulandi: ${jusDoCaso.via}. ${jusDoCaso.orientacao}` : ''} ${JUS_POSTULANDI_PJE_INFO.resumo} ${JUS_POSTULANDI_PJE_INFO.pjeRequisitos.join(' ')}`;
+      const falaGeo = sysUf
+        ? `No seu Estado, ${sysUf.estado}, a Justiça Estadual (${sysUf.tjSigla}) utiliza ${sysUf.tjSistemas}, a Justiça Federal (${sysUf.trfSigla}) utiliza ${sysUf.trfSistema}, e a Justiça do Trabalho usa o PJe-JT. ${sysUf.dicaAcesso}`
+        : '';
+      const falaJus = `${JUS_POSTULANDI_PJE_INFO.titulo}. ${falaGeo} ${jusDoCaso ? `Esta ação permite Jus Postulandi: ${jusDoCaso.via}. ${jusDoCaso.orientacao}` : ''} ${JUS_POSTULANDI_PJE_INFO.resumo}`;
       lerTextoEmVozAlta(falaJus);
     });
   }
@@ -2421,6 +2518,10 @@ function gerarTextoPlanoResumo(proc, unidade) {
       : '';
   const baseLegal = BASE_LEGAL_POR_PROCESSO[proc.id];
   const jusCaso = JUS_POSTULANDI_POR_PROCESSO[proc.id];
+  const ufResumo =
+    (state.ufSelecionada && SISTEMA_JUDICIAL_POR_UF[state.ufSelecionada] ? state.ufSelecionada : '') ||
+    (unidade?.uf && SISTEMA_JUDICIAL_POR_UF[unidade.uf] ? unidade.uf : '');
+  const sysUfResumo = ufResumo ? SISTEMA_JUDICIAL_POR_UF[ufResumo] : null;
 
   const linhas = [
     '⚖️ *MEU RESUMO PARA ATENDIMENTO NA DEFENSORIA PÚBLICA*',
@@ -2432,10 +2533,14 @@ function gerarTextoPlanoResumo(proc, unidade) {
     baseLegal?.prazoLimite ? `*⏳ Prazo-Limite:* ${baseLegal.prazoLimite}` : null,
     baseLegal ? `*Orientação Jurídica:* ${baseLegal.esclarecimento}` : null,
     jusCaso
-      ? `\n*🧑‍⚖️ Opção Autônoma — Jus Postulandi pelo PJe (Sem Advogado):*\n- *Via:* ${jusCaso.via}\n- ${jusCaso.orientacao}\n- *PJe:* Exige cadastro prévio/Gov.br ou Certificado Digital ICP-Brasil (ou use a Atermação gratuita do Tribunal).\n- *Ajuda PJe:* ${JUS_POSTULANDI_PJE_INFO.pjeAjudaUrl} | *Jus.br:* ${JUS_POSTULANDI_PJE_INFO.jusBrUrl}`
+      ? `\n*🧑‍⚖️ Opção Autônoma — Jus Postulandi (Sem Advogado):*\n- *Via:* ${jusCaso.via}\n- ${jusCaso.orientacao}${
+          sysUfResumo
+            ? `\n- *Sistema no seu Estado (${sysUfResumo.estado} - ${ufResumo}):* Estadual (${sysUfResumo.tjSigla}): ${sysUfResumo.tjSistemas} (${sysUfResumo.tjUrl}) | Federal (${sysUfResumo.trfSigla}): ${sysUfResumo.trfSistema} (${sysUfResumo.trfUrl}) | Trabalho: PJe-JT`
+            : ''
+        }\n- *Acesso:* Exige cadastro prévio/Gov.br ou Certificado Digital ICP-Brasil (ou use a Atermação gratuita do Tribunal).\n- *Ajuda PJe:* ${JUS_POSTULANDI_PJE_INFO.pjeAjudaUrl} | *Jus.br:* ${JUS_POSTULANDI_PJE_INFO.jusBrUrl}`
       : null,
     '',
-    '*2. Local da Defensoria (Passo 3):*',
+    '*2. Local da Unidade (Passo 3.1):*',
     unidade ? `🏛️ ${unidade.nome}${distTexto}` : 'Disque 129 (Estadual) ou (61) 3318-7617 (DPU)',
     unidade ? `📍 Endereço: ${unidade.endereco}` : null,
     unidade ? `📞 Telefone: ${unidade.telefone} | 🕒 Horário: ${unidade.horario}` : null,
@@ -2818,7 +2923,16 @@ function abrirModalResumoCarteira(processoIdOpcional = null, unidadeIdOpcional =
               <p style="margin:0 0 4px; font-size:0.85rem;"><strong>Via legal aplicável a este caso:</strong> ${jusCaso.via}</p>
               <p style="margin:0 0 4px; font-size:0.85rem;">${jusCaso.orientacao}</p>
               <p style="margin:0; font-size:0.83rem;">
-                <strong>Acesso ao PJe:</strong> Exige cadastro prévio validado no Tribunal (ou Gov.br Prata/Ouro quando habilitado) ou Certificado Digital (ICP-Brasil e-CPF). Sem certificado, utilize a <strong>Atermação Gratuita</strong> (presencial ou online) do Tribunal do seu Estado/TRF/TRT.<br />
+                ${(() => {
+                  const ufPdf =
+                    (state.ufSelecionada && SISTEMA_JUDICIAL_POR_UF[state.ufSelecionada] ? state.ufSelecionada : '') ||
+                    (unidade?.uf && SISTEMA_JUDICIAL_POR_UF[unidade.uf] ? unidade.uf : '');
+                  const sPdf = ufPdf ? SISTEMA_JUDICIAL_POR_UF[ufPdf] : null;
+                  return sPdf
+                    ? `<strong>📍 Sistema Digital no seu Estado (${sPdf.estado} — ${ufPdf}):</strong> Justiça Estadual (${sPdf.tjSigla}): <strong>${sPdf.tjSistemas}</strong> (${sPdf.tjUrl}) • Justiça Federal (${sPdf.trfSigla}): <strong>${sPdf.trfSistema}</strong> (${sPdf.trfUrl}) • Trabalho: <strong>PJe-JT</strong>.<br />`
+                    : '';
+                })()}
+                <strong>Acesso Digital (PJe, eproc, e-SAJ e PROJUDI):</strong> Exige cadastro prévio validado no Tribunal (ou Gov.br Prata/Ouro quando habilitado) ou Certificado Digital (ICP-Brasil e-CPF). Sem certificado, utilize a <strong>Atermação Gratuita</strong> (presencial ou online) do Tribunal do seu Estado/TRF/TRT.<br />
                 <strong>Ajuda Oficial PJe:</strong> ${JUS_POSTULANDI_PJE_INFO.pjeAjudaUrl} &nbsp;|&nbsp; <strong>Portal Unificado:</strong> ${JUS_POSTULANDI_PJE_INFO.jusBrUrl}
               </p>
             </div>`

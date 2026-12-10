@@ -93,9 +93,9 @@ export const INTRODUCAO_PROJETO = {
  * Guia de Acesso Autônomo à Justiça: Jus Postulandi e PJe (Processo Judicial Eletrônico)
  */
 export const JUS_POSTULANDI_PJE_INFO = {
-  titulo: '🧑‍⚖️ Jus Postulandi e Acesso Direto pelo PJe: Quando você pode entrar na Justiça SEM advogado',
+  titulo: '🧑‍⚖️ Jus Postulandi e Sistemas Digitais (PJe, eproc, e-SAJ e PROJUDI): Quando agir SEM advogado',
   resumo:
-    'O Jus Postulandi é o direito previsto em lei de a própria cidadã ou o próprio cidadão ingressar com pedido diretamente na Justiça, sem precisar contratar advogado particular — garantindo acesso autônomo e gratuito à Justiça.',
+    'O Jus Postulandi é o direito previsto em lei de a própria cidadã ou o próprio cidadão ingressar com pedido diretamente na Justiça, sem precisar contratar advogado particular — utilizando o sistema digital adotado no Tribunal do seu Estado (PJe, eproc, e-SAJ ou PROJUDI) ou a Atermação Gratuita.',
   situacoesTitulo: '📌 Situações em que a lei permite postular diretamente sem advogado:',
   situacoes: [
     {
@@ -161,6 +161,334 @@ export const JUS_POSTULANDI_PJE_INFO = {
   pjeUrlOficial: 'https://www.cnj.jus.br/programas-e-acoes/processo-judicial-eletronico-pje/',
   pjeAjudaUrl: 'https://docs.pje.jus.br/',
   jusBrUrl: 'https://www.jus.br/'
+};
+
+/**
+ * Guia comparativo dos 4 principais sistemas digitais judiciais usados no Brasil para Jus Postulandi
+ * (PJe, eproc, e-SAJ e PROJUDI) — informações de uso, acesso e estados onde operam.
+ */
+export const SISTEMAS_JUDICIAIS_INFO = [
+  {
+    id: 'pje',
+    nome: 'PJe — Processo Judicial Eletrônico (CNJ)',
+    icone: '⚖️',
+    esferaResumo: '100% da Justiça do Trabalho (TRTs) • TRF1, TRF3 e TRF5 • Maioria dos TJs do Nordeste, Norte e Centro-Oeste',
+    estadosUso:
+      'Justiça Estadual/Juizados: AP, BA (convivência), CE (transição), DF (TJDFT), ES, MA, MG (convivência com eproc), MT, PA, PB, PE, PI, RJ (convivência com eproc), RN, RO e SE. Justiça Federal (JEF): TRF1 (AC, AM, AP, BA, DF, GO, MA, MT, PA, PI, RO, RR, TO), TRF3 (SP, MS) e TRF5 (AL, CE, PB, PE, RN, SE). Justiça do Trabalho: todos os 27 Estados + DF (PJe-JT).',
+    comoAcessar:
+      'Requer cadastro prévio validado no tribunal competente (ou conta Gov.br Prata/Ouro quando habilitada) ou Certificado Digital ICP-Brasil (e-CPF). Sem certificado digital, use a Atermação Gratuita (online ou presencial) no Juizado Especial — o servidor protocola no PJe por você.',
+    urlAjuda: 'https://docs.pje.jus.br/'
+  },
+  {
+    id: 'eproc',
+    nome: 'eproc — Sistema Eletrônico (Origem TRF4 / Em expansão nacional)',
+    icone: '⚡',
+    esferaResumo: 'TRF2 (RJ/ES), TRF4 (RS/SC/PR) e TRF6 (MG) • TJs do Sul, TO e grandes tribunais em implantação/transição',
+    estadosUso:
+      'Justiça Estadual/Juizados: RS (TJRS), SC (TJSC), TO (TJTO), MG (TJMG — convivência com PJe), SP (TJSP — implantação gradual com e-SAJ), RJ (TJRJ — transição com PJe), PR (TJPR — transição com PROJUDI), AC (TJAC — transição com e-SAJ) e acordos de implantação em AL, BA, MS e SE. Justiça Federal (JEF): TRF2 (RJ, ES), TRF4 (RS, SC, PR) e TRF6 (MG).',
+    comoAcessar:
+      'Funciona direto no navegador de celular ou computador (não exige Java nem plugins). O cidadão em Jus Postulandi pode se cadastrar no portal eproc do Tribunal/TRF (ou via login Gov.br quando habilitado) ou pedir Atermação Online/Presencial gratuita nos Juizados Especiais.',
+    urlAjuda: 'https://www.trf4.jus.br/trf4/controlador.php?acao=pagina_visualizar&id_pagina=2144'
+  },
+  {
+    id: 'esaj',
+    nome: 'e-SAJ — Sistema de Automação da Justiça',
+    icone: '🏛️',
+    esferaResumo: 'Justiça Estadual e Juizados Especiais em SP, AM, CE, MS, AL e AC (alguns em transição para eproc/PJe)',
+    estadosUso:
+      'Justiça Estadual/Juizados: SP (TJSP — acervo e Juizados em convivência com eproc), AM (TJAM — varas cíveis), AC (TJAC — transição com eproc), AL (TJAL — transição), CE (TJCE — convivência com PJe) e MS (TJMS — transição com eproc).',
+    comoAcessar:
+      'Acessado pelo portal esaj.tj<uf>.jus.br (ex.: esaj.tjsp.jus.br) com cadastro de usuário/Gov.br ou Certificado Digital ICP-Brasil. Para quem não tem certificado digital, os Tribunais oferecem formulário próprio de Peticionamento Inicial / Atermação Online do Juizado Especial (ex.: Juizado Especial Digital no TJSP).',
+    urlAjuda: 'https://esaj.tjsp.jus.br/esaj/portal.do?servico=740000'
+  },
+  {
+    id: 'projudi',
+    nome: 'PROJUDI — Processo Judicial Digital (Juizados Especiais)',
+    icone: '📂',
+    esferaResumo: 'Juizados Especiais Estaduais no PR, GO, RR, AM e BA (em substituição gradual por eproc/PJe)',
+    estadosUso:
+      'Justiça Estadual/Juizados: PR (TJPR — amplamente usado nos Juizados, em transição para eproc), GO (TJGO — sistema principal dos Juizados e 1º grau), RR (TJRR — 1º grau e Juizados), AM (TJAM — Juizados Especiais) e BA (TJBA — Juizados Especiais).',
+    comoAcessar:
+      'Acessado pelo portal projudi.tj<uf>.jus.br (ex.: projudi.tjpr.jus.br ou projudi.tjgo.jus.br). Para cidadãos sem advogado (Jus Postulandi), basta realizar a Atermação Gratuita (online ou presencial no fórum/Juizado Especial), que cria o processo no PROJUDI sem exigir certificado digital.',
+    urlAjuda: 'https://www.jus.br/'
+  }
+];
+
+/**
+ * Conexão Geográfica (UF do Usuário -> Sistemas Judiciais Estaduais, Federais e Trabalhistas)
+ * Todos os 26 Estados + Distrito Federal com links oficiais (.jus.br) e orientação prática de Jus Postulandi.
+ */
+export const SISTEMA_JUDICIAL_POR_UF = {
+  AC: {
+    estado: 'Acre',
+    tjSigla: 'TJAC',
+    tjSistemas: 'e-SAJ e eproc (em transição)',
+    tjUrl: 'https://www.tjac.jus.br/',
+    trfSigla: 'TRF1',
+    trfSistema: 'PJe (Justiça Federal / JEF)',
+    trfUrl: 'https://www.trf1.jus.br/',
+    dicaAcesso: 'No TJAC, os Juizados Especiais usam e-SAJ/eproc com Atermação gratuita; na Justiça Federal (INSS/Caixa), o JEF opera no PJe do TRF1.'
+  },
+  AL: {
+    estado: 'Alagoas',
+    tjSigla: 'TJAL',
+    tjSistemas: 'e-SAJ (com implantação do eproc)',
+    tjUrl: 'https://www.tjal.jus.br/',
+    trfSigla: 'TRF5',
+    trfSistema: 'PJe (Justiça Federal / JEF)',
+    trfUrl: 'https://www.trf5.jus.br/',
+    dicaAcesso: 'No TJAL, utilize a Atermação dos Juizados Especiais (e-SAJ/eproc); para causas federais (INSS/Caixa), utilize o PJe / Atermação do TRF5.'
+  },
+  AP: {
+    estado: 'Amapá',
+    tjSigla: 'TJAP',
+    tjSistemas: 'PJe (Justiça Estadual e Juizados)',
+    tjUrl: 'https://www.tjap.jus.br/',
+    trfSigla: 'TRF1',
+    trfSistema: 'PJe (Justiça Federal / JEF)',
+    trfUrl: 'https://www.trf1.jus.br/',
+    dicaAcesso: 'Tanto a Justiça Estadual (TJAP) quanto a Federal (TRF1) operam no PJe, com Atermação gratuita nos Juizados Especiais.'
+  },
+  AM: {
+    estado: 'Amazonas',
+    tjSigla: 'TJAM',
+    tjSistemas: 'PROJUDI (Juizados Especiais) e e-SAJ (Varas Cíveis)',
+    tjUrl: 'https://www.tjam.jus.br/',
+    trfSigla: 'TRF1',
+    trfSistema: 'PJe (Justiça Federal / JEF)',
+    trfUrl: 'https://www.trf1.jus.br/',
+    dicaAcesso: 'No Amazonas, os Juizados Especiais Estaduais usam PROJUDI (com Atermação no TJAM), as varas cíveis usam e-SAJ e a Justiça Federal usa PJe (TRF1).'
+  },
+  BA: {
+    estado: 'Bahia',
+    tjSigla: 'TJBA',
+    tjSistemas: 'PJe e PROJUDI (Juizados) — adesão ao eproc',
+    tjUrl: 'https://www.tjba.jus.br/',
+    trfSigla: 'TRF1',
+    trfSistema: 'PJe (Justiça Federal / JEF)',
+    trfUrl: 'https://www.trf1.jus.br/',
+    dicaAcesso: 'Na Bahia, os Juizados Especiais Estaduais utilizam PROJUDI e PJe (com Balcão Virtual/Atermação do TJBA); na Justiça Federal (INSS/Caixa), usa-se PJe (TRF1).'
+  },
+  CE: {
+    estado: 'Ceará',
+    tjSigla: 'TJCE',
+    tjSistemas: 'PJe e e-SAJ (convivência)',
+    tjUrl: 'https://www.tjce.jus.br/',
+    trfSigla: 'TRF5',
+    trfSistema: 'PJe (Justiça Federal / JEF)',
+    trfUrl: 'https://www.trf5.jus.br/',
+    dicaAcesso: 'No Ceará, o TJCE opera com PJe (novos processos/Juizados) e acervo no e-SAJ; na Justiça Federal, o JEF funciona no PJe do TRF5.'
+  },
+  DF: {
+    estado: 'Distrito Federal',
+    tjSigla: 'TJDFT',
+    tjSistemas: 'PJe (Justiça do DF e Juizados Especiais)',
+    tjUrl: 'https://www.tjdft.jus.br/',
+    trfSigla: 'TRF1',
+    trfSistema: 'PJe (Justiça Federal / JEF)',
+    trfUrl: 'https://www.trf1.jus.br/',
+    dicaAcesso: 'No DF, tanto o TJDFT (que oferece Atermação Online gratuita) quanto a Justiça Federal (TRF1) utilizam o PJe.'
+  },
+  ES: {
+    estado: 'Espírito Santo',
+    tjSigla: 'TJES',
+    tjSistemas: 'PJe (Justiça Estadual e Juizados)',
+    tjUrl: 'https://www.tjes.jus.br/',
+    trfSigla: 'TRF2',
+    trfSistema: 'eproc (Justiça Federal / JEF)',
+    trfUrl: 'https://www.trf2.jus.br/',
+    dicaAcesso: 'No Espírito Santo, os Juizados Estaduais usam PJe (TJES) e a Justiça Federal (INSS/Caixa/União) utiliza o eproc (TRF2 — sem exigir Java).'
+  },
+  GO: {
+    estado: 'Goiás',
+    tjSigla: 'TJGO',
+    tjSistemas: 'PROJUDI (Juizados Especiais e 1º Grau)',
+    tjUrl: 'https://www.tjgo.jus.br/',
+    trfSigla: 'TRF1',
+    trfSistema: 'PJe (Justiça Federal / JEF)',
+    trfUrl: 'https://www.trf1.jus.br/',
+    dicaAcesso: 'Em Goiás, a Justiça Estadual e os Juizados Especiais utilizam o PROJUDI (com Atermação no TJGO), enquanto a Justiça Federal utiliza o PJe (TRF1).'
+  },
+  MA: {
+    estado: 'Maranhão',
+    tjSigla: 'TJMA',
+    tjSistemas: 'PJe (Justiça Estadual e Juizados)',
+    tjUrl: 'https://www.tjma.jus.br/',
+    trfSigla: 'TRF1',
+    trfSistema: 'PJe (Justiça Federal / JEF)',
+    trfUrl: 'https://www.trf1.jus.br/',
+    dicaAcesso: 'No Maranhão, tanto o TJMA quanto o TRF1 (Justiça Federal) operam integralmente no PJe, com Atermação gratuita nos Juizados.'
+  },
+  MT: {
+    estado: 'Mato Grosso',
+    tjSigla: 'TJMT',
+    tjSistemas: 'PJe (Justiça Estadual e Juizados)',
+    tjUrl: 'https://www.tjmt.jus.br/',
+    trfSigla: 'TRF1',
+    trfSistema: 'PJe (Justiça Federal / JEF)',
+    trfUrl: 'https://www.trf1.jus.br/',
+    dicaAcesso: 'Em Mato Grosso, tanto o TJMT (Juizados Especiais) quanto a Justiça Federal (TRF1) utilizam o PJe com Atermação gratuita.'
+  },
+  MS: {
+    estado: 'Mato Grosso do Sul',
+    tjSigla: 'TJMS',
+    tjSistemas: 'e-SAJ (com implantação do eproc)',
+    tjUrl: 'https://www.tjms.jus.br/',
+    trfSigla: 'TRF3',
+    trfSistema: 'PJe (Justiça Federal / JEF)',
+    trfUrl: 'https://www.trf3.jus.br/',
+    dicaAcesso: 'Em MS, os Juizados Especiais Estaduais usam e-SAJ/eproc (TJMS) e a Justiça Federal (INSS/Caixa) usa o PJe do TRF3.'
+  },
+  MG: {
+    estado: 'Minas Gerais',
+    tjSigla: 'TJMG',
+    tjSistemas: 'eproc e PJe (convivência nos Juizados e Varas)',
+    tjUrl: 'https://www.tjmg.jus.br/',
+    trfSigla: 'TRF6',
+    trfSistema: 'eproc (Justiça Federal / JEF — principal)',
+    trfUrl: 'https://portal.trf6.jus.br/',
+    dicaAcesso: 'Em Minas Gerais, o TJMG opera com eproc e PJe (Atermação Online disponível no portal) e a Justiça Federal (TRF6) utiliza o eproc (direto no navegador, sem Java).'
+  },
+  PA: {
+    estado: 'Pará',
+    tjSigla: 'TJPA',
+    tjSistemas: 'PJe (Justiça Estadual e Juizados)',
+    tjUrl: 'https://www.tjpa.jus.br/',
+    trfSigla: 'TRF1',
+    trfSistema: 'PJe (Justiça Federal / JEF)',
+    trfUrl: 'https://www.trf1.jus.br/',
+    dicaAcesso: 'No Pará, o TJPA (Juizados Especiais) e a Justiça Federal (TRF1) operam no PJe com opção de Atermação gratuita.'
+  },
+  PB: {
+    estado: 'Paraíba',
+    tjSigla: 'TJPB',
+    tjSistemas: 'PJe (Justiça Estadual e Juizados)',
+    tjUrl: 'https://www.tjpb.jus.br/',
+    trfSigla: 'TRF5',
+    trfSistema: 'PJe (Justiça Federal / JEF)',
+    trfUrl: 'https://www.trf5.jus.br/',
+    dicaAcesso: 'Na Paraíba, tanto os Juizados Especiais Estaduais (TJPB) quanto os Federais (TRF5) operam no PJe.'
+  },
+  PR: {
+    estado: 'Paraná',
+    tjSigla: 'TJPR',
+    tjSistemas: 'PROJUDI e eproc (em transição gradual)',
+    tjUrl: 'https://www.tjpr.jus.br/',
+    trfSigla: 'TRF4',
+    trfSistema: 'eproc (Justiça Federal / JEF)',
+    trfUrl: 'https://www.trf4.jus.br/',
+    dicaAcesso: 'No Paraná, os Juizados Especiais Estaduais usam PROJUDI (em transição para o eproc no TJPR) e a Justiça Federal (INSS/Caixa) utiliza o eproc (TRF4).'
+  },
+  PE: {
+    estado: 'Pernambuco',
+    tjSigla: 'TJPE',
+    tjSistemas: 'PJe (Justiça Estadual e Juizados)',
+    tjUrl: 'https://www.tjpe.jus.br/',
+    trfSigla: 'TRF5',
+    trfSistema: 'PJe (Justiça Federal / JEF)',
+    trfUrl: 'https://www.trf5.jus.br/',
+    dicaAcesso: 'Em Pernambuco, tanto o TJPE quanto o TRF5 utilizam o PJe, com serviço de Atermação gratuita nos Juizados Especiais.'
+  },
+  PI: {
+    estado: 'Piauí',
+    tjSigla: 'TJPI',
+    tjSistemas: 'PJe (Justiça Estadual e Juizados)',
+    tjUrl: 'https://www.tjpi.jus.br/',
+    trfSigla: 'TRF1',
+    trfSistema: 'PJe (Justiça Federal / JEF)',
+    trfUrl: 'https://www.trf1.jus.br/',
+    dicaAcesso: 'No Piauí, o TJPI e a Justiça Federal (TRF1) utilizam o PJe (com Atermação gratuita nos Juizados Especiais).'
+  },
+  RJ: {
+    estado: 'Rio de Janeiro',
+    tjSigla: 'TJRJ',
+    tjSistemas: 'eproc e PJe (transição nos Juizados e Varas)',
+    tjUrl: 'https://www.tjrj.jus.br/',
+    trfSigla: 'TRF2',
+    trfSistema: 'eproc (Justiça Federal / JEF)',
+    trfUrl: 'https://www.trf2.jus.br/',
+    dicaAcesso: 'No Rio de Janeiro, o TJRJ opera em transição para o eproc (junto ao PJe, com Atermação Online gratuita) e a Justiça Federal (TRF2) usa integralmente o eproc.'
+  },
+  RN: {
+    estado: 'Rio Grande do Norte',
+    tjSigla: 'TJRN',
+    tjSistemas: 'PJe (Justiça Estadual e Juizados)',
+    tjUrl: 'https://www.tjrn.jus.br/',
+    trfSigla: 'TRF5',
+    trfSistema: 'PJe (Justiça Federal / JEF)',
+    trfUrl: 'https://www.trf5.jus.br/',
+    dicaAcesso: 'No RN, tanto a Justiça Estadual (TJRN) quanto a Federal (TRF5) utilizam o PJe, com Atermação gratuita nos Juizados.'
+  },
+  RS: {
+    estado: 'Rio Grande do Sul',
+    tjSigla: 'TJRS',
+    tjSistemas: 'eproc (Justiça Estadual e Juizados Especiais)',
+    tjUrl: 'https://www.tjrs.jus.br/',
+    trfSigla: 'TRF4',
+    trfSistema: 'eproc (Justiça Federal / JEF)',
+    trfUrl: 'https://www.trf4.jus.br/',
+    dicaAcesso: 'No Rio Grande do Sul, tanto o TJRS quanto a Justiça Federal (TRF4) utilizam o eproc — acesso direto pelo navegador com Atermação gratuita nos Juizados.'
+  },
+  RO: {
+    estado: 'Rondônia',
+    tjSigla: 'TJRO',
+    tjSistemas: 'PJe (Justiça Estadual e Juizados)',
+    tjUrl: 'https://www.tjro.jus.br/',
+    trfSigla: 'TRF1',
+    trfSistema: 'PJe (Justiça Federal / JEF)',
+    trfUrl: 'https://www.trf1.jus.br/',
+    dicaAcesso: 'Em Rondônia, o TJRO e a Justiça Federal (TRF1) operam no PJe com Atermação gratuita nos Juizados Especiais.'
+  },
+  RR: {
+    estado: 'Roraima',
+    tjSigla: 'TJRR',
+    tjSistemas: 'PROJUDI (1º Grau e Juizados) e PJe',
+    tjUrl: 'https://www.tjrr.jus.br/',
+    trfSigla: 'TRF1',
+    trfSistema: 'PJe (Justiça Federal / JEF)',
+    trfUrl: 'https://www.trf1.jus.br/',
+    dicaAcesso: 'Em Roraima, os Juizados Especiais Estaduais utilizam o PROJUDI (com Atermação no TJRR) e a Justiça Federal utiliza o PJe (TRF1).'
+  },
+  SC: {
+    estado: 'Santa Catarina',
+    tjSigla: 'TJSC',
+    tjSistemas: 'eproc (Justiça Estadual e Juizados Especiais)',
+    tjUrl: 'https://www.tjsc.jus.br/',
+    trfSigla: 'TRF4',
+    trfSistema: 'eproc (Justiça Federal / JEF)',
+    trfUrl: 'https://www.trf4.jus.br/',
+    dicaAcesso: 'Em Santa Catarina, tanto o TJSC (pioneiro estadual) quanto a Justiça Federal (TRF4) operam 100% no eproc, com Atermação gratuita nos Juizados.'
+  },
+  SP: {
+    estado: 'São Paulo',
+    tjSigla: 'TJSP',
+    tjSistemas: 'e-SAJ e eproc (implantação/convivência)',
+    tjUrl: 'https://www.tjsp.jus.br/',
+    trfSigla: 'TRF3',
+    trfSistema: 'PJe (Justiça Federal / JEF)',
+    trfUrl: 'https://www.trf3.jus.br/',
+    dicaAcesso: 'Em São Paulo, o TJSP utiliza e-SAJ e eproc (com Peticionamento Eletrônico / Juizado Especial Digital sem advogado até 20 SM) e a Justiça Federal (TRF3) utiliza o PJe com Atermação Online.'
+  },
+  SE: {
+    estado: 'Sergipe',
+    tjSigla: 'TJSE',
+    tjSistemas: 'Sistema Estadual TJSE / PJe (adesão ao eproc)',
+    tjUrl: 'https://www.tjse.jus.br/',
+    trfSigla: 'TRF5',
+    trfSistema: 'PJe (Justiça Federal / JEF)',
+    trfUrl: 'https://www.trf5.jus.br/',
+    dicaAcesso: 'Em Sergipe, procure a Atermação dos Juizados Especiais no portal do TJSE; para causas federais (INSS/Caixa), utilize o PJe do TRF5.'
+  },
+  TO: {
+    estado: 'Tocantins',
+    tjSigla: 'TJTO',
+    tjSistemas: 'eproc (Justiça Estadual e Juizados Especiais)',
+    tjUrl: 'https://www.tjto.jus.br/',
+    trfSigla: 'TRF1',
+    trfSistema: 'PJe (Justiça Federal / JEF)',
+    trfUrl: 'https://www.trf1.jus.br/',
+    dicaAcesso: 'No Tocantins, o TJTO (incluindo Juizados Especiais) utiliza integralmente o eproc, enquanto a Justiça Federal (INSS/Caixa) utiliza o PJe do TRF1.'
+  }
 };
 
 /**
