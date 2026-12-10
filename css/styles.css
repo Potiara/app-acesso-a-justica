@@ -162,14 +162,14 @@ body {
 }
 
 /* ==========================================================================
-   Barra Superior de Acessibilidade
+   Faixa Fina Superior de Emergência e Controles
    ========================================================================== */
 .a11y-topbar {
   background-color: #0f172a;
   color: #f8fafc;
-  padding: 10px 0;
+  padding: 7px 0;
   border-bottom: 1px solid #334155;
-  font-size: 0.875rem;
+  font-size: 0.85rem;
 }
 
 .a11y-topbar-inner {
@@ -177,19 +177,118 @@ body {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 
 .a11y-emergency {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-emergency-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #b91c1c;
+  color: #ffffff;
+  border: 1px solid #f87171;
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.btn-emergency-toggle:hover {
+  background: #dc2626;
+}
+
+.emergency-toggle-hint {
+  font-weight: 600;
+  font-size: 0.78rem;
+  opacity: 0.92;
+}
+
+.emergency-drawer {
+  background: #1e1b2e;
+  border-top: 1px solid #475569;
+  margin-top: 7px;
+  padding: 12px 0 14px;
+}
+
+.emergency-drawer-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+  color: #fef2f2;
+}
+
+.emergency-situations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 8px;
+}
+
+.emergency-situation-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+
+.emergency-sit-label {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #f8fafc;
+}
+
+.emergency-tel-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.emergency-tel-pill {
+  display: inline-flex;
+  align-items: center;
+  background: #dc2626;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 0.82rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.emergency-tel-pill:hover {
+  background: #ef4444;
+}
+
+body.high-contrast .btn-emergency-toggle,
+body.high-contrast .emergency-tel-pill {
+  background: #facc15;
+  color: #000000;
+  border-color: #ffffff;
 }
 
 .emergency-badge {
   background: rgba(255, 255, 255, 0.12);
-  padding: 4px 12px;
+  padding: 4px 11px;
   border-radius: 999px;
+  font-size: 0.8rem;
 }
 
 .a11y-controls {

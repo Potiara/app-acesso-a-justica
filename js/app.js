@@ -3224,7 +3224,32 @@ function configurarEventos() {
 
   document.getElementById('btn-tts-stop')?.addEventListener('click', pararLeituraVozAlta);
 
-  // Controles rápidos de Acessibilidade na barra superior
+  // Faixa de Emergência expansível (agrupada por situação)
+  const btnToggleEmergency = document.getElementById('btn-toggle-emergency');
+  const emergencyPanel = document.getElementById('emergency-panel');
+  const btnCloseEmergency = document.getElementById('btn-close-emergency');
+  const setEmergencyOpen = (abrir) => {
+    if (!emergencyPanel || !btnToggleEmergency) return;
+    emergencyPanel.hidden = !abrir;
+    btnToggleEmergency.setAttribute('aria-expanded', String(abrir));
+    const hint = btnToggleEmergency.querySelector('.emergency-toggle-hint');
+    if (hint) hint.textContent = abrir ? 'Ocultar telefones ▴' : 'Ver telefones por situação ▾';
+  };
+  btnToggleEmergency?.addEventListener('click', () => {
+    setEmergencyOpen(Boolean(emergencyPanel?.hidden));
+  });
+  btnCloseEmergency?.addEventListener('click', () => {
+    setEmergencyOpen(false);
+    btnToggleEmergency?.focus();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && emergencyPanel && !emergencyPanel.hidden) {
+      setEmergencyOpen(false);
+      btnToggleEmergency?.focus();
+    }
+  });
+
+  // Controles de Acessibilidade (dentro de Configurações)
   document.getElementById('btn-font-decrease')?.addEventListener('click', () => {
     state.fontScale = Math.max(0.9, Number((state.fontScale - 0.1).toFixed(2)));
     aplicarAcessibilidadeVisual();

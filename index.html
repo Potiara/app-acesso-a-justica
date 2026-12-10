@@ -35,45 +35,80 @@
   <!-- Região ARIA Live para leitores de tela -->
   <div id="aria-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
-  <!-- Barra de Acessibilidade e Segurança LGPD Superior -->
-  <aside class="a11y-topbar" aria-label="Barra de Acessibilidade, Emergência e Privacidade LGPD">
+  <!-- Faixa Fina de Emergência e Privacidade LGPD (Acessibilidade centralizada em Configurações) -->
+  <aside class="a11y-topbar" aria-label="Faixa de Emergência, Privacidade e Configurações">
     <div class="container a11y-topbar-inner">
       <div class="a11y-emergency">
-        <span class="emergency-badge" title="Telefone Nacional das Defensorias Estaduais">📞 Disque <strong>129</strong> (Defensoria)</span>
-        <span class="emergency-badge" title="Direitos Humanos">🛡️ Disque <strong>100</strong> (Direitos Humanos)</span>
-        <span class="emergency-badge" title="Central de Atendimento à Mulher">💜 Ligue <strong>180</strong> (Mulher)</span>
-        <span class="emergency-badge" title="Disque-Denúncia Unificado — Denúncia anônima de crimes e violência">📢 Disque <strong>181</strong> (Disque-Denúncia)</span>
-        <span class="emergency-badge" title="Centro de Valorização da Vida (CVV) — Apoio emocional e prevenção do suicídio 24h gratuito e sigiloso">💛 Ligue <strong>188</strong> (Valorização da Vida)</span>
-        <span class="emergency-badge" title="Polícia Militar — Emergência Policial 24h">🚓 Ligue <strong>190</strong> (Polícia Militar)</span>
-        <span class="emergency-badge" title="SAMU — Ambulância e Primeiros Socorros 24h">🚑 Ligue <strong>192</strong> (SAMU / Ambulância)</span>
-        <span class="emergency-badge" title="Polícia Civil — Emergências e Denúncias">🚔 Ligue <strong>197</strong> (Polícia Civil)</span>
+        <button
+          type="button"
+          id="btn-toggle-emergency"
+          class="btn-emergency-toggle"
+          aria-expanded="false"
+          aria-controls="emergency-panel"
+        >
+          🚨 Emergência
+          <span class="emergency-toggle-hint">Ver telefones por situação ▾</span>
+        </button>
         <span class="emergency-badge lgpd-badge" title="Proteção LGPD Ativa: Nenhum dado pessoal é coletado e outros sites não conseguem ver o que você consulta aqui">
-          🔒 <strong>LGPD:</strong> Navegação Privada (Sem Rastreamento)
+          🔒 <strong>LGPD:</strong> Sem Rastreamento
         </span>
       </div>
 
-      <div class="a11y-controls" role="group" aria-label="Controles de acessibilidade e privacidade">
-        <button type="button" id="btn-font-decrease" class="btn-a11y" title="Diminuir tamanho da letra" aria-label="Diminuir tamanho da letra">
-          A-
-        </button>
-        <button type="button" id="btn-font-reset" class="btn-a11y" title="Tamanho padrão da letra" aria-label="Tamanho padrão da letra">
-          A
-        </button>
-        <button type="button" id="btn-font-increase" class="btn-a11y" title="Aumentar tamanho da letra" aria-label="Aumentar tamanho da letra">
-          A+
-        </button>
-        <button type="button" id="btn-contrast-toggle" class="btn-a11y" aria-pressed="false" title="Alternar Alto Contraste">
-          ◐ Alto Contraste
-        </button>
+      <div class="a11y-controls" role="group" aria-label="Controles de áudio, privacidade e configurações">
         <button type="button" id="btn-tts-stop" class="btn-a11y btn-tts-stop" hidden title="Parar leitura em voz alta">
           ⏹️ Parar Áudio
         </button>
-        <button type="button" id="btn-clear-privacy" class="btn-a11y btn-privacy-clear" title="Apagar imediatamente todas as escolhas da tela e limpar memória local (Saída Rápida / LGPD)">
-          🧹 Limpar Meus Rastros
+        <button type="button" id="btn-clear-privacy" class="btn-a11y btn-privacy-clear" title="Apagar imediatamente todas as escolhas da tela e limpar memória local (LGPD)">
+          🧹 Limpar Rastros
         </button>
         <button type="button" id="btn-open-settings" class="btn-a11y btn-settings-highlight" aria-haspopup="dialog" aria-controls="modal-configuracoes">
-          ⚙️ Modo do App e Acessibilidade
+          ⚙️ Configurações e Acessibilidade
         </button>
+      </div>
+    </div>
+
+    <!-- Painel de Emergência Agrupado por Situação -->
+    <div id="emergency-panel" class="emergency-drawer" hidden>
+      <div class="container emergency-drawer-inner">
+        <div class="emergency-drawer-header">
+          <strong>🚨 Telefones Gratuitos de Emergência e Apoio — Agrupados por Situação</strong>
+          <button type="button" id="btn-close-emergency" class="btn-a11y btn-sm" aria-label="Fechar painel de emergência">
+            ✕ Fechar
+          </button>
+        </div>
+        <div class="emergency-situations-grid" role="list">
+          <div class="emergency-situation-item" role="listitem">
+            <span class="emergency-sit-label">💜 Violência contra a mulher</span>
+            <a href="tel:180" class="emergency-tel-pill">Ligue 180</a>
+          </div>
+          <div class="emergency-situation-item" role="listitem">
+            <span class="emergency-sit-label">📞 Defensoria Pública</span>
+            <a href="tel:129" class="emergency-tel-pill">Disque 129</a>
+          </div>
+          <div class="emergency-situation-item" role="listitem">
+            <span class="emergency-sit-label">🚓 Polícia</span>
+            <span class="emergency-tel-group">
+              <a href="tel:190" class="emergency-tel-pill">190 (Militar)</a>
+              <a href="tel:197" class="emergency-tel-pill">197 (Civil)</a>
+            </span>
+          </div>
+          <div class="emergency-situation-item" role="listitem">
+            <span class="emergency-sit-label">🚑 Saúde / SAMU</span>
+            <a href="tel:192" class="emergency-tel-pill">Ligue 192</a>
+          </div>
+          <div class="emergency-situation-item" role="listitem">
+            <span class="emergency-sit-label">💛 Apoio emocional (CVV)</span>
+            <a href="tel:188" class="emergency-tel-pill">Ligue 188</a>
+          </div>
+          <div class="emergency-situation-item" role="listitem">
+            <span class="emergency-sit-label">🛡️ Direitos Humanos</span>
+            <a href="tel:100" class="emergency-tel-pill">Disque 100</a>
+          </div>
+          <div class="emergency-situation-item" role="listitem">
+            <span class="emergency-sit-label">📢 Denúncia anônima</span>
+            <a href="tel:181" class="emergency-tel-pill">Disque 181</a>
+          </div>
+        </div>
       </div>
     </div>
   </aside>
@@ -625,17 +660,22 @@
           </label>
         </fieldset>
 
-        <!-- Configurações de Acessibilidade Visual e Auditiva -->
+        <!-- Configurações de Acessibilidade Visual, Voz e Animações -->
         <fieldset class="settings-fieldset">
-          <legend>2. Acessibilidade Visual e Leitura</legend>
+          <legend>2. Acessibilidade (Fonte, Contraste, Voz e Animações)</legend>
 
           <div class="settings-row">
             <label for="select-font-scale"><strong>Tamanho do Texto:</strong></label>
-            <select id="select-font-scale">
-              <option value="1">Padrão (100%)</option>
-              <option value="1.12">Grande (112%)</option>
-              <option value="1.25">Extra Grande (125%)</option>
-            </select>
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <button type="button" id="btn-font-decrease" class="btn-secondary btn-sm" aria-label="Diminuir tamanho da letra">A-</button>
+              <button type="button" id="btn-font-reset" class="btn-secondary btn-sm" aria-label="Tamanho padrão da letra">A</button>
+              <button type="button" id="btn-font-increase" class="btn-secondary btn-sm" aria-label="Aumentar tamanho da letra">A+</button>
+              <select id="select-font-scale">
+                <option value="1">Padrão (100%)</option>
+                <option value="1.12">Grande (112%)</option>
+                <option value="1.25">Extra Grande (125%)</option>
+              </select>
+            </div>
           </div>
 
           <label class="checkbox-row">
@@ -650,7 +690,7 @@
 
           <label class="checkbox-row">
             <input type="checkbox" id="check-auto-tts" />
-            <span><strong>Ler automaticamente em voz alta</strong> ao selecionar um tipo de ação (Usa o sintetizador de voz em Português do seu aparelho)</span>
+            <span><strong>Leitura em Voz Alta Automática (TTS)</strong> ao selecionar um tipo de ação (Usa o sintetizador de voz em Português do seu aparelho)</span>
           </label>
         </fieldset>
       </div>

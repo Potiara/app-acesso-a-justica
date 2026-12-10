@@ -1,4 +1,4 @@
-const CACHE_NAME = 'acesso-a-justica-v32';
+const CACHE_NAME = 'acesso-a-justica-v33';
 const ASSETS = [
   './',
   './index.html',
