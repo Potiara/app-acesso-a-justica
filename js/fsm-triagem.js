@@ -632,9 +632,9 @@ export const TRIAGEM_DECISION_TREE = {
       sectionId: 'secao-denuncias-passo4',
       headingId: 'titulo-passo-4',
       labelCurto: '3.2 Canais Digitais',
-      pergunta: 'Deseja registrar denúncia online ou acessar observatórios?',
+      pergunta: 'Deseja registrar sua denúncia online?',
       subtitulo:
-        'Canais digitais oficiais das Defensorias e Ouvidorias selecionados especificamente para o público e a ação escolhidos.',
+        'Canais digitais oficiais de recebimento de denúncias das Defensorias, Ministério Público e órgãos ambientais (com opção separada para ver observatórios).',
       backTarget: 'LOCALIZACAO',
       nextTarget: 'DOCUMENTOS_RESUMO',
       requires: ['publicoSelecionadoId', 'processoSelecionadoId']

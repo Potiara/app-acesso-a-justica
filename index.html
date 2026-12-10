@@ -134,19 +134,38 @@
         <div>
           <h1 class="brand-title">Acesso à Justiça</h1>
           <p class="brand-subtitle">
-            Orientação jurídica gratuita passo a passo, Mapa das Defensorias Públicas, Jus Postulandi (PJe) e Canais Digitais de Denúncia
+            Orientação jurídica gratuita passo a passo, Mapa das Defensorias Públicas, Jus Postulandi e Canais Digitais de Denúncia
           </p>
         </div>
       </div>
-
-      <!-- Acesso rápido à Introdução do Projeto -->
-      <div class="header-actions-clean">
-        <button type="button" id="btn-ver-intro" class="btn-secondary btn-sm" title="Ler a introdução, função e intenções do projeto">
-          ℹ️ Sobre o Projeto
-        </button>
-      </div>
     </div>
   </header>
+
+  <!-- Menu Principal Persistente (5 entradas: topo no computador, barra fixa inferior no celular) -->
+  <nav id="main-persistent-nav" class="main-persistent-nav" aria-label="Menu principal de navegação">
+    <div class="container main-nav-inner">
+      <button type="button" class="main-nav-btn active" data-nav-view="fluxo" aria-current="page">
+        <span class="main-nav-icon" aria-hidden="true">🧭</span>
+        <span class="main-nav-label">Fluxo guiado</span>
+      </button>
+      <button type="button" class="main-nav-btn" data-nav-view="direitos">
+        <span class="main-nav-icon" aria-hidden="true">⚖️</span>
+        <span class="main-nav-label">Entender meus direitos</span>
+      </button>
+      <button type="button" class="main-nav-btn" data-nav-view="observatorios">
+        <span class="main-nav-icon" aria-hidden="true">🔭</span>
+        <span class="main-nav-label">Observatórios</span>
+      </button>
+      <button type="button" class="main-nav-btn" data-nav-view="sobre">
+        <span class="main-nav-icon" aria-hidden="true">🌍</span>
+        <span class="main-nav-label">Sobre o projeto</span>
+      </button>
+      <button type="button" class="main-nav-btn" data-nav-view="documentos">
+        <span class="main-nav-icon" aria-hidden="true">📋</span>
+        <span class="main-nav-label">Meus documentos</span>
+      </button>
+    </div>
+  </nav>
 
   <!-- Conteúdo Principal Centralizado (Passo Único — FSM + Revelação Progressiva) -->
   <main id="conteudo-principal" class="container main-content fsm-main">
@@ -467,19 +486,22 @@
 
         <!-- =================================================================
              PASSO 3.2 (ÁREA ABAIXO DO MAPA VINCULADA AOS PASSOS 1 E 2):
-             3.2 DENÚNCIAS, FORMULÁRIOS DIGITAIS E OBSERVATÓRIOS DAS DEFENSORIAS
+             3.2 CANAIS DIGITAIS DE DENÚNCIA (COM OBSERVATÓRIOS SEPARADOS)
              ================================================================= -->
         <section id="secao-denuncias-passo4" class="card-section step-panel observatorios-section" aria-labelledby="titulo-passo-4" hidden>
           <div class="section-header">
             <div>
               <span class="section-kicker">Etapa 3.2 de 4 • Vinculada ao Público-Alvo (Passo 1) e Tipo de Ação (Passo 2)</span>
-              <h2 id="titulo-passo-4" class="section-title" tabindex="-1">Deseja registrar denúncia online ou acessar observatórios?</h2>
+              <h2 id="titulo-passo-4" class="section-title" tabindex="-1">Deseja registrar sua denúncia online?</h2>
               <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;" role="group" aria-label="Escolha se deseja registrar denúncia online ou avançar para Documentos e Resumo">
                 <button type="button" id="btn-canais-sim" class="btn-primary btn-sm" aria-pressed="true">
                   Sim, desejo
                 </button>
                 <button type="button" id="btn-canais-nao" class="btn-secondary btn-sm" data-step-go="5">
                   Não
+                </button>
+                <button type="button" id="btn-toggle-observatorios-tema" class="btn-secondary btn-sm" aria-pressed="false">
+                  🔭 Mostre observatórios sobre este tema, se disponíveis
                 </button>
               </div>
             </div>
@@ -495,13 +517,13 @@
             <!-- Preenchido via JS mostrando exatamente o Público (Passo 1) e a Ação (Passo 2) vinculados -->
           </div>
 
-          <!-- Filtro rápido de observatórios e canais digitais -->
+          <!-- Filtro rápido de canais de recebimento de denúncias -->
           <div class="filters-toolbar">
             <div class="filter-field filter-grow">
-              <label for="select-filtro-observatorios">Canais exibidos nesta etapa:</label>
+              <label for="select-filtro-observatorios">Canais de recebimento de denúncias exibidos:</label>
               <select id="select-filtro-observatorios">
-                <option value="VINCULADOS">🎯 Mostrar apenas canais vinculados ao Público (Passo 1) e Ação (Passo 2) escolhidos</option>
-                <option value="TODOS">🌐 Mostrar todos os 12 Observatórios e Formulários Nacionais (DPU + DPEs)</option>
+                <option value="VINCULADOS">🎯 Mostrar apenas canais de denúncia vinculados ao Público (Passo 1) e Ação (Passo 2)</option>
+                <option value="TODOS">🌐 Mostrar todos os Canais Nacionais de Denúncia (DPU, DPEs, MP e Ambientais)</option>
               </select>
             </div>
           </div>
@@ -511,14 +533,19 @@
             <!-- Renderizado via JS conforme a UF selecionada -->
           </div>
 
-          <!-- Guia de Acesso Autônomo: Jus Postulandi e PJe (Processo Judicial Eletrônico) -->
+          <!-- Guia de Acesso Autônomo: Jus Postulandi e Sistemas Judiciais (PJe, eproc, e-SAJ, PROJUDI) -->
           <div id="box-jus-postulandi-passo4" aria-live="polite">
             <!-- Renderizado via JS no Passo 3.2 (Canais Digitais) -->
           </div>
 
-          <!-- Lista de Observatórios e Formulários de Denúncia Correlacionados -->
+          <!-- Lista de Canais de Recebimento de Denúncias (separada dos Observatórios) -->
           <div id="lista-observatorios-denuncias" class="observatorios-grid" aria-live="polite">
             <!-- Renderizado via JS -->
+          </div>
+
+          <!-- Bloco Separado de Observatórios sobre o Tema (exibido ao ativar o botão acima) -->
+          <div id="bloco-observatorios-separados" class="observatorios-separated-block" hidden aria-live="polite">
+            <!-- Renderizado via JS separadamente dos canais de denúncia -->
           </div>
         </section>
 
@@ -544,6 +571,28 @@
         </section>
       </div>
     </div>
+
+    <!-- =====================================================================
+         PÁGINAS DEDICADAS DO MENU PRINCIPAL PERSISTENTE
+         (Entender meus direitos | Observatórios | Sobre o projeto & ODS)
+         ===================================================================== -->
+    <section id="secao-view-direitos" class="card-section step-panel" aria-labelledby="titulo-view-direitos" hidden>
+      <div id="conteudo-view-direitos">
+        <!-- Renderizado via JS: Jus Postulandi + Sistemas por Estado, DPE x DPU e Limites de Renda -->
+      </div>
+    </section>
+
+    <section id="secao-view-observatorios" class="card-section step-panel" aria-labelledby="titulo-view-observatorios" hidden>
+      <div id="conteudo-view-observatorios">
+        <!-- Renderizado via JS: Observatórios separados dos canais de denúncia -->
+      </div>
+    </section>
+
+    <section id="secao-view-sobre" class="card-section step-panel" aria-labelledby="titulo-view-sobre" hidden>
+      <div id="conteudo-view-sobre">
+        <!-- Renderizado via JS: Informações institucionais sobre o projeto + 7 ODS da ONU -->
+      </div>
+    </section>
 
     <!-- =====================================================================
          SEÇÃO DE COMPARTILHAMENTO E ENGAJAMENTO CIDADÃO
@@ -628,41 +677,9 @@
       </div>
 
       <div class="modal-body">
-        <!-- Escolha do Modo do Aplicativo -->
-        <fieldset class="settings-fieldset">
-          <legend>1. Experiência de Navegação</legend>
-          <p class="fieldset-help">
-            Em qualquer modo escolhido, as etapas são reveladas progressivamente (<strong>1. Público - alvo</strong> → <strong>2. Tipos de Ações</strong> → <strong>3. Aonde resolver isto?</strong> → <strong>4. Denúncias e Observatórios</strong> → <strong>5. Documentos e Resumo</strong>):
-          </p>
-
-          <label class="radio-card">
-            <input type="radio" name="config-app-mode" value="wizard" />
-            <div>
-              <strong>🧭 Opção 1: Fluxo Guiado Passo a Passo</strong>
-              <p>Foca em uma etapa por vez com avanço automático conforme você escolhe o público-alvo e o tipo de ação.</p>
-            </div>
-          </label>
-
-          <label class="radio-card">
-            <input type="radio" name="config-app-mode" value="tabs" />
-            <div>
-              <strong>🗂️ Opção 3: Abas Separadas</strong>
-              <p>Navegue pelas 4 abas superiores (1. Público - alvo, 2. Tipos de Ações, 3. Aonde resolver isto? e 4. Denúncias e Observatórios) conforme cada etapa é desbloqueada.</p>
-            </div>
-          </label>
-
-          <label class="radio-card">
-            <input type="radio" name="config-app-mode" value="web" />
-            <div>
-              <strong>🖥️ Opção 2: Painel Web Progressivo</strong>
-              <p>Em telas grandes, mantém as etapas já concluídas visíveis lado a lado e exibe o Passo 4 (Denúncias e Observatórios) logo abaixo do mapa.</p>
-            </div>
-          </label>
-        </fieldset>
-
         <!-- Configurações de Acessibilidade Visual, Voz e Animações -->
         <fieldset class="settings-fieldset">
-          <legend>2. Acessibilidade (Fonte, Contraste, Voz e Animações)</legend>
+          <legend>Acessibilidade (Fonte, Contraste, Voz e Animações)</legend>
 
           <div class="settings-row">
             <label for="select-font-scale"><strong>Tamanho do Texto:</strong></label>

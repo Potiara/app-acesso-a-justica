@@ -78,9 +78,11 @@ const fsm = new TriagemFSM();
 
 // Estado Global da Aplicação (Mantido apenas em memória RAM durante a sessão; preferências visuais opcionais)
 const state = {
-  // Preferências visuais e de modo (padrão estrito: Passo Único centralizado via FSM)
+  // Preferências visuais e de navegação
   appMode: 'wizard',
+  activeMainView: 'fluxo', // 'fluxo' | 'direitos' | 'observatorios' | 'sobre' | 'documentos'
   activeStep: 0, // 0 = INTRO | 1..5 = Passos da FSM
+  mostrarObservatoriosPasso32: false,
   fontScale: 1,
   highContrast: false,
   reduceMotion: false,
@@ -188,6 +190,8 @@ function limparTodosOsRastrosLGPD() {
   // Reseta completamente o estado em memória e a Máquina de Estados Finitos
   state.publicoSelecionadoId = null;
   state.processoSelecionadoId = null;
+  state.activeMainView = 'fluxo';
+  state.mostrarObservatoriosPasso32 = false;
   state.activeStep = 0;
   fsm.reiniciar(true);
   state.esferaFiltro = 'TODAS';
@@ -658,6 +662,361 @@ function aplicarModoEProgresso(moverFoco = false) {
   }
 }
 
+function ehObservatorio(item) {
+  if (!item) return false;
+  return (
+    String(item.id || '').startsWith('observatorio-') ||
+    item.id === 'oges-dpu-garimpo-socioambiental' ||
+    /observat[oó]rio/i.test(String(item.tipoCanal || ''))
+  );
+}
+
+function atualizarMenuPrincipalAtivo() {
+  document.querySelectorAll('#main-persistent-nav [data-nav-view]').forEach((btn) => {
+    const isAtivo = btn.getAttribute('data-nav-view') === state.activeMainView;
+    btn.classList.toggle('active', isAtivo);
+    if (isAtivo) {
+      btn.setAttribute('aria-current', 'page');
+    } else {
+      btn.removeAttribute('aria-current');
+    }
+  });
+}
+
+function renderizarViewDireitos() {
+  const container = document.getElementById('conteudo-view-direitos');
+  if (!container) return;
+
+  const unidadeAtual = state.unidadeDestacadaId ? obterUnidadeParaResumo(state.unidadeDestacadaId) : null;
+  const ufJudicial =
+    (state.ufSelecionada && SISTEMA_JUDICIAL_POR_UF[state.ufSelecionada] ? state.ufSelecionada : '') ||
+    (unidadeAtual?.uf && SISTEMA_JUDICIAL_POR_UF[unidadeAtual.uf] ? unidadeAtual.uf : '');
+  const sysUf = ufJudicial ? SISTEMA_JUDICIAL_POR_UF[ufJudicial] : null;
+  const opcoesUf = Object.entries(SISTEMA_JUDICIAL_POR_UF)
+    .map(([sigla, item]) => `<option value="${sigla}" ${sigla === ufJudicial ? 'selected' : ''}>${sigla} — ${item.estado}</option>`)
+    .join('');
+
+  container.innerHTML = `
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">Guia Rápido de Direitos • Sempre Acessível</span>
+        <h2 id="titulo-view-direitos" class="section-title" tabindex="-1">⚖️ Entender meus direitos</h2>
+      </div>
+      <button type="button" class="btn-primary btn-sm" data-goto-fluxo="true">
+        🧭 Ir para o Fluxo Guiado →
+      </button>
+    </div>
+
+    <!-- 1. Jus Postulandi e Sistemas Judiciais por Estado -->
+    <section class="jus-postulandi-box" style="margin-bottom:18px;">
+      <h3 style="margin:0 0 8px;">${JUS_POSTULANDI_PJE_INFO.titulo}</h3>
+      <p style="margin:0 0 10px; font-size:0.9rem; color:var(--text-secondary);">${JUS_POSTULANDI_PJE_INFO.resumo}</p>
+
+      <div style="margin:0 0 12px; padding:12px 14px; background:var(--color-dpu-bg); border:1.5px solid var(--color-dpu); border-left:5px solid var(--color-dpu); border-radius:10px; font-size:0.89rem;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+          <strong style="color:var(--color-dpu-text);">📍 Sistema Digital Judicial por Estado (PJe, eproc, e-SAJ e PROJUDI)</strong>
+          <label style="font-size:0.82rem; display:inline-flex; align-items:center; gap:6px;">
+            <span>Escolha seu Estado:</span>
+            <select id="select-uf-view-direitos" style="padding:4px 8px; border-radius:6px; border:1px solid var(--border-strong); background:var(--bg-surface); color:var(--text-primary);">
+              <option value="">Selecione um Estado...</option>
+              ${opcoesUf}
+            </select>
+          </label>
+        </div>
+        ${
+          sysUf
+            ? `
+              <ul style="margin:0 0 8px; padding-left:18px; line-height:1.45;">
+                <li><strong>Justiça Estadual / Juizados (${sysUf.tjSigla}):</strong> ${sysUf.tjSistemas}</li>
+                <li><strong>Justiça Federal / JEF (${sysUf.trfSigla}):</strong> ${sysUf.trfSistema}</li>
+                <li><strong>Justiça do Trabalho (TRT):</strong> PJe-JT (100% dos Estados e DF)</li>
+              </ul>
+              <p style="margin:0 0 8px; font-size:0.84rem; color:var(--text-secondary);">💡 ${sysUf.dicaAcesso}</p>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <a href="${sysUf.tjUrl}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-primary btn-sm">🏛️ Portal ${sysUf.tjSigla} →</a>
+                <a href="${sysUf.trfUrl}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">🇧🇷 Portal ${sysUf.trfSigla} →</a>
+                <a href="${JUS_POSTULANDI_PJE_INFO.jusBrUrl}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">⚖️ Jus.br (CNJ) →</a>
+              </div>
+            `
+            : `<p style="margin:0; font-size:0.85rem; color:var(--text-secondary);">Selecione seu Estado acima para ver exatamente se o Tribunal local utiliza <strong>PJe, eproc, e-SAJ ou PROJUDI</strong>.</p>`
+        }
+      </div>
+
+      <div class="jus-situations-grid" style="margin-bottom:12px;">
+        ${SISTEMAS_JUDICIAIS_INFO.map(
+          (sys) => `
+          <article class="jus-situation-card">
+            <strong>${sys.icone} ${sys.nome}</strong>
+            <span style="font-size:0.8rem; font-weight:700; color:var(--color-dpu-text);">${sys.esferaResumo}</span>
+            <span><strong>Onde é usado:</strong> ${sys.estadosUso}</span>
+            <span><strong>Como acessar:</strong> ${sys.comoAcessar}</span>
+            <a href="${sys.urlAjuda}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="victim-right-law" style="text-decoration:underline;">🔗 Ajuda / Portal oficial →</a>
+          </article>
+        `
+        ).join('')}
+      </div>
+
+      <strong style="display:block; font-size:0.92rem; margin-bottom:6px;">${JUS_POSTULANDI_PJE_INFO.situacoesTitulo}</strong>
+      <div class="jus-situations-grid">
+        ${JUS_POSTULANDI_PJE_INFO.situacoes
+          .map(
+            (sit) => `
+          <article class="jus-situation-card">
+            <strong>${sit.icone} ${sit.titulo}</strong>
+            <span>${sit.texto}</span>
+            <span class="victim-right-law">📚 ${sit.lei}</span>
+          </article>
+        `
+          )
+          .join('')}
+      </div>
+    </section>
+
+    <!-- 2. DPE x DPU x Atuação Conjunta -->
+    <section class="intro-mission-box" style="margin-bottom:18px;">
+      <h3 style="margin:0 0 8px;">🏛️ Diferença entre DPE (Estadual), DPU (Federal) e Atuação Conjunta</h3>
+      <div class="victim-rights-grid">
+        ${Object.values(ESFERAS_INFO)
+          .map(
+            (esf) => `
+          <article class="victim-right-item">
+            <strong>${esf.sigla} — ${esf.nome}</strong>
+            <span>${esf.resumo}</span>
+            <span class="victim-right-law">💰 ${esf.criterioRenda}</span>
+          </article>
+        `
+          )
+          .join('')}
+      </div>
+    </section>
+
+    <!-- 3. Limites de Renda por Estado -->
+    <section class="intro-mission-box" style="border-left-color:var(--color-dpe);">
+      <h3 style="margin:0 0 8px;">${CRITERIOS_RENDA_DEFENSORIAS.titulo}</h3>
+      <p style="margin:0 0 10px; font-size:0.9rem;">${CRITERIOS_RENDA_DEFENSORIAS.resumoLei}</p>
+      <div class="victim-rights-grid">
+        ${CRITERIOS_RENDA_DEFENSORIAS.itens
+          .map(
+            (item) => `
+          <article class="victim-right-item">
+            <strong>${item.icone} ${item.titulo}</strong>
+            <span>${item.texto}</span>
+            <span class="victim-right-law">⚖️ ${item.regra}</span>
+          </article>
+        `
+          )
+          .join('')}
+      </div>
+    </section>
+  `;
+
+  document.getElementById('select-uf-view-direitos')?.addEventListener('change', (e) => {
+    const novaUf = e.target.value;
+    if (novaUf) {
+      state.ufSelecionada = novaUf;
+      const selectUfMapa = document.getElementById('select-uf');
+      if (selectUfMapa) selectUfMapa.value = novaUf;
+      renderizarViewDireitos();
+    }
+  });
+
+  container.querySelector('[data-goto-fluxo]')?.addEventListener('click', () => {
+    navegarMenuPrincipal('fluxo');
+  });
+}
+
+function renderizarViewObservatorios() {
+  const container = document.getElementById('conteudo-view-observatorios');
+  if (!container) return;
+
+  const pubAtual = PUBLICOS_ALVO.find((p) => p.id === state.publicoSelecionadoId);
+  const procAtual = TIPOS_PROCESSOS.find((p) => p.id === state.processoSelecionadoId);
+
+  const observatorios = OBSERVATORIOS_E_DENUNCIAS_DIGITAIS.filter(ehObservatorio).map((obs) => {
+    const matchPublico = Boolean(pubAtual && obs.publicos.includes(pubAtual.id));
+    const matchProcesso = Boolean(procAtual && obs.processos.includes(procAtual.id));
+    return { ...obs, matchPublico, matchProcesso, vinculado: matchPublico || matchProcesso };
+  });
+
+  observatorios.sort((a, b) => Number(b.matchProcesso) - Number(a.matchProcesso) || Number(b.matchPublico) - Number(a.matchPublico));
+
+  container.innerHTML = `
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">Monitoramento, Dados e Relatos • Separado dos Canais de Denúncia</span>
+        <h2 id="titulo-view-observatorios" class="section-title" tabindex="-1">🔭 Observatórios de Direitos Humanos e Socioambientais</h2>
+      </div>
+      <button type="button" class="btn-primary btn-sm" data-goto-fluxo="true">
+        🧭 Voltar ao Fluxo Guiado →
+      </button>
+    </div>
+
+    <p style="margin:0 0 14px; color:var(--text-secondary); font-size:0.92rem;">
+      Observatórios reúnem dados, pesquisas, diagnósticos territoriais e relatos coletivos de violações (diferentes dos canais diretos de abertura de denúncia/atendimento da etapa 3.2).
+      ${pubAtual ? `<br /><strong>Tema ativo na sua triagem:</strong> ${pubAtual.icone} ${pubAtual.nome}${procAtual ? ` • ${procAtual.titulo}` : ''}.` : ''}
+    </p>
+
+    <div class="observatorios-grid">
+      ${observatorios
+        .map(
+          (obs) => `
+        <article class="observatorio-card ${obs.vinculado ? 'recommended' : ''}">
+          <div class="observatorio-card-top">
+            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+              <span class="badge ${obs.esfera === 'DPU' ? 'badge-dpu' : 'badge-ambas'}">${obs.esfera === 'DPU' ? 'DPU (Federal)' : 'DPU + DPEs'}</span>
+              <span class="badge badge-neutral">🔭 ${obs.tipoCanal}</span>
+              ${obs.vinculado ? '<span class="badge badge-dpe">⭐ Relacionado ao seu tema</span>' : ''}
+            </div>
+          </div>
+          <h3 class="observatorio-title">${obs.titulo}</h3>
+          <p class="observatorio-orgao">🏛️ ${obs.orgao}</p>
+          <p class="observatorio-desc">${obs.descricao}</p>
+          <div class="observatorio-actions">
+            <span class="observatorio-url-tag">🔒 ${obs.url}</span>
+            <a href="${obs.url}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-primary btn-sm">
+              🌐 Acessar Observatório →
+            </a>
+          </div>
+        </article>
+      `
+        )
+        .join('')}
+    </div>
+  `;
+
+  container.querySelector('[data-goto-fluxo]')?.addEventListener('click', () => {
+    navegarMenuPrincipal('fluxo');
+  });
+}
+
+function renderizarViewSobre() {
+  const container = document.getElementById('conteudo-view-sobre');
+  if (!container) return;
+
+  container.innerHTML = `
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">${INTRODUCAO_PROJETO.selo}</span>
+        <h2 id="titulo-view-sobre" class="section-title" tabindex="-1">🌍 Informações sobre este projeto e ODS da ONU</h2>
+      </div>
+      <button type="button" class="btn-primary btn-sm" data-goto-fluxo="true">
+        🧭 Iniciar Fluxo Guiado →
+      </button>
+    </div>
+
+    <div class="intro-origin-box">
+      <h3>${INTRODUCAO_PROJETO.origemInstitucionalTitulo}</h3>
+      <p>${INTRODUCAO_PROJETO.origemInstitucionalTexto}</p>
+    </div>
+
+    <div class="intro-mission-box">
+      <h3>${INTRODUCAO_PROJETO.funcaoTitulo}</h3>
+      <p>${INTRODUCAO_PROJETO.funcaoTexto}</p>
+    </div>
+
+    <h3 style="margin:12px 0 8px; font-size:1.05rem;">${INTRODUCAO_PROJETO.intencoesTitulo}</h3>
+    <div class="intro-intentions-grid">
+      ${INTRODUCAO_PROJETO.intencoes
+        .map(
+          (item) => `
+        <article class="intro-intention-card">
+          <strong>${item.icone} ${item.titulo}</strong>
+          <p>${item.texto}</p>
+        </article>
+      `
+        )
+        .join('')}
+    </div>
+
+    <section class="intro-mission-box" style="border-left-color: #0284c7; margin-top:16px;" aria-labelledby="titulo-ods-onu-sobre">
+      <h3 id="titulo-ods-onu-sobre">${INTRODUCAO_PROJETO.odsOnu.titulo}</h3>
+      <p style="margin-bottom:10px;">${INTRODUCAO_PROJETO.odsOnu.resumo}</p>
+      <div class="ods-visual-gallery" role="list" aria-label="Selos oficiais dos Objetivos de Desenvolvimento Sustentável (ODS) da ONU">
+        ${ODS_VISUAL_BADGES.map(
+          (ods) => `
+          <figure class="ods-badge-card" role="listitem" title="${ods.codigo} — ${ods.titulo}">
+            <div class="ods-svg-tile">${ods.svg}</div>
+            <figcaption class="ods-badge-caption">${ods.codigo}<br/>${ods.titulo}</figcaption>
+          </figure>
+        `
+        ).join('')}
+      </div>
+      <div class="intro-intentions-grid" style="margin:8px 0 12px;">
+        ${INTRODUCAO_PROJETO.odsOnu.metas
+          .map(
+            (m) => `
+          <article class="intro-intention-card" style="background:var(--bg-surface);">
+            <span class="badge badge-dpu" style="margin-bottom:6px;">${m.codigo}</span>
+            <strong>${m.titulo}</strong>
+            <p>${m.texto}</p>
+          </article>
+        `
+          )
+          .join('')}
+      </div>
+      <a href="${INTRODUCAO_PROJETO.odsOnu.urlOficial}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">
+        🌍 Saiba mais sobre o ODS 16 na ONU Brasil →
+      </a>
+    </section>
+  `;
+
+  container.querySelector('[data-goto-fluxo]')?.addEventListener('click', () => {
+    navegarMenuPrincipal('fluxo');
+  });
+}
+
+function navegarMenuPrincipal(view) {
+  state.activeMainView = view;
+  atualizarMenuPrincipalAtivo();
+
+  const topbar = document.getElementById('fsm-topbar');
+  const secaoIntro = document.getElementById('secao-intro');
+  const colDireitos = document.getElementById('col-guia-direitos');
+  const secaoPublico = document.getElementById('secao-publico');
+  const secaoProcessos = document.getElementById('secao-processos');
+  const colMapa = document.getElementById('col-mapa-unidades');
+  const secaoMapaPasso3 = document.getElementById('secao-mapa-passo3');
+  const secaoDenunciasPasso4 = document.getElementById('secao-denuncias-passo4');
+  const secaoDocumentosPasso5 = document.getElementById('secao-documentos-passo5');
+  const viewDireitos = document.getElementById('secao-view-direitos');
+  const viewObs = document.getElementById('secao-view-observatorios');
+  const viewSobre = document.getElementById('secao-view-sobre');
+
+  if (view === 'fluxo') {
+    if (viewDireitos) viewDireitos.hidden = true;
+    if (viewObs) viewObs.hidden = true;
+    if (viewSobre) viewSobre.hidden = true;
+    aplicarModoEProgresso(true);
+    return;
+  }
+
+  // Oculta as seções do fluxo guiado para exibir a página dedicada do menu
+  if (topbar) topbar.hidden = true;
+  if (secaoIntro) secaoIntro.hidden = true;
+  if (colDireitos) colDireitos.hidden = true;
+  if (secaoPublico) secaoPublico.hidden = true;
+  if (secaoProcessos) secaoProcessos.hidden = true;
+  if (colMapa) colMapa.hidden = view !== 'documentos';
+  if (secaoMapaPasso3) secaoMapaPasso3.hidden = true;
+  if (secaoDenunciasPasso4) secaoDenunciasPasso4.hidden = true;
+  if (secaoDocumentosPasso5) secaoDocumentosPasso5.hidden = view !== 'documentos';
+  if (viewDireitos) viewDireitos.hidden = view !== 'direitos';
+  if (viewObs) viewObs.hidden = view !== 'observatorios';
+  if (viewSobre) viewSobre.hidden = view !== 'sobre';
+
+  if (view === 'direitos') {
+    renderizarViewDireitos();
+  } else if (view === 'observatorios') {
+    renderizarViewObservatorios();
+  } else if (view === 'sobre') {
+    renderizarViewSobre();
+  } else if (view === 'documentos') {
+    renderizarPasso5Documentos();
+  }
+
+  window.scrollTo({ top: 0, behavior: state.reduceMotion ? 'auto' : 'smooth' });
+}
+
 function atualizarResumosDos4Botoes() {
   // Mantido como no-op compatível: a barra condicional da FSM é atualizada por aplicarModoEProgresso()
 }
@@ -1117,6 +1476,9 @@ function renderizarBannerCasoSelecionado() {
         <button type="button" id="btn-ir-passo4-banner" class="btn-secondary btn-sm">
           📡 Ir para 3.2 Canais Digitais →
         </button>
+        <button type="button" id="btn-ir-obs-passo32-banner" class="btn-secondary btn-sm" title="Ver observatórios relacionados a este tema na etapa 3.2">
+          🔭 Ver Observatórios (3.2)
+        </button>
         <button type="button" id="btn-ir-passo5-banner" class="btn-primary btn-sm">
           📋 Ir para 4. Documentos + WhatsApp →
         </button>
@@ -1139,6 +1501,14 @@ function renderizarBannerCasoSelecionado() {
 
   document.getElementById('btn-ir-passo4-banner')?.addEventListener('click', () => {
     irParaPasso(4);
+  });
+
+  document.getElementById('btn-ir-obs-passo32-banner')?.addEventListener('click', () => {
+    state.mostrarObservatoriosPasso32 = true;
+    irParaPasso(4);
+    setTimeout(() => {
+      document.getElementById('bloco-observatorios-separados')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 120);
   });
 
   document.getElementById('btn-ir-passo5-banner')?.addEventListener('click', () => {
@@ -2336,14 +2706,27 @@ function renderizarObservatoriosEDenuncias() {
     });
   }
 
-  // 3. Filtra a lista de Observatórios e Formulários de Denúncia conforme o modo ('VINCULADOS' vs 'TODOS')
+  // 3. Separa explicitamente Canais de Recebimento de Denúncias vs. Observatórios
+  const apenasCanaisDenunciaTodos = todosClassificados.filter((c) => !ehObservatorio(c));
+  const apenasCanaisDenunciaVinculados = apenasVinculados.filter((c) => !ehObservatorio(c));
   const listaExibida =
-    state.filtroObservatorios === 'TODOS' || apenasVinculados.length === 0
-      ? todosClassificados
-      : apenasVinculados;
+    state.filtroObservatorios === 'TODOS' || apenasCanaisDenunciaVinculados.length === 0
+      ? apenasCanaisDenunciaTodos
+      : apenasCanaisDenunciaVinculados;
 
-  container.innerHTML = listaExibida
-    .map((obs) => {
+  const observatoriosDoTema = apenasVinculados.filter(ehObservatorio);
+  const todosObservatorios = todosClassificados.filter(ehObservatorio);
+  const btnToggleObs = document.getElementById('btn-toggle-observatorios-tema');
+  const blocoObsSep = document.getElementById('bloco-observatorios-separados');
+  if (btnToggleObs) {
+    btnToggleObs.setAttribute('aria-pressed', String(Boolean(state.mostrarObservatoriosPasso32)));
+    btnToggleObs.classList.toggle('btn-select-unit-active', Boolean(state.mostrarObservatoriosPasso32));
+    btnToggleObs.textContent = state.mostrarObservatoriosPasso32
+      ? `✓ Exibindo observatórios sobre este tema (${observatoriosDoTema.length})`
+      : '🔭 Mostre observatórios sobre este tema, se disponíveis';
+  }
+
+  const renderizarCartaoCanal = (obs, isObs = false) => {
       const isDPU = obs.esfera === 'DPU';
       const siglaEsfera =
         obs.esfera === 'AMBIENTAL'
@@ -2356,7 +2739,6 @@ function renderizarObservatoriosEDenuncias() {
                 ? 'DPE / DPDF (Estadual)'
                 : 'DPU + DPEs (Conjunto)';
 
-      // Monta as tags explícitas de correlação com o Passo 1 e o Passo 2
       const tagsCorrelacao = [];
       if (obs.matchProcesso && procAtual) {
         tagsCorrelacao.push(
@@ -2386,9 +2768,9 @@ function renderizarObservatoriosEDenuncias() {
           <div class="observatorio-card-top">
             <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
               <span class="badge ${isDPU ? 'badge-dpu' : obs.esfera === 'DPE' || obs.esfera === 'AMBIENTAL' ? 'badge-dpe' : 'badge-ambas'}">${siglaEsfera}</span>
-              <span class="badge badge-neutral">📡 ${obs.tipoCanal}</span>
+              <span class="badge badge-neutral">${isObs ? '🔭' : '📡'} ${obs.tipoCanal}</span>
               ${obs.matchProcesso
-          ? '<span class="badge badge-urgente">⭐ Canal Específico para esta Ação</span>'
+          ? `<span class="badge badge-urgente">⭐ ${isObs ? 'Observatório Específico' : 'Canal Específico para esta Ação'}</span>`
           : obs.vinculado
             ? '<span class="badge badge-dpe">✓ Recomendado para este Público</span>'
             : ''
@@ -2413,7 +2795,7 @@ function renderizarObservatoriosEDenuncias() {
         }
 
           ${obs.motivoCorrelacao
-          ? `<div class="observatorio-motivo-box"><strong>Por que usar este canal:</strong> ${obs.motivoCorrelacao}</div>`
+          ? `<div class="observatorio-motivo-box"><strong>Por que usar este ${isObs ? 'observatório' : 'canal'}:</strong> ${obs.motivoCorrelacao}</div>`
           : ''
         }
 
@@ -2437,29 +2819,60 @@ function renderizarObservatoriosEDenuncias() {
               referrerpolicy="no-referrer"
               class="btn-primary btn-sm"
             >
-              🌐 Acessar Portal / Formulário Digital →
+              🌐 Acessar ${isObs ? 'Observatório' : 'Portal / Formulário de Denúncia'} →
             </a>
           </div>
         </article>
       `;
-    })
-    .join('');
+  };
+
+  container.innerHTML = listaExibida.map((obs) => renderizarCartaoCanal(obs, false)).join('');
+
+  if (blocoObsSep) {
+    if (state.mostrarObservatoriosPasso32) {
+      blocoObsSep.hidden = false;
+      blocoObsSep.innerHTML = `
+        <div style="margin-bottom:12px;">
+          <h3 style="margin:0 0 4px;">🔭 Observatórios sobre este tema (separados dos canais de denúncia)</h3>
+          <p style="margin:0; font-size:0.88rem; color:var(--text-secondary);">
+            ${
+              observatoriosDoTema.length > 0
+                ? `Encontramos <strong>${observatoriosDoTema.length} observatório(s)</strong> diretamente relacionado(s) ao tema selecionado:`
+                : 'Não há observatório específico cadastrado para este tema exato, mas você pode consultar todos os observatórios nacionais abaixo ou pela aba <strong>Observatórios</strong> do menu.'
+            }
+          </p>
+        </div>
+        <div class="observatorios-grid">
+          ${(observatoriosDoTema.length > 0 ? observatoriosDoTema : todosObservatorios)
+            .map((obs) => renderizarCartaoCanal(obs, true))
+            .join('')}
+        </div>
+      `;
+    } else {
+      blocoObsSep.hidden = true;
+      blocoObsSep.innerHTML = '';
+    }
+  }
 
   const todosCanaisTts = [
     ...OBSERVATORIOS_E_DENUNCIAS_DIGITAIS,
     ...CANAIS_DIGITAIS_MP,
     ...CANAIS_AMBIENTAIS_FEDERAIS
   ];
-  container.querySelectorAll('[data-tts-observatorio]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const id = btn.getAttribute('data-tts-observatorio');
-      const obs = todosCanaisTts.find((o) => o.id === id);
-      if (!obs) return;
-      lerTextoEmVozAlta(
-        `${obs.titulo}. Órgão responsável: ${obs.orgao}. ${obs.motivoCorrelacao || ''} ${obs.descricao}`
-      );
+  const bindTtsObs = (rootEl) => {
+    rootEl?.querySelectorAll('[data-tts-observatorio]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-tts-observatorio');
+        const obs = todosCanaisTts.find((o) => o.id === id);
+        if (!obs) return;
+        lerTextoEmVozAlta(
+          `${obs.titulo}. Órgão responsável: ${obs.orgao}. ${obs.motivoCorrelacao || ''} ${obs.descricao}`
+        );
+      });
     });
-  });
+  };
+  bindTtsObs(container);
+  bindTtsObs(blocoObsSep);
 }
 
 /* ==========================================================================
@@ -2469,6 +2882,12 @@ function renderizarObservatoriosEDenuncias() {
          Checklist Marcado + Relato Escrito -> WhatsApp / PDF / Copiar)
    ========================================================================== */
 function irParaPasso(stepAlvo) {
+  state.activeMainView = 'fluxo';
+  atualizarMenuPrincipalAtivo();
+  ['secao-view-direitos', 'secao-view-observatorios', 'secao-view-sobre'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.hidden = true;
+  });
   const estadoDestino = STEP_NUMBER_TO_STATE[stepAlvo];
   if (estadoDestino && fsm.transicionar(estadoDestino, state)) {
     aplicarModoEProgresso(true);
@@ -2576,10 +2995,45 @@ function renderizarPasso5Documentos() {
   const proc = TIPOS_PROCESSOS.find((p) => p.id === state.processoSelecionadoId);
   if (!proc) {
     container.innerHTML = `
-      <p style="margin:0; color:var(--text-secondary);">
-        Selecione primeiro o Público-Alvo (Passo 1) e o Tipo de Ação (Passo 2) para montar automaticamente a sua lista de documentos necessários e o resumo para WhatsApp / PDF.
-      </p>
+      <div class="intro-mission-box" style="margin-bottom:16px;">
+        <h3 style="margin:0 0 6px;">📋 Checklist Personalizado e Resumo para WhatsApp / PDF</h3>
+        <p style="margin:0 0 10px; font-size:0.9rem;">
+          Para montar automaticamente a lista exata de documentos do seu caso e gerar o PDF A4 / resumo para WhatsApp, escolha seu perfil e tipo de ação no <strong>Fluxo guiado</strong>:
+        </p>
+        <button type="button" id="btn-docs-ir-fluxo" class="btn-primary btn-sm">
+          🧭 Iniciar Fluxo Guiado →
+        </button>
+      </div>
+
+      <div class="intro-mission-box" style="margin-bottom:16px; border-left-color:var(--color-dpu);">
+        <h3 style="margin:0 0 8px;">${DIREITOS_VITIMA_E_LEIS.titulo}</h3>
+        <p style="margin:0 0 10px; font-size:0.88rem; color:var(--text-secondary);">${DIREITOS_VITIMA_E_LEIS.subtitulo}</p>
+        <div class="victim-rights-grid">
+          ${DIREITOS_VITIMA_E_LEIS.itens
+            .map(
+              (item) => `
+            <article class="victim-right-item">
+              <strong>${item.icone} ${item.titulo}</strong>
+              <span>${item.texto}</span>
+              <span class="victim-right-law">📚 ${item.leis}</span>
+            </article>
+          `
+            )
+            .join('')}
+        </div>
+      </div>
+
+      <div class="intro-mission-box">
+        <h3 style="margin:0 0 8px;">${CADUNICO_DOCUMENTACAO_INFO.titulo}</h3>
+        <p style="margin:0 0 8px; font-size:0.88rem;">${CADUNICO_DOCUMENTACAO_INFO.resumo}</p>
+        <ul style="margin:0; padding-left:20px; font-size:0.88rem;">
+          ${CADUNICO_DOCUMENTACAO_INFO.documentosParaLevar.map((d) => `<li>${d}</li>`).join('')}
+        </ul>
+      </div>
     `;
+    document.getElementById('btn-docs-ir-fluxo')?.addEventListener('click', () => {
+      navegarMenuPrincipal('fluxo');
+    });
     return;
   }
 
@@ -3341,12 +3795,24 @@ function configurarEventos() {
     }
   });
 
-  btnSaveModal?.addEventListener('click', () => {
-    const radioMode = document.querySelector('input[name="config-app-mode"]:checked');
-    if (radioMode) {
-      state.appMode = radioMode.value;
-    }
+  // Menu Principal Persistente (5 entradas: Fluxo guiado, Entender meus direitos, Observatórios, Sobre o projeto, Meus documentos)
+  document.querySelectorAll('#main-persistent-nav [data-nav-view]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const view = btn.getAttribute('data-nav-view');
+      if (view) navegarMenuPrincipal(view);
+    });
+  });
 
+  // Botão "Mostre observatórios sobre este tema, se disponíveis" na etapa 3.2
+  document.getElementById('btn-toggle-observatorios-tema')?.addEventListener('click', () => {
+    state.mostrarObservatoriosPasso32 = !state.mostrarObservatoriosPasso32;
+    renderizarObservatoriosEDenuncias();
+    if (state.mostrarObservatoriosPasso32) {
+      document.getElementById('bloco-observatorios-separados')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  });
+
+  btnSaveModal?.addEventListener('click', () => {
     const selectScale = document.getElementById('select-font-scale');
     if (selectScale) {
       state.fontScale = Number(selectScale.value) || 1;
@@ -3358,9 +3824,8 @@ function configurarEventos() {
 
     salvarPreferencias();
     aplicarAcessibilidadeVisual();
-    aplicarModoEProgresso();
     fecharModalConfiguracoes();
-    anunciarAria('Configurações do aplicativo e preferências de acessibilidade salvas.');
+    anunciarAria('Preferências de acessibilidade salvas.');
   });
 }
 
