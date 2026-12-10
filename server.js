@@ -43,6 +43,9 @@ const server = http.createServer((req, res) => {
     // todos os links <a> externos possuem referrerpolicy="no-referrer" explícito.
     res.writeHead(200, {
       'Content-Type': contentType,
+      'Cache-Control': 'no-cache, no-store, must-revalidate',
+      'Pragma': 'no-cache',
+      'Expires': '0',
       'Referrer-Policy': 'strict-origin',
       'X-Content-Type-Options': 'nosniff',
       'X-Frame-Options': 'DENY',
