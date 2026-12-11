@@ -1294,6 +1294,23 @@ function renderizarViewSobre() {
         🌍 Saiba mais sobre o ODS 16 na ONU Brasil →
       </a>
     </section>
+
+    <section id="sobre-info-tecnologica" class="intro-mission-box" style="border-left-color: #475569; margin-top:16px;" aria-labelledby="titulo-sobre-tecnologia-lgpd">
+      <h3 id="titulo-sobre-tecnologia-lgpd">${INTRODUCAO_PROJETO.tecnologiaELgpd.titulo}</h3>
+      <p style="margin-bottom:12px;">${INTRODUCAO_PROJETO.tecnologiaELgpd.resumo}</p>
+      <div class="intro-intentions-grid">
+        ${INTRODUCAO_PROJETO.tecnologiaELgpd.itens
+          .map(
+            (item) => `
+          <article class="intro-intention-card" style="background:var(--bg-surface);">
+            <strong>${item.icone} ${item.titulo}</strong>
+            <p>${item.html}</p>
+          </article>
+        `
+          )
+          .join('')}
+      </div>
+    </section>
   `;
 
   container.querySelector('[data-goto-fluxo]')?.addEventListener('click', () => {
@@ -4511,6 +4528,14 @@ function configurarEventos() {
       const view = btn.getAttribute('data-nav-view');
       if (view) navegarMenuPrincipal(view);
     });
+  });
+
+  // Atalho no rodapé para abrir a seção tecnológica, licenças e LGPD dentro de "Sobre o projeto"
+  document.getElementById('btn-footer-info-tecnica')?.addEventListener('click', () => {
+    navegarMenuPrincipal('sobre');
+    setTimeout(() => {
+      document.getElementById('sobre-info-tecnologica')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 80);
   });
 
   // Botão "Mostre observatórios sobre este tema, se disponíveis" na etapa 3.2

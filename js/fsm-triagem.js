@@ -36,18 +36,37 @@ export const INTRODUCAO_PROJETO = {
         'Informar leis de proteção, prazos críticos, atendimento de saúde sem exigência de B.O. e canais seguros de denúncia digital (como o OGES/DPU e Ouvidorias) sem sobrecarregar quem está em situação de vulnerabilidade.'
     },
     {
-      icone: '🔒',
-      titulo: 'Privacidade Absoluta (LGPD)',
+      icone: '🌿',
+      titulo: 'Dar Voz à Natureza como Sujeito de Direitos',
       texto:
-        'Nenhum dado pessoal, CEP, relato ou escolha sua é enviado ou gravado em servidor. Todos os links externos bloqueiam o rastreamento de origem (no-referrer) e você pode apagar tudo em 1 toque.'
-    },
-    {
-      icone: '📡',
-      titulo: 'Inclusão Digital, Acessibilidade e Modo Offline',
-      texto:
-        'Projetado conforme WCAG 2.1 AA com leitura em voz alta, alto contraste, ajuste de fonte e funcionamento 100% offline para territórios rurais, ribeirinhos, quilombolas e indígenas.'
+        'Reconhecer a Natureza como sujeito de direitos próprios, de valor intrínseco, coletivo e atemporal (CF/88 art. 225), orientando com segurança quem presencia um problema ambiental sobre o que fazer, como produzir provas e qual órgão tem o dever de fiscalizar e responder.'
     }
   ],
+  tecnologiaELgpd: {
+    titulo: '⚙️ Informações Tecnológicas, Licenças de Uso e Privacidade (LGPD)',
+    resumo:
+      'Transparência técnica sobre proteção de dados (LGPD), acessibilidade digital, funcionamento offline (PWA) e licenças das tecnologias abertas utilizadas neste projeto.',
+    itens: [
+      {
+        icone: '🔒',
+        titulo: 'Conformidade LGPD e Privacidade Absoluta (Lei nº 13.709/2018)',
+        html:
+          'Este projeto <strong>não coleta, não armazena e não compartilha</strong> dados pessoais, CEP, relatos ou escolhas em nenhum servidor. Todos os links externos utilizam política estrita <code>no-referrer</code> para impedir que outros sites identifiquem sua navegação dentro deste guia, e você pode limpar sua sessão em 1 toque.'
+      },
+      {
+        icone: '📡',
+        titulo: 'Inclusão Digital, Acessibilidade (WCAG 2.1 AA) e Modo Offline (PWA)',
+        html:
+          'Projetado conforme diretrizes <strong>WCAG 2.1 AA</strong>, com leitura em voz alta, alto contraste, ajuste de fonte, redução de animações e arquitetura <strong>Progressive Web App (PWA)</strong> com funcionamento 100% offline para territórios rurais, ribeirinhos, quilombolas e indígenas.'
+      },
+      {
+        icone: '🗺️',
+        titulo: 'Políticas de Uso e Licenças de Tecnologias Abertas',
+        html:
+          'Dados cartográficos &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Contribuidores do OpenStreetMap</a> (sob licença <a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">ODbL</a>), em estrita conformidade com as políticas dos servidores voluntários do OpenStreetMap (<a href="https://operations.osmfoundation.org/policies/tiles/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">OSMF Tile Usage Policy</a> e <a href="https://operations.osmfoundation.org/policies/nominatim/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Nominatim Usage Policy</a>: máx. 1 req/s, cache de sessão, carregamento sob demanda e zero autocomplete). Biblioteca de mapa <a href="https://leafletjs.com/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Leaflet</a> (licença BSD-2-Clause). Malha municipal oficial via <a href="https://servicodados.ibge.gov.br/api/docs/localidades" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">API de Localidades do IBGE</a> (Dados Abertos Governamentais). Consulta de CEP via <a href="https://viacep.com.br/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">ViaCEP</a> (com validação prévia de 8 dígitos e cache).'
+      }
+    ]
+  },
   comoFunciona: [
     '1. Escolha quem precisa de ajuda (Público-alvo ou Natureza)',
     '2. Escolha o tipo de ação ou situação jurídica',
