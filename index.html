@@ -518,6 +518,56 @@
             </form>
           </div>
 
+          <!-- Painel Distinto: Local onde o Evento Ambiental Ocorreu (Competência de Fiscalização e Denúncia) -->
+          <div id="box-local-ocorrencia-ambiental" class="location-search-box event-location-box" hidden>
+            <h3 class="location-box-title" style="color:#9a3412;">⚠️ Local onde o Evento Ambiental Ocorreu (Onde o dano aconteceu)</h3>
+            <p class="location-box-desc">
+              <strong>Por que separar?</strong> Você pode estar em viagem ou em outra cidade para resolver o caso com segurança. Em Direito Ambiental (<strong>LC nº 140/2011</strong> e <strong>Lei nº 7.347/1985</strong>), <strong>quem tem o dever de fiscalizar e receber a denúncia depende do local onde o dano ocorreu</strong>.
+            </p>
+
+            <div class="gps-row" style="margin-bottom:10px;">
+              <button type="button" id="btn-ocorrencia-mesmo-local" class="btn-secondary btn-sm">
+                📍 O evento ocorreu no mesmo local onde estou agora
+              </button>
+              <button type="button" id="btn-limpar-ocorrencia-amb" class="btn-secondary btn-sm" hidden>
+                ✕ Limpar local da ocorrência
+              </button>
+            </div>
+
+            <form id="form-ocorrencia-ambiental" class="city-search-form" novalidate>
+              <div class="filter-field">
+                <label for="select-uf-ocorrencia">Estado da Ocorrência (UF):</label>
+                <select id="select-uf-ocorrencia">
+                  <option value="">Selecione o Estado onde ocorreu...</option>
+                </select>
+              </div>
+
+              <div class="filter-field filter-grow">
+                <label for="input-cidade-ocorrencia">Município onde o evento ocorreu (IBGE):</label>
+                <input
+                  type="text"
+                  id="input-cidade-ocorrencia"
+                  list="datalist-municipios-ocorrencia"
+                  placeholder="Digite o município onde o dano ambiental ocorreu..."
+                  autocomplete="off"
+                />
+                <datalist id="datalist-municipios-ocorrencia"></datalist>
+              </div>
+
+              <div class="filter-field filter-btn-col">
+                <button type="submit" id="btn-marcar-ocorrencia-amb" class="btn-primary">
+                  ⚠️ Marcar Ocorrência no Mapa
+                </button>
+              </div>
+              <small id="ocorrencia-feedback-msg" class="field-feedback full-width-feedback" aria-live="polite"></small>
+            </form>
+
+            <!-- Resultado automático: Quem tem o dever de responder na UF da Ocorrência -->
+            <div id="card-responsavel-ocorrencia-amb" class="uf-remote-card" style="margin-top:12px; border-left-color:#dc2626;" hidden>
+              <!-- Preenchido via JS com OEMA, MP Estadual (CAOMA/GAEMA) e IBAMA/ICMBio/MPF -->
+            </div>
+          </div>
+
           <!-- Card Informativo Estadual / Portais Oficiais -->
           <div id="card-orientacao-estadual" class="uf-remote-card" hidden>
             <!-- Preenchido via JS quando uma UF ou cidade é selecionada -->
@@ -544,7 +594,8 @@
               <span class="legend-item"><i class="dot dot-dpu"></i> <strong>DPU</strong> (Federal / União)</span>
               <span class="legend-item"><i class="dot dot-mp"></i> <strong>MP (MPE / MPF / MPT)</strong></span>
               <span class="legend-item"><i class="dot dot-amb"></i> <strong>Ambiental (IBAMA / ICMBio / OEMAs)</strong></span>
-              <span class="legend-item"><i class="dot dot-user"></i> Sua localização / CEP / Cidade</span>
+              <span class="legend-item"><i class="dot dot-user"></i> 📍 Onde você está</span>
+              <span class="legend-item"><i class="dot dot-event"></i> ⚠️ Local do Evento Ambiental</span>
             </div>
             <div
               id="mapa-defensorias"

@@ -25,7 +25,9 @@ import {
   CRITERIOS_RENDA_DEFENSORIAS,
   BASE_LEGAL_POR_PROCESSO,
   PRIORIDADE_ACOES_POR_PUBLICO,
-  GUIA_FALHA_ATENDIMENTO_DEFENSORIA
+  GUIA_FALHA_ATENDIMENTO_DEFENSORIA,
+  ehPerfilNatureza,
+  publicoCasaComLista
 } from './data-direitos.js';
 import {
   UNIDADES_DEFENSORIA,
@@ -111,7 +113,8 @@ const state = {
   ufSelecionada: '',
   cidadeSelecionada: '',
   cepDigitado: '',
-  posicaoReferencia: null, // { lat, lng, rotulo }
+  posicaoReferencia: null, // { lat, lng, rotulo } — Onde o usuário está
+  ocorrenciaAmbiental: null, // { uf, cidade, lat, lng, mesmoLocal } — Onde o evento ambiental ocorreu
   unidadesExtrasOSM: [],
   unidadeDestacadaId: null,
 
@@ -210,6 +213,8 @@ function limparTodosOsRastrosLGPD() {
   state.cidadeSelecionada = '';
   state.cepDigitado = '';
   state.posicaoReferencia = null;
+  state.ocorrenciaAmbiental = null;
+  gerenciadorMapa?.limparLocalOcorrenciaAmbiental();
   state.unidadesExtrasOSM = [];
   state.unidadeDestacadaId = null;
   state.checklistMarcados = {};
@@ -1037,7 +1042,7 @@ function renderizarViewObservatorios() {
   const abaAtiva = state.abaObservatoriosAtiva || 'ambiental';
 
   const obsAmbientais = OBSERVATORIOS_AMBIENTAIS_REFERENCIA.map((obs) => {
-    const matchPublico = Boolean(pubAtual && obs.publicos.includes(pubAtual.id));
+    const matchPublico = Boolean(pubAtual && publicoCasaComLista(obs.publicos, pubAtual.id));
     const matchProcesso = Boolean(procAtual && obs.processos.includes(procAtual.id));
     return { ...obs, matchPublico, matchProcesso, vinculado: matchPublico || matchProcesso };
   });
@@ -1046,7 +1051,7 @@ function renderizarViewObservatorios() {
   const obsDpuDpe = OBSERVATORIOS_E_DENUNCIAS_DIGITAIS.filter(
     (item) => ehObservatorio(item) && item.id !== 'oges-dpu-garimpo-socioambiental'
   ).map((obs) => {
-    const matchPublico = Boolean(pubAtual && obs.publicos.includes(pubAtual.id));
+    const matchPublico = Boolean(pubAtual && publicoCasaComLista(obs.publicos, pubAtual.id));
     const matchProcesso = Boolean(procAtual && obs.processos.includes(procAtual.id));
     return { ...obs, matchPublico, matchProcesso, vinculado: matchPublico || matchProcesso };
   });
@@ -1054,14 +1059,14 @@ function renderizarViewObservatorios() {
 
   const filtroGrupo = state.filtroGrupoObsDh || 'TODOS';
   const obsDhFiltrados = OBSERVATORIOS_DH_POR_GRUPO.filter(
-    (obs) => filtroGrupo === 'TODOS' || obs.publicos.includes(filtroGrupo)
+    (obs) => filtroGrupo === 'TODOS' || publicoCasaComLista(obs.publicos, filtroGrupo)
   ).sort((a, b) => {
-    const am = Boolean(pubAtual && a.publicos.includes(pubAtual.id));
-    const bm = Boolean(pubAtual && b.publicos.includes(pubAtual.id));
+    const am = Boolean(pubAtual && publicoCasaComLista(a.publicos, pubAtual.id));
+    const bm = Boolean(pubAtual && publicoCasaComLista(b.publicos, pubAtual.id));
     return Number(bm) - Number(am);
   });
 
-  const opcoesGruposDh = PUBLICOS_ALVO.filter((p) => p.id !== 'natureza_meio_ambiente')
+  const opcoesGruposDh = PUBLICOS_ALVO.filter((p) => !ehPerfilNatureza(p.id))
     .map(
       (p) =>
         `<option value="${p.id}" ${filtroGrupo === p.id ? 'selected' : ''}>${p.icone} ${p.nome}</option>`
@@ -1364,8 +1369,8 @@ function renderizarPublicos() {
     btnLimpar.hidden = !state.publicoSelecionadoId;
   }
 
-  const perfilNatureza = PUBLICOS_ALVO.find((p) => p.id === 'natureza_meio_ambiente');
-  const perfisPessoas = PUBLICOS_ALVO.filter((p) => p.id !== 'natureza_meio_ambiente');
+  const perfisNatureza = PUBLICOS_ALVO.filter((p) => ehPerfilNatureza(p.id));
+  const perfisPessoas = PUBLICOS_ALVO.filter((p) => !ehPerfilNatureza(p.id));
 
   const renderCard = (p, extraClass = '') => {
     const selecionado = p.id === state.publicoSelecionadoId;
@@ -1391,19 +1396,24 @@ function renderizarPublicos() {
 
   container.innerHTML = `
     ${
-      perfilNatureza
+      perfisNatureza.length > 0
         ? `<div class="etapa1-sector-box natureza-sector">
             <div class="sector-header-row">
               <div>
-                <span class="badge badge-dpe">Setor Ambiental • CF/88 art. 225 &amp; LC nº 140/2011</span>
-                <h3 class="sector-title">🌳 Proteção da Natureza e Denúncias Ambientais</h3>
+                <span class="badge badge-dpe">Módulo Ambiental • CF/88 art. 225 &amp; LC nº 140/2011</span>
+                <h3 class="sector-title">🌳 Proteção da Natureza e Resposta a Problemas Ambientais</h3>
                 <p style="margin:6px 0 0; font-size:0.9rem; font-weight:600; color:var(--color-dpe-text);">
                   🌿 A natureza é sujeito de direitos próprios, com personalidade jurídica. Tem valor intrínseco, coletivo, atemporal. Dê sua voz a ela.
+                </p>
+                <p style="margin:4px 0 0; font-size:0.84rem; color:var(--text-secondary);">
+                  <em>“Estou vendo um problema ambiental (qualquer um). O que eu faço agora, com segurança, e quem tem o dever de responder?”</em>
                 </p>
               </div>
             </div>
 
-            ${renderCard(perfilNatureza, 'natureza-card-featured')}
+            <div class="natureza-subprofiles-grid">
+              ${perfisNatureza.map((p) => renderCard(p, 'natureza-card-featured')).join('')}
+            </div>
 
             <div class="sector-env-guides">
               <details class="clean-accordion">
@@ -1595,7 +1605,7 @@ function obterProcessosFiltrados(ignorarPublico = false) {
   const esferaPasso2 = state.esferaFiltro === 'DPE' || state.esferaFiltro === 'DPU' ? state.esferaFiltro : 'TODAS';
 
   const filtrados = TIPOS_PROCESSOS.filter((proc) => {
-    if (pubId && !proc.publicos.includes(pubId)) {
+    if (pubId && !publicoCasaComLista(proc.publicos, pubId)) {
       return false;
     }
     if (esferaPasso2 !== 'TODAS') {
@@ -1640,11 +1650,18 @@ function renderizarProcessos() {
   const pubObj = PUBLICOS_ALVO.find((p) => p.id === state.publicoSelecionadoId);
 
   if (pubObj) {
-    const isNatureza = pubObj.id === 'natureza_meio_ambiente';
+    const isNatureza = ehPerfilNatureza(pubObj.id);
     statusEl.innerHTML = `
       <div>
         <strong>${pubObj.icone} Destinatário selecionado: ${pubObj.nome}</strong>
         <p style="margin:4px 0 0;">${pubObj.explicacaoSimples}</p>
+        ${
+          isNatureza
+            ? `<div style="margin:8px 0 6px; padding:9px 12px; background:#fff7ed; border:1.5px solid #ea580c; border-left:5px solid #dc2626; border-radius:8px; font-size:0.84rem; color:#7c2d12;">
+                <strong>🛡️ Segurança imediata ao presenciar um problema ambiental:</strong> jamais confronte infratores, veículos ou máquinas. Registre fotos/vídeos à distância segura (preservando data/hora/GPS), ligue <strong>190/193</strong> em flagrante ou incêndio, ou use denúncia <strong>100% anônima</strong> (Fala.BR / IBAMA 0800 061 8080). No Passo 3.1, você poderá marcar separadamente o <strong>local onde o evento ocorreu</strong> mesmo se estiver em outra cidade.
+              </div>`
+            : ''
+        }
         <p style="margin:6px 0 0; font-weight:700;">
           ${
             buscouEmTodosPerfis
@@ -1809,7 +1826,7 @@ function selecionarProcessoParaMapa(processoId) {
   state.processoSelecionadoId = proc.id;
   state.activeStep = 3;
 
-  if (state.publicoSelecionadoId === 'natureza_meio_ambiente' || ORGAOS_POR_ACAO_AMBIENTAL[proc.id]) {
+  if (ehPerfilNatureza(state.publicoSelecionadoId) || ORGAOS_POR_ACAO_AMBIENTAL[proc.id]) {
     state.esferaFiltro = 'AMBIENTAL';
   } else if (proc.esfera === 'DPE' || proc.esfera === 'DPU') {
     state.esferaFiltro = proc.esfera;
@@ -1848,8 +1865,9 @@ function renderizarBannerCasoSelecionado() {
   const { total, prontos } = obterProgressoChecklist(proc);
   const unidadeSel = state.unidadeDestacadaId ? obterUnidadeParaResumo(state.unidadeDestacadaId) : null;
   const isCasoAmbiental =
-    state.publicoSelecionadoId === 'natureza_meio_ambiente' ||
+    ehPerfilNatureza(state.publicoSelecionadoId) ||
     Boolean(ORGAOS_POR_ACAO_AMBIENTAL[proc.id]);
+  renderizarPainelOcorrenciaAmbiental(isCasoAmbiental);
   banner.hidden = false;
   banner.innerHTML = `
     <div style="display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:12px;">
@@ -1930,6 +1948,212 @@ function renderizarBannerCasoSelecionado() {
     const selectEsfera = document.getElementById('select-filtro-esfera');
     if (selectEsfera) selectEsfera.value = 'TODAS';
     renderizarUnidadesEMapa(false);
+    renderizarPasso5Documentos();
+  });
+}
+
+function renderizarPainelOcorrenciaAmbiental(exibir) {
+  const box = document.getElementById('box-local-ocorrencia-ambiental');
+  const cardResp = document.getElementById('card-responsavel-ocorrencia-amb');
+  const btnLimpar = document.getElementById('btn-limpar-ocorrencia-amb');
+  if (!box) return;
+
+  box.hidden = !exibir;
+  if (!exibir) return;
+
+  const oc = state.ocorrenciaAmbiental;
+  if (btnLimpar) btnLimpar.hidden = !oc;
+
+  if (!cardResp) return;
+  if (!oc || !oc.uf) {
+    cardResp.hidden = true;
+    cardResp.innerHTML = '';
+    return;
+  }
+
+  const oema = ORGAOS_AMBIENTAIS_POR_UF[oc.uf];
+  const denunciaDireta = DENUNCIA_AMBIENTAL_DIRETA_POR_UF[oc.uf];
+  const mpUf = MINISTERIOS_PUBLICOS_POR_UF[oc.uf];
+  const infoUf = DEFENSORIAS_POR_UF[oc.uf];
+  const localTexto = `${oc.cidade ? oc.cidade + ' / ' : ''}${oc.uf}${oc.mesmoLocal ? ' (mesmo local onde você está)' : ' (local diferente de onde você está)'}`;
+
+  cardResp.hidden = false;
+  cardResp.innerHTML = `
+    <h4 style="color:#9a3412; margin:0 0 6px;">⚖️ Quem tem o dever de fiscalizar e responder em ${localTexto}:</h4>
+    <p style="margin:0 0 8px; font-size:0.86rem;">
+      Com base no <strong>local onde o evento ambiental ocorreu</strong> (LC nº 140/2011 e foro do local do dano), acione os órgãos competentes deste Estado${oc.mesmoLocal ? '' : ' — mesmo que você esteja em outra cidade'}:
+    </p>
+    <div class="uf-remote-links">
+      ${
+        denunciaDireta
+          ? `<a href="${denunciaDireta.url}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-primary btn-sm">🌳 Denúncia Ambiental Direta (${oc.uf} — ${denunciaDireta.sistema}) →</a>`
+          : ''
+      }
+      ${
+        oema
+          ? `<a href="${oema.site}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">🌿 Órgão Ambiental Estadual: ${oema.sigla} (${oema.telefone})</a>`
+          : ''
+      }
+      ${
+        mpUf
+          ? `<a href="${mpUf.meioAmbiente?.url || mpUf.ouvidoriaUrl}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">🏛️ ${mpUf.sigla} — Meio Ambiente (${mpUf.telefone})</a>`
+          : ''
+      }
+      <a href="https://www.gov.br/pt-br/servicos/apresentar-denuncia-ambiental" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">🇧🇷 IBAMA Federal (0800 061 8080)</a>
+      <a href="https://aplicativos.pgr.mpf.mp.br/ouvidoria" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">⚖️ MPF Ouvidoria (Federal)</a>
+    </div>
+    ${
+      infoUf
+        ? `<p style="margin:8px 0 0; font-size:0.8rem; color:var(--text-secondary);">💡 Os canais digitais do Passo 3.2 e o resumo PDF/WhatsApp do Passo 4 já foram vinculados automaticamente à UF da ocorrência (<strong>${oc.uf}</strong>).</p>`
+        : ''
+    }
+  `;
+}
+
+function configurarOcorrenciaAmbiental() {
+  const selectUfOc = document.getElementById('select-uf-ocorrencia');
+  const inputCidadeOc = document.getElementById('input-cidade-ocorrencia');
+  const datalistOc = document.getElementById('datalist-municipios-ocorrencia');
+  const feedbackOc = document.getElementById('ocorrencia-feedback-msg');
+  const formOc = document.getElementById('form-ocorrencia-ambiental');
+  const btnMesmoLocal = document.getElementById('btn-ocorrencia-mesmo-local');
+  const btnLimparOc = document.getElementById('btn-limpar-ocorrencia-amb');
+
+  if (selectUfOc && selectUfOc.options.length <= 1) {
+    Object.values(DEFENSORIAS_POR_UF)
+      .sort((a, b) => a.estado.localeCompare(b.estado, 'pt-BR'))
+      .forEach((info) => {
+        const opt = document.createElement('option');
+        opt.value = info.uf;
+        opt.textContent = `${info.uf} — ${info.estado}`;
+        selectUfOc.appendChild(opt);
+      });
+  }
+
+  selectUfOc?.addEventListener('change', async () => {
+    const uf = selectUfOc.value;
+    if (!uf || !datalistOc) return;
+    try {
+      const lista = await carregarMunicipiosIBGE(uf);
+      datalistOc.innerHTML = lista.map((m) => `<option value="${m.nome}"></option>`).join('');
+    } catch {
+      // ignora em modo offline
+    }
+  });
+
+  btnMesmoLocal?.addEventListener('click', () => {
+    if (!state.ufSelecionada && !state.posicaoReferencia) {
+      definirFeedbackCampo(
+        inputCidadeOc,
+        feedbackOc,
+        'invalid',
+        '⚠️ Informe primeiro sua localização (GPS, CEP ou Cidade) no quadro acima, ou selecione o Estado da ocorrência abaixo.'
+      );
+      return;
+    }
+    const uf = state.ufSelecionada || '';
+    const cidade = state.cidadeSelecionada || '';
+    const lat = state.posicaoReferencia?.lat ?? null;
+    const lng = state.posicaoReferencia?.lng ?? null;
+
+    state.ocorrenciaAmbiental = { uf, cidade, lat, lng, mesmoLocal: true };
+    if (selectUfOc && uf) selectUfOc.value = uf;
+    if (inputCidadeOc && cidade) inputCidadeOc.value = cidade;
+
+    if (lat != null && lng != null) {
+      gerenciadorMapa?.definirLocalOcorrenciaAmbiental(
+        lat,
+        lng,
+        `${cidade ? cidade + '/' : ''}${uf || 'Local atual'} (mesmo local onde você está)`
+      );
+    }
+    definirFeedbackCampo(
+      inputCidadeOc,
+      feedbackOc,
+      'valid',
+      `✓ Local do evento ambiental definido como o mesmo onde você está (${cidade ? cidade + '/' : ''}${uf}).`
+    );
+    renderizarPainelOcorrenciaAmbiental(true);
+    renderizarObservatoriosEDenuncias();
+    renderizarPasso5Documentos();
+  });
+
+  btnLimparOc?.addEventListener('click', () => {
+    state.ocorrenciaAmbiental = null;
+    if (selectUfOc) selectUfOc.value = '';
+    if (inputCidadeOc) inputCidadeOc.value = '';
+    definirFeedbackCampo(inputCidadeOc, feedbackOc, 'neutral', '');
+    gerenciadorMapa?.limparLocalOcorrenciaAmbiental();
+    renderizarPainelOcorrenciaAmbiental(true);
+    renderizarObservatoriosEDenuncias();
+    renderizarPasso5Documentos();
+  });
+
+  formOc?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const uf = (selectUfOc?.value || '').trim();
+    const cidade = (inputCidadeOc?.value || '').trim();
+    if (!uf) {
+      definirFeedbackCampo(
+        selectUfOc,
+        feedbackOc,
+        'invalid',
+        '⚠️ Selecione o Estado (UF) onde o problema ambiental ocorreu.'
+      );
+      selectUfOc?.focus();
+      return;
+    }
+
+    definirFeedbackCampo(
+      inputCidadeOc,
+      feedbackOc,
+      'valid',
+      `⏳ Marcando o local da ocorrência (${cidade ? cidade + '/' : ''}${uf}) no mapa e identificando os órgãos responsáveis...`
+    );
+
+    let lat = null;
+    let lng = null;
+    if (cidade.length >= 3) {
+      try {
+        const { coordCidade } = await buscarCoordenadasEDefensoriasCidade(cidade, uf);
+        if (coordCidade) {
+          lat = coordCidade.lat;
+          lng = coordCidade.lng;
+        }
+      } catch {
+        // fallback para capital da UF
+      }
+    }
+    if (lat == null || lng == null) {
+      const refUf = UNIDADES_AMBIENTAIS_BRASIL.find((u) => u.uf === uf) || UNIDADES_DEFENSORIA.find((u) => u.uf === uf);
+      if (refUf) {
+        lat = refUf.lat;
+        lng = refUf.lng;
+      }
+    }
+
+    const mesmoLocal = Boolean(
+      state.ufSelecionada === uf &&
+      (!cidade || cidade.toLowerCase() === (state.cidadeSelecionada || '').toLowerCase())
+    );
+
+    state.ocorrenciaAmbiental = { uf, cidade, lat, lng, mesmoLocal };
+    if (lat != null && lng != null) {
+      gerenciadorMapa?.definirLocalOcorrenciaAmbiental(
+        lat,
+        lng,
+        `${cidade ? cidade + ' / ' : ''}${uf}`
+      );
+    }
+
+    definirFeedbackCampo(
+      inputCidadeOc,
+      feedbackOc,
+      'valid',
+      `✓ Local da ocorrência marcado no mapa: ${cidade ? cidade + '/' : ''}${uf}. Órgãos responsáveis atualizados abaixo!`
+    );
+    renderizarPainelOcorrenciaAmbiental(true);
+    renderizarObservatoriosEDenuncias();
     renderizarPasso5Documentos();
   });
 }
@@ -2744,7 +2968,7 @@ function obterObservatoriosCorrelacionados() {
       procAtual && item.processos.includes(procAtual.id)
     );
     const matchPublico = Boolean(
-      pubAtual && item.publicos.includes(pubAtual.id)
+      pubAtual && publicoCasaComLista(item.publicos, pubAtual.id)
     );
     const matchEsfera = Boolean(
       procAtual &&
@@ -2824,16 +3048,24 @@ function renderizarObservatoriosEDenuncias() {
   }
 
   // 2. Card de Ouvidoria e Atendimento Digital Estadual (DPE/DPDF) e Federal (DPU)
-  // Sempre que a ação do Passo 2 envolver DPE/AMBAS ou quando uma UF estiver selecionada, exibe o canal digital estadual!
+  // Em casos ambientais com Local da Ocorrência informado, prioriza a UF onde o evento ocorreu!
+  const ufEfetivaCanais =
+    (state.ocorrenciaAmbiental?.uf && DEFENSORIAS_POR_UF[state.ocorrenciaAmbiental.uf]
+      ? state.ocorrenciaAmbiental.uf
+      : '') || state.ufSelecionada;
   if (boxUf) {
-    if (state.ufSelecionada && DEFENSORIAS_POR_UF[state.ufSelecionada]) {
-      const infoUf = DEFENSORIAS_POR_UF[state.ufSelecionada];
-      const ouvUf = OUVIDORIAS_E_DENUNCIAS_DPE_POR_UF[state.ufSelecionada];
-      const mpUf = MINISTERIOS_PUBLICOS_POR_UF[state.ufSelecionada];
-      const ambUf = ORGAOS_AMBIENTAIS_POR_UF[state.ufSelecionada];
+    if (ufEfetivaCanais && DEFENSORIAS_POR_UF[ufEfetivaCanais]) {
+      const infoUf = DEFENSORIAS_POR_UF[ufEfetivaCanais];
+      const ouvUf = OUVIDORIAS_E_DENUNCIAS_DPE_POR_UF[ufEfetivaCanais];
+      const mpUf = MINISTERIOS_PUBLICOS_POR_UF[ufEfetivaCanais];
+      const ambUf = ORGAOS_AMBIENTAIS_POR_UF[ufEfetivaCanais];
+      const notaOcorrencia =
+        state.ocorrenciaAmbiental?.uf === ufEfetivaCanais
+          ? ` — ⚠️ UF da Ocorrência Ambiental (${state.ocorrenciaAmbiental.cidade ? state.ocorrenciaAmbiental.cidade + '/' : ''}${ufEfetivaCanais})`
+          : '';
       boxUf.hidden = false;
       boxUf.innerHTML = `
-        <h4>🏛️ Canais Digitais: Defensoria, Ministério Público e Órgão Ambiental em ${infoUf.estado} (${infoUf.uf})</h4>
+        <h4>🏛️ Canais Digitais: Defensoria, Ministério Público e Órgão Ambiental em ${infoUf.estado} (${infoUf.uf})${notaOcorrencia}</h4>
         <p style="margin:0 0 8px;">
           Canais oficiais do seu Estado para atendimento, ouvidoria e <strong>denúncias ambientais</strong> (sem limite de renda no MP e Órgão Ambiental):
         </p>
@@ -3217,15 +3449,15 @@ function renderizarObservatoriosEDenuncias() {
   if (blocoObsSep) {
     if (state.mostrarObservatoriosPasso32) {
       const isTemaAmb =
-        state.publicoSelecionadoId === 'natureza_meio_ambiente' ||
+        ehPerfilNatureza(state.publicoSelecionadoId) ||
         Boolean(procAtual && ORGAOS_POR_ACAO_AMBIENTAL[procAtual.id]);
       const obsAmbVinculados = OBSERVATORIOS_AMBIENTAIS_REFERENCIA.filter(
         (o) =>
-          (pubAtual && o.publicos.includes(pubAtual.id)) ||
+          (pubAtual && publicoCasaComLista(o.publicos, pubAtual.id)) ||
           (procAtual && o.processos.includes(procAtual.id))
       );
       const obsDhVinculados = pubAtual
-        ? OBSERVATORIOS_DH_POR_GRUPO.filter((o) => o.publicos.includes(pubAtual.id))
+        ? OBSERVATORIOS_DH_POR_GRUPO.filter((o) => publicoCasaComLista(o.publicos, pubAtual.id))
         : [];
       const totalObsExibidos = observatoriosDoTema.length + obsAmbVinculados.length + obsDhVinculados.length;
 
@@ -3378,10 +3610,13 @@ function gerarTextoPlanoResumo(proc, unidade) {
   const sysUfResumo = ufResumo ? SISTEMA_JUDICIAL_POR_UF[ufResumo] : null;
 
   const linhas = [
-    '⚖️ *MEU RESUMO PARA ATENDIMENTO NA DEFENSORIA PÚBLICA*',
+    '⚖️ *MEU RESUMO PARA ATENDIMENTO / DENÚNCIA — ACESSO À JUSTIÇA*',
     '',
     `*1. Caso:* ${proc.titulo}`,
-    pub ? `*Público-Alvo:* ${pub.nome}` : null,
+    pub ? `*Público-Alvo / Causa:* ${pub.nome}` : null,
+    state.ocorrenciaAmbiental?.uf
+      ? `*⚠️ Local onde o Evento Ambiental Ocorreu (Competência):* ${state.ocorrenciaAmbiental.cidade ? state.ocorrenciaAmbiental.cidade + ' / ' : ''}${state.ocorrenciaAmbiental.uf}${ORGAOS_AMBIENTAIS_POR_UF[state.ocorrenciaAmbiental.uf] ? ` (OEMA: ${ORGAOS_AMBIENTAIS_POR_UF[state.ocorrenciaAmbiental.uf].sigla} — ${ORGAOS_AMBIENTAIS_POR_UF[state.ocorrenciaAmbiental.uf].telefone})` : ''}`
+      : null,
     `*Qual Defensoria procurar:* ${esferaInfo.sigla} — ${esferaInfo.nome}`,
     baseLegal ? `*Base Legal:* ${baseLegal.leis}` : null,
     baseLegal?.prazoLimite ? `*⏳ Prazo-Limite:* ${baseLegal.prazoLimite}` : null,
@@ -3517,7 +3752,7 @@ function renderizarPasso5Documentos() {
     </div>
 
     ${
-      state.publicoSelecionadoId === 'natureza_meio_ambiente' || ORGAOS_POR_ACAO_AMBIENTAL[proc.id]
+      ehPerfilNatureza(state.publicoSelecionadoId) || ORGAOS_POR_ACAO_AMBIENTAL[proc.id]
         ? `<details class="victim-rights-box" style="border-left-color: #15803d;" open>
             <summary>${PRODUCAO_PROVAS_CIENTIFICAS_AMBIENTAIS.titulo}</summary>
             <p style="margin:8px 0 0; font-size:0.86rem; color:var(--text-secondary);">
@@ -4093,6 +4328,8 @@ function configurarEventos() {
 
   // Busca por CEP com validação inline
   configurarValidacaoInlineCEP();
+  // Painel separado: Local onde o evento ambiental ocorreu (Passo 3.1)
+  configurarOcorrenciaAmbiental();
 
   // Busca de UF e Cidade (IBGE)
   document.getElementById('select-uf')?.addEventListener('change', (e) => {

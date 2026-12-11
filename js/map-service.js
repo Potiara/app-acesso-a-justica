@@ -389,6 +389,7 @@ export class GerenciadorMapa {
     this.map = null;
     this.markersLayer = null;
     this.userMarker = null;
+    this.eventMarker = null;
     this.markersById = new Map();
     this.pendingUnidades = null;
     this.pendingFocar = false;
@@ -456,7 +457,45 @@ export class GerenciadorMapa {
 
     this.userMarker = window.L.marker([lat, lng], { icon: userIcon })
       .addTo(this.map)
-      .bindPopup(`<strong>${rotulo}</strong>`);
+      .bindPopup(`<strong>📍 Onde você está:</strong><br/>${rotulo}`);
+  }
+
+  definirLocalOcorrenciaAmbiental(lat, lng, rotulo = 'Local onde o evento ambiental ocorreu') {
+    if (!this.map) {
+      this.inicializar();
+    }
+    if (!this.map || typeof window.L === 'undefined') return;
+
+    if (this.eventMarker) {
+      this.map.removeLayer(this.eventMarker);
+    }
+
+    const eventIcon = window.L.divIcon({
+      className: 'custom-map-marker marker-event',
+      html: `<div class="marker-pin marker-pin-event" title="${rotulo}" aria-label="${rotulo}">⚠️</div>`,
+      iconSize: [40, 40],
+      iconAnchor: [20, 36],
+      popupAnchor: [0, -32]
+    });
+
+    this.eventMarker = window.L.marker([lat, lng], { icon: eventIcon })
+      .addTo(this.map)
+      .bindPopup(`<strong>⚠️ Local do Evento Ambiental (Competência de Fiscalização):</strong><br/>${rotulo}`)
+      .openPopup();
+
+    if (this.userMarker) {
+      const bounds = window.L.latLngBounds([this.userMarker.getLatLng(), [lat, lng]]);
+      this.map.fitBounds(bounds.pad(0.25), { maxZoom: 12 });
+    } else {
+      this.map.setView([lat, lng], 10);
+    }
+  }
+
+  limparLocalOcorrenciaAmbiental() {
+    if (this.map && this.eventMarker) {
+      this.map.removeLayer(this.eventMarker);
+    }
+    this.eventMarker = null;
   }
 
   renderizarUnidades(unidades, focarMaisProxima = false, posicaoReferencia = null) {

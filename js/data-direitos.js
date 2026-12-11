@@ -70,14 +70,42 @@ export const ESFERAS_INFO = {
   }
 };
 
+export const PERFIS_NATUREZA_IDS = [
+  'natureza_sujeito_direitos',
+  'natureza_vetores_degradacao',
+  'natureza_meio_ambiente'
+];
+
+export function ehPerfilNatureza(publicoId) {
+  return PERFIS_NATUREZA_IDS.includes(publicoId);
+}
+
+export function publicoCasaComLista(listaPublicos, publicoId) {
+  if (!publicoId || !Array.isArray(listaPublicos)) return false;
+  if (listaPublicos.includes(publicoId)) return true;
+  if (ehPerfilNatureza(publicoId) && listaPublicos.includes('natureza_meio_ambiente')) {
+    return true;
+  }
+  return false;
+}
+
 export const PUBLICOS_ALVO = [
   {
-    id: 'natureza_meio_ambiente',
-    nome: 'Natureza (Meio Ambiente, Florestas, Águas e Fauna)',
-    icone: '🌳',
-    descricaoCurta: 'Desmatamento ilegal, garimpo, queimadas, poluição de rios/ar, agrotóxicos, barragens, maus-tratos a animais e defesa de biomas.',
+    id: 'natureza_sujeito_direitos',
+    nome: 'Sujeito de Direitos da Natureza — Brasil',
+    icone: '🌎',
+    descricaoCurta: 'Biomas, florestas, rios, nascentes, mangues, oceanos, fauna silvestre, animais domésticos, Unidades de Conservação e territórios vivos.',
     explicacaoSimples:
-      'A natureza é sujeito de direitos próprios, com personalidade jurídica. Tem valor intrínseco, coletivo, atemporal. Dê sua voz a ela. A Constituição Federal (art. 225) reconhece o direito ao meio ambiente ecologicamente equilibrado como bem de uso comum. Qualquer pessoa pode denunciar crimes e danos ambientais — inclusive de forma anônima e sem limite de renda — junto ao IBAMA (0800 061 8080), ICMBio, MPF (4ª CCR), Ministérios Públicos Estaduais (CAOMA/GAEMA), OGES/DPU e Órgãos Ambientais Estaduais (OEMAs).',
+      'A natureza é sujeito de direitos próprios, com personalidade jurídica. Tem valor intrínseco, coletivo, atemporal. Dê sua voz a ela. Este subperfil protege diretamente biomas, águas, fauna e ecossistemas brasileiros (CF/88 art. 225), acionando IBAMA, ICMBio, MPF (4ª CCR), MPEs (CAOMA/GAEMA), Defensorias (ADI 3.943/STF) e OEMAs — de forma gratuita, sem limite de renda e com opção de anonimato.',
+    destaque: true
+  },
+  {
+    id: 'natureza_vetores_degradacao',
+    nome: 'Vetores de Degradação e Problemas Ambientais',
+    icone: '🚨',
+    descricaoCurta: 'Estou vendo um problema ambiental agora (desmatamento, fogo, garimpo, poluição, esgoto, agrotóxicos, obra irregular ou barragem): o que faço com segurança e quem responde?',
+    explicacaoSimples:
+      'Pensado para responder imediatamente à pergunta: "Estou vendo um problema ambiental (qualquer um). O que eu faço agora, com segurança, e quem tem o dever de responder?". Prioriza segurança pessoal (jamais confronte infratores), preservação de provas e identificação exata do órgão fiscalizador conforme o local onde o evento ocorreu (LC nº 140/2011).',
     destaque: true
   },
   {
@@ -879,6 +907,30 @@ export const TIPOS_PROCESSOS = [
  * atende o perfil escolhido na Etapa 1, seguida das ações complementares em ordem decrescente.
  */
 export const PRIORIDADE_ACOES_POR_PUBLICO = {
+  natureza_sujeito_direitos: [
+    'maus_tratos_animais_trafico_fauna',
+    'denuncia_desmatamento_garimpo_queimadas',
+    'poluicao_agua_ar_agrotoxicos_residuos',
+    'direitos_povos_indigenas_territorio',
+    'direitos_comunidades_tradicionais_quilombolas',
+    'licenciamento_obras_impacto_ambiental',
+    'desastres_barragens_racismo_ambiental',
+    'poluicao_sonora_arborizacao_esgoto_urbano',
+    'direitos_catadores_materiais_reciclaveis',
+    'seguranca_alimentar_desastres_calamidades'
+  ],
+  natureza_vetores_degradacao: [
+    'denuncia_desmatamento_garimpo_queimadas',
+    'poluicao_agua_ar_agrotoxicos_residuos',
+    'desastres_barragens_racismo_ambiental',
+    'licenciamento_obras_impacto_ambiental',
+    'poluicao_sonora_arborizacao_esgoto_urbano',
+    'maus_tratos_animais_trafico_fauna',
+    'direitos_catadores_materiais_reciclaveis',
+    'seguranca_alimentar_desastres_calamidades',
+    'direitos_povos_indigenas_territorio',
+    'direitos_comunidades_tradicionais_quilombolas'
+  ],
   natureza_meio_ambiente: [
     'denuncia_desmatamento_garimpo_queimadas',
     'poluicao_agua_ar_agrotoxicos_residuos',

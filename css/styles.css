@@ -3008,6 +3008,36 @@ body.high-contrast .main-nav-btn.active {
   border-top: 2px dashed var(--border-strong);
 }
 
+.natureza-subprofiles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.event-location-box {
+  background: #fff7ed;
+  border: 2px solid #ea580c;
+}
+
+body.high-contrast .event-location-box {
+  background: #141414;
+  border-color: #facc15;
+}
+
+.dot-event {
+  background: #dc2626;
+  border: 2px solid #fef08a;
+}
+
+.marker-pin-event {
+  background: #dc2626;
+  color: #ffffff;
+  border: 3px solid #fef08a;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.55);
+  font-size: 1.15rem;
+}
+
 @media (max-width: 760px) {
   body {
     padding-bottom: 78px;
