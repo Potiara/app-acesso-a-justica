@@ -1365,3 +1365,56 @@ export const BASE_LEGAL_POR_PROCESSO = {
       'A Lei do Superendividamento protege o mínimo existencial da família, permitindo renegociar todas as dívidas de consumo em bloco com plano de pagamento de até 5 anos sem comprometer alimentação, moradia e saúde.'
   }
 };
+
+/**
+ * Guia Prático: E o que fazer caso haja falha de atendimento na Defensoria Pública?
+ */
+export const GUIA_FALHA_ATENDIMENTO_DEFENSORIA = {
+  titulo: '🛡️ E o que fazer caso haja falha de atendimento na Defensoria?',
+  subtitulo:
+    'Se houver recusa indevida, erro de triagem, demora abusiva, perda de prazo ou mau atendimento na Defensoria Pública (DPE/DPDF ou DPU), siga esta ordem prática:',
+  passos: [
+    {
+      icone: '📢',
+      titulo: '1. Ouvidoria-Geral da própria Defensoria (Ouvidoria Externa / Fala.BR)',
+      texto:
+        'Nas Defensorias Estaduais (LC nº 80/1994, art. 105-B), a Ouvidoria-Geral é Externa (chefiada por representante da sociedade civil, independente da carreira), criada para receber reclamações e cobrar providências imediatas. Na DPU (Federal), registre na Ouvidoria-Geral da DPU ou via Fala.BR (falabr.cgu.gov.br). Peça sempre o número de protocolo e exija a negativa por escrito e fundamentada.',
+      lei: 'LC nº 80/1994, art. 105-B • Fala.BR (falabr.cgu.gov.br)'
+    },
+    {
+      icone: '⚖️',
+      titulo: '2. Corregedoria-Geral da Defensoria Pública',
+      texto:
+        'É o órgão disciplinar interno que apura condutas irregulares de defensores e servidores. Acione em casos de erro funcional grave, omissão, perda de prazo processual, negligência ou tratamento desrespeitoso.',
+      lei: 'LC nº 80/1994, art. 105'
+    },
+    {
+      icone: '📄',
+      titulo: '3. Defensor Público-Geral / Conselho Superior (Recurso contra recusa)',
+      texto:
+        'Se o atendimento foi negado por suposto excesso de renda ou erro na análise de competência, você tem direito de apresentar recurso administrativo pedindo a revisão da recusa (com a negativa por escrito).',
+      lei: 'CF/88 art. 5º, XXXIV e LXXIV • LC nº 80/1994'
+    },
+    {
+      icone: '🏛️',
+      titulo: '4. Ministério Público (MPE ou MPF — Disque 127)',
+      texto:
+        'Quando a falha é estrutural/coletiva (omissão continuada na comarca, recusa a grupos vulneráveis como mulheres em risco, crianças, idosos, PcDs ou urgências de saúde), o Ministério Público pode intervir como fiscal da ordem jurídica.',
+      lei: 'CF/88 art. 127 • Disque 127'
+    },
+    {
+      icone: '⏳',
+      titulo: '5. Como não perder prazo urgente enquanto reclama',
+      texto:
+        'Informe diretamente ao juiz da comarca (no balcão do fórum ou petição simples) que não conseguiu atendimento na Defensoria e peça nomeação de advogado dativo gratuito (convênio OAB/Estado). Outras alternativas gratuitas imediatas: Núcleos de Prática Jurídica (NPJs) de faculdades de Direito ou Jus Postulandi / Atermação no Juizado Especial.',
+      lei: 'CPC art. 72 e art. 98 • Convênios OAB / Advocacia Dativa'
+    },
+    {
+      icone: '🛡️',
+      titulo: '6. Se o erro causou prejuízo concreto (ex.: perda de prazo judicial)',
+      texto:
+        'Caso um erro comprovado da Defensoria (como perda de prazo que levou à derrota no processo) cause dano material ou moral, o ente público (Estado ou União) responde civilmente de forma objetiva, cabendo ação de indenização.',
+      lei: 'CF/88 art. 37, §6º (Responsabilidade Civil Objetiva do Estado)'
+    }
+  ]
+};

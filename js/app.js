@@ -24,7 +24,8 @@ import {
   DIREITOS_VITIMA_E_LEIS,
   CRITERIOS_RENDA_DEFENSORIAS,
   BASE_LEGAL_POR_PROCESSO,
-  PRIORIDADE_ACOES_POR_PUBLICO
+  PRIORIDADE_ACOES_POR_PUBLICO,
+  GUIA_FALHA_ATENDIMENTO_DEFENSORIA
 } from './data-direitos.js';
 import {
   UNIDADES_DEFENSORIA,
@@ -54,6 +55,7 @@ import {
   JUS_POSTULANDI_POR_PROCESSO,
   SISTEMAS_JUDICIAIS_INFO,
   SISTEMA_JUDICIAL_POR_UF,
+  GUIA_CERTIFICADO_DIGITAL_SISTEMAS,
   STEP_NUMBER_TO_STATE
 } from './fsm-triagem.js';
 import {
@@ -691,6 +693,110 @@ function atualizarMenuPrincipalAtivo() {
   });
 }
 
+function renderizarAccordionFalhaDefensoria() {
+  const g = GUIA_FALHA_ATENDIMENTO_DEFENSORIA;
+  return `
+    <details class="clean-accordion" style="margin-top:16px;">
+      <summary>
+        <span><strong>${g.titulo}</strong></span>
+        <span class="accordion-hint">Ver a quem recorrer</span>
+      </summary>
+      <div class="cadunico-box" style="margin-top:8px;">
+        <p style="margin:0 0 10px; font-size:0.88rem; color:var(--text-secondary);">${g.subtitulo}</p>
+        <div class="victim-rights-grid">
+          ${g.passos
+            .map(
+              (p) => `
+            <article class="victim-right-item">
+              <strong>${p.icone} ${p.titulo}</strong>
+              <span>${p.texto}</span>
+              <span class="victim-right-law">📚 ${p.lei}</span>
+            </article>
+          `
+            )
+            .join('')}
+        </div>
+      </div>
+    </details>
+  `;
+}
+
+function renderizarCartoesSistemasECertificado() {
+  const cert = GUIA_CERTIFICADO_DIGITAL_SISTEMAS;
+  return `
+    <div class="jus-situations-grid" style="margin-bottom:12px;">
+      ${SISTEMAS_JUDICIAIS_INFO.map(
+        (sys) => `
+        <article class="jus-situation-card">
+          <strong>${sys.icone} ${sys.nome}</strong>
+          <span style="font-size:0.8rem; font-weight:700; color:var(--color-dpu-text);">${sys.esferaResumo}</span>
+          <span><strong>Onde é usado:</strong> ${sys.estadosUso}</span>
+          <span><strong>Como acessar:</strong> ${sys.comoAcessar}</span>
+          <span><strong>🔐 Certificado Digital:</strong> ${sys.exigeCertificado}</span>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;">
+            <a href="${sys.urlAcessoDownload}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-primary btn-sm">
+              ${sys.labelAcessoDownload} →
+            </a>
+            <a href="${sys.urlAjuda}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">
+              ${sys.labelAjuda} →
+            </a>
+          </div>
+        </article>
+      `
+      ).join('')}
+    </div>
+
+    <details class="clean-accordion" style="margin-bottom:14px;">
+      <summary>
+        <span><strong>${cert.titulo}</strong></span>
+        <span class="accordion-hint">Ver exigência por sistema e como obter</span>
+      </summary>
+      <div class="cadunico-box" style="margin-top:8px;">
+        <p style="margin:0 0 10px; font-size:0.88rem;">${cert.resumo}</p>
+        <div style="overflow-x:auto; margin-bottom:12px;">
+          <table style="width:100%; border-collapse:collapse; font-size:0.83rem; background:var(--bg-surface); border:1px solid var(--border-color);">
+            <thead>
+              <tr style="background:var(--color-dpu); color:#fff; text-align:left;">
+                <th style="padding:7px 9px;">Sistema</th>
+                <th style="padding:7px 9px;">Exige Certificado Digital?</th>
+                <th style="padding:7px 9px;">Como funciona na prática</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${cert.porSistema
+                .map(
+                  (row) => `
+                <tr style="border-top:1px solid var(--border-color);">
+                  <td style="padding:7px 9px; font-weight:800;">${row.sistema}</td>
+                  <td style="padding:7px 9px; font-weight:700;">${row.exige}</td>
+                  <td style="padding:7px 9px;">${row.detalhe}</td>
+                </tr>
+              `
+                )
+                .join('')}
+            </tbody>
+          </table>
+        </div>
+        <div class="victim-rights-grid">
+          ${cert.comoConseguir
+            .map(
+              (c) => `
+            <article class="victim-right-item">
+              <strong>${c.icone} ${c.titulo}</strong>
+              <span>${c.texto}</span>
+              <a href="${c.url}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm" style="margin-top:6px; align-self:flex-start;">
+                🔗 ${c.urlLabel} →
+              </a>
+            </article>
+          `
+            )
+            .join('')}
+        </div>
+      </div>
+    </details>
+  `;
+}
+
 function renderizarViewDireitos() {
   const container = document.getElementById('conteudo-view-direitos');
   if (!container) return;
@@ -750,19 +856,7 @@ function renderizarViewDireitos() {
         }
       </div>
 
-      <div class="jus-situations-grid" style="margin-bottom:12px;">
-        ${SISTEMAS_JUDICIAIS_INFO.map(
-          (sys) => `
-          <article class="jus-situation-card">
-            <strong>${sys.icone} ${sys.nome}</strong>
-            <span style="font-size:0.8rem; font-weight:700; color:var(--color-dpu-text);">${sys.esferaResumo}</span>
-            <span><strong>Onde é usado:</strong> ${sys.estadosUso}</span>
-            <span><strong>Como acessar:</strong> ${sys.comoAcessar}</span>
-            <a href="${sys.urlAjuda}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="victim-right-law" style="text-decoration:underline;">🔗 Ajuda / Portal oficial →</a>
-          </article>
-        `
-        ).join('')}
-      </div>
+      ${renderizarCartoesSistemasECertificado()}
 
       <strong style="display:block; font-size:0.92rem; margin-bottom:6px;">${JUS_POSTULANDI_PJE_INFO.situacoesTitulo}</strong>
       <div class="jus-situations-grid">
@@ -2833,20 +2927,8 @@ function renderizarObservatoriosEDenuncias() {
             <span class="accordion-hint">Expandir guia</span>
           </summary>
           <div style="padding-top:10px;">
-            <strong style="display:block; font-size:0.92rem; margin-bottom:6px;">💻 Sistemas Judiciais no Brasil (Onde cada um é usado e como acessar para Jus Postulandi):</strong>
-            <div class="jus-situations-grid" style="margin-bottom:12px;">
-              ${SISTEMAS_JUDICIAIS_INFO.map(
-                (sys) => `
-                <article class="jus-situation-card">
-                  <strong>${sys.icone} ${sys.nome}</strong>
-                  <span style="font-size:0.8rem; font-weight:700; color:var(--color-dpu-text);">${sys.esferaResumo}</span>
-                  <span><strong>Onde é usado:</strong> ${sys.estadosUso}</span>
-                  <span><strong>Como acessar:</strong> ${sys.comoAcessar}</span>
-                  <a href="${sys.urlAjuda}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="victim-right-law" style="text-decoration:underline;">🔗 Ajuda / Portal oficial →</a>
-                </article>
-              `
-              ).join('')}
-            </div>
+            <strong style="display:block; font-size:0.92rem; margin-bottom:6px;">💻 Sistemas Judiciais no Brasil (Acesso/Download, Ajuda Documentada e Certificado Digital):</strong>
+            ${renderizarCartoesSistemasECertificado()}
 
             <strong style="display:block; font-size:0.9rem; margin-bottom:6px;">${JUS_POSTULANDI_PJE_INFO.situacoesTitulo}</strong>
             <div class="jus-situations-grid">
@@ -3316,6 +3398,8 @@ function renderizarPasso5Documentos() {
           ${CADUNICO_DOCUMENTACAO_INFO.documentosParaLevar.map((d) => `<li>${d}</li>`).join('')}
         </ul>
       </div>
+
+      ${renderizarAccordionFalhaDefensoria()}
     `;
     document.getElementById('btn-docs-ir-fluxo')?.addEventListener('click', () => {
       navegarMenuPrincipal('fluxo');
@@ -3524,6 +3608,8 @@ function renderizarPasso5Documentos() {
         📋 Copiar Texto (Documentos + Endereço)
       </button>
     </div>
+
+    ${renderizarAccordionFalhaDefensoria()}
   `;
 
   // Voltar ao Passo 3 para definir cidade/GPS/CEP
