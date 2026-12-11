@@ -469,9 +469,9 @@ function renderizarIntroducao() {
 
     <div class="intro-steps-preview">
       <strong>🗺️ Como funciona (uma pergunta por vez, sem burocracia):</strong>
-      <ol>
+      <ul style="list-style:none; padding-left:0; margin:6px 0 0;">
         ${INTRODUCAO_PROJETO.comoFunciona.map((passo) => `<li>${passo}</li>`).join('')}
-      </ol>
+      </ul>
     </div>
 
     <section class="intro-mission-box" style="border-left-color: #0284c7;" aria-labelledby="titulo-ods-onu">
