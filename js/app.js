@@ -74,6 +74,10 @@ import {
   OBSERVATORIOS_AMBIENTAIS_REFERENCIA,
   MONITORAMENTO_SATELITE_AMBIENTAL
 } from './data-ambiental.js';
+import {
+  OBSERVATORIOS_DH_TRANSVERSAIS,
+  OBSERVATORIOS_DH_POR_GRUPO
+} from './data-observatorios-dh.js';
 
 const STORAGE_KEY = 'acesso_a_justica_prefs_v4';
 const fsm = new TriagemFSM();
@@ -83,6 +87,8 @@ const state = {
   // Preferências visuais e de navegação
   appMode: 'wizard',
   activeMainView: 'fluxo', // 'fluxo' | 'direitos' | 'observatorios' | 'sobre' | 'documentos'
+  abaObservatoriosAtiva: 'ambiental', // 'ambiental' | 'direitos_humanos'
+  filtroGrupoObsDh: 'TODOS',
   activeStep: 0, // 0 = INTRO | 1..5 = Passos da FSM
   mostrarObservatoriosPasso32: false,
   fontScale: 1,
@@ -898,47 +904,78 @@ function renderizarBlocoMonitoramentoSatelite() {
   `;
 }
 
+function renderizarCartaoObsDh(obs, destaque = false) {
+  return `
+    <article class="observatorio-card ${destaque ? 'recommended' : ''}">
+      <div class="observatorio-card-top">
+        <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <span class="badge badge-dpu">👥 ${obs.grupoLabel}</span>
+          <span class="badge badge-neutral">📊 ${obs.tipoProva}</span>
+          ${destaque ? '<span class="badge badge-urgente">⭐ Relacionado ao seu perfil</span>' : ''}
+        </div>
+      </div>
+      <h4 class="observatorio-title">${obs.titulo}</h4>
+      <p class="observatorio-orgao">🏛️ ${obs.orgao}</p>
+      <p style="margin:0 0 6px; font-size:0.82rem; color:var(--text-secondary);">📅 <strong>Período dos dados:</strong> ${obs.periodoDados}</p>
+      <p class="observatorio-desc">${obs.descricao}</p>
+      ${
+        obs.subnotificacao
+          ? `<div style="margin:6px 0 8px; padding:7px 10px; background:#fffbeb; border:1px solid #f59e0b; border-left:4px solid #d97706; border-radius:6px; font-size:0.82rem; color:#78350f;">⚠️ <strong>Subnotificação:</strong> ${obs.subnotificacao}</div>`
+          : ''
+      }
+      <div class="observatorio-actions">
+        ${
+          obs.url
+            ? `<a href="${obs.url}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-primary btn-sm">🌐 Acessar Fonte / Observatório →</a>`
+            : `<span class="observatorio-url-tag">📌 Fonte de referência oficial (consulte pelo nome acima no portal do órgão)</span>`
+        }
+      </div>
+    </article>
+  `;
+}
+
 function renderizarViewObservatorios() {
   const container = document.getElementById('conteudo-view-observatorios');
   if (!container) return;
 
   const pubAtual = PUBLICOS_ALVO.find((p) => p.id === state.publicoSelecionadoId);
   const procAtual = TIPOS_PROCESSOS.find((p) => p.id === state.processoSelecionadoId);
+  const abaAtiva = state.abaObservatoriosAtiva || 'ambiental';
 
   const obsAmbientais = OBSERVATORIOS_AMBIENTAIS_REFERENCIA.map((obs) => {
     const matchPublico = Boolean(pubAtual && obs.publicos.includes(pubAtual.id));
     const matchProcesso = Boolean(procAtual && obs.processos.includes(procAtual.id));
     return { ...obs, matchPublico, matchProcesso, vinculado: matchPublico || matchProcesso };
   });
+  obsAmbientais.sort((a, b) => Number(b.matchProcesso) - Number(a.matchProcesso) || Number(b.matchPublico) - Number(a.matchPublico));
 
-  const obsDireitos = OBSERVATORIOS_E_DENUNCIAS_DIGITAIS.filter(
+  const obsDpuDpe = OBSERVATORIOS_E_DENUNCIAS_DIGITAIS.filter(
     (item) => ehObservatorio(item) && item.id !== 'oges-dpu-garimpo-socioambiental'
   ).map((obs) => {
     const matchPublico = Boolean(pubAtual && obs.publicos.includes(pubAtual.id));
     const matchProcesso = Boolean(procAtual && obs.processos.includes(procAtual.id));
     return { ...obs, matchPublico, matchProcesso, vinculado: matchPublico || matchProcesso };
   });
+  obsDpuDpe.sort((a, b) => Number(b.matchProcesso) - Number(a.matchProcesso) || Number(b.matchPublico) - Number(a.matchPublico));
 
-  obsAmbientais.sort((a, b) => Number(b.matchProcesso) - Number(a.matchProcesso) || Number(b.matchPublico) - Number(a.matchPublico));
-  obsDireitos.sort((a, b) => Number(b.matchProcesso) - Number(a.matchProcesso) || Number(b.matchPublico) - Number(a.matchPublico));
+  const filtroGrupo = state.filtroGrupoObsDh || 'TODOS';
+  const obsDhFiltrados = OBSERVATORIOS_DH_POR_GRUPO.filter(
+    (obs) => filtroGrupo === 'TODOS' || obs.publicos.includes(filtroGrupo)
+  ).sort((a, b) => {
+    const am = Boolean(pubAtual && a.publicos.includes(pubAtual.id));
+    const bm = Boolean(pubAtual && b.publicos.includes(pubAtual.id));
+    return Number(bm) - Number(am);
+  });
 
-  container.innerHTML = `
-    <div class="section-header">
-      <div>
-        <span class="section-kicker">Observar Dados &amp; Ver por Satélite • Separado dos Canais de Denúncia</span>
-        <h2 id="titulo-view-observatorios" class="section-title" tabindex="-1">🔭 Observatórios e Monitoramento Ambiental por Satélite</h2>
-      </div>
-      <button type="button" class="btn-primary btn-sm" data-goto-fluxo="true">
-        🧭 Voltar ao Fluxo Guiado →
-      </button>
-    </div>
+  const opcoesGruposDh = PUBLICOS_ALVO.filter((p) => p.id !== 'natureza_meio_ambiente')
+    .map(
+      (p) =>
+        `<option value="${p.id}" ${filtroGrupo === p.id ? 'selected' : ''}>${p.icone} ${p.nome}</option>`
+    )
+    .join('');
 
-    <div style="margin:0 0 14px; padding:11px 14px; background:var(--bg-surface-alt); border:1px solid var(--border-color); border-left:5px solid var(--color-dpe); border-radius:8px; font-size:0.88rem;">
-      <strong>Como usar esta seção:</strong> Denúncia, dado sistematizado e alerta de satélite <strong>não são a mesma coisa</strong>. Para <strong>Denunciar agora</strong> (IBAMA 0800 061 8080, Ouvidoria do MPF e DPU/OGES), use a etapa <strong>3.2 Canais Digitais</strong> no Fluxo Guiado. Aqui você encontra <strong>1. Observar dados (Observatórios)</strong> e <strong>2. Ver por satélite (Monitoramento Ambiental)</strong>.
-      ${pubAtual ? `<br /><strong>Tema ativo na sua triagem:</strong> ${pubAtual.icone} ${pubAtual.nome}${procAtual ? ` • ${procAtual.titulo}` : ''}.` : ''}
-    </div>
-
-    <h3 style="margin:0 0 10px;">🌿 1. Observatórios Ambientais e de Conflitos Socioambientais</h3>
+  const conteudoAmbiental = `
+    <h3 style="margin:0 0 10px;">🌿 Observatórios Ambientais e de Conflitos Socioambientais (${obsAmbientais.length})</h3>
     <div class="observatorios-grid" style="margin-bottom:18px;">
       ${obsAmbientais
         .map(
@@ -976,10 +1013,33 @@ function renderizarViewObservatorios() {
         )
         .join('')}
     </div>
+    ${renderizarBlocoMonitoramentoSatelite()}
+  `;
 
-    <h3 style="margin:14px 0 10px;">👥 2. Observatórios de Direitos Humanos (DPU e DPEs)</h3>
+  const conteudoDireitosHumanos = `
+    <div style="margin:0 0 14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:10px 14px; background:var(--bg-surface-alt); border:1px solid var(--border-color); border-radius:10px;">
+      <label for="select-filtro-grupo-obs-dh" style="font-weight:700; font-size:0.88rem;">🎯 Filtrar Observatórios por Público-Alvo (15 GTs da DPU e DPEs):</label>
+      <select id="select-filtro-grupo-obs-dh" style="padding:6px 10px; border-radius:8px; border:1px solid var(--border-strong); background:var(--bg-surface); color:var(--text-primary); max-width:100%;">
+        <option value="TODOS" ${filtroGrupo === 'TODOS' ? 'selected' : ''}>🌐 Mostrar todos os grupos (${OBSERVATORIOS_DH_POR_GRUPO.length} fontes)</option>
+        ${opcoesGruposDh}
+      </select>
+    </div>
+
+    <h3 style="margin:0 0 10px;">🌐 Observatórios Transversais (Valem para quase todos os grupos)</h3>
+    <div class="observatorios-grid" style="margin-bottom:18px;">
+      ${OBSERVATORIOS_DH_TRANSVERSAIS.map((obs) => renderizarCartaoObsDh(obs, false)).join('')}
+    </div>
+
+    <h3 style="margin:14px 0 10px;">👥 Observatórios por Grupo Social (${obsDhFiltrados.length})</h3>
+    <div class="observatorios-grid" style="margin-bottom:18px;">
+      ${obsDhFiltrados
+        .map((obs) => renderizarCartaoObsDh(obs, Boolean(pubAtual && obs.publicos.includes(pubAtual.id))))
+        .join('')}
+    </div>
+
+    <h3 style="margin:14px 0 10px;">⚖️ Observatórios Institucionais das Defensorias Públicas (DPU e DPEs)</h3>
     <div class="observatorios-grid">
-      ${obsDireitos
+      ${obsDpuDpe
         .map(
           (obs) => `
         <article class="observatorio-card ${obs.vinculado ? 'recommended' : ''}">
@@ -1004,9 +1064,62 @@ function renderizarViewObservatorios() {
         )
         .join('')}
     </div>
-
-    ${renderizarBlocoMonitoramentoSatelite()}
   `;
+
+  container.innerHTML = `
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">Observar Dados &amp; Ver por Satélite • Separado dos Canais de Denúncia</span>
+        <h2 id="titulo-view-observatorios" class="section-title" tabindex="-1">🔭 Observatórios</h2>
+      </div>
+      <button type="button" class="btn-primary btn-sm" data-goto-fluxo="true">
+        🧭 Voltar ao Fluxo Guiado →
+      </button>
+    </div>
+
+    <div style="margin:0 0 14px; padding:11px 14px; background:var(--bg-surface-alt); border:1px solid var(--border-color); border-left:5px solid var(--color-dpe); border-radius:8px; font-size:0.88rem;">
+      <strong>Escolha o grupo abaixo a um clique:</strong> denúncia, dado sistematizado e alerta de satélite <strong>não são a mesma coisa</strong>. Para <strong>Denunciar agora</strong>, use a etapa <strong>3.2 Canais Digitais</strong> no Fluxo Guiado.
+      ${pubAtual ? `<br /><strong>Perfil ativo na sua triagem:</strong> ${pubAtual.icone} ${pubAtual.nome}${procAtual ? ` • ${procAtual.titulo}` : ''}.` : ''}
+    </div>
+
+    <!-- Seletor de 2 Grupos a 1 Clique -->
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; margin-bottom:18px;" role="tablist" aria-label="Grupos de Observatórios">
+      <button
+        type="button"
+        role="tab"
+        aria-selected="${abaAtiva === 'ambiental' ? 'true' : 'false'}"
+        data-obs-grupo="ambiental"
+        class="${abaAtiva === 'ambiental' ? 'btn-primary' : 'btn-secondary'}"
+        style="padding:12px 16px; font-size:0.95rem; font-weight:800;"
+      >
+        🌿 Observatórios e Monitoramento Ambiental
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="${abaAtiva === 'direitos_humanos' ? 'true' : 'false'}"
+        data-obs-grupo="direitos_humanos"
+        class="${abaAtiva === 'direitos_humanos' ? 'btn-primary' : 'btn-secondary'}"
+        style="padding:12px 16px; font-size:0.95rem; font-weight:800;"
+      >
+        👥 Observatórios de Direitos Humanos
+      </button>
+    </div>
+
+    ${abaAtiva === 'ambiental' ? conteudoAmbiental : conteudoDireitosHumanos}
+  `;
+
+  container.querySelectorAll('[data-obs-grupo]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.abaObservatoriosAtiva = btn.getAttribute('data-obs-grupo') || 'ambiental';
+      renderizarViewObservatorios();
+    });
+  });
+
+  document.getElementById('select-filtro-grupo-obs-dh')?.addEventListener('change', (e) => {
+    state.filtroGrupoObsDh = e.target.value || 'TODOS';
+    renderizarViewObservatorios();
+  });
 
   container.querySelector('[data-goto-fluxo]')?.addEventListener('click', () => {
     navegarMenuPrincipal('fluxo');
@@ -2962,7 +3075,10 @@ function renderizarObservatoriosEDenuncias() {
           (pubAtual && o.publicos.includes(pubAtual.id)) ||
           (procAtual && o.processos.includes(procAtual.id))
       );
-      const totalObsExibidos = observatoriosDoTema.length + obsAmbVinculados.length;
+      const obsDhVinculados = pubAtual
+        ? OBSERVATORIOS_DH_POR_GRUPO.filter((o) => o.publicos.includes(pubAtual.id))
+        : [];
+      const totalObsExibidos = observatoriosDoTema.length + obsAmbVinculados.length + obsDhVinculados.length;
 
       blocoObsSep.hidden = false;
       blocoObsSep.innerHTML = `
@@ -2976,6 +3092,13 @@ function renderizarObservatoriosEDenuncias() {
             }
           </p>
         </div>
+        ${
+          obsDhVinculados.length > 0
+            ? `<div class="observatorios-grid" style="margin-bottom:14px;">
+                ${obsDhVinculados.map((obs) => renderizarCartaoObsDh(obs, true)).join('')}
+              </div>`
+            : ''
+        }
         ${
           obsAmbVinculados.length > 0
             ? `<div class="observatorios-grid" style="margin-bottom:14px;">
