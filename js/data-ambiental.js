@@ -137,15 +137,15 @@ export const ORGAOS_POR_ACAO_AMBIENTAL = {
 export const CANAIS_AMBIENTAIS_FEDERAIS = [
   {
     id: 'ibama-linha-verde',
-    titulo: 'IBAMA — Linha Verde (0800 061 8080) e Denúncias Ambientais Federais',
+    titulo: 'IBAMA — Linha Verde (0800 061 8080) / Apresentar Denúncia Ambiental',
     orgao: 'Instituto Brasileiro do Meio Ambiente e dos Recursos Naturais Renováveis (IBAMA)',
     esfera: 'AMBIENTAL',
-    tipoCanal: 'Denúncia Ambiental Federal (Telefone Gratuito, E-mail e Online)',
-    telefone: '0800 061 8080 (gratuito)',
+    tipoCanal: 'Denúncia Ambiental Oficial (Identificada ou Anônima)',
+    telefone: '0800 061 8080 (segunda a sexta, 7h às 19h • Linha Verde 0800-61-8080)',
     email: 'linhaverde.sede@ibama.gov.br',
-    url: 'https://www.gov.br/ibama/pt-br',
+    url: 'https://www.gov.br/pt-br/servicos/apresentar-denuncia-ambiental',
     descricao:
-      'Recebe denúncias de desmatamento ilegal, queimadas, tráfico de animais silvestres, pesca predatória, poluição de rios/mares, garimpo e crimes contra a flora e a fauna em todo o Brasil. Permite registro pelo telefone gratuito 0800 061 8080, e-mail ou plataforma Fala.BR (inclusive de forma anônima).',
+      'Canal oficial para denunciar desmatamento, incêndio florestal, pesca ilegal, maus-tratos ou venda ilegal de animais, garimpo e outros ilícitos ambientais. Aceita denúncia identificada ou comunicação anônima. Prazo de resposta da Ouvidoria: até 30 dias, prorrogáveis por mais 30 dias.',
     publicos: ['natureza_meio_ambiente', 'povos_indigenas', 'comunidades_tradicionais', 'seguranca_alimentar_calamidades'],
     processos: [
       'denuncia_desmatamento_garimpo_queimadas',
@@ -153,11 +153,34 @@ export const CANAIS_AMBIENTAIS_FEDERAIS = [
       'maus_tratos_animais_trafico_fauna',
       'licenciamento_obras_impacto_ambiental',
       'desastres_barragens_racismo_ambiental',
+      'poluicao_sonora_arborizacao_esgoto_urbano',
       'direitos_povos_indigenas_territorio',
       'direitos_comunidades_tradicionais_quilombolas'
     ],
     motivoCorrelacao:
-      'Principal órgão federal de fiscalização ambiental do Brasil: atende desmatamento, queimadas, poluição, garimpo e crimes contra a fauna pelo 0800 061 8080.'
+      'A denúncia ao IBAMA trata do ilícito ambiental em si (desmatamento, incêndio, pesca ilegal, maus-tratos/tráfico de fauna e poluição), com resposta da Ouvidoria em até 30 dias (+30 prorrogáveis).'
+  },
+  {
+    id: 'dpu-oges-denuncia-garimpo',
+    titulo: 'DPU / OGES — Canal de Denúncia sobre Garimpo Ilegal e Efeitos Socioambientais',
+    orgao: 'Defensoria Pública da União (DPU — OGES)',
+    esfera: 'DPU',
+    tipoCanal: 'Denúncia Específica de Garimpo Ilegal e Direitos Socioambientais',
+    telefone: 'Atendimento Digital via portal OGES',
+    email: 'Portal oficial oges.dpu.def.br',
+    url: 'https://oges.dpu.def.br/',
+    descricao:
+      'Canal específico da Defensoria Pública da União para registrar denúncias ligadas a garimpo ilegal, contaminação por mercúrio, desmatamento e impactos sobre território, saúde e segurança alimentar (incluindo Terras Indígenas e comunidades tradicionais).',
+    publicos: ['natureza_meio_ambiente', 'povos_indigenas', 'comunidades_tradicionais', 'seguranca_alimentar_calamidades'],
+    processos: [
+      'denuncia_desmatamento_garimpo_queimadas',
+      'poluicao_agua_ar_agrotoxicos_residuos',
+      'desastres_barragens_racismo_ambiental',
+      'direitos_povos_indigenas_territorio',
+      'direitos_comunidades_tradicionais_quilombolas'
+    ],
+    motivoCorrelacao:
+      'Canal oficial citado pela DPU para denunciar garimpo ilegal e seus efeitos socioambientais diretamente à rede de proteção.'
   },
   {
     id: 'falabr-denuncia-ambiental-anonima',
@@ -703,4 +726,241 @@ export function gerarUnidadesAmbientaisMapa() {
 }
 
 export const UNIDADES_AMBIENTAIS_BRASIL = gerarUnidadesAmbientaisMapa();
+
+/**
+ * 1. OBSERVAR DADOS — Observatórios Ambientais e Socioambientais (Material de Referência)
+ * Separados dos canais de denúncia direta e dos sistemas de alerta por satélite.
+ */
+export const OBSERVATORIOS_AMBIENTAIS_REFERENCIA = [
+  {
+    id: 'obs-amb-oges-dpu',
+    titulo: 'OGES — Observatório Nacional da DPU sobre Garimpo e Efeitos Socioambientais',
+    orgao: 'Defensoria Pública da União (DPU)',
+    categoria: 'Garimpo ilegal',
+    tipoProva: 'Dado sistematizado e articulação em rede',
+    periodoDados: 'Desde 30/06/2022 (Portaria GABDPGF DPGU nº 636)',
+    territorio: 'Brasil (com destaque para a Terra Indígena Yanomami)',
+    esfera: 'DPU',
+    oQueE:
+      'Observatório da Defensoria Pública da União criado pela Portaria GABDPGF DPGU nº 636 (30/06/2022) para articular uma rede em defesa das populações atingidas pelo garimpo ilegal, com foco em território, saúde, segurança alimentar e segurança econômica.',
+    dadosCitados:
+      'Reúne denúncias e dados sobre garimpo ilegal, contaminação por mercúrio, desmatamento e efeitos em terras indígenas, com destaque para a Terra Indígena Yanomami.',
+    url: 'https://direitoshumanos.dpu.def.br/observatorio-do-garimpo-e-seus-efeitos-socioambientais-oges',
+    urlSecundaria: 'https://oges.dpu.def.br/',
+    urlSecundariaLabel: 'Canal de denúncia OGES (oges.dpu.def.br)',
+    publicos: ['natureza_meio_ambiente', 'povos_indigenas', 'comunidades_tradicionais', 'seguranca_alimentar_calamidades'],
+    processos: ['denuncia_desmatamento_garimpo_queimadas', 'poluicao_agua_ar_agrotoxicos_residuos', 'direitos_povos_indigenas_territorio']
+  },
+  {
+    id: 'obs-amb-rede-seguranca',
+    titulo: 'Rede de Observatórios da Segurança — Boletim "Além da Floresta"',
+    orgao: 'Rede de Observatórios da Segurança (dados via LAI)',
+    categoria: 'Crimes ambientais — 9 estados',
+    tipoProva: 'Dado sistematizado (Lei de Acesso à Informação)',
+    periodoDados: 'Boletim 2023–2024',
+    territorio: '9 estados monitorados (com recorte do Amazonas)',
+    esfera: 'AMBIENTAL',
+    oQueE:
+      'Rede que monitora segurança pública e conflitos socioambientais em 9 estados brasileiros a partir de dados oficiais obtidos via Lei de Acesso à Informação (LAI).',
+    dadosCitados:
+      'Mais de 41 mil crimes ambientais entre 2023 e 2024 nos estados monitorados (69,54% contra fauna e flora). No Amazonas, 645 crimes ambientais em 2024 (queda de 31,31% ante 2023), mas com violência contra povos tradicionais em alta.',
+    atencao:
+      'O próprio boletim alerta para falta de padronização e subnotificação da violência contra povos indígenas, quilombolas, ribeirinhos e extrativistas.',
+    url: 'https://obind.eco.br/amazonia-real-violencia-contra-povos-tradicionais-cresce-apesar-de-queda-nos-dados-oficiais',
+    publicos: ['natureza_meio_ambiente', 'povos_indigenas', 'comunidades_tradicionais'],
+    processos: ['denuncia_desmatamento_garimpo_queimadas', 'maus_tratos_animais_trafico_fauna', 'direitos_povos_indigenas_territorio']
+  },
+  {
+    id: 'obs-amb-socioambiental-ispn',
+    titulo: 'Observatório Socioambiental — ISPN, CPT, WWF-Brasil e parceiros',
+    orgao: 'ISPN, CPT, WWF-Brasil, Fern, IMAFLORA, ICV, Aid Environment, Global Canopy, Trase e Obs. MATOPIBA',
+    categoria: '1980 a 2023 — conflitos e desmatamento',
+    tipoProva: 'Dado sistematizado (série histórica)',
+    periodoDados: 'Série histórica 1980–2023 (lançado em 27/04/2026)',
+    territorio: 'Brasil (por estado e município)',
+    esfera: 'AMBIENTAL',
+    oQueE:
+      'Plataforma interativa da sociedade civil que cruza, por estado e município, avanço de commodities, conflitos no campo, violações de direitos humanos e degradação ambiental.',
+    dadosCitados:
+      'Entre 2002 e 2023, a Comissão Pastoral da Terra (CPT) documentou 89.583 conflitos sociais no campo — 30,9% por terra e 12,9% ligados à violência contra trabalhadores rurais.',
+    url: 'https://ispn.org.br/noticia/observatorio-socioambiental-lanca-ferramenta-inedita',
+    publicos: ['natureza_meio_ambiente', 'comunidades_tradicionais', 'moradia_terra', 'escravidao_contemporanea'],
+    processos: ['denuncia_desmatamento_garimpo_queimadas', 'licenciamento_obras_impacto_ambiental', 'despejo_usucapiao_moradia_incra']
+  },
+  {
+    id: 'obs-amb-clima',
+    titulo: 'Observatório do Clima',
+    orgao: 'Rede brasileira da sociedade civil (77 organizações membro)',
+    categoria: 'Clima',
+    tipoProva: 'Dado técnico-científico e dossiê de provas',
+    periodoDados: 'Fundado em 2002 (dossiê Amazônia 2011–2021)',
+    territorio: 'Brasil / Amazônia',
+    esfera: 'AMBIENTAL',
+    oQueE:
+      'Rede brasileira da sociedade civil no campo do clima que monitora a política federal, produz conhecimento técnico-científico e mobiliza sobre a crise climática.',
+    dadosCitados:
+      'Com Greenpeace e Climate Counsel, levou ao Tribunal Penal Internacional comunicação sobre crimes contra a humanidade ligados à destruição da Amazônia (2011–2021), com plataforma pública de provas em brazil-crimes.org.',
+    url: 'https://brazil-crimes.org/about.html',
+    publicos: ['natureza_meio_ambiente', 'seguranca_alimentar_calamidades'],
+    processos: ['denuncia_desmatamento_garimpo_queimadas', 'desastres_barragens_racismo_ambiental']
+  },
+  {
+    id: 'obs-amb-oca-mpam',
+    titulo: 'Observatório Ambiental / Observatório Climático e Ambiental (OCA) — MPAM',
+    orgao: 'Ministério Público do Estado do Amazonas (MPAM)',
+    categoria: 'Ministério Público — Amazonas',
+    tipoProva: 'Monitoramento geoespacial institucional (MP)',
+    periodoDados: 'Institucionalizado como OCA em dezembro de 2025',
+    territorio: 'Amazonas (AM)',
+    esfera: 'MP',
+    oQueE:
+      'Iniciativa do Ministério Público do Amazonas para monitoramento geoespacial de desmatamento, queimadas, áreas protegidas e alterações territoriais.',
+    dadosCitados:
+      'Integra georreferenciamento, imagens de satélite, alertas ambientais e bases oficiais, com apoio do programa Brasil MAIS e do MapBiomas Alerta.',
+    url: 'https://mpam.mp.br/projetos-cao-maph-urb/observatorio-ambiental',
+    publicos: ['natureza_meio_ambiente', 'povos_indigenas', 'comunidades_tradicionais'],
+    processos: ['denuncia_desmatamento_garimpo_queimadas', 'licenciamento_obras_impacto_ambiental']
+  },
+  {
+    id: 'obs-amb-cimi-cpt',
+    titulo: 'CIMI e CPT — Violência no Campo e contra Povos Indígenas',
+    orgao: 'Conselho Indigenista Missionário (CIMI) e Comissão Pastoral da Terra (CPT)',
+    categoria: 'Violência no campo e contra povos indígenas',
+    tipoProva: 'Dado sistematizado (levantamento anual)',
+    periodoDados: 'Levantamentos anuais (CIMI 2022–2023; CPT série histórica)',
+    territorio: 'Brasil',
+    esfera: 'AMBIENTAL',
+    oQueE:
+      'Levantamentos anuais de referência nacional que documentam conflitos fundiários e violências contra povos indígenas, comunidades tradicionais e trabalhadores rurais.',
+    dadosCitados:
+      'CIMI registrou 2.401 casos de violência contra povos indígenas no Brasil entre 2022 e 2023. O Caderno de Conflitos da CPT fornece a base histórica usada pelo Observatório Socioambiental.',
+    url: 'https://cimi.org.br/',
+    urlSecundaria: 'https://www.cptnacional.org.br/',
+    urlSecundariaLabel: 'Caderno de Conflitos (CPT)',
+    publicos: ['natureza_meio_ambiente', 'povos_indigenas', 'comunidades_tradicionais', 'moradia_terra'],
+    processos: ['direitos_povos_indigenas_territorio', 'direitos_comunidades_tradicionais_quilombolas', 'denuncia_desmatamento_garimpo_queimadas']
+  },
+  {
+    id: 'obs-amb-isa-acervo',
+    titulo: 'ISA — Instituto Socioambiental / Acervo Socioambiental',
+    orgao: 'Instituto Socioambiental (ISA)',
+    categoria: 'Acervo e mapas',
+    tipoProva: 'Acervo documental, dados e mapas territoriais',
+    periodoDados: 'Acervo contínuo histórico e atual',
+    territorio: 'Brasil (Terras Indígenas, Quilombos e Unidades de Conservação)',
+    esfera: 'AMBIENTAL',
+    oQueE:
+      'Acervo público de notícias, dados e mapas sobre povos indígenas, quilombolas, unidades de conservação e conflitos socioambientais em todo o território nacional.',
+    dadosCitados:
+      'Inclui registros documentais sobre o povo Yanomami, terras indígenas, áreas protegidas e pressões sobre biomas brasileiros.',
+    url: 'https://acervo.socioambiental.org/',
+    publicos: ['natureza_meio_ambiente', 'povos_indigenas', 'comunidades_tradicionais'],
+    processos: ['direitos_povos_indigenas_territorio', 'direitos_comunidades_tradicionais_quilombolas', 'denuncia_desmatamento_garimpo_queimadas']
+  }
+];
+
+/**
+ * 3. VER POR SATÉLITE — Sistemas de Monitoramento Ambiental por Satélite
+ */
+export const MONITORAMENTO_SATELITE_AMBIENTAL = {
+  titulo: '🛰️ Monitoramento Ambiental por Satélite (Ver por Satélite)',
+  cuidadoCentral:
+    'Um alerta de satélite não é, sozinho, prova de crime. Ele indica onde olhar e precisa de validação, cruzamento com bases oficiais e fiscalização em campo.',
+  resumoRitmos:
+    'Os sistemas diferem pelo tempo de detecção: o DETER alerta quase em tempo real para a fiscalização agir; os SADs publicam boletins mensais; e o PRODES e os mapeamentos anuais consolidam a taxa oficial e a série histórica.',
+  sistemas: [
+    {
+      id: 'sat-inpe-terrabrasilis',
+      nome: 'INPE — TerraBrasilis (DETER e PRODES)',
+      selo: 'Oficial — INPE',
+      tipoProva: 'Alerta quase em tempo real (DETER) e Taxa anual oficial (PRODES)',
+      ritmo: 'DETER: quase em tempo real (envio diário ao IBAMA / público mensal) • PRODES: taxa anual oficial desde 1988',
+      territorio: 'Biomas brasileiros (Amazônia; Cerrado no PRODES desde 2017)',
+      descricao:
+        'Portal oficial do INPE. O DETER (desde 2004, imagens CBERS-4 e Amazônia 1) envia alertas diários ao IBAMA. O PRODES (desde 1988, imagens Landsat 30 m, precisão citada de 95%) consolida a taxa anual oficial de desmatamento.',
+      url: 'https://terrabrasilis.dpi.inpe.br/',
+      urlSecundaria: 'https://ipam.org.br/cartilhas-ipam/desmatamento-em-foco',
+      urlSecundariaLabel: 'Fonte metodológica (IPAM)'
+    },
+    {
+      id: 'sat-mapbiomas',
+      nome: 'MapBiomas e MapBiomas Alerta',
+      selo: 'Rede colaborativa',
+      tipoProva: 'Mapeamento anual + Laudos públicos validados',
+      ritmo: 'Mapeamento anual desde 1985; alertas validados continuamente (rede desde 2015)',
+      territorio: 'Brasil inteiro',
+      descricao:
+        'O MapBiomas mapeia uso e cobertura da terra desde 1985 (Google Earth Engine). O MapBiomas Alerta compila alertas de DETER/INPE, SADs e GLAD, valida com imagens Planet (3,7 m) e Sentinel-2 (10 m), cruza com CAR, SIGEF, embargos do IBAMA e UCs do ICMBio, e publica laudos públicos por área desmatada.',
+      url: 'https://plataforma.alerta.mapbiomas.org/',
+      urlSecundaria: 'https://alerta.mapbiomas.org/metodo-mapbiomas-alerta',
+      urlSecundariaLabel: 'Ver metodologia'
+    },
+    {
+      id: 'sat-imazon-sad',
+      nome: 'Imazon — SAD (Sistema de Alerta de Desmatamento)',
+      selo: 'Amazônia Legal — mensal',
+      tipoProva: 'Alerta independente (boletim mensal)',
+      ritmo: 'Boletins mensais',
+      territorio: 'Amazônia Legal',
+      descricao:
+        'Sistema independente da ONG Imazon para a Amazônia Legal, usando imagens Landsat 8/9 e Sentinel-1/2. Exemplo citado: em dezembro de 2025, o SAD detectou 91 km² de desmatamento na Amazônia Legal.',
+      url: 'https://imazongeo.org.br/sad'
+    },
+    {
+      id: 'sat-sos-mata-atlantica',
+      nome: 'SOS Mata Atlântica — Atlas e Alertas (SAD Mata Atlântica)',
+      selo: 'Mata Atlântica',
+      tipoProva: 'Taxa anual histórica (Atlas) + Alertas',
+      ritmo: 'Taxa anual desde 1989 (parceria INPE) + alertas',
+      territorio: 'Mata Atlântica',
+      descricao:
+        'Atlas dos Remanescentes Florestais da Mata Atlântica (parceria com o INPE desde 1989) combinado com alertas de desmatamento do SAD Mata Atlântica.',
+      url: 'https://www.sosma.org.br/iniciativas/alertas',
+      urlSecundaria: 'https://www.sosma.org.br/iniciativas/atlas-da-mata-atlantica',
+      urlSecundariaLabel: 'Atlas da Mata Atlântica'
+    },
+    {
+      id: 'sat-ipam-sad-cerrado',
+      nome: 'IPAM — SAD Cerrado',
+      selo: 'Cerrado',
+      tipoProva: 'Alerta de desmatamento por satélite',
+      ritmo: 'Alertas periódicos',
+      territorio: 'Cerrado',
+      descricao:
+        'Sistema de alertas de desmatamento específico para o bioma Cerrado, mantido pelo Instituto de Pesquisa Ambiental da Amazônia (IPAM).',
+      url: 'https://sadcerrado.ipam.org.br/'
+    },
+    {
+      id: 'sat-global-forest-watch',
+      nome: 'Global Forest Watch (GFW) — WRI / Universidade de Maryland',
+      selo: 'Global — gratuito',
+      tipoProva: 'Alertas semanais (GLAD)',
+      ritmo: 'Alertas semanais',
+      territorio: 'Global (com mapas por município e área protegida no Brasil)',
+      descricao:
+        'Plataforma global gratuita que utiliza imagens Landsat e alertas GLAD semanais para acompanhar perda de cobertura arbórea por desmatamento, incêndio e outras causas em quase tempo real.',
+      url: 'https://www.globalforestwatch.org/'
+    },
+    {
+      id: 'sat-sirad-x',
+      nome: 'SIRAD-X — ISA e Rede Xingu+',
+      selo: 'Bacia do Xingu',
+      tipoProva: 'Alerta territorial por satélite',
+      ritmo: 'Alertas contínuos',
+      territorio: 'Bacia do Xingu (Amazônia e Cerrado)',
+      descricao:
+        'Sistema de monitoramento territorial da Bacia do Xingu, na transição Amazônia–Cerrado, com alertas de desmatamento produzidos pelo ISA e pela Rede Xingu+.',
+      url: 'https://xingumais.org.br/siradx'
+    }
+  ],
+  tabelaTempos: [
+    { sistema: 'DETER / INPE', ritmo: 'Quase em tempo real; envio diário ao IBAMA', territorio: 'Biomas brasileiros' },
+    { sistema: 'PRODES / INPE', ritmo: 'Taxa anual oficial, desde 1988', territorio: 'Amazônia; Cerrado desde 2017' },
+    { sistema: 'MapBiomas', ritmo: 'Mapeamento anual desde 1985; alertas validados', territorio: 'Brasil' },
+    { sistema: 'SAD Imazon', ritmo: 'Boletins mensais', territorio: 'Amazônia Legal' },
+    { sistema: 'Atlas SOS Mata Atlântica', ritmo: 'Taxa anual, desde 1989', territorio: 'Mata Atlântica' },
+    { sistema: 'GLAD / Global Forest Watch', ritmo: 'Alertas semanais', territorio: 'Global' }
+  ]
+};
+
 

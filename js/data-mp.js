@@ -735,14 +735,14 @@ export const UNIDADES_MP_BRASIL = gerarUnidadesMinisterioPublico();
 export const CANAIS_DIGITAIS_MP = [
   {
     id: 'mpf-meio-ambiente-4ccr',
-    titulo: 'MPF — Meio Ambiente e Patrimônio Cultural (4ª CCR) & Denúncias Federais',
+    titulo: 'MPF — Ouvidoria e Meio Ambiente (4ª CCR) & Denúncias Federais',
     orgao: 'Ministério Público Federal (MPF — 27 UFs)',
     esfera: 'MP',
-    tipoCanal: 'Denúncia Ambiental e Direitos Coletivos (Federal)',
-    url: 'https://www.mpf.mp.br/servicos/denuncias/informar-irregularidade-ou-fato-ilicito',
+    tipoCanal: 'Ouvidoria / Denúncia Online (Interesses da União e Crimes Ambientais Federais)',
+    url: 'https://aplicativos.pgr.mpf.mp.br/ouvidoria',
     urlSecundaria: 'https://www.mpf.mp.br/atuacao/meio-ambiente-e-patrimonio-historico',
     descricao:
-      'Recebe denúncias online (com opção de sigilo) sobre desmatamento, garimpo ilegal, poluição de rios federais, crimes em Terras Indígenas, Unidades de Conservação federais, comunidades quilombolas e violações graves de direitos humanos (4ª CCR, 6ª CCR e PFDC).',
+      'Recebe denúncias online relativas a interesses da União (com opção de sigilo) sobre desmatamento, garimpo ilegal, poluição de rios federais, licenciamento, barragens, crimes em Terras Indígenas, Unidades de Conservação federais, comunidades quilombolas e violações graves de direitos humanos (4ª CCR, 6ª CCR e PFDC).',
     publicos: [
       'natureza_meio_ambiente',
       'povos_indigenas',
@@ -757,6 +757,9 @@ export const CANAIS_DIGITAIS_MP = [
       'denuncia_desmatamento_garimpo_queimadas',
       'poluicao_agua_ar_agrotoxicos_residuos',
       'maus_tratos_animais_trafico_fauna',
+      'licenciamento_obras_impacto_ambiental',
+      'desastres_barragens_racismo_ambiental',
+      'poluicao_sonora_arborizacao_esgoto_urbano',
       'direitos_povos_indigenas_territorio',
       'direitos_comunidades_tradicionais_quilombolas',
       'seguranca_alimentar_desastres_calamidades',

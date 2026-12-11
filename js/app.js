@@ -70,7 +70,9 @@ import {
   CANAIS_AMBIENTAIS_FEDERAIS,
   ORGAOS_AMBIENTAIS_POR_UF,
   DENUNCIA_AMBIENTAL_DIRETA_POR_UF,
-  UNIDADES_AMBIENTAIS_BRASIL
+  UNIDADES_AMBIENTAIS_BRASIL,
+  OBSERVATORIOS_AMBIENTAIS_REFERENCIA,
+  MONITORAMENTO_SATELITE_AMBIENTAL
 } from './data-ambiental.js';
 
 const STORAGE_KEY = 'acesso_a_justica_prefs_v4';
@@ -825,6 +827,77 @@ function renderizarViewDireitos() {
   });
 }
 
+function renderizarBlocoMonitoramentoSatelite() {
+  const m = MONITORAMENTO_SATELITE_AMBIENTAL;
+  return `
+    <section class="intro-mission-box" style="margin-top:20px; border-left-color:#15803d;" aria-labelledby="titulo-satelite-amb">
+      <h3 id="titulo-satelite-amb" style="margin:0 0 6px;">${m.titulo}</h3>
+      <p style="margin:0 0 8px; font-size:0.9rem; color:var(--text-secondary);">${m.resumoRitmos}</p>
+      <div style="margin:0 0 12px; padding:10px 12px; background:#fffbeb; border:1.5px solid #f59e0b; border-left:5px solid #d97706; border-radius:8px; font-size:0.86rem; color:#78350f;">
+        <strong>⚠️ Cuidado central:</strong> ${m.cuidadoCentral}
+      </div>
+
+      <div class="observatorios-grid">
+        ${m.sistemas
+          .map(
+            (s) => `
+          <article class="observatorio-card">
+            <div class="observatorio-card-top">
+              <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                <span class="badge badge-dpu">🛰️ ${s.selo}</span>
+                <span class="badge badge-neutral">${s.tipoProva}</span>
+              </div>
+            </div>
+            <h4 class="observatorio-title">${s.nome}</h4>
+            <p class="observatorio-orgao">⏱️ <strong>Ritmo:</strong> ${s.ritmo} &nbsp;|&nbsp; 🗺️ <strong>Território:</strong> ${s.territorio}</p>
+            <p class="observatorio-desc">${s.descricao}</p>
+            <div class="observatorio-actions">
+              <a href="${s.url}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-primary btn-sm">
+                🛰️ Abrir Plataforma →
+              </a>
+              ${
+                s.urlSecundaria
+                  ? `<a href="${s.urlSecundaria}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">
+                      📖 ${s.urlSecundariaLabel || 'Metodologia / Fonte'} →
+                    </a>`
+                  : ''
+              }
+            </div>
+          </article>
+        `
+          )
+          .join('')}
+      </div>
+
+      <div style="margin-top:14px; overflow-x:auto;">
+        <strong style="display:block; margin-bottom:6px; font-size:0.9rem;">📊 Os tempos de cada sistema de satélite (Ritmo × Território):</strong>
+        <table style="width:100%; border-collapse:collapse; font-size:0.84rem; background:var(--bg-surface); border:1px solid var(--border-color); border-radius:8px;">
+          <thead>
+            <tr style="background:var(--color-dpe); color:#fff; text-align:left;">
+              <th style="padding:8px 10px;">Sistema</th>
+              <th style="padding:8px 10px;">Ritmo</th>
+              <th style="padding:8px 10px;">Território</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${m.tabelaTempos
+              .map(
+                (row) => `
+              <tr style="border-top:1px solid var(--border-color);">
+                <td style="padding:7px 10px; font-weight:700;">${row.sistema}</td>
+                <td style="padding:7px 10px;">${row.ritmo}</td>
+                <td style="padding:7px 10px;">${row.territorio}</td>
+              </tr>
+            `
+              )
+              .join('')}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  `;
+}
+
 function renderizarViewObservatorios() {
   const container = document.getElementById('conteudo-view-observatorios');
   if (!container) return;
@@ -832,32 +905,81 @@ function renderizarViewObservatorios() {
   const pubAtual = PUBLICOS_ALVO.find((p) => p.id === state.publicoSelecionadoId);
   const procAtual = TIPOS_PROCESSOS.find((p) => p.id === state.processoSelecionadoId);
 
-  const observatorios = OBSERVATORIOS_E_DENUNCIAS_DIGITAIS.filter(ehObservatorio).map((obs) => {
+  const obsAmbientais = OBSERVATORIOS_AMBIENTAIS_REFERENCIA.map((obs) => {
     const matchPublico = Boolean(pubAtual && obs.publicos.includes(pubAtual.id));
     const matchProcesso = Boolean(procAtual && obs.processos.includes(procAtual.id));
     return { ...obs, matchPublico, matchProcesso, vinculado: matchPublico || matchProcesso };
   });
 
-  observatorios.sort((a, b) => Number(b.matchProcesso) - Number(a.matchProcesso) || Number(b.matchPublico) - Number(a.matchPublico));
+  const obsDireitos = OBSERVATORIOS_E_DENUNCIAS_DIGITAIS.filter(
+    (item) => ehObservatorio(item) && item.id !== 'oges-dpu-garimpo-socioambiental'
+  ).map((obs) => {
+    const matchPublico = Boolean(pubAtual && obs.publicos.includes(pubAtual.id));
+    const matchProcesso = Boolean(procAtual && obs.processos.includes(procAtual.id));
+    return { ...obs, matchPublico, matchProcesso, vinculado: matchPublico || matchProcesso };
+  });
+
+  obsAmbientais.sort((a, b) => Number(b.matchProcesso) - Number(a.matchProcesso) || Number(b.matchPublico) - Number(a.matchPublico));
+  obsDireitos.sort((a, b) => Number(b.matchProcesso) - Number(a.matchProcesso) || Number(b.matchPublico) - Number(a.matchPublico));
 
   container.innerHTML = `
     <div class="section-header">
       <div>
-        <span class="section-kicker">Monitoramento, Dados e Relatos • Separado dos Canais de Denúncia</span>
-        <h2 id="titulo-view-observatorios" class="section-title" tabindex="-1">🔭 Observatórios de Direitos Humanos e Socioambientais</h2>
+        <span class="section-kicker">Observar Dados &amp; Ver por Satélite • Separado dos Canais de Denúncia</span>
+        <h2 id="titulo-view-observatorios" class="section-title" tabindex="-1">🔭 Observatórios e Monitoramento Ambiental por Satélite</h2>
       </div>
       <button type="button" class="btn-primary btn-sm" data-goto-fluxo="true">
         🧭 Voltar ao Fluxo Guiado →
       </button>
     </div>
 
-    <p style="margin:0 0 14px; color:var(--text-secondary); font-size:0.92rem;">
-      Observatórios reúnem dados, pesquisas, diagnósticos territoriais e relatos coletivos de violações (diferentes dos canais diretos de abertura de denúncia/atendimento da etapa 3.2).
+    <div style="margin:0 0 14px; padding:11px 14px; background:var(--bg-surface-alt); border:1px solid var(--border-color); border-left:5px solid var(--color-dpe); border-radius:8px; font-size:0.88rem;">
+      <strong>Como usar esta seção:</strong> Denúncia, dado sistematizado e alerta de satélite <strong>não são a mesma coisa</strong>. Para <strong>Denunciar agora</strong> (IBAMA 0800 061 8080, Ouvidoria do MPF e DPU/OGES), use a etapa <strong>3.2 Canais Digitais</strong> no Fluxo Guiado. Aqui você encontra <strong>1. Observar dados (Observatórios)</strong> e <strong>2. Ver por satélite (Monitoramento Ambiental)</strong>.
       ${pubAtual ? `<br /><strong>Tema ativo na sua triagem:</strong> ${pubAtual.icone} ${pubAtual.nome}${procAtual ? ` • ${procAtual.titulo}` : ''}.` : ''}
-    </p>
+    </div>
 
+    <h3 style="margin:0 0 10px;">🌿 1. Observatórios Ambientais e de Conflitos Socioambientais</h3>
+    <div class="observatorios-grid" style="margin-bottom:18px;">
+      ${obsAmbientais
+        .map(
+          (obs) => `
+        <article class="observatorio-card ${obs.vinculado ? 'recommended' : ''}">
+          <div class="observatorio-card-top">
+            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+              <span class="badge badge-dpe">🌿 ${obs.categoria}</span>
+              <span class="badge badge-neutral">📊 ${obs.tipoProva}</span>
+              ${obs.vinculado ? '<span class="badge badge-urgente">⭐ Relacionado ao seu tema</span>' : ''}
+            </div>
+          </div>
+          <h4 class="observatorio-title">${obs.titulo}</h4>
+          <p class="observatorio-orgao">🏛️ ${obs.orgao}</p>
+          <p style="margin:0 0 6px; font-size:0.82rem; color:var(--text-secondary);">
+            📅 <strong>Período:</strong> ${obs.periodoDados} &nbsp;|&nbsp; 🗺️ <strong>Território:</strong> ${obs.territorio}
+          </p>
+          <p class="observatorio-desc">${obs.oQueE}</p>
+          <div class="observatorio-motivo-box"><strong>Dados e destaque:</strong> ${obs.dadosCitados}</div>
+          ${obs.atencao ? `<p style="margin:6px 0 8px; font-size:0.82rem; color:#b45309;">⚠️ <strong>Atenção:</strong> ${obs.atencao}</p>` : ''}
+          <div class="observatorio-actions">
+            <a href="${obs.url}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-primary btn-sm">
+              🌐 Acessar Observatório →
+            </a>
+            ${
+              obs.urlSecundaria
+                ? `<a href="${obs.urlSecundaria}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">
+                    🔗 ${obs.urlSecundariaLabel || 'Canal relacionado'} →
+                  </a>`
+                : ''
+            }
+          </div>
+        </article>
+      `
+        )
+        .join('')}
+    </div>
+
+    <h3 style="margin:14px 0 10px;">👥 2. Observatórios de Direitos Humanos (DPU e DPEs)</h3>
     <div class="observatorios-grid">
-      ${observatorios
+      ${obsDireitos
         .map(
           (obs) => `
         <article class="observatorio-card ${obs.vinculado ? 'recommended' : ''}">
@@ -868,7 +990,7 @@ function renderizarViewObservatorios() {
               ${obs.vinculado ? '<span class="badge badge-dpe">⭐ Relacionado ao seu tema</span>' : ''}
             </div>
           </div>
-          <h3 class="observatorio-title">${obs.titulo}</h3>
+          <h4 class="observatorio-title">${obs.titulo}</h4>
           <p class="observatorio-orgao">🏛️ ${obs.orgao}</p>
           <p class="observatorio-desc">${obs.descricao}</p>
           <div class="observatorio-actions">
@@ -882,6 +1004,8 @@ function renderizarViewObservatorios() {
         )
         .join('')}
     </div>
+
+    ${renderizarBlocoMonitoramentoSatelite()}
   `;
 
   container.querySelector('[data-goto-fluxo]')?.addEventListener('click', () => {
@@ -2830,23 +2954,62 @@ function renderizarObservatoriosEDenuncias() {
 
   if (blocoObsSep) {
     if (state.mostrarObservatoriosPasso32) {
+      const isTemaAmb =
+        state.publicoSelecionadoId === 'natureza_meio_ambiente' ||
+        Boolean(procAtual && ORGAOS_POR_ACAO_AMBIENTAL[procAtual.id]);
+      const obsAmbVinculados = OBSERVATORIOS_AMBIENTAIS_REFERENCIA.filter(
+        (o) =>
+          (pubAtual && o.publicos.includes(pubAtual.id)) ||
+          (procAtual && o.processos.includes(procAtual.id))
+      );
+      const totalObsExibidos = observatoriosDoTema.length + obsAmbVinculados.length;
+
       blocoObsSep.hidden = false;
       blocoObsSep.innerHTML = `
         <div style="margin-bottom:12px;">
           <h3 style="margin:0 0 4px;">🔭 Observatórios sobre este tema (separados dos canais de denúncia)</h3>
           <p style="margin:0; font-size:0.88rem; color:var(--text-secondary);">
             ${
-              observatoriosDoTema.length > 0
-                ? `Encontramos <strong>${observatoriosDoTema.length} observatório(s)</strong> diretamente relacionado(s) ao tema selecionado:`
+              totalObsExibidos > 0
+                ? `Encontramos <strong>${totalObsExibidos} observatório(s)</strong> diretamente relacionado(s) ao tema selecionado:`
                 : 'Não há observatório específico cadastrado para este tema exato, mas você pode consultar todos os observatórios nacionais abaixo ou pela aba <strong>Observatórios</strong> do menu.'
             }
           </p>
         </div>
+        ${
+          obsAmbVinculados.length > 0
+            ? `<div class="observatorios-grid" style="margin-bottom:14px;">
+                ${obsAmbVinculados
+                  .map(
+                    (obs) => `
+                  <article class="observatorio-card recommended">
+                    <div class="observatorio-card-top">
+                      <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                        <span class="badge badge-dpe">🌿 ${obs.categoria}</span>
+                        <span class="badge badge-neutral">📊 ${obs.tipoProva}</span>
+                      </div>
+                    </div>
+                    <h4 class="observatorio-title">${obs.titulo}</h4>
+                    <p class="observatorio-orgao">🏛️ ${obs.orgao}</p>
+                    <p style="margin:0 0 6px; font-size:0.82rem; color:var(--text-secondary);">📅 ${obs.periodoDados} &nbsp;|&nbsp; 🗺️ ${obs.territorio}</p>
+                    <p class="observatorio-desc">${obs.oQueE}</p>
+                    <div class="observatorio-motivo-box"><strong>Dados citados:</strong> ${obs.dadosCitados}</div>
+                    <div class="observatorio-actions">
+                      <a href="${obs.url}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-primary btn-sm">🌐 Acessar Observatório →</a>
+                    </div>
+                  </article>
+                `
+                  )
+                  .join('')}
+              </div>`
+            : ''
+        }
         <div class="observatorios-grid">
           ${(observatoriosDoTema.length > 0 ? observatoriosDoTema : todosObservatorios)
             .map((obs) => renderizarCartaoCanal(obs, true))
             .join('')}
         </div>
+        ${isTemaAmb ? renderizarBlocoMonitoramentoSatelite() : ''}
       `;
     } else {
       blocoObsSep.hidden = true;
