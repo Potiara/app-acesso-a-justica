@@ -1532,24 +1532,76 @@ function obterProgressoChecklist(proc) {
   return { total: itens.length, prontos, itens };
 }
 
-function obterProcessosFiltrados() {
-  const termo = state.termoBuscaProcesso.trim().toLowerCase();
-  const pubId = state.publicoSelecionadoId;
+function normalizarTextoBusca(str) {
+  return String(str || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim();
+}
+
+const SINONIMOS_BUSCA_PROCESSO = {
+  remedio: ['remedio', 'medicamento', 'sus', 'farmacia'],
+  remedios: ['remedio', 'medicamento', 'sus', 'farmacia'],
+  fogo: ['fogo', 'queimada', 'incendio'],
+  incendio: ['incendio', 'queimada', 'fogo'],
+  luz: ['luz', 'energia', 'eletrica'],
+  agua: ['agua', 'rio', 'saneamento', 'esgoto'],
+  preso: ['preso', 'prisao', 'criminal', 'habeas', 'carcer'],
+  casa: ['casa', 'moradia', 'despejo', 'aluguel', 'usucapiao'],
+  trans: ['trans', 'travesti', 'genero', 'retificacao', 'nome'],
+  lixo: ['lixo', 'lixao', 'residuo', 'catador', 'reciclavel'],
+  fome: ['fome', 'alimentar', 'cesta', 'alimento'],
+  comida: ['comida', 'alimentar', 'cesta', 'alimento'],
+  bicho: ['bicho', 'animal', 'animais', 'fauna', 'maus-tratos'],
+  cachorro: ['cachorro', 'caes', 'animal', 'animais', 'maus-tratos'],
+  gato: ['gato', 'gatos', 'animal', 'animais', 'maus-tratos'],
+  banco: ['banco', 'bancario', 'caixa', 'divida', 'golpe', 'serasa'],
+  escola: ['escola', 'creche', 'educacao', 'enem', 'fies', 'prouni', 'universidade']
+};
+
+function processoCasaComTermo(proc, termoNorm) {
+  if (!termoNorm) return true;
+  const baseLegal = BASE_LEGAL_POR_PROCESSO[proc.id];
+  const textoAlvo = normalizarTextoBusca(
+    [
+      proc.titulo,
+      proc.termoJuridico,
+      proc.area,
+      proc.quandoProcurar,
+      proc.comoFunciona,
+      ...(proc.documentosNecessarios || []),
+      baseLegal?.leis || '',
+      baseLegal?.esclarecimento || ''
+    ].join(' ')
+  );
+
+  const palavras = termoNorm.split(/\s+/).filter(Boolean);
+  return palavras.every((palavra) => {
+    if (textoAlvo.includes(palavra)) return true;
+    const variantes = SINONIMOS_BUSCA_PROCESSO[palavra];
+    return variantes ? variantes.some((v) => textoAlvo.includes(v)) : false;
+  });
+}
+
+function obterProcessosFiltrados(ignorarPublico = false) {
+  const termoNorm = normalizarTextoBusca(state.termoBuscaProcesso);
+  const pubId = ignorarPublico ? null : state.publicoSelecionadoId;
+
+  // No Passo 2, só aplicamos filtro de esfera quando for 'DPE' ou 'DPU' (nunca 'MP' ou 'AMBIENTAL', que são filtros do mapa do Passo 3.1)
+  const esferaPasso2 = state.esferaFiltro === 'DPE' || state.esferaFiltro === 'DPU' ? state.esferaFiltro : 'TODAS';
 
   const filtrados = TIPOS_PROCESSOS.filter((proc) => {
     if (pubId && !proc.publicos.includes(pubId)) {
       return false;
     }
-    if (state.esferaFiltro !== 'TODAS') {
-      if (proc.esfera !== 'AMBAS' && proc.esfera !== state.esferaFiltro) {
+    if (esferaPasso2 !== 'TODAS') {
+      if (proc.esfera !== 'AMBAS' && proc.esfera !== esferaPasso2) {
         return false;
       }
     }
-    if (termo) {
-      const textoAlvo = `${proc.titulo} ${proc.termoJuridico} ${proc.area} ${proc.quandoProcurar} ${proc.comoFunciona}`.toLowerCase();
-      if (!textoAlvo.includes(termo)) {
-        return false;
-      }
+    if (termoNorm && !processoCasaComTermo(proc, termoNorm)) {
+      return false;
     }
     return true;
   });
@@ -1573,7 +1625,15 @@ function renderizarProcessos() {
   const statusEl = document.getElementById('status-filtro-processos');
   if (!container || !statusEl) return;
 
-  const filtrados = obterProcessosFiltrados();
+  let filtrados = obterProcessosFiltrados(false);
+  let buscouEmTodosPerfis = false;
+  if (filtrados.length === 0 && state.termoBuscaProcesso.trim()) {
+    const emTodos = obterProcessosFiltrados(true);
+    if (emTodos.length > 0) {
+      filtrados = emTodos;
+      buscouEmTodosPerfis = true;
+    }
+  }
   const pubObj = PUBLICOS_ALVO.find((p) => p.id === state.publicoSelecionadoId);
 
   if (pubObj) {
@@ -1583,7 +1643,11 @@ function renderizarProcessos() {
         <strong>${pubObj.icone} Destinatário selecionado: ${pubObj.nome}</strong>
         <p style="margin:4px 0 0;">${pubObj.explicacaoSimples}</p>
         <p style="margin:6px 0 0; font-weight:700;">
-          Encontramos ${filtrados.length} tipo(s) de ação para este perfil. Selecione o caso desejado para avançar para Localização (Passo 3.1), Canais Digitais / Órgãos Ambientais (Passo 3.2) e Documentos + WhatsApp/PDF (Passo 4):
+          ${
+            buscouEmTodosPerfis
+              ? `🔎 Não encontramos "${escaparHtml(state.termoBuscaProcesso.trim())}" apenas no perfil ${pubObj.nome}, mas encontramos ${filtrados.length} ação(ões) correspondente(s) em outros perfis abaixo:`
+              : `Encontramos ${filtrados.length} tipo(s) de ação para este perfil. Selecione o caso desejado para avançar para Localização (Passo 3.1), Canais Digitais / Órgãos Ambientais (Passo 3.2) e Documentos + WhatsApp/PDF (Passo 4):`
+          }
         </p>
         ${
           isNatureza
@@ -4003,10 +4067,13 @@ function configurarEventos() {
   document.getElementById('btn-clear-privacy')?.addEventListener('click', limparTodosOsRastrosLGPD);
 
   // Busca de processos e filtro de esfera
-  document.getElementById('input-busca-processo')?.addEventListener('input', (e) => {
+  const inputBuscaProc = document.getElementById('input-busca-processo');
+  const aoFiltrarProcesso = (e) => {
     state.termoBuscaProcesso = e.target.value;
     renderizarProcessos();
-  });
+  };
+  inputBuscaProc?.addEventListener('input', aoFiltrarProcesso);
+  inputBuscaProc?.addEventListener('search', aoFiltrarProcesso);
 
   document.getElementById('select-filtro-esfera')?.addEventListener('change', (e) => {
     state.esferaFiltro = e.target.value;
