@@ -82,6 +82,11 @@ import {
   OBSERVATORIOS_DH_TRANSVERSAIS,
   OBSERVATORIOS_DH_POR_GRUPO
 } from './data-observatorios-dh.js';
+import {
+  TAXONOMIA_PROBLEMAS_AMBIENTAIS,
+  ORGAOS_AMBIENTAIS_FEDERAIS_COMPLETO,
+  REDE_AMBIENTAL_ESTADUAL_ESPECIALIZADA
+} from './data-orgaos-ambientais-brasil.js';
 
 const STORAGE_KEY = 'acesso_a_justica_prefs_v4';
 const fsm = new TriagemFSM();
@@ -93,6 +98,8 @@ const state = {
   activeMainView: 'fluxo', // 'fluxo' | 'direitos' | 'observatorios' | 'sobre' | 'documentos'
   abaObservatoriosAtiva: 'ambiental', // 'ambiental' | 'direitos_humanos'
   filtroGrupoObsDh: 'TODOS',
+  eixoAmbientalSelecionadoId: 'flora_florestas_solo_rural',
+  buscaOrgaoAmbiental: '',
   activeStep: 0, // 0 = INTRO | 1..5 = Passos da FSM
   mostrarObservatoriosPasso32: false,
   fontScale: 1,
@@ -3049,6 +3056,208 @@ function obterObservatoriosCorrelacionados() {
   return lista;
 }
 
+function renderizarLocalizadorOrgaosAmbientais() {
+  const box = document.getElementById('box-base-orgaos-ambientais-passo4');
+  if (!box) return;
+
+  if (!ehPerfilNatureza(state.publicoSelecionadoId)) {
+    box.hidden = true;
+    box.innerHTML = '';
+    return;
+  }
+
+  box.hidden = false;
+  const termo = normalizarTexto(state.buscaOrgaoAmbiental || '');
+  const eixosFiltrados = termo
+    ? TAXONOMIA_PROBLEMAS_AMBIENTAIS.filter((eixo) => {
+        const blob = normalizarTexto(
+          `${eixo.titulo} ${eixo.resumo} ${eixo.palavrasChave.join(' ')} ${eixo.subproblemas
+            .map((s) => `${s.titulo} ${s.descricao}`)
+            .join(' ')}`
+        );
+        return termo.split(/\s+/).every((t) => blob.includes(t));
+      })
+    : TAXONOMIA_PROBLEMAS_AMBIENTAIS;
+
+  let eixoAtivo =
+    eixosFiltrados.find((e) => e.id === state.eixoAmbientalSelecionadoId) ||
+    eixosFiltrados[0] ||
+    TAXONOMIA_PROBLEMAS_AMBIENTAIS[0];
+
+  const ufRef =
+    (state.eventoAmbientalUf && ORGAOS_AMBIENTAIS_POR_UF[state.eventoAmbientalUf] ? state.eventoAmbientalUf : '') ||
+    (state.ufSelecionada && ORGAOS_AMBIENTAIS_POR_UF[state.ufSelecionada] ? state.ufSelecionada : '') ||
+    'MG';
+
+  const oemaUf = ORGAOS_AMBIENTAIS_POR_UF[ufRef];
+  const denunciaDiretaUf = DENUNCIA_AMBIENTAL_DIRETA_POR_UF[ufRef];
+  const redeUf = REDE_AMBIENTAL_ESTADUAL_ESPECIALIZADA[ufRef];
+  const orgaosFed = eixoAtivo.orgaosFederaisIds
+    .map((id) => ORGAOS_AMBIENTAIS_FEDERAIS_COMPLETO.find((o) => o.id === id))
+    .filter(Boolean);
+
+  const opcoesEixos = (eixosFiltrados.length ? eixosFiltrados : TAXONOMIA_PROBLEMAS_AMBIENTAIS)
+    .map(
+      (e) =>
+        `<option value="${e.id}" ${e.id === eixoAtivo.id ? 'selected' : ''}>${e.numero}. ${e.icone} ${e.titulo}</option>`
+    )
+    .join('');
+
+  const opcoesUfs = Object.keys(ORGAOS_AMBIENTAIS_POR_UF)
+    .sort()
+    .map(
+      (sigla) =>
+        `<option value="${sigla}" ${sigla === ufRef ? 'selected' : ''}>${sigla} — ${ORGAOS_AMBIENTAIS_POR_UF[sigla].sigla}</option>`
+    )
+    .join('');
+
+  const cardsEstaduais = [];
+  if (oemaUf) {
+    cardsEstaduais.push(`
+      <article class="intro-intention-card" style="background:var(--bg-surface); border-left:4px solid #15803d;">
+        <span class="badge badge-dpe" style="margin-bottom:4px;">🏛️ OEMA Principal (${ufRef})</span>
+        <strong>${oemaUf.nome} (${oemaUf.sigla})</strong>
+        <p style="margin:4px 0;">📞 ${oemaUf.telefone}<br/>✉️ ${oemaUf.email}</p>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;">
+          <a href="${oemaUf.site}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">🌐 Portal ${oemaUf.sigla} →</a>
+          ${
+            denunciaDiretaUf
+              ? `<a href="${denunciaDiretaUf.url}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-primary btn-sm">🚨 ${denunciaDiretaUf.sistema} →</a>`
+              : ''
+          }
+        </div>
+      </article>
+    `);
+  }
+  if (redeUf) {
+    const mapaRotulos = {
+      hidrico: '💧 Recursos Hídricos / Outorga',
+      florestal: '🌳 Florestas, UCs e Fauna',
+      agropecuaria: '🚜 Defesa Agropecuária (Agrotóxicos / Abatedouros / Invasoras)',
+      pm_ambiental: '🚔 Polícia Militar Ambiental (Flagrantes)'
+    };
+    eixoAtivo.categoriasEstaduais.forEach((cat) => {
+      const item = redeUf[cat];
+      if (!item) return;
+      cardsEstaduais.push(`
+        <article class="intro-intention-card" style="background:var(--bg-surface);">
+          <span class="badge badge-neutral" style="margin-bottom:4px;">${mapaRotulos[cat] || cat} (${ufRef})</span>
+          <strong>${item.sigla} — ${item.nome}</strong>
+          ${item.telefone ? `<p style="margin:4px 0;">📞 <strong>${item.telefone}</strong></p>` : ''}
+          ${
+            item.url
+              ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm" style="margin-top:6px;">🌐 Acessar órgão →</a>`
+              : ''
+          }
+        </article>
+      `);
+    });
+  }
+
+  box.innerHTML = `
+    <section class="intro-mission-box" style="border-left-color:#15803d; margin:0 0 18px;" aria-labelledby="titulo-base-orgaos-amb">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+        <div>
+          <span class="badge badge-dpe">🌿 Base Nacional • 11 Eixos • 22 Órgãos Federais • 27 Estados</span>
+          <h3 id="titulo-base-orgaos-amb" style="margin:6px 0 2px;">🗺️ Qual instituição ambiental no Brasil recebe esta denúncia?</h3>
+        </div>
+        <a href="./data/orgaos-ambientais-brasil.json" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-sm">
+          📄 Abrir Base JSON Completa →
+        </a>
+      </div>
+      <p style="margin:0 0 10px; font-size:0.88rem;">
+        Escolha o <strong>eixo do problema ambiental</strong> ou busque por palavra-chave (ex.: <em>mercúrio, poço, javali, radioativo, carvoaria, MTR, agrotóxico, OGM, ruído, coral</em>) e informe o <strong>Estado da ocorrência</strong>:
+      </p>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:10px; margin-bottom:12px;">
+        <label style="display:flex; flex-direction:column; gap:4px; font-size:0.83rem; font-weight:700;">
+          🔎 Buscar problema ou contaminante:
+          <input
+            type="search"
+            id="input-busca-orgao-ambiental"
+            value="${escaparHtml(state.buscaOrgaoAmbiental || '')}"
+            placeholder="Ex.: mercúrio, poço, javali, radioativo, MTR..."
+            style="padding:8px 10px; border-radius:8px; border:1px solid var(--border-strong); background:var(--bg-surface); color:var(--text-primary);"
+          />
+        </label>
+        <label style="display:flex; flex-direction:column; gap:4px; font-size:0.83rem; font-weight:700;">
+          🌿 Eixo de Problema / Vetor (${eixosFiltrados.length}/11):
+          <select id="select-eixo-orgao-ambiental" style="padding:8px 10px; border-radius:8px; border:1px solid var(--border-strong); background:var(--bg-surface); color:var(--text-primary);">
+            ${opcoesEixos}
+          </select>
+        </label>
+        <label style="display:flex; flex-direction:column; gap:4px; font-size:0.83rem; font-weight:700;">
+          ⚠️ Estado (UF) onde o evento ocorreu:
+          <select id="select-uf-orgao-ambiental" style="padding:8px 10px; border-radius:8px; border:1px solid var(--border-strong); background:var(--bg-surface); color:var(--text-primary);">
+            ${opcoesUfs}
+          </select>
+        </label>
+      </div>
+
+      ${
+        termo && eixosFiltrados.length === 0
+          ? `<p style="margin:0 0 10px; padding:8px 10px; background:#fffbeb; border-radius:8px; font-size:0.84rem; color:#92400e;">Nenhum eixo correspondeu exatamente a "${escaparHtml(state.buscaOrgaoAmbiental)}". Exibindo o eixo padrão abaixo — tente termos mais curtos.</p>`
+          : ''
+      }
+
+      <div style="margin:0 0 12px; padding:10px 12px; background:var(--bg-surface); border:1px solid var(--border-color); border-radius:8px;">
+        <strong style="display:block; margin-bottom:6px; font-size:0.94rem;">${eixoAtivo.numero}. ${eixoAtivo.icone} ${eixoAtivo.titulo}</strong>
+        <ul style="margin:0; padding-left:18px; font-size:0.85rem; line-height:1.45;">
+          ${eixoAtivo.subproblemas.map((s) => `<li><strong>${s.titulo}:</strong> ${s.descricao}</li>`).join('')}
+        </ul>
+      </div>
+
+      <h4 style="margin:10px 0 6px; font-size:0.93rem;">🏛️ Órgãos Estaduais Competentes em ${ufRef}</h4>
+      <div class="intro-intentions-grid" style="margin-bottom:12px;">
+        ${cardsEstaduais.join('')}
+      </div>
+
+      <h4 style="margin:10px 0 6px; font-size:0.93rem;">🇧🇷 Órgãos Federais, Agências Reguladoras, Polícia e Justiça (${orgaosFed.length})</h4>
+      <div class="intro-intentions-grid" style="margin-bottom:10px;">
+        ${orgaosFed
+          .map(
+            (org) => `
+          <article class="intro-intention-card" style="background:var(--bg-surface);">
+            <span class="badge badge-dpu" style="margin-bottom:4px;">${org.categoria}</span>
+            <strong>${org.sigla} — ${org.nome}</strong>
+            <p style="margin:4px 0; font-size:0.83rem;">${org.escopo}</p>
+            <p style="margin:0 0 6px; font-size:0.82rem; color:var(--text-secondary);">📞 ${org.telefone} • ✉️ ${org.email}</p>
+            <a href="${org.url}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">
+              🌐 Acessar ${org.sigla} →
+            </a>
+          </article>
+        `
+          )
+          .join('')}
+      </div>
+
+      <p style="margin:0; font-size:0.83rem; color:var(--text-secondary);">
+        🏙️ <strong>Competência Municipal (LC nº 140/2011):</strong> ${eixoAtivo.competenciaMunicipal}
+      </p>
+    </section>
+  `;
+
+  document.getElementById('input-busca-orgao-ambiental')?.addEventListener('input', (e) => {
+    state.buscaOrgaoAmbiental = e.target.value;
+    renderizarLocalizadorOrgaosAmbientais();
+    const el = document.getElementById('input-busca-orgao-ambiental');
+    if (el) {
+      el.focus();
+      el.setSelectionRange(el.value.length, el.value.length);
+    }
+  });
+
+  document.getElementById('select-eixo-orgao-ambiental')?.addEventListener('change', (e) => {
+    state.eixoAmbientalSelecionadoId = e.target.value;
+    renderizarLocalizadorOrgaosAmbientais();
+  });
+
+  document.getElementById('select-uf-orgao-ambiental')?.addEventListener('change', (e) => {
+    state.eventoAmbientalUf = e.target.value;
+    renderizarLocalizadorOrgaosAmbientais();
+  });
+}
+
 function renderizarObservatoriosEDenuncias() {
   const container = document.getElementById('lista-observatorios-denuncias');
   const boxUf = document.getElementById('box-ouvidoria-uf-passo4');
@@ -3180,6 +3389,9 @@ function renderizarObservatoriosEDenuncias() {
       boxUf.innerHTML = '';
     }
   }
+
+  // 2.4. Base Nacional de Órgãos Ambientais por Problema/Vetor e UF (Perfis Natureza)
+  renderizarLocalizadorOrgaosAmbientais();
 
   // 2.5. Bloco de Jus Postulandi e Sistemas Digitais (PJe, eproc, e-SAJ e PROJUDI) conectado à UF do usuário
   const boxJus = document.getElementById('box-jus-postulandi-passo4');
