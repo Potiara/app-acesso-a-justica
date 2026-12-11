@@ -349,7 +349,7 @@ function renderizarBoxCadUnico() {
 }
 
 function renderizarBoxComarcasSemSede() {
-  const boxTopo = document.getElementById('box-comarca-sem-sede-topo');
+  const boxDireitos = document.getElementById('box-comarca-sem-sede-direitos');
   const boxPasso3 = document.getElementById('box-comarca-sem-sede-passo3');
 
   const textoTts = `${ORIENTACAO_COMARCAS_SEM_SEDE.titulo}. ${ORIENTACAO_COMARCAS_SEM_SEDE.resumo} ${ORIENTACAO_COMARCAS_SEM_SEDE.modalidades
@@ -378,9 +378,9 @@ function renderizarBoxComarcasSemSede() {
     </div>
   `;
 
-  if (boxTopo) {
-    boxTopo.innerHTML = gerarHtmlInterno('btn-tts-sem-sede-topo');
-    document.getElementById('btn-tts-sem-sede-topo')?.addEventListener('click', () => {
+  if (boxDireitos) {
+    boxDireitos.innerHTML = gerarHtmlInterno('btn-tts-sem-sede-direitos');
+    document.getElementById('btn-tts-sem-sede-direitos')?.addEventListener('click', () => {
       lerTextoEmVozAlta(textoTts);
     });
   }
@@ -480,43 +480,6 @@ function renderizarIntroducao() {
         ${INTRODUCAO_PROJETO.comoFunciona.map((passo) => `<li>${passo}</li>`).join('')}
       </ul>
     </div>
-
-    <section class="intro-mission-box" style="border-left-color: #0284c7;" aria-labelledby="titulo-ods-onu">
-      <h3 id="titulo-ods-onu">${INTRODUCAO_PROJETO.odsOnu.titulo}</h3>
-      <p style="margin-bottom:10px;">${INTRODUCAO_PROJETO.odsOnu.resumo}</p>
-      <div class="ods-visual-gallery" role="list" aria-label="Selos oficiais dos Objetivos de Desenvolvimento Sustentável (ODS) da ONU atendidos por este projeto">
-        ${ODS_VISUAL_BADGES.map(
-          (ods) => `
-          <figure class="ods-badge-card" role="listitem" title="${ods.codigo} — ${ods.titulo}">
-            <div class="ods-svg-tile">${ods.svg}</div>
-            <figcaption class="ods-badge-caption">${ods.codigo}<br/>${ods.titulo}</figcaption>
-          </figure>
-        `
-        ).join('')}
-      </div>
-      <div class="intro-intentions-grid" style="margin:8px 0 12px;">
-        ${INTRODUCAO_PROJETO.odsOnu.metas
-          .map(
-            (m) => `
-          <article class="intro-intention-card" style="background:var(--bg-surface);">
-            <span class="badge badge-dpu" style="margin-bottom:6px;">${m.codigo}</span>
-            <strong>${m.titulo}</strong>
-            <p>${m.texto}</p>
-          </article>
-        `
-          )
-          .join('')}
-      </div>
-      <a
-        href="${INTRODUCAO_PROJETO.odsOnu.urlOficial}"
-        target="_blank"
-        rel="noopener noreferrer"
-        referrerpolicy="no-referrer"
-        class="btn-secondary btn-sm"
-      >
-        🌍 Saiba mais sobre o ODS 16 na ONU Brasil →
-      </a>
-    </section>
   `;
 
   document.getElementById('btn-iniciar-triagem')?.addEventListener('click', () => {
@@ -882,7 +845,41 @@ function renderizarViewDireitos() {
     <!-- 2. DPE x DPU x Atuação Conjunta -->
     <section class="intro-mission-box" style="margin-bottom:18px;">
       <h3 style="margin:0 0 8px;">🏛️ Diferença entre DPE (Estadual), DPU (Federal) e Atuação Conjunta</h3>
-      <div class="victim-rights-grid">
+      <details class="clean-accordion" open style="margin-bottom:12px;">
+        <summary>
+          <span>🏛️ <strong>Entenda a diferença:</strong> Quando procurar a Defensoria Estadual (DPE/DF) ou a da União (DPU)?</span>
+          <span class="accordion-hint">Ler ou ouvir</span>
+        </summary>
+        <div class="esferas-banner">
+          <div class="esfera-card esfera-dpe">
+            <div class="esfera-header">
+              <span class="badge badge-dpe">DPE / DPDF</span>
+              <h3>Defensoria Pública Estadual ou do DF</h3>
+              <button type="button" class="btn-listen-inline" data-tts-text="Defensoria Pública Estadual ou do Distrito Federal. Atua na Justiça Estadual em causas de Família como pensão, divórcio e guarda, saúde municipal e estadual, vagas em creche, moradia, violência doméstica, consumidor e defesa criminal estadual." aria-label="Ouvir explicação sobre Defensoria Estadual">
+                🔊 Ouvir
+              </button>
+            </div>
+            <p>
+              <strong>Quando procurar:</strong> Pensão alimentícia, divórcio, guarda, violência doméstica (Maria da Penha), remédios/cirurgias do Município ou Estado, vaga em creche/escola, despejo/moradia, água/luz e defesa criminal estadual.
+            </p>
+          </div>
+
+          <div class="esfera-card esfera-dpu">
+            <div class="esfera-header">
+              <span class="badge badge-dpu">DPU</span>
+              <h3>Defensoria Pública da União (Federal)</h3>
+              <button type="button" class="btn-listen-inline" data-tts-text="Defensoria Pública da União. Atua na Justiça Federal contra órgãos federais: INSS para aposentadoria, auxílio-doença e BPC LOAS de idoso ou pessoa com deficiência, Caixa Econômica Federal, Bolsa Família, FIES, ENEM, garimpo ilegal, trabalho escravo, tráfico de pessoas e imigração." aria-label="Ouvir explicação sobre Defensoria da União">
+                🔊 Ouvir
+              </button>
+            </div>
+            <p>
+              <strong>Quando procurar:</strong> Benefícios negados pelo <strong>INSS</strong> (aposentadoria, auxílio-doença, <strong>BPC/LOAS</strong>, Seguro-Defeso), <strong>Caixa Econômica Federal</strong>, Bolsa Família, FGTS, FIES/ENEM/Cotas, trabalho escravo, tráfico de pessoas, povos indígenas/quilombolas e migração.
+            </p>
+          </div>
+        </div>
+      </details>
+
+      <div class="victim-rights-grid" style="margin-bottom:12px;">
         ${Object.values(ESFERAS_INFO)
           .map(
             (esf) => `
@@ -895,6 +892,14 @@ function renderizarViewDireitos() {
           )
           .join('')}
       </div>
+
+      <details class="clean-accordion sem-sede-accordion">
+        <summary>
+          <span>🏢 <strong>E se minha cidade não tiver prédio da Defensoria?</strong> Atendimento remoto e Convênio OAB</span>
+          <span class="accordion-hint">Ver opções</span>
+        </summary>
+        <div id="box-comarca-sem-sede-direitos" class="cadunico-box"></div>
+      </details>
     </section>
 
     <!-- 3. Limites de Renda por Estado -->
@@ -916,6 +921,15 @@ function renderizarViewDireitos() {
       </div>
     </section>
   `;
+
+  renderizarBoxComarcasSemSede();
+
+  container.querySelectorAll('[data-tts-text]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const texto = btn.getAttribute('data-tts-text');
+      if (texto) lerTextoEmVozAlta(texto);
+    });
+  });
 
   document.getElementById('select-uf-view-direitos')?.addEventListener('change', (e) => {
     const novaUf = e.target.value;
@@ -1310,6 +1324,22 @@ function renderizarViewSobre() {
           )
           .join('')}
       </div>
+
+      <details class="clean-accordion lgpd-accordion" style="margin-top:12px;">
+        <summary>
+          <span>🔒 <strong>Segurança, Privacidade (LGPD) e Políticas do OpenStreetMap</strong></span>
+          <span class="accordion-hint">Como protegemos você</span>
+        </summary>
+        <div class="cadunico-box">
+          <h3>Proteção Total de Dados e Isolamento contra Rastreamento (LGPD — Lei nº 13.709/2018)</h3>
+          <ul>
+            <li><strong>Zero Coleta de Dados Pessoais:</strong> Este aplicativo funciona inteiramente no seu navegador. Não possuímos banco de dados de usuários, não pedimos nome ou CPF e não usamos cookies de rastreamento.</li>
+            <li><strong>Invisibilidade para Outros Sites:</strong> Todos os links externos utilizam <code>referrerpolicy="no-referrer"</code> e <code>rel="noopener noreferrer"</code>.</li>
+            <li><strong>Respeito aos Servidores Voluntários do OpenStreetMap:</strong> Cumprimento integral da <em>OSMF Tile Usage Policy</em> e <em>Nominatim Usage Policy</em> (fila serial &ge; 1.150 ms, zero autocomplete no Nominatim, mapa carregado apenas no Passo 3, créditos ODbL visíveis).</li>
+            <li><strong>Botão "🧹 Limpar Meus Rastros":</strong> Apaga imediatamente toda a consulta da memória do navegador.</li>
+          </ul>
+        </div>
+      </details>
     </section>
   `;
 
