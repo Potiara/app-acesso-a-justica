@@ -1397,6 +1397,9 @@ function renderizarPublicos() {
               <div>
                 <span class="badge badge-dpe">Setor Ambiental • CF/88 art. 225 &amp; LC nº 140/2011</span>
                 <h3 class="sector-title">🌳 Proteção da Natureza e Denúncias Ambientais</h3>
+                <p style="margin:6px 0 0; font-size:0.9rem; font-weight:600; color:var(--color-dpe-text);">
+                  🌿 A natureza é sujeito de direitos próprios, com personalidade jurídica. Tem valor intrínseco, coletivo, atemporal. Dê sua voz a ela.
+                </p>
               </div>
             </div>
 

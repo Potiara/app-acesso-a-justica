@@ -77,7 +77,7 @@ export const PUBLICOS_ALVO = [
     icone: '🌳',
     descricaoCurta: 'Desmatamento ilegal, garimpo, queimadas, poluição de rios/ar, agrotóxicos, barragens, maus-tratos a animais e defesa de biomas.',
     explicacaoSimples:
-      'A Constituição Federal (art. 225) reconhece o direito ao meio ambiente ecologicamente equilibrado como bem de uso comum. Qualquer pessoa pode denunciar crimes e danos ambientais — inclusive de forma anônima e sem limite de renda — junto ao IBAMA (0800 061 8080), ICMBio, MPF (4ª CCR), Ministérios Públicos Estaduais (CAOMA/GAEMA), OGES/DPU e Órgãos Ambientais Estaduais (OEMAs).',
+      'A natureza é sujeito de direitos próprios, com personalidade jurídica. Tem valor intrínseco, coletivo, atemporal. Dê sua voz a ela. A Constituição Federal (art. 225) reconhece o direito ao meio ambiente ecologicamente equilibrado como bem de uso comum. Qualquer pessoa pode denunciar crimes e danos ambientais — inclusive de forma anônima e sem limite de renda — junto ao IBAMA (0800 061 8080), ICMBio, MPF (4ª CCR), Ministérios Públicos Estaduais (CAOMA/GAEMA), OGES/DPU e Órgãos Ambientais Estaduais (OEMAs).',
     destaque: true
   },
   {
