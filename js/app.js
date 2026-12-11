@@ -3710,14 +3710,6 @@ function renderizarPasso5Documentos() {
         </div>
       </div>
 
-      <div class="intro-mission-box">
-        <h3 style="margin:0 0 8px;">${CADUNICO_DOCUMENTACAO_INFO.titulo}</h3>
-        <p style="margin:0 0 8px; font-size:0.88rem;">${CADUNICO_DOCUMENTACAO_INFO.resumo}</p>
-        <ul style="margin:0; padding-left:20px; font-size:0.88rem;">
-          ${CADUNICO_DOCUMENTACAO_INFO.documentosParaLevar.map((d) => `<li>${d}</li>`).join('')}
-        </ul>
-      </div>
-
       ${renderizarAccordionFalhaDefensoria()}
     `;
     document.getElementById('btn-docs-ir-fluxo')?.addEventListener('click', () => {
