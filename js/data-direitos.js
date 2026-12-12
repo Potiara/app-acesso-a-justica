@@ -1525,3 +1525,197 @@ export const LITIGANCIA_MA_FE_INFO = {
   diferencaBoaFe:
     'Ter dúvida sobre um direito, perder uma ação judicial ou não conseguir reunir todas as provas NÃO é litigância de má-fé. A punição só existe quando há dolo (intenção deliberada de mentir, fraudar ou abusar da Justiça). Sempre conte a verdade completa ao Defensor Público ou ao Juiz.'
 };
+
+/**
+ * Guia sobre Juizados Especiais (JEC, JEF e Fazenda Pública): O que são e quando é válido procurá-los
+ */
+export const JUIZADOS_ESPECIAIS_INFO = {
+  titulo: '🏛️ Juizados Especiais (Pequenas Causas): O que são e quando é válido procurar?',
+  subtitulo:
+    'Os Juizados Especiais são órgãos da Justiça criados para resolver causas simples de forma mais rápida, informal e sem custas na 1ª instância. Ainda assim, lembre-se: sempre que disponível, a Defensoria Pública gratuita (Disque 129) deve ser a sua primeira escolha.',
+  modalidades: [
+    {
+      icone: '⚖️',
+      nome: 'Juizado Especial Cível Estadual (JEC)',
+      lei: 'Lei nº 9.099/1995',
+      quandoValido:
+        'Causas cíveis simples de até 40 salários mínimos (até 20 SM sem advogado na 1ª instância; de 20 a 40 SM exige advogado ou Defensor Público). Exemplos: cobranças indevidas, negativação no SPC/Serasa, corte de água/luz, produto com defeito, atraso de voo, danos materiais/morais simples.'
+    },
+    {
+      icone: '🇧🇷',
+      nome: 'Juizado Especial Federal (JEF)',
+      lei: 'Lei nº 10.259/2001',
+      quandoValido:
+        'Causas contra o INSS, União ou Caixa Econômica Federal até 60 salários mínimos. Exemplos: BPC/LOAS, aposentadoria, auxílio-doença, salário-maternidade, FGTS e benefícios federais negados (na 1ª instância permite atuar sem advogado, mas a DPU gratuita é fortemente recomendada).'
+    },
+    {
+      icone: '🏙️',
+      nome: 'Juizado Especial da Fazenda Pública (JEFP)',
+      lei: 'Lei nº 12.153/2009',
+      quandoValido:
+        'Causas simples contra Municípios, Estados, autarquias e fundações públicas até 60 salários mínimos (ex.: restituição de taxas indevidas, pequenas cobranças e obrigações de fazer simples).'
+    }
+  ],
+  quandoNaoCabe: [
+    'Causas complexas que exigem perícia técnica elaborada (ex.: erro médico grave, perícia contábil ou ambiental complexa);',
+    'Ações de Direito de Família (divórcio, guarda, pensão alimentícia, adoção, investigação de paternidade) e Sucessões (inventário/herança) — essas tramitam na Vara de Família (procure a Defensoria Pública Estadual);',
+    'Causas acima do teto legal (acima de 40 SM no JEC ou acima de 60 SM no JEF/JEFP), salvo renúncia expressa ao valor excedente;',
+    'Ações trabalhistas (tramitam na Justiça do Trabalho) e crimes graves (acima de 2 anos de pena máxima).'
+  ],
+  alertaRecursos:
+    'Atenção: na 1ª instância do Juizado Especial não há cobrança de custas (salvo litigância de má-fé ou falta injustificada à audiência). Porém, se você perder e quiser recorrer à Turma Recursal (2º grau), a presença de advogado ou Defensor Público passa a ser OBRIGATÓRIA e pode haver cobrança de custas e honorários caso não tenha Justiça Gratuita.'
+};
+
+/**
+ * Rede de Proteção Social e Acolhimento (Extrajudicial e Socioassistencial — SUAS / SPM)
+ * Integrada aos perfis de Pessoas, Famílias e Grupos Sociais
+ */
+export const REDE_PROTECAO_SOCIAL_INFO = {
+  titulo: '🤝 Rede de Proteção Social (CRAS, CREAS e Casa da Mulher Brasileira)',
+  subtitulo:
+    'Antes ou junto com a Defensoria Pública, você pode contar gratuitamente com a rede pública de assistência social e acolhimento (SUAS e Rede de Enfrentamento à Violência). Em situações de vulnerabilidade, fome ou violência, esses equipamentos oferecem proteção imediata sem precisar de processo judicial:',
+  equipamentos: [
+    {
+      id: 'cras',
+      icone: '🏠',
+      sigla: 'CRAS',
+      nome: 'CRAS — Centro de Referência de Assistência Social (Proteção Básica / SUAS)',
+      oQueFaz:
+        'Porta de entrada gratuita nos bairros para inscrição e atualização do Cadastro Único (CadÚnico), Bolsa Família, BPC/LOAS (idosos e PcDs), Tarifa Social de Energia/Água, Auxílio Gás, Benefícios Eventuais (cesta básica/auxílio-natalidade/calamidades) e acompanhamento familiar (PAIF).',
+      quemAtende: 'Famílias em vulnerabilidade, baixa renda, idosos, PcDs, gestantes, catadores, indígenas, quilombolas e migrantes.',
+      comoAcessar: 'Procure o CRAS do seu bairro ou ligue para a Prefeitura (156) / Disque Social (121).',
+      url: 'https://aplicacoes.mds.gov.br/sagi/mops/',
+      urlLabel: 'Localizar CRAS/CREAS no Mapa SUAS (MDS)'
+    },
+    {
+      id: 'creas',
+      icone: '🛡️',
+      sigla: 'CREAS / Centro POP',
+      nome: 'CREAS — Centro de Referência Especializado de Assistência Social (e Centro POP)',
+      oQueFaz:
+        'Acompanhamento psicossocial e orientação gratuita para pessoas e famílias que JÁ sofreram violação de direitos: violência doméstica, abuso ou exploração contra crianças e adolescentes, abandono/negligência contra idosos ou PcDs, trabalho infantil, trabalho escravo, tráfico de pessoas, racismo, LGBTfobia e população em situação de rua (via Centro POP).',
+      quemAtende: 'Vítimas de violações de direitos, crianças/adolescentes em risco, pessoas em situação de rua e egressos/famílias.',
+      comoAcessar: 'Procure o CREAS ou Centro POP da sua cidade, Disque 100 (Direitos Humanos) ou Disque 121.',
+      url: 'https://aplicacoes.mds.gov.br/sagi/mops/',
+      urlLabel: 'Localizar CREAS / Centro POP (MDS)'
+    },
+    {
+      id: 'casa_mulher_brasileira',
+      icone: '💜',
+      sigla: 'Casa da Mulher Brasileira / CRAM',
+      nome: 'Casa da Mulher Brasileira (CMB) e Centros de Referência da Mulher (CRAM / CEAM)',
+      oQueFaz:
+        'Acolhimento humanizado gratuito para mulheres cis, trans e travestis em situação de violência. Nas cidades onde a Casa da Mulher Brasileira está implantada (24h), reúne no mesmo local: acolhimento psicossocial, Delegacia Especializada (DEAM), Defensoria Pública, Ministério Público, Juizado de Violência Doméstica, alojamento de passagem, brinquedoteca e apoio à autonomia econômica. Nas demais cidades, procure o CRAM/CEAM municipal ou a DEAM.',
+      quemAtende: 'Mulheres cis, trans e travestis em situação de violência doméstica, familiar, sexual, política ou transfóbica.',
+      comoAcessar: 'Ligue 180 (24h, gratuito e sigiloso) para localizar a Casa da Mulher Brasileira, CRAM ou DEAM mais próxima.',
+      url: 'https://www.gov.br/mulheres/pt-br/acesso-a-informacao/acoes-e-programas/casa-da-mulher-brasileira',
+      urlLabel: 'Endereços da Casa da Mulher Brasileira (Gov.br)'
+    }
+  ]
+};
+
+/**
+ * Vínculo direto entre cada perfil de "Pessoas, Famílias e Grupos Sociais" e o equipamento prioritário da Rede de Proteção
+ */
+export const REDE_PROTECAO_POR_PUBLICO = {
+  mulheres: {
+    equipamentos: ['casa_mulher_brasileira', 'creas', 'cras'],
+    orientacao:
+      'Em situação de violência (mulheres cis, trans e travestis), procure imediatamente a Casa da Mulher Brasileira (onde implantada), o CRAM/CEAM ou o CREAS (Ligue 180 — 24h gratuito). Para CadÚnico, Bolsa Família e benefícios de cuidado, procure o CRAS do seu bairro.'
+  },
+  baixa_renda_familia: {
+    equipamentos: ['cras', 'creas'],
+    orientacao:
+      'O CRAS do seu bairro faz gratuitamente o Cadastro Único (CadÚnico), Bolsa Família, Tarifa Social e benefícios eventuais (inclusive para agilizar a comprovação de renda na Defensoria). Em caso de violação de direitos na família, procure o CREAS.'
+  },
+  idosos_pcd: {
+    equipamentos: ['cras', 'creas'],
+    orientacao:
+      'O CRAS orienta e atualiza o CadÚnico obrigatório para o BPC/LOAS (1 salário mínimo). Em casos de abandono, violência financeira, maus-tratos ou negligência contra idoso ou PcD, acione o CREAS e o Disque 100.'
+  },
+  crianca_adolescente: {
+    equipamentos: ['creas', 'cras'],
+    orientacao:
+      'Em casos de violência, abuso, negligência ou trabalho infantil, acione imediatamente o Conselho Tutelar, o CREAS e o Disque 100. Para vaga em creche, Bolsa Família e fortalecimento de vínculos, procure o CRAS.'
+  },
+  situacao_rua: {
+    equipamentos: ['creas', 'cras'],
+    orientacao:
+      'O Centro POP e o CREAS oferecem acolhimento diurno, encaminhamento para documentação gratuita, abrigo e inclusão no CadÚnico (mesmo sem comprovante de residência) junto ao CRAS.'
+  },
+  seguranca_alimentar_calamidades: {
+    equipamentos: ['cras', 'creas'],
+    orientacao:
+      'Em situação de fome, enchente ou calamidade, procure o CRAS do município para Benefícios Eventuais (cesta básica, auxílio-aluguel/calamidade) e atualização emergencial do CadÚnico, além da Defesa Civil (199).'
+  },
+  catadores_reciclaveis: {
+    equipamentos: ['cras', 'creas'],
+    orientacao:
+      'O CRAS garante inclusão prioritária no CadÚnico e programas sociais para catadoras e catadores; em situações de violação trabalhista ou despejo de galpões, acione também o CREAS e a Defensoria.'
+  },
+  escravidao_contemporanea: {
+    equipamentos: ['creas', 'cras'],
+    orientacao:
+      'Pessoas resgatadas ou em risco de trabalho análogo à escravidão têm direito a acolhimento psicossocial e encaminhamento protetivo no CREAS e inclusão prioritária em benefícios no CRAS (além do Disque 100 e MPT).'
+  },
+  vitimas_trafico_pessoas: {
+    equipamentos: ['creas', 'casa_mulher_brasileira'],
+    orientacao:
+      'Vítimas de tráfico de pessoas contam com atendimento sigiloso no CREAS, nos Núcleos de Enfrentamento ao Tráfico de Pessoas (NETPs) e, para mulheres cis/trans/travestis, na Casa da Mulher Brasileira (Ligue 180 / Disque 100).'
+  },
+  povos_indigenas: {
+    equipamentos: ['cras', 'creas'],
+    orientacao:
+      'O CRAS (incluindo equipes volantes em aldeias e territórios rurais) realiza o CadÚnico específico para Povos Indígenas e benefícios sociais; em caso de violações ou ameaças, acione o CREAS, FUNAI e DPU.'
+  },
+  comunidades_tradicionais: {
+    equipamentos: ['cras', 'creas'],
+    orientacao:
+      'Quilombolas, ribeirinhos, pescadores artesanais e povos de terreiro têm direito ao CadÚnico diferenciado no CRAS (inclusive por equipe volante) e proteção contra violações territoriais/racismo no CREAS.'
+  },
+  migrantes_refugiados_apatridas: {
+    equipamentos: ['cras', 'creas'],
+    orientacao:
+      'Migrantes e refugiados têm direito igualitário ao atendimento gratuito no CRAS (CadÚnico, Bolsa Família, BPC/LOAS) e no CREAS em casos de xenofobia, violência ou situação de rua.'
+  },
+  politicas_etnorraciais: {
+    equipamentos: ['creas', 'cras'],
+    orientacao:
+      'Em casos de racismo, intolerância religiosa ou violação de direitos, o CREAS oferece apoio psicossocial e encaminhamento à rede de justiça (junto ao Disque 100, MPE e Defensoria).'
+  },
+  lgbtqia: {
+    equipamentos: ['creas', 'casa_mulher_brasileira', 'cras'],
+    orientacao:
+      'Em casos de violência LGBTfóbica, expulsão de casa ou discriminação, procure o CREAS (e, para mulheres trans e travestis, também a Casa da Mulher Brasileira / CRAM — Ligue 180). O CRAS apoia na inclusão social e CadÚnico.'
+  },
+  moradia_terra: {
+    equipamentos: ['cras', 'creas'],
+    orientacao:
+      'Em risco de despejo ou vulnerabilidade habitacional, o CRAS emite relatórios socioassistenciais e inscreve a família em aluguel social/programas habitacionais; em violações coletivas, acione também o CREAS.'
+  },
+  paciente_saude: {
+    equipamentos: ['cras', 'creas'],
+    orientacao:
+      'O CRAS auxilia com CadÚnico e BPC/LOAS para pessoas com doenças graves ou deficiência, enquanto o CREAS atua quando há negligência ou violação de direitos de pacientes vulneráveis.'
+  },
+  trabalhador_inss: {
+    equipamentos: ['cras'],
+    orientacao:
+      'Para pedidos de BPC/LOAS ou comprovação de vulnerabilidade perante o INSS e a DPU, mantenha seu Cadastro Único atualizado gratuitamente no CRAS do seu bairro (atualização a cada 2 anos).'
+  },
+  acusado_preso_familia: {
+    equipamentos: ['cras', 'creas'],
+    orientacao:
+      'Familiares de pessoas presas ou egressas têm direito a apoio no CRAS (CadÚnico, Auxílio-Reclusão/Bolsa Família) e acompanhamento psicossocial no CREAS.'
+  },
+  consumidor_endividado: {
+    equipamentos: ['cras'],
+    orientacao:
+      'Em situação de superendividamento que compromete a alimentação e o mínimo existencial da família, o CRAS pode emitir relatório de vulnerabilidade e incluir a família em programas sociais enquanto a Defensoria atua na repactuação de dívidas.'
+  },
+  militares_eleitoral_cpf: {
+    equipamentos: ['cras'],
+    orientacao:
+      'O CRAS orienta sobre regularização gratuita de documentação civil básica (CPF, certidões) para famílias de baixa renda e inscrição no CadÚnico.'
+  }
+};

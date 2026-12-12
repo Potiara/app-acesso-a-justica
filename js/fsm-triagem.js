@@ -14,10 +14,10 @@ export const INTRODUCAO_PROJETO = {
   selo: 'Orientação Cívica Gratuita • Jus Postulandi & Defensorias • Privacidade LGPD',
   titulo: 'Bem-vinda e bem-vindo ao Acesso à Justiça',
   subtitulo:
-    'Um guia passo a passo, em linguagem simples e acessível, para orientar você sobre seus direitos, o atendimento gratuito nas Defensorias Públicas e o acesso autônomo à Justiça pelo Jus Postulandi.',
-  origemInstitucionalTitulo: '🏛️ Realização e Parceria Institucional',
+    'Um guia passo a passo, em linguagem simples e acessível, para orientar você sobre seus direitos, a rede de proteção (CRAS, CREAS e Casa da Mulher Brasileira), o atendimento gratuito nas Defensorias Públicas — sempre a primeira escolha quando disponível — e, como alternativa complementar em causas simples de Juizado Especial, o Jus Postulandi.',
+  origemInstitucionalTitulo: '🏛️ Natureza do Projeto e Parcerias do Curso Defensoras Populares',
   origemInstitucionalTexto:
-    'Este projeto é resultado do Projeto Defensoras Populares, integrado à rede Antes que Aconteça (Combate à Violência contra a Mulher), realizado pela Secretaria Nacional de Acesso à Justiça (SAJU) do Ministério da Justiça e Segurança Pública (MJSP), em parceria com a Fundação Oswaldo Cruz (Fiocruz — Coordenação de Cooperação Social e Instituto Nacional Fernandes Figueira / IFF), SUS (35 Anos), Ministério da Saúde e Governo do Brasil.',
+    'Este site é um protótipo acadêmico/comunitário desenvolvido no âmbito formativo do curso Defensoras Populares, relacionado às parcerias do Projeto Defensoras Populares e da rede Antes que Aconteça (Combate à Violência contra a Mulher), realizado pela Secretaria Nacional de Acesso à Justiça (SAJU) do Ministério da Justiça e Segurança Pública (MJSP), em parceria com a Fundação Oswaldo Cruz (Fiocruz — Coordenação de Cooperação Social e Instituto Nacional Fernandes Figueira / IFF), SUS (35 Anos), Ministério da Saúde e Governo do Brasil. Trata-se de iniciativa educativa e comunitária, não constituindo portal oficial do Ministério da Justiça.',
   funcaoTitulo: '🎯 Qual é a função deste projeto e seu olhar interseccional?',
   funcaoTexto:
     'Pensado para acolher mulheres cis, trans e travestis — incluindo proteção contra violência doméstica, política de gênero e transfóbica e acesso gratuito à retificação de nome e gênero — o Acesso à Justiça adota uma visão interseccional e abrangente: os demais perfis do guia (família, pensão, saúde/SUS, creche, moradia, segurança alimentar, catadoras, povos indígenas, quilombolas e defesa ambiental) também atravessam diretamente a vida das mulheres nos territórios, que são as mais impactadas pela sobrecarga de cuidado, pela insegurança alimentar e pelos desastres socioambientais. Em 5 passos simples, o sistema indica o órgão certo (DPE, DPU, MP, órgãos ambientais ou Jus Postulandi), localiza a unidade mais próxima e entrega o checklist pronto para WhatsApp ou PDF.',
@@ -121,7 +121,38 @@ export const INTRODUCAO_PROJETO = {
 export const JUS_POSTULANDI_PJE_INFO = {
   titulo: '🧑‍⚖️ Jus Postulandi e Sistemas Digitais (PJe, eproc, e-SAJ e PROJUDI): Quando agir SEM advogado',
   resumo:
-    'O Jus Postulandi é o direito previsto em lei de a própria cidadã ou o próprio cidadão ingressar com pedido diretamente na Justiça, sem precisar contratar advogado particular — utilizando o sistema digital adotado no Tribunal do seu Estado (PJe, eproc, e-SAJ ou PROJUDI) ou a Atermação Gratuita.',
+    'A Defensoria Pública gratuita (DPE/DF ou DPU — Disque 129) deve ser SEMPRE a sua primeira escolha sempre que disponível, pois garante defesa técnica especializada sem custo. O Jus Postulandi (direito previsto em lei de ingressar com pedido sem advogado em causas específicas e simples de Juizado Especial ou Justiça do Trabalho) deve ser tratado apenas como alternativa complementar quando não houver atendimento rápido ou em demandas simples de pequeno valor.',
+  alertaRiscos: {
+    titulo: '⚠️ Atenção Transparente: Riscos Reais de Agir Sem Advogado (Jus Postulandi)',
+    prioridadeDefensoria:
+      'Sempre que possível, procure primeiro a Defensoria Pública gratuita (Disque 129) ou um Núcleo de Prática Jurídica (NPJ). A assistência técnica gratuita protege você contra erros processuais irreversíveis.',
+    riscos: [
+      {
+        icone: '📄',
+        titulo: 'Risco de indeferimento ou extinção da petição',
+        texto:
+          'Pedidos mal formulados, dirigidos ao juízo errado ou sem provas mínimas podem ser indeferidos de imediato ou extintos sem resolver o seu problema.'
+      },
+      {
+        icone: '⏳',
+        titulo: 'Risco de perda de prazo ou de audiência',
+        texto:
+          'Quem atua sozinho precisa acompanhar intimações nos sistemas eletrônicos (PJe, eproc, e-SAJ, PROJUDI). Perder um prazo de resposta, de juntada de provas ou faltar a uma audiência pode levar ao arquivamento ou à condenação.'
+      },
+      {
+        icone: '🔒',
+        titulo: 'Risco de derrota definitiva (Coisa Julgada)',
+        texto:
+          'Se o juiz julgar o mérito do seu pedido como improcedente e a decisão transitar em julgado (derrota definitiva), forma-se a coisa julgada (CPC, art. 502): em regra, você NÃO poderá entrar novamente com a mesma ação, mesmo que depois consiga novas provas ou advogado.'
+      },
+      {
+        icone: '⚖️',
+        titulo: 'Desequilíbrio técnico frente à outra parte',
+        texto:
+          'Bancos, planos de saúde, grandes empresas e órgãos públicos sempre atuam com advogados especialistas. Agir sem defesa técnica contra eles aumenta o risco de acordos desfavoráveis ou perda de direitos.'
+      }
+    ]
+  },
   situacoesTitulo: '📌 Situações em que a lei permite postular diretamente sem advogado:',
   situacoes: [
     {

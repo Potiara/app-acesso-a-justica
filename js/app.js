@@ -27,6 +27,9 @@ import {
   PRIORIDADE_ACOES_POR_PUBLICO,
   GUIA_FALHA_ATENDIMENTO_DEFENSORIA,
   LITIGANCIA_MA_FE_INFO,
+  JUIZADOS_ESPECIAIS_INFO,
+  REDE_PROTECAO_SOCIAL_INFO,
+  REDE_PROTECAO_POR_PUBLICO,
   ehPerfilNatureza,
   publicoCasaComLista
 } from './data-direitos.js';
@@ -495,7 +498,7 @@ function renderizarIntroducao() {
       <h3>${INTRODUCAO_PROJETO.funcaoTitulo}</h3>
       <p>${INTRODUCAO_PROJETO.funcaoTexto}</p>
       <p style="margin-top:8px; font-size:0.88rem;">
-        💡 <strong>Acesso autônomo (Jus Postulandi):</strong> No <strong>Passo 3.2 (Canais Digitais)</strong>, explicamos em quais situações você pode abrir processo diretamente na Justiça sem advogado (e incluímos essa orientação no seu PDF final quando aplicável ao seu caso).
+        💡 <strong>Defensoria Pública em primeiro lugar:</strong> A Defensoria Pública gratuita (Disque 129) deve ser sempre a sua primeira escolha quando disponível. No <strong>Passo 3.2 (Canais Digitais)</strong>, explicamos também o <em>Jus Postulandi</em> como alternativa complementar em causas simples de Juizado Especial — com total transparência sobre os riscos de agir sem advogado.
       </p>
     </div>
 
@@ -737,6 +740,31 @@ function renderizarAccordionFalhaDefensoria() {
   `;
 }
 
+function renderizarAlertaRiscosJusPostulandi() {
+  const ar = JUS_POSTULANDI_PJE_INFO.alertaRiscos;
+  if (!ar) return '';
+  return `
+    <div style="margin:0 0 14px; padding:12px 14px; background:#fef2f2; border:1.5px solid #dc2626; border-left:5px solid #b91c1c; border-radius:10px; color:#7f1d1d;">
+      <strong style="display:block; font-size:0.95rem; margin-bottom:4px;">${ar.titulo}</strong>
+      <p style="margin:0 0 10px; font-size:0.86rem; line-height:1.45;">
+        <strong>⚖️ Regra de Ouro:</strong> ${ar.prioridadeDefensoria}
+      </p>
+      <div class="victim-rights-grid">
+        ${ar.riscos
+          .map(
+            (r) => `
+          <article class="victim-right-item" style="background:#ffffff; color:#1e293b; border-color:#fecaca;">
+            <strong>${r.icone} ${r.titulo}</strong>
+            <span>${r.texto}</span>
+          </article>
+        `
+          )
+          .join('')}
+      </div>
+    </div>
+  `;
+}
+
 function renderizarCartoesSistemasECertificado() {
   const cert = GUIA_CERTIFICADO_DIGITAL_SISTEMAS;
   const unidadeAtual = state.unidadeDestacadaId ? obterUnidadeParaResumo(state.unidadeDestacadaId) : null;
@@ -912,6 +940,8 @@ function renderizarViewDireitos() {
         }
       </div>
 
+      ${renderizarAlertaRiscosJusPostulandi()}
+
       ${renderizarCartoesSistemasECertificado()}
 
       <strong style="display:block; font-size:0.92rem; margin-bottom:6px;">${JUS_POSTULANDI_PJE_INFO.situacoesTitulo}</strong>
@@ -930,7 +960,58 @@ function renderizarViewDireitos() {
       </div>
     </section>
 
-    <!-- 2. DPE x DPU x Atuação Conjunta -->
+    <!-- 2. Juizados Especiais: O que são e quando é válido procurar -->
+    <section class="intro-mission-box" style="border-left-color:#0284c7; margin-bottom:18px;" aria-labelledby="titulo-juizados-especiais">
+      <h3 id="titulo-juizados-especiais" style="margin:0 0 6px;">${JUIZADOS_ESPECIAIS_INFO.titulo}</h3>
+      <p style="margin:0 0 12px; font-size:0.9rem;">${JUIZADOS_ESPECIAIS_INFO.subtitulo}</p>
+      <div class="victim-rights-grid" style="margin-bottom:12px;">
+        ${JUIZADOS_ESPECIAIS_INFO.modalidades
+          .map(
+            (m) => `
+          <article class="victim-right-item">
+            <strong>${m.icone} ${m.nome}</strong>
+            <span>${m.quandoValido}</span>
+            <span class="victim-right-law">📚 ${m.lei}</span>
+          </article>
+        `
+          )
+          .join('')}
+      </div>
+      <div style="margin:0 0 10px; padding:10px 14px; background:var(--bg-surface); border:1px solid var(--border-color); border-radius:8px;">
+        <strong style="display:block; margin-bottom:6px; font-size:0.89rem;">🚫 Quando NÃO cabe Juizado Especial:</strong>
+        <ul style="margin:0; padding-left:18px; font-size:0.85rem; line-height:1.5;">
+          ${JUIZADOS_ESPECIAIS_INFO.quandoNaoCabe.map((item) => `<li>${item}</li>`).join('')}
+        </ul>
+      </div>
+      <p style="margin:0; font-size:0.84rem; color:#92400e; background:#fffbeb; padding:9px 12px; border-left:4px solid #d97706; border-radius:8px;">
+        ⚠️ <strong>Atenção sobre recursos:</strong> ${JUIZADOS_ESPECIAIS_INFO.alertaRecursos}
+      </p>
+    </section>
+
+    <!-- 3. Rede de Proteção Social (CRAS, CREAS e Casa da Mulher Brasileira) -->
+    <section class="intro-mission-box" style="border-left-color:#7c3aed; margin-bottom:18px;" aria-labelledby="titulo-rede-protecao-direitos">
+      <h3 id="titulo-rede-protecao-direitos" style="margin:0 0 6px;">${REDE_PROTECAO_SOCIAL_INFO.titulo}</h3>
+      <p style="margin:0 0 12px; font-size:0.9rem;">${REDE_PROTECAO_SOCIAL_INFO.subtitulo}</p>
+      <div class="victim-rights-grid">
+        ${REDE_PROTECAO_SOCIAL_INFO.equipamentos
+          .map(
+            (eq) => `
+          <article class="victim-right-item">
+            <strong>${eq.icone} ${eq.nome}</strong>
+            <span>${eq.oQueFaz}</span>
+            <span style="font-size:0.82rem; color:var(--text-secondary);"><strong>Quem atende:</strong> ${eq.quemAtende}</span>
+            <span class="victim-right-law">📞 ${eq.comoAcessar}</span>
+            <a href="${eq.url}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm" style="margin-top:6px; align-self:flex-start;">
+              📍 ${eq.urlLabel} →
+            </a>
+          </article>
+        `
+          )
+          .join('')}
+      </div>
+    </section>
+
+    <!-- 4. DPE x DPU x Atuação Conjunta -->
     <section class="intro-mission-box" style="margin-bottom:18px;">
       <h3 style="margin:0 0 8px;">🏛️ Diferença entre DPE (Estadual), DPU (Federal) e Atuação Conjunta</h3>
       <details class="clean-accordion" open style="margin-bottom:12px;">
@@ -1680,6 +1761,32 @@ function renderizarPublicos() {
       <div class="publicos-grid">
         ${perfisPessoas.map((p) => renderCard(p)).join('')}
       </div>
+
+      <details class="clean-accordion" style="margin-top:14px;">
+        <summary>
+          <span>🤝 <strong>Precisa de acolhimento imediato?</strong> Conheça a Rede de Proteção (CRAS, CREAS e Casa da Mulher Brasileira)</span>
+          <span class="accordion-hint">Ver portas gratuitas</span>
+        </summary>
+        <div class="cadunico-box" style="margin-top:8px;">
+          <p style="margin:0 0 10px; font-size:0.86rem;">${REDE_PROTECAO_SOCIAL_INFO.subtitulo}</p>
+          <div class="victim-rights-grid">
+            ${REDE_PROTECAO_SOCIAL_INFO.equipamentos
+              .map(
+                (eq) => `
+              <article class="victim-right-item">
+                <strong>${eq.icone} ${eq.nome}</strong>
+                <span>${eq.oQueFaz}</span>
+                <span class="victim-right-law">📞 ${eq.comoAcessar}</span>
+                <a href="${eq.url}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm" style="margin-top:6px; align-self:flex-start;">
+                  📍 ${eq.urlLabel} →
+                </a>
+              </article>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+      </details>
     </div>
   `;
 
@@ -1862,7 +1969,27 @@ function renderizarProcessos() {
             ? `<div style="margin:8px 0 6px; padding:9px 12px; background:#fff7ed; border:1.5px solid #ea580c; border-left:5px solid #dc2626; border-radius:8px; font-size:0.84rem; color:#7c2d12;">
                 <strong>🛡️ Segurança imediata ao presenciar um problema ambiental:</strong> jamais confronte infratores, veículos ou máquinas. Registre fotos/vídeos à distância segura (preservando data/hora/GPS), ligue <strong>190/193</strong> em flagrante ou incêndio, ou use denúncia <strong>100% anônima</strong> (Fala.BR / IBAMA 0800 061 8080). No Passo 3.1, você poderá marcar separadamente o <strong>local onde o evento ocorreu</strong> mesmo se estiver em outra cidade.
               </div>`
-            : ''
+            : (() => {
+                const redePub = REDE_PROTECAO_POR_PUBLICO[pubObj.id];
+                if (!redePub) return '';
+                const eqs = redePub.equipamentos
+                  .map((id) => REDE_PROTECAO_SOCIAL_INFO.equipamentos.find((e) => e.id === id))
+                  .filter(Boolean);
+                return `
+                  <div style="margin:8px 0 6px; padding:10px 12px; background:var(--bg-surface); border:1px solid var(--border-color); border-left:4px solid #7c3aed; border-radius:8px; font-size:0.84rem;">
+                    <strong>🤝 Rede de Proteção Social para este perfil (${eqs.map((e) => `${e.icone} ${e.sigla}`).join(' • ')}):</strong>
+                    <p style="margin:4px 0 6px;">${redePub.orientacao}</p>
+                    <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                      ${eqs
+                        .map(
+                          (e) =>
+                            `<a href="${e.url}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">📍 ${e.urlLabel} →</a>`
+                        )
+                        .join('')}
+                    </div>
+                  </div>
+                `;
+              })()
         }
         <p style="margin:6px 0 0; font-weight:700;">
           ${
@@ -3720,6 +3847,8 @@ function renderizarObservatoriosEDenuncias() {
           <p style="margin:0 0 10px; font-size:0.9rem; color:var(--text-secondary);">
             ${JUS_POSTULANDI_PJE_INFO.resumo}
           </p>
+
+          ${renderizarAlertaRiscosJusPostulandi()}
 
           <details class="clean-accordion">
             <summary>
