@@ -4330,6 +4330,11 @@ function renderizarPasso5Documentos() {
       >${escaparHtml(state.relatoRascunhoUsuario)}</textarea>
     </div>
 
+    <div style="margin:0 0 12px; padding:12px 14px; background:var(--color-dpe-bg); border:1px solid var(--border-color); border-left:4px solid #15803d; border-radius:10px; font-size:0.88rem; line-height:1.45;">
+      <strong>💬 Dica prática — Envie este resumo para você mesma(o) no WhatsApp!</strong><br />
+      Ao clicar no botão abaixo, escolha a conversa com o <strong>seu próprio número ("Você")</strong> no WhatsApp. Assim, você guarda no seu bolso — mesmo sem internet na hora — o endereço completo do órgão, os telefones, o seu relato e a lista de documentos para conferir com calma e chegar mais segura(o) ao atendimento.
+    </div>
+
     <div class="passo5-export-bar">
       <button type="button" id="btn-passo5-whatsapp" class="btn-primary">
         💬 Enviar Documentos + Endereço no meu WhatsApp
