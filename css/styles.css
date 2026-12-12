@@ -2915,6 +2915,10 @@ body.high-contrast .env-organs-tag {
   box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.22);
 }
 
+.btn-docs-border-match {
+  border: 2px solid var(--color-dpe);
+}
+
 .selected-unit-banner-pill {
   display: inline-flex;
   flex-wrap: wrap;
@@ -2931,6 +2935,7 @@ body.high-contrast .env-organs-tag {
 }
 
 body.high-contrast .btn-select-unit,
+body.high-contrast .btn-docs-border-match,
 body.high-contrast .selected-unit-banner-pill {
   background: #141414;
   color: #facc15;

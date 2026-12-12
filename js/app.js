@@ -2998,7 +2998,7 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
             </button>
             <button
               type="button"
-              class="btn-secondary btn-sm"
+              class="btn-secondary btn-sm btn-docs-border-match"
               data-resumo-unidade="${u.id}"
               title="Escolher esta unidade e avançar direto para o Passo 4 (Documentos + Enviar WhatsApp/PDF)"
             >
@@ -3009,7 +3009,7 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
               target="_blank"
               rel="noopener noreferrer"
               referrerpolicy="no-referrer"
-              class="btn-secondary btn-sm"
+              class="btn-primary btn-sm"
             >
               🗺️ Traçar Rota (GPS)
             </a>
