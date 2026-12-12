@@ -26,6 +26,7 @@ import {
   BASE_LEGAL_POR_PROCESSO,
   PRIORIDADE_ACOES_POR_PUBLICO,
   GUIA_FALHA_ATENDIMENTO_DEFENSORIA,
+  LITIGANCIA_MA_FE_INFO,
   ehPerfilNatureza,
   publicoCasaComLista
 } from './data-direitos.js';
@@ -940,7 +941,7 @@ function renderizarViewDireitos() {
     </section>
 
     <!-- 3. Limites de Renda por Estado -->
-    <section class="intro-mission-box" style="border-left-color:var(--color-dpe);">
+    <section class="intro-mission-box" style="border-left-color:var(--color-dpe); margin-bottom:18px;">
       <h3 style="margin:0 0 8px;">${CRITERIOS_RENDA_DEFENSORIAS.titulo}</h3>
       <p style="margin:0 0 10px; font-size:0.9rem;">${CRITERIOS_RENDA_DEFENSORIAS.resumoLei}</p>
       <div class="victim-rights-grid">
@@ -955,6 +956,50 @@ function renderizarViewDireitos() {
         `
           )
           .join('')}
+      </div>
+    </section>
+
+    <!-- 4. Litigância de Má-Fé e Uso Responsável da Justiça -->
+    <section class="intro-mission-box" style="border-left-color:#b91c1c;" aria-labelledby="titulo-litigancia-ma-fe">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+        <h3 id="titulo-litigancia-ma-fe" style="margin:0;">${LITIGANCIA_MA_FE_INFO.titulo}</h3>
+        <button
+          type="button"
+          class="btn-listen-inline"
+          data-tts-text="${escaparHtml(`${LITIGANCIA_MA_FE_INFO.titulo}. ${LITIGANCIA_MA_FE_INFO.subtitulo} ${LITIGANCIA_MA_FE_INFO.diferencaBoaFe}`)}"
+          aria-label="Ouvir orientações sobre litigância de má-fé"
+        >
+          🔊 Ouvir aviso legal
+        </button>
+      </div>
+      <p style="margin:0 0 6px; font-size:0.9rem;">${LITIGANCIA_MA_FE_INFO.subtitulo}</p>
+      <p style="margin:0 0 12px; font-size:0.82rem; color:var(--text-secondary);">
+        <strong>📚 Base Legal:</strong> ${LITIGANCIA_MA_FE_INFO.baseLegalResumo}
+      </p>
+
+      <div style="margin:0 0 12px; padding:10px 14px; background:var(--bg-surface); border:1px solid var(--border-color); border-radius:8px;">
+        <strong style="display:block; margin-bottom:6px; font-size:0.9rem;">📋 O que a lei considera Litigância de Má-Fé (CPC, art. 80):</strong>
+        <ul style="margin:0; padding-left:18px; font-size:0.85rem; line-height:1.5;">
+          ${LITIGANCIA_MA_FE_INFO.hipotesesArt80.map((h) => `<li>${h}</li>`).join('')}
+        </ul>
+      </div>
+
+      <div class="victim-rights-grid" style="margin-bottom:12px;">
+        ${LITIGANCIA_MA_FE_INFO.penalidades
+          .map(
+            (p) => `
+          <article class="victim-right-item">
+            <strong>${p.icone} ${p.titulo}</strong>
+            <span>${p.texto}</span>
+            <span class="victim-right-law">⚖️ ${p.lei}</span>
+          </article>
+        `
+          )
+          .join('')}
+      </div>
+
+      <div style="padding:10px 12px; background:var(--color-dpe-bg); border-left:4px solid var(--color-dpe); border-radius:8px; font-size:0.85rem;">
+        💡 <strong>Boa-fé x Erro honesto:</strong> ${LITIGANCIA_MA_FE_INFO.diferencaBoaFe}
       </div>
     </section>
   `;

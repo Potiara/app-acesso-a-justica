@@ -1470,3 +1470,58 @@ export const GUIA_FALHA_ATENDIMENTO_DEFENSORIA = {
     }
   ]
 };
+
+/**
+ * Guia Educativo sobre Litigância de Má-Fé e Uso Responsável da Justiça
+ * Base Legal: CPC (Lei nº 13.105/2015, arts. 5º, 77, 80, 81 e 98 § 4º),
+ * Lei dos Juizados Especiais (Lei nº 9.099/1995, art. 55),
+ * CLT (arts. 793-A a 793-D) e Código Penal (arts. 299, 339, 340 e 342).
+ */
+export const LITIGANCIA_MA_FE_INFO = {
+  titulo: '⚠️ Litigância de Má-Fé: Uso Responsável do Acesso à Justiça',
+  subtitulo:
+    'O acesso gratuito à Justiça (Defensoria Pública, Juizados Especiais e Jus Postulandi) é um direito constitucional sério para proteger quem precisa — nunca para inventar fatos, perseguir pessoas ou fraudar documentos. Quem aciona a Justiça de má-fé responde civil e criminalmente.',
+  baseLegalResumo:
+    'CPC (Lei nº 13.105/2015, arts. 5º, 77, 80, 81 e 98 § 4º) • Lei nº 9.099/1995 (art. 55) • CLT (arts. 793-A a 793-D) • Código Penal (arts. 299, 339, 340 e 342)',
+  hipotesesArt80: [
+    'I — Deduzir pedido ou defesa contra texto expresso de lei ou fato incontroverso;',
+    'II — Alterar a verdade dos fatos (mentir, fabricar provas ou omitir informações essenciais para enganar o juiz ou o Defensor);',
+    'III — Usar do processo para conseguir objetivo ilegal ou prejudicar terceiros;',
+    'IV — Opor resistência injustificada ao andamento do processo;',
+    'V — Proceder de modo temerário (irresponsável/abusivo) em qualquer ato ou incidente do processo;',
+    'VI — Provocar incidente manifestamente infundado;',
+    'VII — Interpor recurso com intuito meramente protelatório (apenas para atrasar a decisão).'
+  ],
+  penalidades: [
+    {
+      icone: '💸',
+      titulo: 'Multa de 1% a 10% + Indenização (Justiça Cível)',
+      texto:
+        'O juiz condenará o litigante de má-fé a pagar multa entre 1% e 10% do valor corrigido da causa, além de indenizar a parte contrária pelos prejuízos sofridos e arcar com honorários advocatícios e despesas. Se o valor da causa for irrisório ou inestimável, a multa pode chegar a até 10 salários-mínimos.',
+      lei: 'CPC (Lei nº 13.105/2015), art. 81 e § 2º'
+    },
+    {
+      icone: '🚫',
+      titulo: 'A Justiça Gratuita NÃO Isenta da Multa!',
+      texto:
+        'Mesmo quem é atendido gratuitamente pela Defensoria Pública ou possui benefício da Justiça Gratuita continua obrigado a pagar as multas processuais impostas por litigância de má-fé. Além disso, nos Juizados Especiais, a má-fé faz perder a isenção de custas e honorários já em 1º grau.',
+      lei: 'CPC, art. 98, § 4º • Lei nº 9.099/1995, art. 55'
+    },
+    {
+      icone: '👷',
+      titulo: 'Justiça do Trabalho (Partes e Testemunhas)',
+      texto:
+        'Na Justiça do Trabalho, aplicam-se as mesmas hipóteses de má-fé com multa de 1% a 10% do valor da causa e indenização. A multa também pode ser aplicada diretamente à testemunha que intencionalmente alterar a verdade dos fatos ou omitir fatos essenciais.',
+      lei: 'CLT, arts. 793-A a 793-D (Lei nº 13.467/2017)'
+    },
+    {
+      icone: '🚔',
+      titulo: 'Crimes contra a Administração da Justiça e Falsidade',
+      texto:
+        'Fazer acusação falsa sabendo que a pessoa é inocente (Denunciação Caluniosa: reclusão de 2 a 8 anos e multa), comunicar crime que sabe não ter ocorrido (detenção de 1 a 6 meses ou multa), mentir como testemunha (reclusão de 2 a 4 anos) ou falsificar declaração de renda/pobreza (Falsidade Ideológica: reclusão de 1 a 5 anos) são crimes graves.',
+      lei: 'Código Penal (DL nº 2.848/1940), arts. 299, 339, 340 e 342'
+    }
+  ],
+  diferencaBoaFe:
+    'Ter dúvida sobre um direito, perder uma ação judicial ou não conseguir reunir todas as provas NÃO é litigância de má-fé. A punição só existe quando há dolo (intenção deliberada de mentir, fraudar ou abusar da Justiça). Sempre conte a verdade completa ao Defensor Público ou ao Juiz.'
+};
