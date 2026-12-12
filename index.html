@@ -86,56 +86,93 @@
       </div>
     </div>
 
-    <!-- Painel de Emergência Agrupado por Situação -->
+    <!-- Painel de Emergência e Segurança Pública (Ligações Gratuitas) -->
     <div id="emergency-panel" class="emergency-drawer" hidden>
-      <div class="container emergency-drawer-inner">
+      <div class="container emergency-drawer-inner" style="max-height:75vh; overflow-y:auto;">
         <div class="emergency-drawer-header">
-          <strong>🚨 Telefones Gratuitos de Emergência e Apoio — Agrupados por Situação</strong>
+          <div>
+            <strong>🚨 Emergência e Segurança Pública</strong>
+            <div style="font-size:0.78rem; color:#cbd5e1; font-weight:400; margin-top:2px;">
+              As ligações para estes números são gratuitas de qualquer telefone fixo ou celular.
+            </div>
+          </div>
           <button type="button" id="btn-close-emergency" class="btn-a11y btn-sm" aria-label="Fechar painel de emergência">
             ✕ Fechar
           </button>
         </div>
         <div class="emergency-situations-grid" role="list">
           <div class="emergency-situation-item" role="listitem">
-            <span class="emergency-sit-label">💜 Violência contra a mulher</span>
-            <a href="tel:180" class="emergency-tel-pill">Ligue 180</a>
+            <span class="emergency-sit-label">🛡️ Direitos Humanos (violações contra crianças, idosos, PcD, etc.)</span>
+            <a href="tel:100" class="emergency-tel-pill">100</a>
           </div>
           <div class="emergency-situation-item" role="listitem">
-            <span class="emergency-sit-label">📞 Defensoria Pública</span>
-            <a href="tel:129" class="emergency-tel-pill">Disque 129</a>
+            <span class="emergency-sit-label">🌎 Serviços de Emergência no Mercosul</span>
+            <a href="tel:128" class="emergency-tel-pill">128</a>
           </div>
           <div class="emergency-situation-item" role="listitem">
-            <span class="emergency-sit-label">🚓 Polícia</span>
+            <span class="emergency-sit-label">🛡️ Guarda Municipal</span>
+            <a href="tel:153" class="emergency-tel-pill">153</a>
+          </div>
+          <div class="emergency-situation-item" role="listitem">
+            <span class="emergency-sit-label">💜 Central de Atendimento à Mulher (denúncias e apoio contra violência)</span>
+            <a href="tel:180" class="emergency-tel-pill">180</a>
+          </div>
+          <div class="emergency-situation-item" role="listitem">
+            <span class="emergency-sit-label">📢 Disque-Denúncia (denúncias anônimas de crimes)</span>
+            <a href="tel:181" class="emergency-tel-pill">181</a>
+          </div>
+          <div class="emergency-situation-item" role="listitem">
+            <span class="emergency-sit-label">⚓ Marinha do Brasil (emergências marítimas e fluviais)</span>
+            <a href="tel:185" class="emergency-tel-pill">185</a>
+          </div>
+          <div class="emergency-situation-item" role="listitem">
+            <span class="emergency-sit-label">💛 CVV — Centro de Valorização da Vida (apoio emocional e prevenção ao suicídio)</span>
             <span class="emergency-tel-group">
-              <a href="tel:190" class="emergency-tel-pill">190 (Militar)</a>
-              <a href="tel:197" class="emergency-tel-pill">197 (Civil)</a>
+              <a href="tel:188" class="emergency-tel-pill">188</a>
+              <a href="tel:141" class="emergency-tel-pill">141</a>
             </span>
           </div>
           <div class="emergency-situation-item" role="listitem">
-            <span class="emergency-sit-label">🚑 Saúde / SAMU</span>
-            <a href="tel:192" class="emergency-tel-pill">Ligue 192</a>
+            <span class="emergency-sit-label">🚓 Polícia Militar</span>
+            <a href="tel:190" class="emergency-tel-pill">190</a>
           </div>
           <div class="emergency-situation-item" role="listitem">
-            <span class="emergency-sit-label">💛 Apoio emocional (CVV)</span>
-            <a href="tel:188" class="emergency-tel-pill">Ligue 188</a>
+            <span class="emergency-sit-label">🛣️ Polícia Rodoviária Federal (PRF)</span>
+            <a href="tel:191" class="emergency-tel-pill">191</a>
           </div>
           <div class="emergency-situation-item" role="listitem">
-            <span class="emergency-sit-label">🛡️ Direitos Humanos</span>
-            <a href="tel:100" class="emergency-tel-pill">Disque 100</a>
+            <span class="emergency-sit-label">🚑 SAMU (atendimento médico de urgência)</span>
+            <a href="tel:192" class="emergency-tel-pill">192</a>
           </div>
           <div class="emergency-situation-item" role="listitem">
-            <span class="emergency-sit-label">📢 Denúncia anônima</span>
-            <a href="tel:181" class="emergency-tel-pill">Disque 181</a>
+            <span class="emergency-sit-label">🚒 Corpo de Bombeiros</span>
+            <a href="tel:193" class="emergency-tel-pill">193</a>
+          </div>
+          <div class="emergency-situation-item" role="listitem">
+            <span class="emergency-sit-label">🇧🇷 Polícia Federal</span>
+            <a href="tel:194" class="emergency-tel-pill">194</a>
+          </div>
+          <div class="emergency-situation-item" role="listitem">
+            <span class="emergency-sit-label">🕵️ Polícia Civil</span>
+            <a href="tel:197" class="emergency-tel-pill">197</a>
+          </div>
+          <div class="emergency-situation-item" role="listitem">
+            <span class="emergency-sit-label">🚔 Polícia Rodoviária Estadual</span>
+            <a href="tel:198" class="emergency-tel-pill">198</a>
+          </div>
+          <div class="emergency-situation-item" role="listitem">
+            <span class="emergency-sit-label">⚠️ Defesa Civil</span>
+            <a href="tel:199" class="emergency-tel-pill">199</a>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Painel Completo de Telefones Gratuitos e Úteis (incluindo Disque 129 com siglas das UFs) -->
+    <!-- Painel Completo de Telefones (Emergência, Segurança Pública e Utilidade Pública / Serviços ao Cidadão) -->
     <div id="phones-panel" class="emergency-drawer phones-drawer" hidden>
-      <div class="container emergency-drawer-inner">
+      <div class="container emergency-drawer-inner" style="max-height:78vh; overflow-y:auto;">
         <div class="emergency-drawer-header">
-          <strong>📞 Lista Completa de Telefones Gratuitos (Defensoria, Emergências, Ministério Público e Ambiental)</strong>
+          <strong>📞 Lista Completa de Telefones (Emergência, Segurança Pública e Utilidade Pública)</strong>
           <button type="button" id="btn-close-phones" class="btn-a11y btn-sm" aria-label="Fechar lista de telefones">
             ✕ Fechar
           </button>
@@ -144,7 +181,10 @@
         <div class="disque-129-highlight">
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
             <strong style="font-size:0.95rem; color:#fef08a;">📞 Disque 129 — Defensoria Pública</strong>
-            <a href="tel:129" class="emergency-tel-pill" style="background:#0f766e;">Ligar 129</a>
+            <span class="emergency-tel-group">
+              <a href="tel:129" class="emergency-tel-pill" style="background:#0f766e;">Ligar 129</a>
+              <a href="tel:08006444048" class="emergency-tel-pill" style="background:#1d4ed8;">DPU: 0800 644 4048</a>
+            </span>
           </div>
           <p style="margin:0 0 6px; font-size:0.84rem; color:#f1f5f9; line-height:1.45;">
             Canal gratuito de atendimento da Defensoria Pública para orientações jurídicas iniciais, agendamentos, informações sobre processos em andamento e consulta de endereços ou documentos necessários, que atende em horários específicos.
@@ -155,48 +195,203 @@
           </p>
         </div>
 
-        <div class="emergency-situations-grid" role="list" style="margin-top:10px;">
-          <div class="emergency-situation-item" role="listitem">
-            <span class="emergency-sit-label">🇧🇷 Defensoria da União (DPU)</span>
-            <a href="tel:08006444048" class="emergency-tel-pill" style="background:#1d4ed8;">0800 644 4048</a>
-          </div>
-          <div class="emergency-situation-item" role="listitem">
-            <span class="emergency-sit-label">💜 Violência contra a mulher</span>
-            <a href="tel:180" class="emergency-tel-pill">Ligue 180</a>
-          </div>
-          <div class="emergency-situation-item" role="listitem">
-            <span class="emergency-sit-label">🚓 Polícia (Militar / Civil)</span>
-            <span class="emergency-tel-group">
+        <div style="margin-top:12px;">
+          <strong style="display:block; font-size:0.9rem; color:#fca5a5;">🚨 Emergência e Segurança Pública</strong>
+          <p style="margin:2px 0 8px; font-size:0.78rem; color:#cbd5e1;">
+            As ligações para estes números são gratuitas de qualquer telefone fixo ou celular.
+          </p>
+          <div class="emergency-situations-grid" role="list">
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">🛡️ Direitos Humanos (crianças, idosos, PcD, etc.)</span>
+              <a href="tel:100" class="emergency-tel-pill">100</a>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">🌎 Serviços de Emergência no Mercosul</span>
+              <a href="tel:128" class="emergency-tel-pill">128</a>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">🛡️ Guarda Municipal</span>
+              <a href="tel:153" class="emergency-tel-pill">153</a>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">💜 Central de Atendimento à Mulher</span>
+              <a href="tel:180" class="emergency-tel-pill">180</a>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">📢 Disque-Denúncia (denúncias anônimas)</span>
+              <a href="tel:181" class="emergency-tel-pill">181</a>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">⚓ Marinha do Brasil (marítimas e fluviais)</span>
+              <a href="tel:185" class="emergency-tel-pill">185</a>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">💛 CVV (apoio emocional e prevenção ao suicídio)</span>
+              <span class="emergency-tel-group">
+                <a href="tel:188" class="emergency-tel-pill">188</a>
+                <a href="tel:141" class="emergency-tel-pill">141</a>
+              </span>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">🚓 Polícia Militar</span>
               <a href="tel:190" class="emergency-tel-pill">190</a>
-              <a href="tel:197" class="emergency-tel-pill">197</a>
-            </span>
-          </div>
-          <div class="emergency-situation-item" role="listitem">
-            <span class="emergency-sit-label">🚑 Saúde / SAMU e Bombeiros</span>
-            <span class="emergency-tel-group">
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">🛣️ Polícia Rodoviária Federal (PRF)</span>
+              <a href="tel:191" class="emergency-tel-pill">191</a>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">🚑 SAMU (urgência médica)</span>
               <a href="tel:192" class="emergency-tel-pill">192</a>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">🚒 Corpo de Bombeiros</span>
               <a href="tel:193" class="emergency-tel-pill">193</a>
-            </span>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">🇧🇷 Polícia Federal</span>
+              <a href="tel:194" class="emergency-tel-pill">194</a>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">🕵️ Polícia Civil</span>
+              <a href="tel:197" class="emergency-tel-pill">197</a>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">🚔 Polícia Rodoviária Estadual</span>
+              <a href="tel:198" class="emergency-tel-pill">198</a>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">⚠️ Defesa Civil</span>
+              <a href="tel:199" class="emergency-tel-pill">199</a>
+            </div>
           </div>
-          <div class="emergency-situation-item" role="listitem">
-            <span class="emergency-sit-label">💛 Apoio emocional (CVV)</span>
-            <a href="tel:188" class="emergency-tel-pill">Ligue 188</a>
-          </div>
-          <div class="emergency-situation-item" role="listitem">
-            <span class="emergency-sit-label">🛡️ Direitos Humanos</span>
-            <a href="tel:100" class="emergency-tel-pill">Disque 100</a>
-          </div>
-          <div class="emergency-situation-item" role="listitem">
-            <span class="emergency-sit-label">📢 Denúncia anônima</span>
-            <a href="tel:181" class="emergency-tel-pill">Disque 181</a>
-          </div>
-          <div class="emergency-situation-item" role="listitem">
-            <span class="emergency-sit-label">🏛️ Ministério Público (Ouvidoria)</span>
-            <a href="tel:127" class="emergency-tel-pill" style="background:#6d28d9;">Disque 127</a>
-          </div>
-          <div class="emergency-situation-item" role="listitem">
-            <span class="emergency-sit-label">🌳 IBAMA (Denúncia Ambiental)</span>
-            <a href="tel:08000618080" class="emergency-tel-pill" style="background:#15803d;">0800 061 8080</a>
+        </div>
+
+        <div style="margin-top:14px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.16);">
+          <strong style="display:block; font-size:0.9rem; color:#93c5fd;">🏛️ Utilidade Pública e Serviços ao Cidadão</strong>
+          <p style="margin:2px 0 8px; font-size:0.78rem; color:#cbd5e1;">
+            Alguns desses números podem ter tarifação de chamada local, dependendo da operadora ou do órgão.
+          </p>
+          <div class="emergency-situations-grid" role="list">
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">💧 Prestadora de Água e Esgoto</span>
+              <a href="tel:115" class="emergency-tel-pill" style="background:#0369a1;">115</a>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">⚡ Prestadora de Energia Elétrica</span>
+              <a href="tel:116" class="emergency-tel-pill" style="background:#0369a1;">116</a>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">🚌 Serviços de Transporte Público</span>
+              <a href="tel:118" class="emergency-tel-pill" style="background:#0369a1;">118</a>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">🚢 ANTAQ (Transportes Aquaviários)</span>
+              <a href="tel:125" class="emergency-tel-pill" style="background:#0369a1;">125</a>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">🏛️ Ministério Público</span>
+              <a href="tel:127" class="emergency-tel-pill" style="background:#6d28d9;">127</a>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">⚖️ Defensoria Pública</span>
+              <a href="tel:129" class="emergency-tel-pill" style="background:#0f766e;">129</a>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">🕒 Hora Certa</span>
+              <a href="tel:130" class="emergency-tel-pill" style="background:#334155;">130</a>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">🤝 Assistência a Dependentes Químicos</span>
+              <a href="tel:132" class="emergency-tel-pill" style="background:#0f766e;">132</a>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">🧓 Previdência Social (INSS)</span>
+              <a href="tel:135" class="emergency-tel-pill" style="background:#1d4ed8;">135</a>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">🏥 Disque Saúde (SUS / Ministério da Saúde)</span>
+              <a href="tel:136" class="emergency-tel-pill" style="background:#0f766e;">136</a>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">🇧🇷 Governo Federal (informações gerais)</span>
+              <a href="tel:138" class="emergency-tel-pill" style="background:#1d4ed8;">138</a>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">♿ Central de Intermediação de Comunicação (deficiência auditiva ou de fala)</span>
+              <a href="tel:142" class="emergency-tel-pill" style="background:#0f766e;">142</a>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">🧾 Receita Federal</span>
+              <a href="tel:145" class="emergency-tel-pill" style="background:#1d4ed8;">145</a>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">🧾 Receita Estadual</span>
+              <a href="tel:146" class="emergency-tel-pill" style="background:#1d4ed8;">146</a>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">🗳️ Justiça Eleitoral</span>
+              <a href="tel:148" class="emergency-tel-pill" style="background:#6d28d9;">148</a>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">🧪 Vigilância Sanitária</span>
+              <a href="tel:150" class="emergency-tel-pill" style="background:#0f766e;">150</a>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">🛒 Procon (defesa do consumidor)</span>
+              <a href="tel:151" class="emergency-tel-pill" style="background:#0369a1;">151</a>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">🌳 Ibama (meio ambiente)</span>
+              <span class="emergency-tel-group">
+                <a href="tel:152" class="emergency-tel-pill" style="background:#15803d;">152</a>
+                <a href="tel:08000618080" class="emergency-tel-pill" style="background:#15803d;">0800 061 8080</a>
+              </span>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">🚗 Detran</span>
+              <a href="tel:154" class="emergency-tel-pill" style="background:#0369a1;">154</a>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">🏛️ Serviço Estadual (atendimento ao cidadão)</span>
+              <a href="tel:155" class="emergency-tel-pill" style="background:#0369a1;">155</a>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">🏙️ Serviço Municipal (prefeituras)</span>
+              <a href="tel:156" class="emergency-tel-pill" style="background:#0369a1;">156</a>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">💼 Sine (ofertas de emprego)</span>
+              <a href="tel:157" class="emergency-tel-pill" style="background:#0369a1;">157</a>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">👷 Superintendências Regionais do Trabalho</span>
+              <a href="tel:158" class="emergency-tel-pill" style="background:#0369a1;">158</a>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">🩺 Disque Saúde (serviços estaduais/municipais)</span>
+              <a href="tel:160" class="emergency-tel-pill" style="background:#0f766e;">160</a>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">📣 Denúncias para órgãos da Administração Pública</span>
+              <a href="tel:161" class="emergency-tel-pill" style="background:#6d28d9;">161</a>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">🗣️ Ouvidorias Públicas</span>
+              <a href="tel:162" class="emergency-tel-pill" style="background:#6d28d9;">162</a>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">🔥 Serviços de Gás Canalizado</span>
+              <a href="tel:165" class="emergency-tel-pill" style="background:#0369a1;">165</a>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">🚆 ANTT (Transportes Terrestres)</span>
+              <a href="tel:167" class="emergency-tel-pill" style="background:#0369a1;">167</a>
+            </div>
+            <div class="emergency-situation-item" role="listitem">
+              <span class="emergency-sit-label">🏥 ANS (Saúde Suplementar / Planos de Saúde)</span>
+              <a href="tel:168" class="emergency-tel-pill" style="background:#0f766e;">168</a>
+            </div>
           </div>
         </div>
       </div>
