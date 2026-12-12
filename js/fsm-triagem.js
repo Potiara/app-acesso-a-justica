@@ -40,6 +40,12 @@ export const INTRODUCAO_PROJETO = {
       titulo: 'Dar Voz à Natureza como Sujeito de Direitos',
       texto:
         'Reconhecer a Natureza como sujeito de direitos próprios, de valor intrínseco, coletivo e atemporal (CF/88 art. 225 — direito a um meio ambiente ecologicamente equilibrado), orientando com segurança quem presencia um problema ambiental sobre o que fazer, como produzir provas e qual órgão tem o dever de fiscalizar e responder.'
+    },
+    {
+      icone: '✊',
+      titulo: 'Incluir Pessoas Historicamente e Socialmente Excluídas',
+      texto:
+        'Acolher com dignidade e linguagem acessível grupos historicamente marginalizados — mulheres cis, trans e travestis, população negra, povos indígenas, comunidades quilombolas e tradicionais, pessoas em situação de rua, catadoras e catadores, migrantes, pessoas idosas, com deficiência e famílias em vulnerabilidade — enfrentando barreiras estruturais para que a Justiça alcance todos os territórios (CF/88 arts. 3º e 5º).'
     }
   ],
   tecnologiaELgpd: {
