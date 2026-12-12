@@ -14,13 +14,13 @@ export const INTRODUCAO_PROJETO = {
   selo: 'Orientação Cívica Gratuita • Jus Postulandi & Defensorias • Privacidade LGPD',
   titulo: 'Bem-vinda e bem-vindo ao Acesso à Justiça',
   subtitulo:
-    'Um guia passo a passo, em linguagem simples e acessível, para orientar você sobre seus direitos, o atendimento gratuito nas Defensorias Públicas e o acesso autônomo à Justiça pelo Jus Postulandi e PJe.',
+    'Um guia passo a passo, em linguagem simples e acessível, para orientar você sobre seus direitos, o atendimento gratuito nas Defensorias Públicas e o acesso autônomo à Justiça pelo Jus Postulandi.',
   origemInstitucionalTitulo: '🏛️ Realização e Parceria Institucional',
   origemInstitucionalTexto:
     'Este projeto é resultado do Projeto Defensoras Populares, integrado à rede Antes que Aconteça (Combate à Violência contra a Mulher), realizado pela Secretaria Nacional de Acesso à Justiça (SAJU) do Ministério da Justiça e Segurança Pública (MJSP), em parceria com a Fundação Oswaldo Cruz (Fiocruz — Coordenação de Cooperação Social e Instituto Nacional Fernandes Figueira / IFF), SUS (35 Anos), Ministério da Saúde e Governo do Brasil.',
   funcaoTitulo: '🎯 Qual é a função deste projeto e seu olhar interseccional?',
   funcaoTexto:
-    'Pensado para acolher mulheres cis, trans e travestis — incluindo proteção contra violência doméstica, política de gênero e transfóbica e acesso gratuito à retificação de nome e gênero — o Acesso à Justiça adota uma visão interseccional e abrangente: os demais perfis do guia (família, pensão, saúde/SUS, creche, moradia, segurança alimentar, catadoras, povos indígenas, quilombolas e defesa ambiental) também atravessam diretamente a vida das mulheres nos territórios, que são as mais impactadas pela sobrecarga de cuidado, pela insegurança alimentar e pelos desastres socioambientais. Em 5 passos simples, o sistema indica o órgão certo (DPE, DPU, MP, órgãos ambientais ou Jus Postulandi/PJe), localiza a unidade mais próxima e entrega o checklist pronto para WhatsApp ou PDF.',
+    'Pensado para acolher mulheres cis, trans e travestis — incluindo proteção contra violência doméstica, política de gênero e transfóbica e acesso gratuito à retificação de nome e gênero — o Acesso à Justiça adota uma visão interseccional e abrangente: os demais perfis do guia (família, pensão, saúde/SUS, creche, moradia, segurança alimentar, catadoras, povos indígenas, quilombolas e defesa ambiental) também atravessam diretamente a vida das mulheres nos territórios, que são as mais impactadas pela sobrecarga de cuidado, pela insegurança alimentar e pelos desastres socioambientais. Em 5 passos simples, o sistema indica o órgão certo (DPE, DPU, MP, órgãos ambientais ou Jus Postulandi), localiza a unidade mais próxima e entrega o checklist pronto para WhatsApp ou PDF.',
   intencoesTitulo: '🤝 Nossas intenções e compromissos cívicos',
   intencoes: [
     {
@@ -33,13 +33,13 @@ export const INTRODUCAO_PROJETO = {
       icone: '🛡️',
       titulo: 'Proteger Vítimas e Evitar Revitimização',
       texto:
-        'Informar leis de proteção, prazos críticos, atendimento de saúde sem exigência de B.O. e canais seguros de denúncia digital (como o OGES/DPU e Ouvidorias) sem sobrecarregar quem está em situação de vulnerabilidade.'
+        'Informar leis de proteção, prazos críticos, contatos, locais e canais seguros de denúncia digital (como o OGES/DPU e Ouvidorias), a fim de facilitar e simplificar a indicação de informações.'
     },
     {
       icone: '🌿',
       titulo: 'Dar Voz à Natureza como Sujeito de Direitos',
       texto:
-        'Reconhecer a Natureza como sujeito de direitos próprios, de valor intrínseco, coletivo e atemporal (CF/88 art. 225), orientando com segurança quem presencia um problema ambiental sobre o que fazer, como produzir provas e qual órgão tem o dever de fiscalizar e responder.'
+        'Reconhecer a Natureza como sujeito de direitos próprios, de valor intrínseco, coletivo e atemporal (CF/88 art. 225 — direito a um meio ambiente ecologicamente equilibrado), orientando com segurança quem presencia um problema ambiental sobre o que fazer, como produzir provas e qual órgão tem o dever de fiscalizar e responder.'
     }
   ],
   tecnologiaELgpd: {
@@ -71,7 +71,7 @@ export const INTRODUCAO_PROJETO = {
     '1. Escolha quem precisa de ajuda (Público-alvo ou Natureza)',
     '2. Escolha o tipo de ação ou situação jurídica',
     '3.1 Localize a Defensoria, MP ou Órgão Ambiental mais próximo (GPS, CEP ou 5.570 cidades)',
-    '3.2 Acesse canais digitais de denúncia, observatórios e Jus Postulandi (PJe)',
+    '3.2 Acesse canais digitais de denúncia, observatórios e Jus Postulandi',
     '4. Separe os documentos no checklist e envie tudo (com o endereço) para o seu WhatsApp ou PDF'
   ],
   odsOnu: {

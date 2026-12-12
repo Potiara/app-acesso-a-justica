@@ -492,7 +492,7 @@ function renderizarIntroducao() {
       <h3>${INTRODUCAO_PROJETO.funcaoTitulo}</h3>
       <p>${INTRODUCAO_PROJETO.funcaoTexto}</p>
       <p style="margin-top:8px; font-size:0.88rem;">
-        💡 <strong>Acesso autônomo (Jus Postulandi e PJe):</strong> No <strong>Passo 3.2 (Canais Digitais)</strong>, explicamos em quais situações você pode abrir processo diretamente pelo PJe sem advogado (e incluímos essa orientação no seu PDF final quando aplicável ao seu caso).
+        💡 <strong>Acesso autônomo (Jus Postulandi):</strong> No <strong>Passo 3.2 (Canais Digitais)</strong>, explicamos em quais situações você pode abrir processo diretamente na Justiça sem advogado (e incluímos essa orientação no seu PDF final quando aplicável ao seu caso).
       </p>
     </div>
 
