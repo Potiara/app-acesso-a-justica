@@ -4496,6 +4496,31 @@ function configurarCompartilhamentoSocial() {
         abrirLinkExternoBlindado(
           `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`
         );
+      } else if (rede === 'email') {
+        const assuntoEmail =
+          'Acesso à Justiça — Guia Gratuito de Defensorias Públicas, Direitos, Meio Ambiente e Jus Postulandi';
+        const corpoEmail = [
+          'Olá!',
+          '',
+          'Estou compartilhando o guia gratuito "Acesso à Justiça" (resultado do Projeto Defensoras Populares e da rede Antes que Aconteça — SAJU/MJSP, Fiocruz/IFF, SUS, Ministério da Saúde e Governo do Brasil).',
+          '',
+          'Com ele, qualquer pessoa pode, em poucos passos e em linguagem simples:',
+          '• Descobrir seus direitos e qual órgão procurar (Defensoria Estadual DPE/DF, Defensoria da União DPU, Ministério Público ou Órgãos Ambientais);',
+          '• Localizar no mapa a unidade mais próxima da sua cidade (capitais, interior e fronteiras);',
+          '• Consultar como acessar a Justiça sem advogado pelo Jus Postulandi (PJe, eproc, e-SAJ e PROJUDI por Estado);',
+          '• Registrar denúncias digitais (inclusive ambientais e de direitos humanos) e consultar observatórios;',
+          '• Separar o checklist de documentos e gerar um resumo pronto para WhatsApp ou PDF.',
+          '',
+          'O serviço da Defensoria Pública é 100% gratuito (Disque 129), o guia não coleta dados pessoais (LGPD) e funciona inclusive offline.',
+          '',
+          `Acesse aqui: ${url}`,
+          '',
+          'Sinta-se à vontade para repassar este e-mail para quem possa precisar!'
+        ].join('\n');
+        window.location.href = `mailto:?subject=${encodeURIComponent(assuntoEmail)}&body=${encodeURIComponent(corpoEmail)}`;
+        mostrarAvisoShare(
+          '✉️ Abrindo o programa de e-mail do seu dispositivo com a mensagem de divulgação pronta para envio.'
+        );
       } else if (rede === 'instagram') {
         if (navigator.share) {
           try {
