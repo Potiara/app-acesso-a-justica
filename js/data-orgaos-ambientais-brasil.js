@@ -1,3 +1,5 @@
+import { UNIDADES_DEFENSORIA } from './data-defensorias.js';
+
 /**
  * Base Nacional Completa de Instituições que Recebem Denúncias Ambientais no Brasil
  * Cobertura integral dos 11 Eixos / Vetores de Degradação e Problemas Ambientais,
@@ -779,3 +781,183 @@ export const REDE_AMBIENTAL_ESTADUAL_ESPECIALIZADA = {
     pm_ambiental: { sigla: 'BPMA-PMTO', nome: 'Batalhão de Polícia Militar Ambiental do Tocantins — 190 / 181', telefone: '190 / 181' }
   }
 };
+
+/**
+ * 4. Unidades Georreferenciadas para o Mapa da Etapa 3.1 Localização
+ * Gera pontos no mapa para:
+ * - Rede Estadual Ambiental Especializada nas 27 UFs (Recursos Hídricos, Florestas/Fauna, Defesa Agropecuária e PM Ambiental)
+ * - Órgãos Federais Especializados (ANA, ANM, FUNAI, PF, ANP, Marinha, CNEN, MAPA, CTNBio, ANVISA, MPA, ANEEL, SFB, SINIR/MMA, Defesa Civil/CEMADEN e PRF)
+ */
+function gerarUnidadesOrgaosEspecializadosMapa() {
+  const lista = [];
+
+  // Mapa de coordenadas de referência por UF (capital estadual)
+  const capitalPorUf = {};
+  UNIDADES_DEFENSORIA.forEach((u) => {
+    if (!capitalPorUf[u.uf] && typeof u.lat === 'number' && typeof u.lng === 'number') {
+      capitalPorUf[u.uf] = { cidade: u.cidade, lat: u.lat, lng: u.lng };
+    }
+  });
+
+  // 4.1. Rede Estadual Especializada nas 27 UFs (com pequeno deslocamento para não sobrepor pinos no mapa)
+  const metaCategorias = {
+    hidrico: {
+      rotulo: 'Recursos Hídricos / Outorga',
+      dLat: 0.019,
+      dLng: -0.016,
+      servicos: [
+        '💧 Outorga de Captação, Poços e Barramentos',
+        '🌊 Fiscalização de Efluentes e Corpos d’Água',
+        '📋 Gestão Estadual de Recursos Hídricos'
+      ]
+    },
+    florestal: {
+      rotulo: 'Florestas, UCs e Fauna Silvestre',
+      dLat: -0.018,
+      dLng: 0.017,
+      servicos: [
+        '🌳 Proteção de Florestas, APPs, Reserva Legal e UCs Estaduais',
+        '🦜 Resgate e Proteção de Fauna Silvestre (CETAS / IEF)',
+        '🔥 Combate a Desmatamento e Queimadas'
+      ]
+    },
+    agropecuaria: {
+      rotulo: 'Defesa Agropecuária (Agrotóxicos / Abatedouros / Invasoras)',
+      dLat: 0.021,
+      dLng: 0.018,
+      servicos: [
+        '🚜 Fiscalização de Agrotóxicos e Embalagens Vazias',
+        '🥩 Abatedouros Clandestinos e Inspeção Sanitária',
+        '🧬 Controle de Espécies Exóticas Invasoras e Zoonoses'
+      ]
+    },
+    pm_ambiental: {
+      rotulo: 'Polícia Militar Ambiental (Flagrantes)',
+      dLat: -0.021,
+      dLng: -0.017,
+      servicos: [
+        '🚔 Atendimento a Flagrantes Ambientais (190 / 181)',
+        '🦜 Combate à Caça Predatória, Tráfico de Fauna e Pesca na Piracema',
+        '🪵 Fiscalização de Carvoarias, Madeira Ilegal e Queimadas'
+      ]
+    }
+  };
+
+  Object.entries(REDE_AMBIENTAL_ESTADUAL_ESPECIALIZADA).forEach(([uf, rede]) => {
+    const ref = capitalPorUf[uf];
+    if (!ref) return;
+
+    Object.entries(metaCategorias).forEach(([catKey, meta]) => {
+      const org = rede[catKey];
+      if (!org) return;
+      lista.push({
+        id: `esp-${catKey}-${uf.toLowerCase()}`,
+        esfera: 'AMBIENTAL',
+        siglaCurta: org.sigla,
+        categoriaOrgao: catKey,
+        uf,
+        cidade: ref.cidade,
+        nome: `${org.nome} (${uf})`,
+        instituicao: `${meta.rotulo} — ${uf}`,
+        endereco: `Sede Estadual em ${ref.cidade} - ${uf} (atuação em todo o Estado de ${uf})`,
+        telefone: org.telefone || 'Consultar portal oficial / Ouvidoria Estadual (155 ou 162)',
+        email: 'Atendimento via Portal / Ouvidoria Oficial',
+        horario: catKey === 'pm_ambiental' ? 'Emergência 24h (190 / 181)' : 'Atendimento institucional e protocolo online',
+        site: org.url || 'https://falabr.cgu.gov.br/web/home',
+        denunciaUrl: org.url || 'https://falabr.cgu.gov.br/web/home',
+        lat: Number((ref.lat + meta.dLat).toFixed(5)),
+        lng: Number((ref.lng + meta.dLng).toFixed(5)),
+        servicos: meta.servicos
+      });
+    });
+  });
+
+  // 4.2. Órgãos Federais Especializados (Sedes Nacionais + Polos Regionais Estratégicos)
+  const federaisMapa = [
+    // ANM — Polos Mineradores + Sede Nacional
+    { id: 'anm-df', orgaoId: 'anm', uf: 'DF', cidade: 'Brasília', lat: -15.7918, lng: -47.8825, nome: 'ANM — Sede Nacional (Mineração, Garimpo e Barragens)' },
+    { id: 'anm-mg', orgaoId: 'anm', uf: 'MG', cidade: 'Belo Horizonte', lat: -19.9324, lng: -43.9382, nome: 'ANM — Gerência Regional de Minas Gerais (Barragens e Mineração)' },
+    { id: 'anm-pa', orgaoId: 'anm', uf: 'PA', cidade: 'Belém', lat: -1.4486, lng: -48.4812, nome: 'ANM — Gerência Regional do Pará (Mineração e Garimpo)' },
+    { id: 'anm-ba', orgaoId: 'anm', uf: 'BA', cidade: 'Salvador', lat: -12.9742, lng: -38.4981, nome: 'ANM — Gerência Regional da Bahia (Mineração e Barragens)' },
+    { id: 'anm-go', orgaoId: 'anm', uf: 'GO', cidade: 'Goiânia', lat: -16.6805, lng: -49.2542, nome: 'ANM — Gerência Regional de Goiás' },
+    { id: 'anm-mt', orgaoId: 'anm', uf: 'MT', cidade: 'Cuiabá', lat: -15.5964, lng: -56.0912, nome: 'ANM — Gerência Regional de Mato Grosso (Garimpo e Lavra)' },
+    { id: 'anm-sp', orgaoId: 'anm', uf: 'SP', cidade: 'São Paulo', lat: -23.5612, lng: -46.6558, nome: 'ANM — Gerência Regional de São Paulo' },
+    { id: 'anm-ro', orgaoId: 'anm', uf: 'RO', cidade: 'Porto Velho', lat: -8.7612, lng: -63.8998, nome: 'ANM — Gerência Regional de Rondônia (Garimpo no Madeira)' },
+    { id: 'anm-rs', orgaoId: 'anm', uf: 'RS', cidade: 'Porto Alegre', lat: -30.0298, lng: -51.2245, nome: 'ANM — Gerência Regional do Rio Grande do Sul' },
+
+    // ANA — Recursos Hídricos Federais
+    { id: 'ana-df', orgaoId: 'ana', uf: 'DF', cidade: 'Brasília', lat: -15.8112, lng: -47.9412, nome: 'ANA — Agência Nacional de Águas e Saneamento Básico (Sede Nacional)' },
+
+    // FUNAI — Sede + Coordenações Regionais
+    { id: 'funai-df', orgaoId: 'funai', uf: 'DF', cidade: 'Brasília', lat: -15.7985, lng: -47.8915, nome: 'FUNAI — Sede Nacional (Proteção de Terras Indígenas)' },
+    { id: 'funai-am', orgaoId: 'funai', uf: 'AM', cidade: 'Manaus', lat: -3.1128, lng: -60.0185, nome: 'FUNAI — Coordenação Regional Manaus (Amazônia)' },
+    { id: 'funai-rr', orgaoId: 'funai', uf: 'RR', cidade: 'Boa Vista', lat: 2.8255, lng: -60.6712, nome: 'FUNAI — Coordenação Regional Roraima (TI Yanomami / Raposa)' },
+    { id: 'funai-pa', orgaoId: 'funai', uf: 'PA', cidade: 'Belém', lat: -1.4592, lng: -48.4962, nome: 'FUNAI — Coordenação Regional Pará' },
+    { id: 'funai-mt', orgaoId: 'funai', uf: 'MT', cidade: 'Cuiabá', lat: -15.6042, lng: -56.0825, nome: 'FUNAI — Coordenação Regional Cuiabá (Xingu / Mato Grosso)' },
+    { id: 'funai-ms', orgaoId: 'funai', uf: 'MS', cidade: 'Campo Grande', lat: -20.4622, lng: -54.6185, nome: 'FUNAI — Coordenação Regional Mato Grosso do Sul' },
+
+    // Polícia Federal — Crimes Ambientais (Sede + Superintendências Regionais)
+    { id: 'pf-df', orgaoId: 'pf', uf: 'DF', cidade: 'Brasília', lat: -15.8054, lng: -47.9012, nome: 'Polícia Federal — Diretoria de Meio Ambiente e Amazônia (DMAA / Sede)' },
+    { id: 'pf-am', orgaoId: 'pf', uf: 'AM', cidade: 'Manaus', lat: -3.0985, lng: -60.0085, nome: 'Polícia Federal — Superintendência Regional AM (DELEMAPH)' },
+    { id: 'pf-pa', orgaoId: 'pf', uf: 'PA', cidade: 'Belém', lat: -1.4285, lng: -48.4685, nome: 'Polícia Federal — Superintendência Regional PA (DELEMAPH)' },
+    { id: 'pf-mg', orgaoId: 'pf', uf: 'MG', cidade: 'Belo Horizonte', lat: -19.9415, lng: -43.9522, nome: 'Polícia Federal — Superintendência Regional MG (Crimes Ambientais)' },
+    { id: 'pf-sp', orgaoId: 'pf', uf: 'SP', cidade: 'São Paulo', lat: -23.5192, lng: -46.6915, nome: 'Polícia Federal — Superintendência Regional SP (DELEMAPH)' },
+    { id: 'pf-rj', orgaoId: 'pf', uf: 'RJ', cidade: 'Rio de Janeiro', lat: -22.8992, lng: -43.1842, nome: 'Polícia Federal — Superintendência Regional RJ (DELEMAPH)' },
+    { id: 'pf-ba', orgaoId: 'pf', uf: 'BA', cidade: 'Salvador', lat: -12.9482, lng: -38.5015, nome: 'Polícia Federal — Superintendência Regional BA' },
+    { id: 'pf-pr', orgaoId: 'pf', uf: 'PR', cidade: 'Curitiba', lat: -25.3982, lng: -49.2542, nome: 'Polícia Federal — Superintendência Regional PR' },
+    { id: 'pf-rs', orgaoId: 'pf', uf: 'RS', cidade: 'Porto Alegre', lat: -30.0442, lng: -51.2125, nome: 'Polícia Federal — Superintendência Regional RS' },
+    { id: 'pf-mt', orgaoId: 'pf', uf: 'MT', cidade: 'Cuiabá', lat: -15.5812, lng: -56.0715, nome: 'Polícia Federal — Superintendência Regional MT' },
+
+    // ANP, CNEN, Marinha, MAPA, CTNBio, ANVISA, MPA, ANEEL, SFB, SINIR, Defesa Civil/CEMADEN, PRF
+    { id: 'anp-rj', orgaoId: 'anp', uf: 'RJ', cidade: 'Rio de Janeiro', lat: -22.9052, lng: -43.1765, nome: 'ANP — Escritório Central (Petróleo, Postos e Vazamentos)' },
+    { id: 'cnen-rj', orgaoId: 'cnen', uf: 'RJ', cidade: 'Rio de Janeiro', lat: -22.9522, lng: -43.1812, nome: 'CNEN — Sede Nacional (Segurança Nuclear e Radiação)' },
+    { id: 'cnen-sp', orgaoId: 'cnen', uf: 'SP', cidade: 'São Paulo', lat: -23.5662, lng: -46.7378, nome: 'CNEN / IPEN — Emergência Radiológica São Paulo' },
+    { id: 'cnen-mg', orgaoId: 'cnen', uf: 'MG', cidade: 'Belo Horizonte', lat: -19.8712, lng: -43.9685, nome: 'CNEN / CDTN — Segurança Nuclear e Radiológica MG' },
+    { id: 'marinha-rj', orgaoId: 'marinha', uf: 'RJ', cidade: 'Rio de Janeiro', lat: -22.9012, lng: -43.1732, nome: 'Marinha do Brasil — Diretoria de Portos e Costas (DPC — Disque 185)' },
+    { id: 'marinha-pa', orgaoId: 'marinha', uf: 'PA', cidade: 'Belém', lat: -1.4525, lng: -48.5045, nome: 'Marinha do Brasil — Capitania dos Portos da Amazônia Oriental (185)' },
+    { id: 'marinha-am', orgaoId: 'marinha', uf: 'AM', cidade: 'Manaus', lat: -3.1365, lng: -60.0255, nome: 'Marinha do Brasil — Capitania Fluvial da Amazônia Ocidental (185)' },
+    { id: 'marinha-ba', orgaoId: 'marinha', uf: 'BA', cidade: 'Salvador', lat: -12.9685, lng: -38.5145, nome: 'Marinha do Brasil — Capitania dos Portos da Bahia (185)' },
+    { id: 'mapa-df', orgaoId: 'mapa', uf: 'DF', cidade: 'Brasília', lat: -15.7965, lng: -47.8745, nome: 'MAPA — Defesa Agropecuária / VIGIAGRO (Agrotóxicos, Abatedouros e Pragas)' },
+    { id: 'ctnbio-df', orgaoId: 'ctnbio', uf: 'DF', cidade: 'Brasília', lat: -15.7995, lng: -47.8685, nome: 'CTNBio / MCTI — Comissão Técnica Nacional de Biossegurança (OGMs)' },
+    { id: 'anvisa-df', orgaoId: 'anvisa', uf: 'DF', cidade: 'Brasília', lat: -15.8025, lng: -47.9515, nome: 'ANVISA — Sede Nacional (Toxicologia, Fármacos e Resíduos Hospitalares)' },
+    { id: 'mpa-df', orgaoId: 'mpa', uf: 'DF', cidade: 'Brasília', lat: -15.7885, lng: -47.8785, nome: 'MPA — Ministério da Pesca e Aquicultura (Defeso e Pesca Ilegal)' },
+    { id: 'aneel-df', orgaoId: 'aneel', uf: 'DF', cidade: 'Brasília', lat: -15.7525, lng: -47.8825, nome: 'ANEEL — Hidrelétricas, Termoelétricas e Energia (Central 167)' },
+    { id: 'sfb-df', orgaoId: 'sfb', uf: 'DF', cidade: 'Brasília', lat: -15.7745, lng: -47.8765, nome: 'Serviço Florestal Brasileiro (SFB / SICAR — CAR e Florestas Públicas)' },
+    { id: 'sinir-df', orgaoId: 'sinir_mma', uf: 'DF', cidade: 'Brasília', lat: -15.7945, lng: -47.8725, nome: 'MMA / SINIR — Resíduos Sólidos, MTR Nacional e Lixões' },
+    { id: 'defesa-civil-df', orgaoId: 'defesa_civil', uf: 'DF', cidade: 'Brasília', lat: -15.7925, lng: -47.8755, nome: 'Defesa Civil Nacional (MIDR — Emergências, Barragens e Clima — 199)' },
+    { id: 'cemaden-sp', orgaoId: 'defesa_civil', uf: 'SP', cidade: 'São José dos Campos', lat: -23.1592, lng: -45.7915, nome: 'CEMADEN — Centro Nacional de Monitoramento e Alertas de Desastres Naturais' },
+    { id: 'prf-df', orgaoId: 'prf', uf: 'DF', cidade: 'Brasília', lat: -15.7685, lng: -47.8925, nome: 'Polícia Rodoviária Federal (PRF — Transporte Ilegal de Madeira/Fauna — 191)' }
+  ];
+
+  federaisMapa.forEach((item) => {
+    const base = ORGAOS_AMBIENTAIS_FEDERAIS_COMPLETO.find((o) => o.id === item.orgaoId);
+    if (!base) return;
+    lista.push({
+      id: `fed-${item.id}`,
+      esfera: 'AMBIENTAL',
+      siglaCurta: base.sigla,
+      categoriaOrgao: item.orgaoId,
+      uf: item.uf,
+      cidade: item.cidade,
+      nome: item.nome,
+      instituicao: base.nome,
+      endereco: `${item.cidade} - ${item.uf} (${base.categoria})`,
+      telefone: base.telefone,
+      email: base.email,
+      horario: 'Atendimento institucional e protocolo online (Fala.BR / Portal Oficial)',
+      site: base.url,
+      denunciaUrl: base.url,
+      lat: item.lat,
+      lng: item.lng,
+      servicos: [
+        `🏛️ ${base.categoria}`,
+        `🎯 ${base.escopo}`,
+        '🔒 Denúncia Federal Anônima também via Fala.BR'
+      ]
+    });
+  });
+
+  return lista;
+}
+
+export const UNIDADES_ORGAOS_ESPECIALIZADOS_MAPA = gerarUnidadesOrgaosEspecializadosMapa();

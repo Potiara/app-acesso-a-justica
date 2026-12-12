@@ -86,7 +86,8 @@ import {
 import {
   TAXONOMIA_PROBLEMAS_AMBIENTAIS,
   ORGAOS_AMBIENTAIS_FEDERAIS_COMPLETO,
-  REDE_AMBIENTAL_ESTADUAL_ESPECIALIZADA
+  REDE_AMBIENTAL_ESTADUAL_ESPECIALIZADA,
+  UNIDADES_ORGAOS_ESPECIALIZADOS_MAPA
 } from './data-orgaos-ambientais-brasil.js';
 
 const STORAGE_KEY = 'acesso_a_justica_prefs_v4';
@@ -1921,16 +1922,11 @@ function selecionarProcessoParaMapa(processoId) {
   state.processoSelecionadoId = proc.id;
   state.activeStep = 3;
 
-  if (ehPerfilNatureza(state.publicoSelecionadoId) || ORGAOS_POR_ACAO_AMBIENTAL[proc.id]) {
-    state.esferaFiltro = 'AMBIENTAL';
-  } else if (proc.esfera === 'DPE' || proc.esfera === 'DPU') {
-    state.esferaFiltro = proc.esfera;
-    const selectEsfera = document.getElementById('select-filtro-esfera');
-    if (selectEsfera) selectEsfera.value = proc.esfera;
-  } else {
-    state.esferaFiltro = 'TODAS';
-    const selectEsfera = document.getElementById('select-filtro-esfera');
-    if (selectEsfera) selectEsfera.value = 'TODAS';
+  // Mostra automaticamente no mapa TODOS os órgãos jurídicos e ambientais indicados para a ação escolhida
+  state.esferaFiltro = 'RECOMENDADOS';
+  const selectEsfera = document.getElementById('select-filtro-esfera');
+  if (selectEsfera) {
+    selectEsfera.value = proc.esfera === 'DPE' || proc.esfera === 'DPU' ? proc.esfera : 'TODAS';
   }
 
   const esferaInfo = ESFERAS_INFO[proc.esfera] || ESFERAS_INFO.DPE;
@@ -1972,6 +1968,13 @@ function renderizarBannerCasoSelecionado() {
           <span class="checklist-progress-pill">☑️ Passo 4: ${prontos} de ${total} documentos marcados</span>
         </div>
         <strong style="display:block; margin-top:6px; font-size:1.05rem;">Ação selecionada: ${proc.titulo}</strong>
+        ${
+          ORGAOS_POR_ACAO_AMBIENTAL[proc.id]
+            ? `<p style="margin:4px 0 0; font-size:0.84rem; color:var(--color-dpe-text);">
+                🎯 <strong>Órgãos indicados no mapa para esta ação:</strong> ${ORGAOS_POR_ACAO_AMBIENTAL[proc.id]}
+              </p>`
+            : ''
+        }
         <p style="margin:4px 0 0; font-size:0.88rem;">
           Busque sua cidade, CEP ou GPS abaixo e clique em <strong>"✅ Selecionar esta Unidade para as Próximas Etapas"</strong> no cartão desejado para levá-la automaticamente aos <strong>Passos 3.2 (Canais Digitais)</strong> e <strong>4 (Documentos + WhatsApp/PDF)</strong>.
         </p>
@@ -1993,15 +1996,18 @@ function renderizarBannerCasoSelecionado() {
         <button type="button" id="btn-ir-passo5-banner" class="btn-primary btn-sm">
           📋 Ir para 4. Documentos + WhatsApp →
         </button>
+        <button type="button" id="btn-mostrar-recomendados-acao" class="btn-secondary btn-sm" title="Exibir no mapa todos os órgãos jurídicos e ambientais indicados para esta ação">
+          🎯 Órgãos Indicados para esta Ação
+        </button>
         ${
           isCasoAmbiental
             ? `<button type="button" id="btn-mostrar-so-amb" class="btn-secondary btn-sm" title="Ver IBAMA, ICMBio e Órgãos Ambientais Estaduais (OEMAs) no mapa">
-                🌳 Ver IBAMA, ICMBio e Órgãos Ambientais
+                🌳 Só Órgãos Ambientais
               </button>`
             : ''
         }
         <button type="button" id="btn-mostrar-so-mp" class="btn-secondary btn-sm" title="Ver Ministérios Públicos Estaduais, MPF e MPT">
-          🏛️ Ver Ministério Público
+          🏛️ Só Ministério Público
         </button>
         <button type="button" id="btn-alternar-todas-esferas" class="btn-secondary btn-sm">
           ${isCasoAmbiental ? 'Mostrar Todos (DPE + DPU + MP + Ambiental)' : 'Mostrar Todos (DPE + DPU + MP)'}
@@ -2024,6 +2030,12 @@ function renderizarBannerCasoSelecionado() {
 
   document.getElementById('btn-ir-passo5-banner')?.addEventListener('click', () => {
     irParaPasso(5);
+  });
+
+  document.getElementById('btn-mostrar-recomendados-acao')?.addEventListener('click', () => {
+    state.esferaFiltro = 'RECOMENDADOS';
+    renderizarUnidadesEMapa(true);
+    renderizarPasso5Documentos();
   });
 
   document.getElementById('btn-mostrar-so-amb')?.addEventListener('click', () => {
@@ -2665,37 +2677,112 @@ function renderizarCardOrientacaoEstadual() {
   `;
 }
 
+function obterConfigOrgaosRecomendadosParaAcao() {
+  const proc = TIPOS_PROCESSOS.find((p) => p.id === state.processoSelecionadoId);
+  const isCasoAmbiental =
+    ehPerfilNatureza(state.publicoSelecionadoId) ||
+    Boolean(proc && ORGAOS_POR_ACAO_AMBIENTAL[proc.id]);
+
+  if (!proc) {
+    return {
+      esferasPermitidas: isCasoAmbiental ? ['AMBIENTAL', 'MP', 'DPE', 'DPU'] : ['DPE', 'DPU', 'MP', 'AMBIENTAL'],
+      termosIndicados: [],
+      isCasoAmbiental
+    };
+  }
+
+  const esferasPermitidas = new Set(['MP']);
+  if (proc.esfera === 'DPE') {
+    esferasPermitidas.add('DPE');
+  } else if (proc.esfera === 'DPU') {
+    esferasPermitidas.add('DPU');
+  } else {
+    esferasPermitidas.add('DPE');
+    esferasPermitidas.add('DPU');
+  }
+  if (isCasoAmbiental) {
+    esferasPermitidas.add('AMBIENTAL');
+  }
+
+  const textoIndicado = normalizarTexto(
+    `${ORGAOS_POR_ACAO_AMBIENTAL[proc.id] || ''} ${proc.titulo} ${proc.categoria || ''}`
+  );
+  const termosIndicados = [
+    'ibama', 'icmbio', 'anm', 'ana', 'funai', 'oema', 'policia federal', 'defesa civil',
+    'mpf', 'mpe', 'mpt', 'dpe', 'dpu', 'cnen', 'anp', 'marinha', 'mapa', 'anvisa', 'mpa', 'aneel', 'sfb', 'sinir', 'prf', 'ctnbio'
+  ].filter((t) => textoIndicado.includes(t));
+
+  return {
+    esferasPermitidas: Array.from(esferasPermitidas),
+    termosIndicados,
+    isCasoAmbiental,
+    proc
+  };
+}
+
+function pontuarUnidadeParaAcao(u, config) {
+  let score = 0;
+  if (config.isCasoAmbiental && u.esfera === 'AMBIENTAL') score += 4;
+  if (config.proc) {
+    if (config.proc.esfera === u.esfera) score += 3;
+    if (config.proc.esfera === 'AMBAS' && (u.esfera === 'DPE' || u.esfera === 'DPU')) score += 2;
+  }
+  if (u.esfera === 'MP') score += 2;
+
+  const textoUnidade = normalizarTexto(
+    `${u.nome || ''} ${u.siglaCurta || ''} ${u.instituicao || ''} ${u.ramoMp || ''} ${u.categoriaOrgao || ''}`
+  );
+  if (config.termosIndicados.some((t) => textoUnidade.includes(t))) {
+    score += 5;
+  }
+  return score;
+}
+
 function obterUnidadesFiltradasEOrdenadas() {
   const todas = [
     ...UNIDADES_DEFENSORIA,
     ...UNIDADES_MP_BRASIL,
     ...UNIDADES_AMBIENTAIS_BRASIL,
+    ...UNIDADES_ORGAOS_ESPECIALIZADOS_MAPA,
     ...state.unidadesExtrasOSM
   ];
 
+  const configRec = obterConfigOrgaosRecomendadosParaAcao();
+  const ufEfetiva =
+    state.ufSelecionada ||
+    (configRec.isCasoAmbiental && state.ocorrenciaAmbiental?.uf ? state.ocorrenciaAmbiental.uf : '');
+
   let filtradas = todas.filter((u) => {
-    if (state.esferaFiltro !== 'TODAS' && u.esfera !== state.esferaFiltro) {
+    if (state.esferaFiltro === 'RECOMENDADOS') {
+      if (!configRec.esferasPermitidas.includes(u.esfera)) return false;
+    } else if (state.esferaFiltro !== 'TODAS' && u.esfera !== state.esferaFiltro) {
       return false;
     }
-    if (state.ufSelecionada && u.uf !== state.ufSelecionada) {
+    if (ufEfetiva && u.uf !== ufEfetiva) {
       return false;
     }
     return true;
   });
 
-  if (state.posicaoReferencia) {
-    filtradas = filtradas.map((u) => ({
+  const refCoord =
+    (configRec.isCasoAmbiental && state.ocorrenciaAmbiental?.lat != null
+      ? { lat: state.ocorrenciaAmbiental.lat, lng: state.ocorrenciaAmbiental.lng }
+      : null) || state.posicaoReferencia;
+
+  filtradas = filtradas.map((u) => {
+    const scoreAcao = pontuarUnidadeParaAcao(u, configRec);
+    return {
       ...u,
-      distanciaKm: calcularDistanciaKm(
-        state.posicaoReferencia.lat,
-        state.posicaoReferencia.lng,
-        u.lat,
-        u.lng
-      )
-    }));
-    filtradas.sort((a, b) => a.distanciaKm - b.distanciaKm);
+      scoreAcao,
+      recomendadoParaAcao: Boolean(state.processoSelecionadoId && scoreAcao >= 4),
+      distanciaKm: refCoord ? calcularDistanciaKm(refCoord.lat, refCoord.lng, u.lat, u.lng) : null
+    };
+  });
+
+  if (refCoord) {
+    filtradas.sort((a, b) => a.distanciaKm - b.distanciaKm || b.scoreAcao - a.scoreAcao);
   } else {
-    filtradas = filtradas.map((u) => ({ ...u, distanciaKm: null }));
+    filtradas.sort((a, b) => b.scoreAcao - a.scoreAcao || a.uf.localeCompare(b.uf));
   }
 
   return filtradas;
@@ -2790,6 +2877,9 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
       const badgeSelecionada = isSelecionada
         ? '<span class="badge badge-dpe">✅ Selecionada para Etapas 3.2 e 4</span>'
         : '';
+      const badgeRecomendadoAcao = u.recomendadoParaAcao
+        ? '<span class="badge badge-dpu">🎯 Indicado para esta ação</span>'
+        : '';
 
       return `
         <article
@@ -2799,6 +2889,7 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
           <div class="unidade-card-top">
             <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
               <span class="badge ${badgeEsferaClass}">${sigla}</span>
+              ${badgeRecomendadoAcao}
               ${badgeLocalidade}
               ${badgeMaisProxima}
               ${badgeSelecionada}
@@ -3868,7 +3959,8 @@ function obterUnidadeParaResumo(unidadeIdOpcional = null) {
       filtradas.find((u) => u.id === unidadeIdOpcional) ||
       UNIDADES_DEFENSORIA.find((u) => u.id === unidadeIdOpcional) ||
       UNIDADES_MP_BRASIL.find((u) => u.id === unidadeIdOpcional) ||
-      UNIDADES_AMBIENTAIS_BRASIL.find((u) => u.id === unidadeIdOpcional);
+      UNIDADES_AMBIENTAIS_BRASIL.find((u) => u.id === unidadeIdOpcional) ||
+      UNIDADES_ORGAOS_ESPECIALIZADOS_MAPA.find((u) => u.id === unidadeIdOpcional);
     if (escolhida) return escolhida;
   }
   if (state.unidadeDestacadaId) {
@@ -3877,6 +3969,7 @@ function obterUnidadeParaResumo(unidadeIdOpcional = null) {
       UNIDADES_DEFENSORIA.find((u) => u.id === state.unidadeDestacadaId) ||
       UNIDADES_MP_BRASIL.find((u) => u.id === state.unidadeDestacadaId) ||
       UNIDADES_AMBIENTAIS_BRASIL.find((u) => u.id === state.unidadeDestacadaId) ||
+      UNIDADES_ORGAOS_ESPECIALIZADOS_MAPA.find((u) => u.id === state.unidadeDestacadaId) ||
       state.unidadesExtrasOSM.find((u) => u.id === state.unidadeDestacadaId);
     if (destacada) return destacada;
   }
