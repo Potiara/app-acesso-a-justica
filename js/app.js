@@ -941,11 +941,11 @@ function renderizarViewDireitos() {
       </details>
     </section>
 
-    <!-- 3. Limites de Renda por Estado -->
+    <!-- 3. Limites de Renda por Estado + CadÚnico -->
     <section class="intro-mission-box" style="border-left-color:var(--color-dpe); margin-bottom:18px;">
       <h3 style="margin:0 0 8px;">${CRITERIOS_RENDA_DEFENSORIAS.titulo}</h3>
       <p style="margin:0 0 10px; font-size:0.9rem;">${CRITERIOS_RENDA_DEFENSORIAS.resumoLei}</p>
-      <div class="victim-rights-grid">
+      <div class="victim-rights-grid" style="margin-bottom:12px;">
         ${CRITERIOS_RENDA_DEFENSORIAS.itens
           .map(
             (item) => `
@@ -958,6 +958,14 @@ function renderizarViewDireitos() {
           )
           .join('')}
       </div>
+
+      <details class="clean-accordion cadunico-accordion">
+        <summary>
+          <span>🪪 <strong>Tem Cadastro Único (CadÚnico)?</strong> Veja como ele agiliza seu atendimento</span>
+          <span class="accordion-hint">Ver documentos e vantagens</span>
+        </summary>
+        <div id="box-cadunico-info" class="cadunico-box"></div>
+      </details>
     </section>
 
     <!-- 4. Litigância de Má-Fé e Uso Responsável da Justiça -->
@@ -1006,6 +1014,7 @@ function renderizarViewDireitos() {
   `;
 
   renderizarBoxComarcasSemSede();
+  renderizarBoxCadUnico();
 
   container.querySelectorAll('[data-tts-text]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -4226,26 +4235,6 @@ function renderizarPasso5Documentos() {
       </div>
     </details>
 
-    <details class="victim-rights-box" style="border-left-color: var(--color-dpe);">
-      <summary>${CRITERIOS_RENDA_DEFENSORIAS.titulo} (Toque para ler)</summary>
-      <p style="margin:8px 0 0; font-size:0.86rem; color:var(--text-secondary);">
-        ${CRITERIOS_RENDA_DEFENSORIAS.resumoLei}
-      </p>
-      <div class="victim-rights-grid">
-        ${CRITERIOS_RENDA_DEFENSORIAS.itens
-      .map(
-        (item) => `
-          <div class="victim-right-item">
-            <strong>${item.icone} ${item.titulo}</strong>
-            <span>${item.texto}</span>
-            <span class="victim-right-law">📌 ${item.regra}</span>atualize as redes sociais para as específicas de cada rede social de cada defensoria da união ou estadual. passe as informações do Jus postulandi para junto ao  passo Canais Digitais e insira informações do mesmo no pdf a ser gerado no final caso o passo 2 tipo de ação envolva resolução possível com o jus postulandi
-          </div>
-        `
-      )
-      .join('')}
-      </div>
-    </details>
-
     <div class="resumo-section-box" style="border-left:5px solid var(--color-accent);">
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
         <h3 style="margin:0; font-size:1.05rem;">2. Local da Defensoria que sairá no seu WhatsApp / PDF (Passo 3)</h3>
@@ -5167,6 +5156,7 @@ function inicializarApp() {
   aplicarAcessibilidadeVisual();
   renderizarBoxCadUnico();
   renderizarBoxComarcasSemSede();
+  renderizarBoxCadUnico();
   configurarMonitoramentoOffline();
   popularSelectUFs();
 
