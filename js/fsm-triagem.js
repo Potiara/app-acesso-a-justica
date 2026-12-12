@@ -153,7 +153,7 @@ export const JUS_POSTULANDI_PJE_INFO = {
       }
     ]
   },
-  situacoesTitulo: '📌 Situações em que a lei permite postular diretamente sem advogado:',
+  situacoesTitulo: '📌 Situações em que a lei permite postular diretamente sem advogado',
   situacoes: [
     {
       icone: '🏛️',
