@@ -567,6 +567,10 @@ function limparNosInativosDOM(estadoAtivo) {
     const cDoc = document.getElementById('conteudo-passo5-documentos');
     if (cDoc) cDoc.innerHTML = '';
   }
+  if (estadoAtivo !== 'RESULTADO_FINAL') {
+    const cRes = document.getElementById('conteudo-passo6-resultado');
+    if (cRes) cRes.innerHTML = '';
+  }
 }
 
 function aplicarModoEProgresso(moverFoco = false) {
@@ -584,6 +588,7 @@ function aplicarModoEProgresso(moverFoco = false) {
   const secaoMapaPasso3 = document.getElementById('secao-mapa-passo3');
   const secaoDenunciasPasso4 = document.getElementById('secao-denuncias-passo4');
   const secaoDocumentosPasso5 = document.getElementById('secao-documentos-passo5');
+  const secaoResultadoPasso6 = document.getElementById('secao-resultado-passo6');
 
   // 1. Barra de progresso discreta e botão Voltar (renderizados apenas nos Passos 1 a 5)
   const mostrarTopbar = estadoAtual !== 'INTRO';
@@ -642,11 +647,13 @@ function aplicarModoEProgresso(moverFoco = false) {
     colMapa.hidden =
       estadoAtual !== 'LOCALIZACAO' &&
       estadoAtual !== 'OBSERVATORIOS' &&
-      estadoAtual !== 'DOCUMENTOS_RESUMO';
+      estadoAtual !== 'DOCUMENTOS_RESUMO' &&
+      estadoAtual !== 'RESULTADO_FINAL';
   }
   if (secaoMapaPasso3) secaoMapaPasso3.hidden = estadoAtual !== 'LOCALIZACAO';
   if (secaoDenunciasPasso4) secaoDenunciasPasso4.hidden = estadoAtual !== 'OBSERVATORIOS';
   if (secaoDocumentosPasso5) secaoDocumentosPasso5.hidden = estadoAtual !== 'DOCUMENTOS_RESUMO';
+  if (secaoResultadoPasso6) secaoResultadoPasso6.hidden = estadoAtual !== 'RESULTADO_FINAL';
 
   limparNosInativosDOM(estadoAtual);
 
@@ -666,6 +673,8 @@ function aplicarModoEProgresso(moverFoco = false) {
     renderizarObservatoriosEDenuncias();
   } else if (estadoAtual === 'DOCUMENTOS_RESUMO') {
     renderizarPasso5Documentos();
+  } else if (estadoAtual === 'RESULTADO_FINAL') {
+    renderizarPasso6ResultadoFinal();
   }
 
   // 4. Gerenciamento de foco e leitura ARIA (WCAG 2.1 AA)
@@ -1503,6 +1512,7 @@ function navegarMenuPrincipal(view) {
   const secaoMapaPasso3 = document.getElementById('secao-mapa-passo3');
   const secaoDenunciasPasso4 = document.getElementById('secao-denuncias-passo4');
   const secaoDocumentosPasso5 = document.getElementById('secao-documentos-passo5');
+  const secaoResultadoPasso6 = document.getElementById('secao-resultado-passo6');
   const viewDireitos = document.getElementById('secao-view-direitos');
   const viewObs = document.getElementById('secao-view-observatorios');
   const viewSobre = document.getElementById('secao-view-sobre');
@@ -1525,6 +1535,7 @@ function navegarMenuPrincipal(view) {
   if (secaoMapaPasso3) secaoMapaPasso3.hidden = true;
   if (secaoDenunciasPasso4) secaoDenunciasPasso4.hidden = true;
   if (secaoDocumentosPasso5) secaoDocumentosPasso5.hidden = view !== 'documentos';
+  if (secaoResultadoPasso6) secaoResultadoPasso6.hidden = true;
   if (viewDireitos) viewDireitos.hidden = view !== 'direitos';
   if (viewObs) viewObs.hidden = view !== 'observatorios';
   if (viewSobre) viewSobre.hidden = view !== 'sobre';
@@ -1857,7 +1868,7 @@ function renderizarProcessos() {
           ${
             buscouEmTodosPerfis
               ? `🔎 Não encontramos "${escaparHtml(state.termoBuscaProcesso.trim())}" apenas no perfil ${pubObj.nome}, mas encontramos ${filtrados.length} ação(ões) correspondente(s) em outros perfis abaixo:`
-              : `Encontramos ${filtrados.length} tipo(s) de ação para este perfil. Selecione o caso desejado para avançar para Localização (Passo 3.1), Canais Digitais / Órgãos Ambientais (Passo 3.2) e Documentos + WhatsApp/PDF (Passo 4):`
+              : `Encontramos ${filtrados.length} tipo(s) de ação para este perfil. Selecione o caso desejado para avançar para Localização (3.1), Canais Digitais (3.2), Documentos (4) e Resultado Final WhatsApp/PDF (5):`
           }
         </p>
         ${
@@ -1997,7 +2008,7 @@ function renderizarProcessos() {
       const proc = TIPOS_PROCESSOS.find((p) => p.id === id);
       if (!proc) return;
       const esferaInfo = ESFERAS_INFO[proc.esfera] || ESFERAS_INFO.DPE;
-      const texto = `${proc.titulo}. Defensoria indicada: ${esferaInfo.nome}. Quando procurar: ${proc.quandoProcurar}. Como a Defensoria age: ${proc.comoFunciona}. Selecione esta ação para localizar a Defensoria no Passo 3 e ver a lista completa de documentos necessários no Passo 5.`;
+      const texto = `${proc.titulo}. Defensoria indicada: ${esferaInfo.nome}. Quando procurar: ${proc.quandoProcurar}. Como a Defensoria age: ${proc.comoFunciona}. Selecione esta ação para localizar o órgão no Passo 3.1, separar os documentos no Passo 4 e ver o resultado final para WhatsApp ou PDF no Passo 5.`;
       lerTextoEmVozAlta(texto);
     });
   });
@@ -2076,7 +2087,7 @@ function renderizarBannerCasoSelecionado() {
         ${
           unidadeSel
             ? `<div class="selected-unit-banner-pill" role="status">
-                ✅ <span>Unidade selecionada para Etapas 3.2 e 4: <strong>${unidadeSel.nome}</strong> (${unidadeSel.cidade}/${unidadeSel.uf})</span>
+                ✅ <span>Unidade selecionada para Etapas 3.2, 4 e 5: <strong>${unidadeSel.nome}</strong> (${unidadeSel.cidade}/${unidadeSel.uf})</span>
               </div>`
             : ''
         }
@@ -2206,7 +2217,7 @@ function renderizarPainelOcorrenciaAmbiental(exibir) {
     </div>
     ${
       infoUf
-        ? `<p style="margin:8px 0 0; font-size:0.8rem; color:var(--text-secondary);">💡 Os canais digitais do Passo 3.2 e o resumo PDF/WhatsApp do Passo 4 já foram vinculados automaticamente à UF da ocorrência (<strong>${oc.uf}</strong>).</p>`
+        ? `<p style="margin:8px 0 0; font-size:0.8rem; color:var(--text-secondary);">💡 Os canais digitais do Passo 3.2 e o resultado final PDF/WhatsApp do Passo 5 já foram vinculados automaticamente à UF da ocorrência (<strong>${oc.uf}</strong>).</p>`
         : ''
     }
   `;
@@ -2970,7 +2981,7 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
       const badgeEsferaClass = isAmb ? 'badge-dpe' : isMP ? 'badge-ambas' : isDPU ? 'badge-dpu' : 'badge-dpe';
       const isSelecionada = u.id === state.unidadeDestacadaId;
       const badgeSelecionada = isSelecionada
-        ? '<span class="badge badge-dpe">✅ Selecionada para Etapas 3.2 e 4</span>'
+        ? '<span class="badge badge-dpe">✅ Selecionada para Etapas 3.2, 4 e 5</span>'
         : '';
       const badgeRecomendadoAcao = u.recomendadoParaAcao
         ? '<span class="badge badge-dpu">🎯 Indicado para esta ação</span>'
@@ -3027,7 +3038,7 @@ function renderizarUnidadesEMapa(focarNoMapa = false) {
               aria-pressed="${isSelecionada ? 'true' : 'false'}"
               title="Fixar esta unidade como escolhida para os Passos 4 (Canais Digitais) e 5 (Documentos + WhatsApp/PDF)"
             >
-              ${isSelecionada ? '✓ Unidade Selecionada para Etapas 3.2 e 4' : '✅ Selecionar esta Unidade para as Próximas Etapas'}
+              ${isSelecionada ? '✓ Unidade Selecionada para Etapas 3.2, 4 e 5' : '✅ Selecionar esta Unidade para as Próximas Etapas'}
             </button>
             <button
               type="button"
@@ -3699,7 +3710,7 @@ function renderizarObservatoriosEDenuncias() {
                   <strong>✅ A ação selecionada no Passo 2 admite resolução pelo Jus Postulandi (sem advogado)!</strong>
                   <div style="margin-top:4px;"><strong>Via legal:</strong> ${jusDoCaso.via}</div>
                   <div style="margin-top:4px;">${jusDoCaso.orientacao}</div>
-                  <div style="margin-top:4px; font-size:0.82rem; color:var(--text-secondary);">📄 Esta orientação (incluindo o sistema judicial do seu Estado) será incluída automaticamente no seu PDF e resumo do Passo 4.</div>
+                  <div style="margin-top:4px; font-size:0.82rem; color:var(--text-secondary);">📄 Esta orientação (incluindo o sistema judicial do seu Estado) será incluída automaticamente no seu resultado final (PDF e WhatsApp) do Passo 5.</div>
                 </div>`
           : `<p style="margin:0 0 10px; font-size:0.88rem; color:var(--text-secondary);">
                   ℹ️ Para a ação escolhida no Passo 2, recomenda-se a representação técnica gratuita da Defensoria Pública. Ainda assim, conheça abaixo quando você pode postular diretamente sem advogado (<strong>Jus Postulandi</strong>) no PJe, eproc, e-SAJ ou PROJUDI:
@@ -4375,14 +4386,17 @@ function renderizarPasso5Documentos() {
     </div>
 
     <div class="passo5-export-bar">
-      <button type="button" id="btn-passo5-whatsapp" class="btn-primary">
-        💬 Enviar Documentos + Endereço no meu WhatsApp
+      <button type="button" id="btn-passo4-ir-passo5" class="btn-primary">
+        📄 Avançar para 5. Ver Resultado Final (WhatsApp / PDF) →
+      </button>
+      <button type="button" id="btn-passo5-whatsapp" class="btn-secondary">
+        💬 Enviar direto no meu WhatsApp
       </button>
       <button type="button" id="btn-passo5-pdf" class="btn-secondary">
-        🖨️ Imprimir / Salvar como PDF
+        🔐 Baixar PDF Seguro / Imprimir
       </button>
       <button type="button" id="btn-passo5-copy" class="btn-secondary">
-        📋 Copiar Texto (Documentos + Endereço)
+        📋 Copiar Texto
       </button>
     </div>
 
@@ -4433,6 +4447,11 @@ function renderizarPasso5Documentos() {
     state.relatoRascunhoUsuario = e.target.value;
   });
 
+  // Avançar para o Passo 5 (Resultado Final para WhatsApp / PDF)
+  document.getElementById('btn-passo4-ir-passo5')?.addEventListener('click', () => {
+    irParaPasso(6);
+  });
+
   // Botão WhatsApp (Documentos + Endereço da Defensoria localizado no Passo 3)
   document.getElementById('btn-passo5-whatsapp')?.addEventListener('click', () => {
     const textoZap = gerarTextoPlanoResumo(proc, obterUnidadeParaResumo());
@@ -4459,6 +4478,308 @@ function renderizarPasso5Documentos() {
       }
     } catch {
       alert('Não foi possível copiar automaticamente. Use o botão WhatsApp ou Imprimir/PDF.');
+    }
+  });
+}
+
+/**
+ * PASSO 5: Tela dedicada exibindo exatamente o resultado final que será enviado via WhatsApp ou PDF Seguro
+ */
+function renderizarPasso6ResultadoFinal() {
+  const container = document.getElementById('conteudo-passo6-resultado');
+  if (!container) return;
+
+  const proc = TIPOS_PROCESSOS.find((p) => p.id === state.processoSelecionadoId);
+  if (!proc) {
+    container.innerHTML = `
+      <div class="resumo-section-box">
+        <p style="margin:0 0 10px;">Selecione primeiro o Público-Alvo (Passo 1) e o Tipo de Ação (Passo 2) para montar o seu resultado final.</p>
+        <button type="button" class="btn-primary btn-sm" data-step-go="1">🧭 Ir para o Passo 1 →</button>
+      </div>
+    `;
+    container.querySelector('[data-step-go]')?.addEventListener('click', () => irParaPasso(1));
+    return;
+  }
+
+  const pub = PUBLICOS_ALVO.find((p) => p.id === state.publicoSelecionadoId);
+  const esferaInfo = ESFERAS_INFO[proc.esfera] || ESFERAS_INFO.DPE;
+  const unidade = obterUnidadeParaResumo();
+  const linksInst = unidade ? obterLinksInstitucionaisUnidade(unidade) : null;
+  const { total, prontos, itens } = obterProgressoChecklist(proc);
+  const baseLegal = BASE_LEGAL_POR_PROCESSO[proc.id];
+  const jusCaso = JUS_POSTULANDI_POR_PROCESSO[proc.id];
+  const textoWhatsapp = gerarTextoPlanoResumo(proc, unidade);
+  const distTexto =
+    unidade && unidade.distanciaKm != null ? ` (Aprox. ${formatarDistancia(unidade.distanciaKm)} de distância)` : '';
+
+  const itensJaTenho = [];
+  const itensFaltaProvidenciar = [];
+  itens.forEach((doc, idx) => {
+    if (state.checklistMarcados[`${proc.id}::${idx}`]) {
+      itensJaTenho.push(doc);
+    } else {
+      itensFaltaProvidenciar.push(doc);
+    }
+  });
+
+  container.innerHTML = `
+    <div style="margin:0 0 14px; padding:12px 14px; background:var(--color-dpe-bg); border:1px solid var(--border-color); border-left:4px solid #15803d; border-radius:10px; font-size:0.88rem; line-height:1.45;">
+      <strong>💬 Dica prática — Envie este resultado para você mesma(o) no WhatsApp ou salve o PDF Seguro!</strong><br />
+      Confira abaixo <strong>exatamente o conteúdo completo</strong> que será enviado na mensagem do WhatsApp ou salvo no seu PDF Seguro. Ao clicar no WhatsApp, envie para a conversa com o <strong>seu próprio número ("Você")</strong> para ter tudo no bolso mesmo sem internet.
+    </div>
+
+    <!-- Prévia Estruturada (O que sairá no PDF Seguro) -->
+    <div class="resumo-card-sheet" style="margin-bottom:16px;">
+      <div class="resumo-sheet-header">
+        <span class="badge ${esferaInfo.badgeClass}">Órgão / Defensoria Indicada: ${esferaInfo.sigla}</span>
+        <h3>📄 Prévia do Resultado Final (PDF Seguro)</h3>
+        <p style="margin:0; font-size:0.84rem; color:var(--text-secondary);">
+          Acesso à Justiça • Atendimento 100% Gratuito (CF/88 art. 5º, LXXIV e art. 134 • Disque 129)
+        </p>
+      </div>
+
+      <div class="resumo-section-box">
+        <h4>1. Situação, Base Legal e Órgão Competente</h4>
+        ${pub ? `<p style="margin:0 0 4px;"><strong>Público-Alvo:</strong> ${pub.icone} ${pub.nome}</p>` : ''}
+        <p style="margin:0 0 4px;"><strong>Tipo de Ação:</strong> ${proc.titulo} <em>(${proc.termoJuridico})</em></p>
+        <p style="margin:0 0 4px;"><strong>Órgão Competente:</strong> ${esferaInfo.nome}</p>
+        ${
+          baseLegal
+            ? `<p style="margin:4px 0 0; font-size:0.84rem;"><strong>⚖️ Leis Aplicáveis:</strong> ${baseLegal.leis}${
+                baseLegal.prazoLimite ? `<br /><strong>⏳ Prazo-Limite:</strong> ${baseLegal.prazoLimite}` : ''
+              }<br /><strong>💡 Orientação:</strong> ${baseLegal.esclarecimento}</p>`
+            : ''
+        }
+      </div>
+
+      <div class="resumo-section-box">
+        <h4>2. Unidade Localizada para Atendimento / Denúncia</h4>
+        ${
+          unidade
+            ? `
+              <p style="margin:0 0 4px;"><strong>Unidade:</strong> ${unidade.nome}${distTexto}</p>
+              <p style="margin:0 0 4px;"><strong>Endereço:</strong> ${unidade.endereco} (${unidade.cidade} - ${unidade.uf})</p>
+              <p style="margin:0 0 4px;"><strong>Telefone:</strong> ${unidade.telefone}</p>
+              ${unidade.horario ? `<p style="margin:0 0 4px;"><strong>Horário:</strong> ${unidade.horario}</p>` : ''}
+              ${linksInst?.siteInstituicao ? `<p style="margin:0;"><strong>Site Oficial:</strong> ${linksInst.siteInstituicao}</p>` : ''}
+            `
+            : `<p style="margin:0;">Ligue gratuitamente para o <strong>Disque 129</strong> (Defensoria Pública) ou <strong>0800 644 4048</strong> (DPU).</p>`
+        }
+        ${
+          state.ocorrenciaAmbiental?.uf
+            ? `<p style="margin:6px 0 0; font-size:0.86rem;"><strong>⚠️ Local do Evento Ambiental (LC nº 140/2011):</strong> ${state.ocorrenciaAmbiental.cidade || 'Município não informado'} - ${state.ocorrenciaAmbiental.uf}</p>`
+            : ''
+        }
+      </div>
+
+      ${
+        jusCaso
+          ? `
+            <div class="resumo-section-box" style="border-left:4px solid var(--color-dpu);">
+              <h4>3. 🧑‍⚖️ Opção Autônoma (Sem Advogado): Jus Postulandi</h4>
+              <p style="margin:0 0 4px;"><strong>Via Aplicável:</strong> ${jusCaso.via}</p>
+              <p style="margin:0 0 4px;">${jusCaso.orientacao}</p>
+              ${jusCaso.exigeCertificado ? `<p style="margin:0; font-size:0.84rem;"><strong>🔐 Certificado/Cadastro:</strong> ${jusCaso.exigeCertificado}</p>` : ''}
+            </div>
+          `
+          : ''
+      }
+
+      <div class="resumo-section-box">
+        <h4>Checklist de Documentos (${prontos} de ${total} marcados como prontos)</h4>
+        ${
+          itensJaTenho.length > 0
+            ? `<strong style="display:block; margin-bottom:4px; color:var(--color-dpe-text);">✅ Já tenho em mãos (${itensJaTenho.length}):</strong>
+               <ul style="margin:0 0 8px; padding-left:20px; font-size:0.86rem;">${itensJaTenho.map((d) => `<li>${d}</li>`).join('')}</ul>`
+            : ''
+        }
+        ${
+          itensFaltaProvidenciar.length > 0
+            ? `<strong style="display:block; margin-bottom:4px; color:#b45309;">⏳ Falta providenciar (${itensFaltaProvidenciar.length}):</strong>
+               <ul style="margin:0; padding-left:20px; font-size:0.86rem;">${itensFaltaProvidenciar.map((d) => `<li>${d}</li>`).join('')}</ul>`
+            : '<p style="margin:0; font-weight:700; color:var(--color-dpe-text);">🎉 Todos os documentos do checklist foram marcados como prontos!</p>'
+        }
+      </div>
+
+      <div class="resumo-section-box">
+        <h4>Rascunho do seu Relato</h4>
+        <p style="margin:0; white-space:pre-wrap; font-size:0.88rem;">${
+          state.relatoRascunhoUsuario.trim()
+            ? escaparHtml(state.relatoRascunhoUsuario.trim())
+            : '<em>(Nenhum relato digitado no Passo 4 — se quiser adicionar, clique em "Editar Documentos / Relato" acima.)</em>'
+        }</p>
+      </div>
+    </div>
+
+    <!-- Prévia exata da mensagem que será enviada no WhatsApp -->
+    <details class="clean-accordion" open style="margin-bottom:16px;">
+      <summary>
+        <span>💬 <strong>Prévia exata do texto que será enviado no WhatsApp</strong></span>
+        <span class="accordion-hint">Ocultar / expandir</span>
+      </summary>
+      <div style="margin-top:8px;">
+        <pre style="margin:0; padding:12px; background:var(--bg-surface); border:1px solid var(--border-color); border-radius:8px; font-family:inherit; font-size:0.84rem; line-height:1.45; white-space:pre-wrap; word-break:break-word; max-height:320px; overflow-y:auto;">${escaparHtml(textoWhatsapp)}</pre>
+      </div>
+    </details>
+
+    <!-- Painel de Senha Opcional para o PDF Seguro (AES-128-CBC) -->
+    <div style="margin:0 0 14px; padding:12px 14px; background:var(--bg-surface-alt); border:1px solid var(--border-color); border-radius:10px;">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:6px;">
+        <label for="input-senha-pdf-passo6" style="font-size:0.85rem; font-weight:700;">
+          🔐 Senha opcional para criptografar o PDF (AES-128-CBC):
+        </label>
+        <input
+          type="password"
+          id="input-senha-pdf-passo6"
+          autocomplete="new-password"
+          placeholder="Deixe vazio para PDF sem senha..."
+          style="flex:1; min-width:190px; padding:6px 10px; border-radius:8px; border:1px solid var(--border-strong); background:var(--bg-surface); color:var(--text-primary); font-size:0.85rem;"
+        />
+        <button type="button" id="btn-toggle-senha-pdf-passo6" class="btn-secondary btn-sm" aria-label="Mostrar ou ocultar senha do PDF">
+          👁️
+        </button>
+      </div>
+      <p style="margin:0; font-size:0.79rem; color:var(--text-secondary); line-height:1.4;">
+        🛡️ <strong>PDF Seguro:</strong> gerado 100% no seu aparelho, sem metadados rastreáveis (sem URL, autor, data ou SO), sem JavaScript embutido e com nome neutro (<code>documento-resumo.pdf</code>). Use senha se estiver em aparelho compartilhado; deixe sem senha se for anexar em sistemas judiciais.
+      </p>
+    </div>
+
+    <div class="passo5-export-bar">
+      <button type="button" id="btn-passo6-whatsapp" class="btn-primary">
+        💬 Enviar Resultado no meu WhatsApp
+      </button>
+      <button type="button" id="btn-passo6-pdf-seguro" class="btn-primary" style="background:#0f766e;">
+        🔐 Baixar PDF Seguro
+      </button>
+      <button type="button" id="btn-passo6-print" class="btn-secondary">
+        🖨️ Imprimir em Papel
+      </button>
+      <button type="button" id="btn-passo6-copy" class="btn-secondary">
+        📋 Copiar Texto Completo
+      </button>
+    </div>
+  `;
+
+  const inputSenha = document.getElementById('input-senha-pdf-passo6');
+  document.getElementById('btn-toggle-senha-pdf-passo6')?.addEventListener('click', () => {
+    if (inputSenha) inputSenha.type = inputSenha.type === 'password' ? 'text' : 'password';
+  });
+
+  document.getElementById('btn-passo6-whatsapp')?.addEventListener('click', () => {
+    abrirLinkExternoBlindado(`https://api.whatsapp.com/send?text=${encodeURIComponent(textoWhatsapp)}`);
+  });
+
+  document.getElementById('btn-passo6-print')?.addEventListener('click', () => {
+    abrirModalResumoCarteira(proc.id);
+    setTimeout(() => window.print(), 120);
+  });
+
+  const btnPdf = document.getElementById('btn-passo6-pdf-seguro');
+  btnPdf?.addEventListener('click', async () => {
+    const senha = inputSenha ? inputSenha.value.trim() : '';
+    const secoes = [
+      {
+        titulo: '1. Situacao, Base Legal e Orgao Competente',
+        linhas: [
+          pub ? `Publico-Alvo: ${pub.nome}` : '',
+          `Tipo de Acao: ${proc.titulo} (${proc.termoJuridico})`,
+          `Orgao Competente: ${esferaInfo.nome}`,
+          baseLegal ? `Leis Aplicaveis: ${baseLegal.leis}` : '',
+          baseLegal?.prazoLimite ? `Prazo-Limite: ${baseLegal.prazoLimite}` : '',
+          baseLegal?.esclarecimento ? `Orientacao: ${baseLegal.esclarecimento}` : ''
+        ].filter(Boolean)
+      },
+      {
+        titulo: '2. Unidade Localizada para Atendimento / Denuncia',
+        linhas: unidade
+          ? [
+              `Unidade: ${unidade.nome}${distTexto}`,
+              `Endereco: ${unidade.endereco} (${unidade.cidade} - ${unidade.uf})`,
+              `Telefone: ${unidade.telefone}`,
+              unidade.horario ? `Horario: ${unidade.horario}` : '',
+              linksInst?.siteInstituicao ? `Portal Oficial: ${linksInst.siteInstituicao}` : ''
+            ].filter(Boolean)
+          : ['Ligue gratuitamente para o Disque 129 (Defensoria Publica) ou 0800 644 4048 (DPU).']
+      }
+    ];
+
+    if (state.ocorrenciaAmbiental?.uf) {
+      secoes.push({
+        titulo: '2.1 Local do Evento Ambiental (Competencia LC 140/2011)',
+        linhas: [
+          `Local da Ocorrencia: ${state.ocorrenciaAmbiental.cidade || 'Municipio nao informado'} - ${state.ocorrenciaAmbiental.uf}`
+        ]
+      });
+    }
+
+    if (jusCaso) {
+      secoes.push({
+        titulo: '3. Opcao Autonoma (Sem Advogado): Jus Postulandi',
+        linhas: [
+          `Via Aplicavel: ${jusCaso.via}`,
+          jusCaso.orientacao,
+          jusCaso.exigeCertificado ? `Certificado/Cadastro: ${jusCaso.exigeCertificado}` : ''
+        ].filter(Boolean)
+      });
+    }
+
+    secoes.push({
+      titulo: `Checklist de Documentos (${prontos} de ${total} marcados como prontos)`,
+      linhas: [
+        ...itensJaTenho.map((d) => `[JA TENHO] ${d}`),
+        ...itensFaltaProvidenciar.map((d) => `[FALTA PROVIDENCIAR] ${d}`)
+      ]
+    });
+
+    secoes.push({
+      titulo: 'Rascunho do Relato do Cidadao / Cidada',
+      linhas: [
+        state.relatoRascunhoUsuario.trim() ||
+          '(Espaco reservado para anotar a mao datas, fatos principais, nomes e duvidas antes do atendimento.)'
+      ]
+    });
+
+    const originalLabel = btnPdf.textContent;
+    try {
+      btnPdf.disabled = true;
+      btnPdf.textContent = senha ? '🔐 Criptografando PDF (AES-128)...' : '📄 Gerando PDF Seguro...';
+      await baixarPdfSeguro({
+        titulo: 'Resumo para Atendimento — Acesso a Justica',
+        subtitulo: 'Atendimento 100% Gratuito (CF/88 art. 5o, LXXIV e art. 134 • Disque 129) • Gerado localmente sem metadados',
+        secoes,
+        senhaUsuario: senha,
+        nomeArquivo: 'documento-resumo.pdf'
+      });
+      if (inputSenha) {
+        inputSenha.value = '';
+        inputSenha.type = 'password';
+      }
+      btnPdf.textContent = senha ? '✅ PDF Criptografado Baixado!' : '✅ PDF Seguro Baixado!';
+      setTimeout(() => {
+        btnPdf.textContent = originalLabel;
+        btnPdf.disabled = false;
+      }, 2800);
+    } catch (err) {
+      console.error('Erro ao gerar PDF seguro:', err);
+      btnPdf.textContent = originalLabel;
+      btnPdf.disabled = false;
+      alert('Não foi possível gerar o PDF seguro neste navegador. Use o botão "Imprimir em Papel".');
+    }
+  });
+
+  document.getElementById('btn-passo6-copy')?.addEventListener('click', async () => {
+    const btnCopy = document.getElementById('btn-passo6-copy');
+    try {
+      await navigator.clipboard.writeText(textoWhatsapp);
+      if (btnCopy) {
+        const original = btnCopy.textContent;
+        btnCopy.textContent = '✅ Texto Completo Copiado!';
+        setTimeout(() => {
+          btnCopy.textContent = original;
+        }, 3000);
+      }
+    } catch {
+      alert('Não foi possível copiar automaticamente. Use o botão WhatsApp ou PDF Seguro.');
     }
   });
 }

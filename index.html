@@ -504,7 +504,7 @@
         <section id="secao-publico" class="card-section step-panel" aria-labelledby="titulo-passo-1" hidden>
           <div class="section-header">
             <div>
-              <span class="section-kicker">Etapa 1 de 4 • Triagem Inicial</span>
+              <span class="section-kicker">Etapa 1 de 5 • Triagem Inicial</span>
               <h2 id="titulo-passo-1" class="section-title" tabindex="-1">A quem se destina a orientação jurídica?</h2>
             </div>
             <button type="button" id="btn-limpar-publico" class="btn-secondary btn-sm" hidden>
@@ -526,7 +526,7 @@
         <section id="secao-processos" class="card-section step-panel" aria-labelledby="titulo-passo-2" hidden>
           <div class="section-header">
             <div>
-              <span class="section-kicker">Etapa 2 de 4 • Identificação do Caso</span>
+              <span class="section-kicker">Etapa 2 de 5 • Identificação do Caso</span>
               <h2 id="titulo-passo-2" class="section-title" tabindex="-1">Qual situação ou tipo de ação melhor descreve
                 o caso?</h2>
             </div>
@@ -570,7 +570,7 @@
         <section id="secao-mapa-passo3" class="card-section step-panel" aria-labelledby="titulo-passo-3" hidden>
           <div class="section-header">
             <div>
-              <span class="section-kicker">Etapa 3.1 de 4 • Localização</span>
+              <span class="section-kicker">Etapa 3.1 de 5 • Localização</span>
               <h2 id="titulo-passo-3" class="section-title" tabindex="-1">Onde você está ou em qual cidade precisa de
                 atendimento?</h2>
             </div>
@@ -758,7 +758,7 @@
           aria-labelledby="titulo-passo-4" hidden>
           <div class="section-header">
             <div>
-              <span class="section-kicker">Etapa 3.2 de 4 • Vinculada ao Público-Alvo (Passo 1) e Tipo de Ação (Passo
+              <span class="section-kicker">Etapa 3.2 de 5 • Vinculada ao Público-Alvo (Passo 1) e Tipo de Ação (Passo
                 2)</span>
               <h2 id="titulo-passo-4" class="section-title" tabindex="-1">Deseja registrar sua denúncia online?</h2>
               <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;" role="group"
@@ -835,17 +835,48 @@
           aria-labelledby="titulo-passo-5" hidden>
           <div class="section-header">
             <div>
-              <span class="section-kicker">Etapa 4 de 4 • Checklist de Documentos + Endereço Localizado</span>
-              <h2 id="titulo-passo-5" class="section-title" tabindex="-1">Quais documentos separar e como salvar seu
-                resumo?</h2>
+              <span class="section-kicker">Etapa 4 de 5 • Checklist de Documentos e Relato</span>
+              <h2 id="titulo-passo-5" class="section-title" tabindex="-1">Quais documentos separar e o que anotar no seu
+                relato?</h2>
             </div>
-            <button type="button" class="btn-secondary btn-sm" data-step-go="3">
-              📍 Trocar Endereço no Passo 3.1
-            </button>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" class="btn-secondary btn-sm" data-step-go="3">
+                📍 Trocar Endereço no Passo 3.1
+              </button>
+              <button type="button" class="btn-primary btn-sm" data-step-go="6">
+                Avançar para 5. Resultado Final (WhatsApp / PDF) →
+              </button>
+            </div>
           </div>
 
           <div id="conteudo-passo5-documentos" aria-live="polite">
             <!-- Renderizado dinamicamente via JS vinculando Passo 1 (Público), Passo 2 (Ação) e Passo 3 (Local da Defensoria) -->
+          </div>
+        </section>
+
+        <!-- =================================================================
+             PASSO 5: RESULTADO FINAL QUE SERÁ ENVIADO VIA WHATSAPP OU PDF SEGURO
+             ================================================================= -->
+        <section id="secao-resultado-passo6" class="card-section step-panel documentos-passo5-section"
+          aria-labelledby="titulo-passo-6" hidden>
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">Etapa 5 de 5 • Resultado Final (WhatsApp / PDF Seguro)</span>
+              <h2 id="titulo-passo-6" class="section-title" tabindex="-1">Confira o resultado final que será enviado via
+                WhatsApp ou PDF</h2>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" class="btn-secondary btn-sm" data-step-go="5">
+                ← Editar Documentos / Relato (Passo 4)
+              </button>
+              <button type="button" class="btn-secondary btn-sm" data-step-go="3">
+                📍 Trocar Endereço (Passo 3.1)
+              </button>
+            </div>
+          </div>
+
+          <div id="conteudo-passo6-resultado" aria-live="polite">
+            <!-- Renderizado dinamicamente via JS com a prévia completa do PDF e do texto de WhatsApp -->
           </div>
         </section>
       </div>

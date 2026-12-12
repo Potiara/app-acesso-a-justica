@@ -72,7 +72,8 @@ export const INTRODUCAO_PROJETO = {
     '2. Escolha o tipo de ação ou situação jurídica',
     '3.1 Localize a Defensoria, MP ou Órgão Ambiental mais próximo (GPS, CEP ou 5.570 cidades)',
     '3.2 Acesse canais digitais de denúncia, observatórios e Jus Postulandi',
-    '4. Separe os documentos no checklist e envie tudo (com o endereço) para o seu WhatsApp ou PDF'
+    '4. Separe os documentos no checklist e escreva o rascunho do seu relato',
+    '5. Revise o resultado final pronto na tela e envie pelo WhatsApp ou baixe em PDF Seguro'
   ],
   odsOnu: {
     titulo: '🌍 Alinhamento aos Objetivos de Desenvolvimento Sustentável da ONU (Agenda 2030 — Justiça & Meio Ambiente)',
@@ -676,7 +677,7 @@ export const TRIAGEM_DECISION_TREE = {
       headingId: 'titulo-intro',
       labelCurto: 'Introdução',
       pergunta: 'Bem-vinda e bem-vindo ao Acesso à Justiça',
-      subtitulo: 'Conheça o projeto, o Jus Postulandi (PJe) e inicie sua triagem jurídica gratuita em 5 passos.',
+      subtitulo: 'Conheça o projeto, o Jus Postulandi e inicie sua triagem jurídica gratuita em 5 passos.',
       backTarget: null,
       nextTarget: 'PUBLICO',
       requires: []
@@ -685,8 +686,8 @@ export const TRIAGEM_DECISION_TREE = {
       id: 'PUBLICO',
       stepNumber: 1,
       stepLabel: '1',
-      totalSteps: 4,
-      progressPercent: 25,
+      totalSteps: 5,
+      progressPercent: 18,
       sectionId: 'secao-publico',
       headingId: 'titulo-passo-1',
       labelCurto: '1. Destinatário / Natureza',
@@ -701,8 +702,8 @@ export const TRIAGEM_DECISION_TREE = {
       id: 'ACAO',
       stepNumber: 2,
       stepLabel: '2',
-      totalSteps: 4,
-      progressPercent: 50,
+      totalSteps: 5,
+      progressPercent: 36,
       sectionId: 'secao-processos',
       headingId: 'titulo-passo-2',
       labelCurto: '2. Tipo de Ação',
@@ -717,14 +718,14 @@ export const TRIAGEM_DECISION_TREE = {
       id: 'LOCALIZACAO',
       stepNumber: 3,
       stepLabel: '3.1',
-      totalSteps: 4,
-      progressPercent: 70,
+      totalSteps: 5,
+      progressPercent: 54,
       sectionId: 'secao-mapa-passo3',
       headingId: 'titulo-passo-3',
       labelCurto: '3.1 Localização',
       pergunta: 'Onde você está ou em qual cidade precisa de atendimento?',
       subtitulo:
-        'Use GPS, CEP ou escolha sua cidade para localizarmos a Defensoria mais próxima. Esse endereço irá automaticamente para o seu resumo do WhatsApp/PDF.',
+        'Use GPS, CEP ou escolha sua cidade para localizarmos a Defensoria mais próxima. Esse endereço irá automaticamente para o seu resumo do Passo 5 (WhatsApp/PDF).',
       backTarget: 'ACAO',
       nextTarget: 'OBSERVATORIOS',
       requires: ['publicoSelecionadoId', 'processoSelecionadoId']
@@ -733,8 +734,8 @@ export const TRIAGEM_DECISION_TREE = {
       id: 'OBSERVATORIOS',
       stepNumber: 4,
       stepLabel: '3.2',
-      totalSteps: 4,
-      progressPercent: 85,
+      totalSteps: 5,
+      progressPercent: 70,
       sectionId: 'secao-denuncias-passo4',
       headingId: 'titulo-passo-4',
       labelCurto: '3.2 Canais Digitais',
@@ -749,15 +750,31 @@ export const TRIAGEM_DECISION_TREE = {
       id: 'DOCUMENTOS_RESUMO',
       stepNumber: 5,
       stepLabel: '4',
-      totalSteps: 4,
-      progressPercent: 100,
+      totalSteps: 5,
+      progressPercent: 85,
       sectionId: 'secao-documentos-passo5',
       headingId: 'titulo-passo-5',
-      labelCurto: '4. Documentos e Resumo',
-      pergunta: 'Quais documentos separar e como salvar seu resumo?',
+      labelCurto: '4. Documentos e Relato',
+      pergunta: 'Quais documentos separar e o que anotar no seu relato?',
       subtitulo:
-        'Marque o que já tem em mãos, confira seus direitos e envie a lista junto com o endereço da Defensoria para o seu WhatsApp ou PDF.',
+        'Marque os documentos que já tem em mãos, escreva seu relato opcional e avance para conferir o resultado final no Passo 5.',
       backTarget: 'OBSERVATORIOS',
+      nextTarget: 'RESULTADO_FINAL',
+      requires: ['publicoSelecionadoId', 'processoSelecionadoId']
+    },
+    RESULTADO_FINAL: {
+      id: 'RESULTADO_FINAL',
+      stepNumber: 6,
+      stepLabel: '5',
+      totalSteps: 5,
+      progressPercent: 100,
+      sectionId: 'secao-resultado-passo6',
+      headingId: 'titulo-passo-6',
+      labelCurto: '5. Resultado Final (WhatsApp / PDF)',
+      pergunta: 'Confira o resultado final que será enviado via WhatsApp ou PDF',
+      subtitulo:
+        'Revise todos os dados organizados — caso, endereço do órgão localizado, checklist e relato — antes de enviar pelo WhatsApp ou baixar em PDF Seguro.',
+      backTarget: 'DOCUMENTOS_RESUMO',
       nextTarget: null,
       requires: ['publicoSelecionadoId', 'processoSelecionadoId']
     }
@@ -770,7 +787,8 @@ export const STEP_NUMBER_TO_STATE = {
   2: 'ACAO',
   3: 'LOCALIZACAO',
   4: 'OBSERVATORIOS',
-  5: 'DOCUMENTOS_RESUMO'
+  5: 'DOCUMENTOS_RESUMO',
+  6: 'RESULTADO_FINAL'
 };
 
 /**
@@ -854,7 +872,7 @@ export class TriagemFSM {
    * nenhum botão bloqueado ou desabilitado é retornado).
    */
   obterNosDesbloqueados(contexto) {
-    const ordem = ['PUBLICO', 'ACAO', 'LOCALIZACAO', 'OBSERVATORIOS', 'DOCUMENTOS_RESUMO'];
+    const ordem = ['PUBLICO', 'ACAO', 'LOCALIZACAO', 'OBSERVATORIOS', 'DOCUMENTOS_RESUMO', 'RESULTADO_FINAL'];
     return ordem
       .filter((id) => this.podeEntrar(id, contexto))
       .map((id) => this.tree.states[id]);
