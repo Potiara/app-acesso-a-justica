@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,15 +9,15 @@
        exigido por sua política técnica, enquanto todos os links externos <a> usam referrerpolicy="no-referrer" -->
   <meta name="referrer" content="strict-origin" />
   <meta http-equiv="x-dns-prefetch-control" content="off" />
-  <meta
-    http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://*.tile.openstreetmap.org; connect-src 'self' https://servicodados.ibge.gov.br https://nominatim.openstreetmap.org https://viacep.com.br; font-src 'self'; object-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; base-uri 'self'; form-action 'self';"
-  />
-  <meta name="description" content="Acesso à Justiça: descubra em quais processos as Defensorias Públicas (DPE, DPDF e DPU) atuam, conheça o Jus Postulandi (acesso autônomo via PJe), encontre a unidade mais próxima e acesse formulários digitais de denúncia." />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://*.tile.openstreetmap.org; connect-src 'self' https://servicodados.ibge.gov.br https://nominatim.openstreetmap.org https://viacep.com.br; font-src 'self'; object-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; base-uri 'self'; form-action 'self';" />
+  <meta name="description"
+    content="Acesso à Justiça: descubra em quais processos as Defensorias Públicas (DPE, DPDF e DPU) atuam, conheça o Jus Postulandi (acesso autônomo via PJe), encontre a unidade mais próxima e acesse formulários digitais de denúncia." />
   <meta name="theme-color" content="#0f766e" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Acesso à Justiça — Guia, Mapa das Defensorias, Jus Postulandi e Meio Ambiente" />
-  <meta property="og:description" content="Orientação jurídica gratuita passo a passo, Mapa das Defensorias Públicas, Ministério Público, Órgãos Ambientais, Jus Postulandi e Canais Digitais de Denúncia." />
+  <meta property="og:description"
+    content="Orientação jurídica gratuita passo a passo, Mapa das Defensorias Públicas, Ministério Público, Órgãos Ambientais, Jus Postulandi e Canais Digitais de Denúncia." />
   <meta property="og:image" content="assets/icon-512.png" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:image" content="assets/icon-512.png" />
@@ -32,6 +33,7 @@
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
+
 <body>
   <!-- Link de Pulo para Acessibilidade por Teclado -->
   <a href="#conteudo-principal" class="skip-link">Pular direto para o conteúdo principal</a>
@@ -43,27 +45,18 @@
   <aside class="a11y-topbar" aria-label="Faixa de Emergência, Privacidade e Configurações">
     <div class="container a11y-topbar-inner">
       <div class="a11y-emergency">
-        <button
-          type="button"
-          id="btn-toggle-emergency"
-          class="btn-emergency-toggle"
-          aria-expanded="false"
-          aria-controls="emergency-panel"
-        >
+        <button type="button" id="btn-toggle-emergency" class="btn-emergency-toggle" aria-expanded="false"
+          aria-controls="emergency-panel">
           🚨 Emergência
           <span class="emergency-toggle-hint">Ver por situação ▾</span>
         </button>
-        <button
-          type="button"
-          id="btn-toggle-phones"
-          class="btn-phones-toggle"
-          aria-expanded="false"
-          aria-controls="phones-panel"
-        >
+        <button type="button" id="btn-toggle-phones" class="btn-phones-toggle" aria-expanded="false"
+          aria-controls="phones-panel">
           📞 Telefones
           <span class="phones-toggle-hint">Lista completa ▾</span>
         </button>
-        <span class="emergency-badge lgpd-badge" title="Proteção LGPD Ativa: Nenhum dado pessoal é coletado e outros sites não conseguem ver o que você consulta aqui">
+        <span class="emergency-badge lgpd-badge"
+          title="Proteção LGPD Ativa: Nenhum dado pessoal é coletado e outros sites não conseguem ver o que você consulta aqui">
           🔒 <strong>LGPD:</strong> Sem Rastreamento
         </span>
       </div>
@@ -72,13 +65,16 @@
         <button type="button" id="btn-tts-stop" class="btn-a11y btn-tts-stop" hidden title="Parar leitura em voz alta">
           ⏹️ Parar Áudio
         </button>
-        <button type="button" id="btn-clear-privacy" class="btn-a11y btn-privacy-clear" title="Apagar imediatamente todas as escolhas da tela e limpar memória local (LGPD)">
+        <button type="button" id="btn-clear-privacy" class="btn-a11y btn-privacy-clear"
+          title="Apagar imediatamente todas as escolhas da tela e limpar memória local (LGPD)">
           🧹 Limpar Rastros
         </button>
-        <button type="button" id="btn-quick-exit" class="btn-a11y btn-privacy-clear" title="Saída Rápida de Segurança (atalho: Shift + Esc): limpa todos os dados e sai imediatamente da página">
+        <button type="button" id="btn-quick-exit" class="btn-a11y btn-privacy-clear"
+          title="Saída Rápida de Segurança (atalho: Shift + Esc): limpa todos os dados e sai imediatamente da página">
           🚪 Sair Rápido
         </button>
-        <button type="button" id="btn-open-settings" class="btn-a11y btn-settings-highlight" aria-haspopup="dialog" aria-controls="modal-configuracoes">
+        <button type="button" id="btn-open-settings" class="btn-a11y btn-settings-highlight" aria-haspopup="dialog"
+          aria-controls="modal-configuracoes">
           ⚙️ Configurações e Acessibilidade
         </button>
       </div>
@@ -94,7 +90,8 @@
               As ligações para estes números são gratuitas de qualquer telefone fixo ou celular.
             </div>
           </div>
-          <button type="button" id="btn-close-emergency" class="btn-a11y btn-sm" aria-label="Fechar painel de emergência">
+          <button type="button" id="btn-close-emergency" class="btn-a11y btn-sm"
+            aria-label="Fechar painel de emergência">
             ✕ Fechar
           </button>
         </div>
@@ -112,7 +109,8 @@
             <a href="tel:153" class="emergency-tel-pill">153</a>
           </div>
           <div class="emergency-situation-item" role="listitem">
-            <span class="emergency-sit-label">💜 Central de Atendimento à Mulher (denúncias e apoio contra violência)</span>
+            <span class="emergency-sit-label">💜 Central de Atendimento à Mulher (denúncias e apoio contra
+              violência)</span>
             <a href="tel:180" class="emergency-tel-pill">180</a>
           </div>
           <div class="emergency-situation-item" role="listitem">
@@ -124,7 +122,8 @@
             <a href="tel:185" class="emergency-tel-pill">185</a>
           </div>
           <div class="emergency-situation-item" role="listitem">
-            <span class="emergency-sit-label">💛 CVV — Centro de Valorização da Vida (apoio emocional e prevenção ao suicídio)</span>
+            <span class="emergency-sit-label">💛 CVV — Centro de Valorização da Vida (apoio emocional e prevenção ao
+              suicídio)</span>
             <span class="emergency-tel-group">
               <a href="tel:188" class="emergency-tel-pill">188</a>
               <a href="tel:141" class="emergency-tel-pill">141</a>
@@ -177,7 +176,8 @@
         </div>
 
         <div class="disque-129-highlight">
-          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+          <div
+            style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
             <strong style="font-size:0.95rem; color:#fef08a;">📞 Disque 129 — Defensoria Pública</strong>
             <span class="emergency-tel-group">
               <a href="tel:129" class="emergency-tel-pill" style="background:#0f766e;">Ligar 129</a>
@@ -185,11 +185,16 @@
             </span>
           </div>
           <p style="margin:0 0 6px; font-size:0.84rem; color:#f1f5f9; line-height:1.45;">
-            Canal gratuito de atendimento da Defensoria Pública para orientações jurídicas iniciais, agendamentos, informações sobre processos em andamento e consulta de endereços ou documentos necessários, que atende em horários específicos.
+            Canal gratuito de atendimento da Defensoria Pública para orientações jurídicas iniciais, agendamentos,
+            informações sobre processos em andamento e consulta de endereços ou documentos necessários, que atende em
+            horários específicos.
           </p>
           <p style="margin:0; font-size:0.82rem; color:#cbd5e1; line-height:1.4;">
-            <strong>Estados atendidos pelo 129:</strong> AL, AM, AP, BA, CE, DF, ES, GO, MA, MG, MS, MT, PA, PB, PR, RJ, RO, RR, RS, SE e TO.<br />
-            <strong>Demais Estados (canais diretos):</strong> SP (<code>0800 773 4340</code>) • PE (<code>0800 081 0129</code>) • SC (<code>(48) 3665-6370</code>) • AC (<code>(68) 3215-4176</code>) • PI (<code>(86) 3233-9805</code>) • RN (<code>(84) 3232-9756</code>).
+            <strong>Estados atendidos pelo 129:</strong> AL, AM, AP, BA, CE, DF, ES, GO, MA, MG, MS, MT, PA, PB, PR, RJ,
+            RO, RR, RS, SE e TO.<br />
+            <strong>Demais Estados (canais diretos):</strong> SP (<code>0800 773 4340</code>) • PE
+            (<code>0800 081 0129</code>) • SC (<code>(48) 3665-6370</code>) • AC (<code>(68) 3215-4176</code>) • PI
+            (<code>(86) 3233-9805</code>) • RN (<code>(84) 3232-9756</code>).
           </p>
         </div>
 
@@ -266,7 +271,8 @@
         </div>
 
         <div style="margin-top:14px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.16);">
-          <strong style="display:block; font-size:0.9rem; color:#93c5fd;">🏛️ Utilidade Pública e Serviços ao Cidadão</strong>
+          <strong style="display:block; font-size:0.9rem; color:#93c5fd;">🏛️ Utilidade Pública e Serviços ao
+            Cidadão</strong>
           <p style="margin:2px 0 8px; font-size:0.78rem; color:#cbd5e1;">
             Alguns desses números podem ter tarifação de chamada local, dependendo da operadora ou do órgão.
           </p>
@@ -316,7 +322,8 @@
               <a href="tel:138" class="emergency-tel-pill" style="background:#1d4ed8;">138</a>
             </div>
             <div class="emergency-situation-item" role="listitem">
-              <span class="emergency-sit-label">♿ Central de Intermediação de Comunicação (deficiência auditiva ou de fala)</span>
+              <span class="emergency-sit-label">♿ Central de Intermediação de Comunicação (deficiência auditiva ou de
+                fala)</span>
               <a href="tel:142" class="emergency-tel-pill" style="background:#0f766e;">142</a>
             </div>
             <div class="emergency-situation-item" role="listitem">
@@ -403,7 +410,10 @@
       <div class="offline-text">
         <strong>Você está sem conexão com a internet (Modo Offline Ativo)</strong>
         <span>
-          Não se preocupe! Toda a consulta de <strong>Públicos-Alvo</strong>, <strong>Tipos de Ações</strong>, <strong>Checklist de Documentos</strong>, <strong>Telefones (Disque 129 e 0800)</strong> e os <strong>543 Endereços das Defensorias das 27 UFs (Capitais, Interior e Fronteiras)</strong> continuam funcionando 100% offline no seu aparelho.
+          Não se preocupe! Toda a consulta de <strong>Públicos-Alvo</strong>, <strong>Tipos de Ações</strong>,
+          <strong>Checklist de Documentos</strong>, <strong>Telefones (Disque 129 e 0800)</strong> e os <strong>543
+            Endereços das Defensorias das 27 UFs (Capitais, Interior e Fronteiras)</strong> continuam funcionando 100%
+          offline no seu aparelho.
         </span>
       </div>
     </div>
@@ -413,11 +423,15 @@
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand-area">
-        <img src="assets/icon-192.png" alt="Emblema oficial Acesso à Justiça — Mapa do Brasil, Justiça, Solidariedade e Natureza" class="brand-logo" width="60" height="60" style="border-radius:12px; object-fit:cover; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.18);" />
+        <img src="assets/icon-192.png"
+          alt="Emblema oficial Acesso à Justiça — Mapa do Brasil, Justiça, Solidariedade e Natureza" class="brand-logo"
+          width="60" height="60"
+          style="border-radius:12px; object-fit:cover; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.18);" />
         <div>
           <h1 class="brand-title">Acesso à Justiça</h1>
           <p class="brand-subtitle">
-            Orientação jurídica gratuita passo a passo, Mapa das Defensorias Públicas, Jus Postulandi e Canais Digitais de Denúncia
+            Orientação jurídica gratuita passo a passo, Mapa das Defensorias Públicas, Jus Postulandi e Canais Digitais
+            de Denúncia
           </p>
         </div>
       </div>
@@ -467,7 +481,8 @@
         </div>
       </div>
 
-      <div class="fsm-progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" id="journey-progressbar" aria-label="Progresso da triagem">
+      <div class="fsm-progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"
+        id="journey-progressbar" aria-label="Progresso da triagem">
         <div id="progress-fill" class="fsm-progress-fill" style="width: 20%;"></div>
       </div>
 
@@ -501,10 +516,11 @@
             </button>
           </div>
           <p class="section-help">
-            Selecione o público ou a causa ambiental (<strong>Natureza</strong>) para a qual busca orientação ou canal de denúncia. A próxima etapa será montada apenas com base na sua escolha:
+            Selecione o público ou a natureza, para quem busca orientação jurídica e/ou canal de denúncia. A próxima etapa será montada apenas com base na sua escolha:
           </p>
 
-          <div id="grid-publicos" class="publicos-grid" role="listbox" aria-label="Lista de públicos atendidos pela Defensoria">
+          <div id="grid-publicos" class="publicos-grid" role="listbox"
+            aria-label="Lista de públicos atendidos pela Defensoria">
             <!-- Renderizado condicionalmente via JS -->
           </div>
         </section>
@@ -514,7 +530,8 @@
           <div class="section-header">
             <div>
               <span class="section-kicker">Etapa 2 de 4 • Identificação do Caso</span>
-              <h2 id="titulo-passo-2" class="section-title" tabindex="-1">Qual situação ou tipo de ação melhor descreve o caso?</h2>
+              <h2 id="titulo-passo-2" class="section-title" tabindex="-1">Qual situação ou tipo de ação melhor descreve
+                o caso?</h2>
             </div>
           </div>
 
@@ -526,12 +543,8 @@
           <div class="filters-toolbar" role="search" aria-label="Filtrar tipos de ações">
             <div class="filter-field filter-grow">
               <label for="input-busca-processo">Filtrar por palavra-chave (ex.: garimpo, pensão, BPC, despejo):</label>
-              <input
-                type="search"
-                id="input-busca-processo"
-                placeholder="Digite para filtrar os tipos de ações..."
-                autocomplete="off"
-              />
+              <input type="search" id="input-busca-processo" placeholder="Digite para filtrar os tipos de ações..."
+                autocomplete="off" />
             </div>
 
             <div class="filter-field">
@@ -561,7 +574,8 @@
           <div class="section-header">
             <div>
               <span class="section-kicker">Etapa 3.1 de 4 • Localização</span>
-              <h2 id="titulo-passo-3" class="section-title" tabindex="-1">Onde você está ou em qual cidade precisa de atendimento?</h2>
+              <h2 id="titulo-passo-3" class="section-title" tabindex="-1">Onde você está ou em qual cidade precisa de
+                atendimento?</h2>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
               <button type="button" class="btn-secondary btn-sm" data-step-go="4">
@@ -582,7 +596,8 @@
           <div class="location-search-box">
             <h3 class="location-box-title">Encontre a unidade mais próxima de você</h3>
             <p class="location-box-desc">
-              Use o GPS automático ou, caso a localização esteja desativada/negada, digite seu <strong>CEP</strong> ou escolha sua <strong>Cidade</strong>:
+              Use o GPS automático ou, caso a localização esteja desativada/negada, digite seu <strong>CEP</strong> ou
+              escolha sua <strong>Cidade</strong>:
             </p>
 
             <!-- Opção A: GPS -->
@@ -602,15 +617,8 @@
               <div class="filter-field filter-grow">
                 <label for="input-cep">Buscar por CEP (8 dígitos):</label>
                 <div class="input-with-feedback">
-                  <input
-                    type="text"
-                    id="input-cep"
-                    inputmode="numeric"
-                    maxlength="9"
-                    placeholder="Ex.: 01014-000"
-                    aria-describedby="cep-feedback-msg"
-                    autocomplete="off"
-                  />
+                  <input type="text" id="input-cep" inputmode="numeric" maxlength="9" placeholder="Ex.: 01014-000"
+                    aria-describedby="cep-feedback-msg" autocomplete="off" />
                   <button type="submit" id="btn-buscar-cep" class="btn-secondary">
                     📮 Localizar por CEP
                   </button>
@@ -631,14 +639,9 @@
 
               <div class="filter-field filter-grow">
                 <label for="input-cidade">Município (5.570 cidades - IBGE):</label>
-                <input
-                  type="text"
-                  id="input-cidade"
-                  list="datalist-municipios-ibge"
-                  placeholder="Selecione o Estado ou digite o município..."
-                  aria-describedby="cidade-feedback-msg"
-                  autocomplete="off"
-                />
+                <input type="text" id="input-cidade" list="datalist-municipios-ibge"
+                  placeholder="Selecione o Estado ou digite o município..." aria-describedby="cidade-feedback-msg"
+                  autocomplete="off" />
                 <datalist id="datalist-municipios-ibge"></datalist>
               </div>
 
@@ -651,11 +654,14 @@
             </form>
           </div>
 
-          <!-- Painel Distinto: Local onde o Evento Ambiental Ocorreu (Competência de Fiscalização e Denúncia) -->
+          <!-- Painel Distinto: Local onde o Evento Ocorreu (Competência de Fiscalização e Denúncia) -->
           <div id="box-local-ocorrencia-ambiental" class="location-search-box event-location-box" hidden>
-            <h3 class="location-box-title" style="color:#9a3412;">⚠️ Local onde o Evento Ambiental Ocorreu (Onde o dano aconteceu)</h3>
+            <h3 class="location-box-title" style="color:#9a3412;">⚠️ Local onde o Evento Ocorreu (Onde o dano aconteceu)
+            </h3>
             <p class="location-box-desc">
-              <strong>Por que separar?</strong> Você pode estar em viagem ou em outra cidade para resolver o caso com segurança. Em Direito Ambiental (<strong>LC nº 140/2011</strong> e <strong>Lei nº 7.347/1985</strong>), <strong>quem tem o dever de fiscalizar e receber a denúncia depende do local onde o dano ocorreu</strong>.
+              <strong>Por que separar?</strong> Você pode estar em viagem ou em outra cidade para resolver o caso com
+              segurança. Em Direito Ambiental (<strong>LC nº 140/2011</strong> e <strong>Lei nº 7.347/1985</strong>),
+              <strong>quem tem o dever de fiscalizar e receber a denúncia depende do local onde o dano ocorreu</strong>.
             </p>
 
             <div class="gps-row" style="margin-bottom:10px;">
@@ -677,13 +683,8 @@
 
               <div class="filter-field filter-grow">
                 <label for="input-cidade-ocorrencia">Município onde o evento ocorreu (IBGE):</label>
-                <input
-                  type="text"
-                  id="input-cidade-ocorrencia"
-                  list="datalist-municipios-ocorrencia"
-                  placeholder="Digite o município onde o dano ambiental ocorreu..."
-                  autocomplete="off"
-                />
+                <input type="text" id="input-cidade-ocorrencia" list="datalist-municipios-ocorrencia"
+                  placeholder="Digite o município onde o dano ambiental ocorreu..." autocomplete="off" />
                 <datalist id="datalist-municipios-ocorrencia"></datalist>
               </div>
 
@@ -696,7 +697,8 @@
             </form>
 
             <!-- Resultado automático: Quem tem o dever de responder na UF da Ocorrência -->
-            <div id="card-responsavel-ocorrencia-amb" class="uf-remote-card" style="margin-top:12px; border-left-color:#dc2626;" hidden>
+            <div id="card-responsavel-ocorrencia-amb" class="uf-remote-card"
+              style="margin-top:12px; border-left-color:#dc2626;" hidden>
               <!-- Preenchido via JS com OEMA, MP Estadual (CAOMA/GAEMA) e IBAMA/ICMBio/MPF -->
             </div>
           </div>
@@ -709,7 +711,8 @@
           <!-- Orientação Permanente no Passo 3: "E se minha cidade não tiver prédio da Defensoria?" -->
           <details id="details-comarca-sem-sede-passo3" class="clean-accordion sem-sede-passo3-card">
             <summary>
-              <span>🏢 <strong>E se minha cidade não tiver prédio da Defensoria?</strong> (Atendimento 100% Remoto via WhatsApp/Balcão Virtual e Advogado Dativo/Convênio OAB)</span>
+              <span>🏢 <strong>E se minha cidade não tiver prédio da Defensoria?</strong> (Atendimento 100% Remoto via
+                WhatsApp/Balcão Virtual e Advogado Dativo/Convênio OAB)</span>
               <span class="accordion-hint">Saiba como ser atendido</span>
             </summary>
             <div id="box-comarca-sem-sede-passo3" class="cadunico-box">
@@ -720,22 +723,23 @@
           <!-- Mapa Interativo Leaflet -->.
           <div class="map-wrapper">
             <div id="map-offline-notice" class="map-offline-notice" hidden>
-              📡 <strong>Mapa visual em modo offline:</strong> Como seu aparelho está sem internet no momento, os blocos gráficos de ruas do mapa online não são baixados, mas o <strong>cálculo de distância por GPS</strong> e toda a <strong>lista de endereços e telefones das 657 unidades (Defensorias + Ministérios Públicos + IBAMA/ICMBio/Órgãos Ambientais)</strong> estão funcionando 100% offline!
+              📡 <strong>Mapa visual em modo offline:</strong> Como seu aparelho está sem internet no momento, os blocos
+              gráficos de ruas do mapa online não são baixados, mas o <strong>cálculo de distância por GPS</strong> e
+              toda a <strong>lista de endereços e telefones das 657 unidades (Defensorias + Ministérios Públicos +
+                IBAMA/ICMBio/Órgãos Ambientais)</strong> estão funcionando 100% offline!
             </div>
             <div class="map-legend" aria-label="Legenda do Mapa">
-              <span class="legend-item"><i class="dot dot-dpe"></i> <strong>DPE / DPDF</strong> (Estadual / Distrital)</span>
+              <span class="legend-item"><i class="dot dot-dpe"></i> <strong>DPE / DPDF</strong> (Estadual /
+                Distrital)</span>
               <span class="legend-item"><i class="dot dot-dpu"></i> <strong>DPU</strong> (Federal / União)</span>
               <span class="legend-item"><i class="dot dot-mp"></i> <strong>MP (MPE / MPF / MPT)</strong></span>
-              <span class="legend-item"><i class="dot dot-amb"></i> <strong>Ambiental (IBAMA / ICMBio / OEMAs)</strong></span>
+              <span class="legend-item"><i class="dot dot-amb"></i> <strong>Ambiental (IBAMA / ICMBio /
+                  OEMAs)</strong></span>
               <span class="legend-item"><i class="dot dot-user"></i> 📍 Onde você está</span>
               <span class="legend-item"><i class="dot dot-event"></i> ⚠️ Local do Evento Ambiental</span>
             </div>
-            <div
-              id="mapa-defensorias"
-              class="map-container"
-              role="application"
-              aria-label="Mapa interativo com a localização das Defensorias Públicas"
-            ></div>
+            <div id="mapa-defensorias" class="map-container" role="application"
+              aria-label="Mapa interativo com a localização das Defensorias Públicas"></div>
           </div>
 
           <!-- Lista de Unidades Ordenadas por Proximidade -->
@@ -753,19 +757,23 @@
              PASSO 3.2 (ÁREA ABAIXO DO MAPA VINCULADA AOS PASSOS 1 E 2):
              3.2 CANAIS DIGITAIS DE DENÚNCIA (COM OBSERVATÓRIOS SEPARADOS)
              ================================================================= -->
-        <section id="secao-denuncias-passo4" class="card-section step-panel observatorios-section" aria-labelledby="titulo-passo-4" hidden>
+        <section id="secao-denuncias-passo4" class="card-section step-panel observatorios-section"
+          aria-labelledby="titulo-passo-4" hidden>
           <div class="section-header">
             <div>
-              <span class="section-kicker">Etapa 3.2 de 4 • Vinculada ao Público-Alvo (Passo 1) e Tipo de Ação (Passo 2)</span>
+              <span class="section-kicker">Etapa 3.2 de 4 • Vinculada ao Público-Alvo (Passo 1) e Tipo de Ação (Passo
+                2)</span>
               <h2 id="titulo-passo-4" class="section-title" tabindex="-1">Deseja registrar sua denúncia online?</h2>
-              <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;" role="group" aria-label="Escolha se deseja registrar denúncia online ou avançar para Documentos e Resumo">
+              <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;" role="group"
+                aria-label="Escolha se deseja registrar denúncia online ou avançar para Documentos e Resumo">
                 <button type="button" id="btn-canais-sim" class="btn-primary btn-sm" aria-pressed="true">
                   Sim, desejo
                 </button>
                 <button type="button" id="btn-canais-nao" class="btn-secondary btn-sm" data-step-go="5">
                   Não
                 </button>
-                <button type="button" id="btn-toggle-observatorios-tema" class="btn-secondary btn-sm" aria-pressed="false">
+                <button type="button" id="btn-toggle-observatorios-tema" class="btn-secondary btn-sm"
+                  aria-pressed="false">
                   🔭 Mostre observatórios sobre este tema, se disponíveis
                 </button>
               </div>
@@ -787,8 +795,10 @@
             <div class="filter-field filter-grow">
               <label for="select-filtro-observatorios">Canais de recebimento de denúncias exibidos:</label>
               <select id="select-filtro-observatorios">
-                <option value="VINCULADOS">🎯 Mostrar apenas canais de denúncia vinculados ao Público (Passo 1) e Ação (Passo 2)</option>
-                <option value="TODOS">🌐 Mostrar todos os Canais Nacionais de Denúncia (DPU, DPEs, MP e Ambientais)</option>
+                <option value="VINCULADOS">🎯 Mostrar apenas canais de denúncia vinculados ao Público (Passo 1) e Ação
+                  (Passo 2)</option>
+                <option value="TODOS">🌐 Mostrar todos os Canais Nacionais de Denúncia (DPU, DPEs, MP e Ambientais)
+                </option>
               </select>
             </div>
           </div>
@@ -824,11 +834,13 @@
              4. DOCUMENTOS NECESSÁRIOS, RELATO NO PAPEL E RESUMO (WHATSAPP / PDF)
              COM O ENDEREÇO DA DEFENSORIA LOCALIZADA NO PASSO 3.1
              ================================================================= -->
-        <section id="secao-documentos-passo5" class="card-section step-panel documentos-passo5-section" aria-labelledby="titulo-passo-5" hidden>
+        <section id="secao-documentos-passo5" class="card-section step-panel documentos-passo5-section"
+          aria-labelledby="titulo-passo-5" hidden>
           <div class="section-header">
             <div>
               <span class="section-kicker">Etapa 4 de 4 • Checklist de Documentos + Endereço Localizado</span>
-              <h2 id="titulo-passo-5" class="section-title" tabindex="-1">Quais documentos separar e como salvar seu resumo?</h2>
+              <h2 id="titulo-passo-5" class="section-title" tabindex="-1">Quais documentos separar e como salvar seu
+                resumo?</h2>
             </div>
             <button type="button" class="btn-secondary btn-sm" data-step-go="3">
               📍 Trocar Endereço no Passo 3.1
@@ -860,7 +872,8 @@
       </div>
     </section>
 
-    <section id="secao-view-observatorios" class="card-section step-panel" aria-labelledby="titulo-view-observatorios" hidden>
+    <section id="secao-view-observatorios" class="card-section step-panel" aria-labelledby="titulo-view-observatorios"
+      hidden>
       <div id="conteudo-view-observatorios">
         <!-- Renderizado via JS: Observatórios separados dos canais de denúncia -->
       </div>
@@ -881,41 +894,75 @@
           <span class="section-kicker">Corrente de Cidadania e Acesso à Justiça</span>
           <h2 id="titulo-compartilhar">🤝 Colabore com outras pessoas: envie esta página para quem precisa!</h2>
           <p>
-            Muitas pessoas deixam de defender seus direitos — ou de denunciar garimpo ilegal, trabalho escravo, racismo e falta de remédios no SUS — por não saberem que a <strong>Defensoria Pública é 100% gratuita e acessível pela internet</strong>. Compartilhe este guia nas suas redes sociais:
+            Muitas pessoas deixam de defender seus direitos — ou de denunciar garimpo ilegal, trabalho escravo, racismo
+            e falta de remédios no SUS — por não saberem que a <strong>Defensoria Pública é 100% gratuita e acessível
+              pela internet</strong>. Compartilhe este guia nas suas redes sociais:
           </p>
         </div>
 
         <div class="share-buttons-grid" role="group" aria-label="Compartilhar nas redes sociais">
           <button type="button" class="btn-share share-whatsapp" data-share-net="whatsapp">
-            <svg class="social-svg-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.031 2c-5.508 0-9.987 4.479-9.987 9.987 0 1.763.459 3.479 1.332 4.992L2 22l5.143-1.349a9.946 9.946 0 0 0 4.888 1.288h.004c5.508 0 9.987-4.479 9.987-9.987 0-2.669-1.039-5.178-2.926-7.065A9.927 9.927 0 0 0 12.031 2zm0 18.259h-.003a8.282 8.282 0 0 1-4.223-1.157l-.303-.18-3.141.824.839-3.061-.198-.314a8.276 8.276 0 0 1-1.275-4.416c0-4.577 3.724-8.301 8.305-8.301 2.218 0 4.303.864 5.871 2.433a8.252 8.252 0 0 1 2.43 5.872c0 4.577-3.724 8.3-8.302 8.3zm4.554-6.216c-.25-.125-1.477-.729-1.706-.812-.229-.083-.395-.125-.562.125-.166.25-.645.812-.791.979-.146.166-.291.187-.541.062-.25-.125-1.055-.389-2.009-1.24-.743-.662-1.244-1.481-1.39-1.731-.146-.25-.015-.385.11-.51.112-.112.25-.291.375-.437.125-.146.166-.25.25-.416.083-.166.042-.312-.021-.437-.062-.125-.562-1.354-.77-1.854-.203-.486-.409-.42-.562-.428l-.479-.008c-.166 0-.437.062-.666.312-.229.25-.874.854-.874 2.083s.895 2.416 1.02 2.583c.125.166 1.761 2.689 4.266 3.77.596.257 1.061.411 1.424.526.598.19 1.142.163 1.573.099.48-.072 1.477-.604 1.685-1.187.208-.583.208-1.083.146-1.187-.063-.104-.229-.166-.479-.291z"/></svg>
+            <svg class="social-svg-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"
+              aria-hidden="true" focusable="false">
+              <path
+                d="M12.031 2c-5.508 0-9.987 4.479-9.987 9.987 0 1.763.459 3.479 1.332 4.992L2 22l5.143-1.349a9.946 9.946 0 0 0 4.888 1.288h.004c5.508 0 9.987-4.479 9.987-9.987 0-2.669-1.039-5.178-2.926-7.065A9.927 9.927 0 0 0 12.031 2zm0 18.259h-.003a8.282 8.282 0 0 1-4.223-1.157l-.303-.18-3.141.824.839-3.061-.198-.314a8.276 8.276 0 0 1-1.275-4.416c0-4.577 3.724-8.301 8.305-8.301 2.218 0 4.303.864 5.871 2.433a8.252 8.252 0 0 1 2.43 5.872c0 4.577-3.724 8.3-8.302 8.3zm4.554-6.216c-.25-.125-1.477-.729-1.706-.812-.229-.083-.395-.125-.562.125-.166.25-.645.812-.791.979-.146.166-.291.187-.541.062-.25-.125-1.055-.389-2.009-1.24-.743-.662-1.244-1.481-1.39-1.731-.146-.25-.015-.385.11-.51.112-.112.25-.291.375-.437.125-.146.166-.25.25-.416.083-.166.042-.312-.021-.437-.062-.125-.562-1.354-.77-1.854-.203-.486-.409-.42-.562-.428l-.479-.008c-.166 0-.437.062-.666.312-.229.25-.874.854-.874 2.083s.895 2.416 1.02 2.583c.125.166 1.761 2.689 4.266 3.77.596.257 1.061.411 1.424.526.598.19 1.142.163 1.573.099.48-.072 1.477-.604 1.685-1.187.208-.583.208-1.083.146-1.187-.063-.104-.229-.166-.479-.291z" />
+            </svg>
             <span>WhatsApp</span>
           </button>
           <button type="button" class="btn-share share-instagram" data-share-net="instagram">
-            <svg class="social-svg-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            <svg class="social-svg-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"
+              aria-hidden="true" focusable="false">
+              <path
+                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
+            </svg>
             <span>Instagram</span>
           </button>
           <button type="button" class="btn-share share-facebook" data-share-net="facebook">
-            <svg class="social-svg-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            <svg class="social-svg-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"
+              aria-hidden="true" focusable="false">
+              <path
+                d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+            </svg>
             <span>Facebook</span>
           </button>
           <button type="button" class="btn-share share-telegram" data-share-net="telegram">
-            <svg class="social-svg-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            <svg class="social-svg-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"
+              aria-hidden="true" focusable="false">
+              <path
+                d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+            </svg>
             <span>Telegram</span>
           </button>
           <button type="button" class="btn-share share-x" data-share-net="x">
-            <svg class="social-svg-icon" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <svg class="social-svg-icon" viewBox="0 0 24 24" width="17" height="17" fill="currentColor"
+              aria-hidden="true" focusable="false">
+              <path
+                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
             <span>X (Twitter)</span>
           </button>
           <button type="button" class="btn-share share-linkedin" data-share-net="linkedin">
-            <svg class="social-svg-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            <svg class="social-svg-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"
+              aria-hidden="true" focusable="false">
+              <path
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+            </svg>
             <span>LinkedIn</span>
           </button>
           <button type="button" class="btn-share share-email" data-share-net="email">
-            <svg class="social-svg-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            <svg class="social-svg-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"
+              aria-hidden="true" focusable="false">
+              <path
+                d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
+            </svg>
             <span>E-mail</span>
           </button>
           <button type="button" class="btn-share share-native" id="btn-share-native">
-            <svg class="social-svg-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>
+            <svg class="social-svg-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"
+              aria-hidden="true" focusable="false">
+              <path
+                d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z" />
+            </svg>
             <span>Mais Redes / Copiar Link</span>
           </button>
         </div>
@@ -928,11 +975,16 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong>Acesso à Justiça</strong> — Resultado do <strong>Projeto Defensoras Populares</strong> e da rede <strong>Antes que Aconteça</strong>, realizado pela <strong>Secretaria Nacional de Acesso à Justiça (SAJU/MJSP)</strong> em parceria com a <strong>Fundação Oswaldo Cruz (Fiocruz — Coordenação de Cooperação Social e IFF/Fiocruz)</strong>, <strong>SUS (35 Anos)</strong>, <strong>Ministério da Saúde</strong> e <strong>Governo do Brasil</strong>.
+        <strong>Acesso à Justiça</strong> — Resultado do <strong>Projeto Defensoras Populares</strong> e da rede
+        <strong>Antes que Aconteça</strong>, realizado pela <strong>Secretaria Nacional de Acesso à Justiça
+          (SAJU/MJSP)</strong> em parceria com a <strong>Fundação Oswaldo Cruz (Fiocruz — Coordenação de Cooperação
+          Social e IFF/Fiocruz)</strong>, <strong>SUS (35 Anos)</strong>, <strong>Ministério da Saúde</strong> e
+        <strong>Governo do Brasil</strong>.
       </div>
       <div class="footer-note">
         ⚖️ O atendimento da Defensoria Pública é <strong>100% gratuito</strong> (Disque <strong>129</strong>).
-        <button type="button" id="btn-footer-info-tecnica" class="btn-secondary btn-sm" style="margin-left:8px; padding:4px 10px; font-size:0.8rem;">
+        <button type="button" id="btn-footer-info-tecnica" class="btn-secondary btn-sm"
+          style="margin-left:8px; padding:4px 10px; font-size:0.8rem;">
           ⚙️ Licenças, Tecnologia e LGPD
         </button>
       </div>
@@ -942,14 +994,8 @@
   <!-- =====================================================================
        MODAL DE CONFIGURAÇÕES DO APLICATIVO E ACESSIBILIDADE
        ===================================================================== -->
-  <div
-    id="modal-configuracoes"
-    class="modal-backdrop"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="modal-config-titulo"
-    hidden
-  >
+  <div id="modal-configuracoes" class="modal-backdrop" role="dialog" aria-modal="true"
+    aria-labelledby="modal-config-titulo" hidden>
     <div class="modal-dialog">
       <div class="modal-header">
         <h2 id="modal-config-titulo">⚙️ Configurações do Aplicativo e Acessibilidade</h2>
@@ -966,9 +1012,12 @@
           <div class="settings-row">
             <label for="select-font-scale"><strong>Tamanho do Texto:</strong></label>
             <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-              <button type="button" id="btn-font-decrease" class="btn-secondary btn-sm" aria-label="Diminuir tamanho da letra">A-</button>
-              <button type="button" id="btn-font-reset" class="btn-secondary btn-sm" aria-label="Tamanho padrão da letra">A</button>
-              <button type="button" id="btn-font-increase" class="btn-secondary btn-sm" aria-label="Aumentar tamanho da letra">A+</button>
+              <button type="button" id="btn-font-decrease" class="btn-secondary btn-sm"
+                aria-label="Diminuir tamanho da letra">A-</button>
+              <button type="button" id="btn-font-reset" class="btn-secondary btn-sm"
+                aria-label="Tamanho padrão da letra">A</button>
+              <button type="button" id="btn-font-increase" class="btn-secondary btn-sm"
+                aria-label="Aumentar tamanho da letra">A+</button>
               <select id="select-font-scale">
                 <option value="1">Padrão (100%)</option>
                 <option value="1.12">Grande (112%)</option>
@@ -979,7 +1028,8 @@
 
           <label class="checkbox-row">
             <input type="checkbox" id="check-high-contrast" />
-            <span><strong>Modo de Alto Contraste</strong> (Fundo escuro com bordas e textos em amarelo/branco de alta visibilidade)</span>
+            <span><strong>Modo de Alto Contraste</strong> (Fundo escuro com bordas e textos em amarelo/branco de alta
+              visibilidade)</span>
           </label>
 
           <label class="checkbox-row">
@@ -989,7 +1039,8 @@
 
           <label class="checkbox-row">
             <input type="checkbox" id="check-auto-tts" />
-            <span><strong>Leitura em Voz Alta Automática (TTS)</strong> ao selecionar um tipo de ação (Usa o sintetizador de voz em Português do seu aparelho)</span>
+            <span><strong>Leitura em Voz Alta Automática (TTS)</strong> ao selecionar um tipo de ação (Usa o
+              sintetizador de voz em Português do seu aparelho)</span>
           </label>
         </fieldset>
 
@@ -997,10 +1048,13 @@
           <legend>🛡️ Segurança Digital e Sigilo Máximo (Zero Tráfego de Saída)</legend>
           <label class="checkbox-row">
             <input type="checkbox" id="check-modo-sigilo" />
-            <span><strong>Ativar Modo Sigilo Máximo (Zero Rede):</strong> Bloqueia todas as consultas externas de CEP (ViaCEP), lista online do IBGE, Nominatim e carregamento de tiles do mapa. O site continua funcionando 100% offline usando apenas a base local no seu aparelho — nenhum pacote de rede sai do navegador.</span>
+            <span><strong>Ativar Modo Sigilo Máximo (Zero Rede):</strong> Bloqueia todas as consultas externas de CEP
+              (ViaCEP), lista online do IBGE, Nominatim e carregamento de tiles do mapa. O site continua funcionando
+              100% offline usando apenas a base local no seu aparelho — nenhum pacote de rede sai do navegador.</span>
           </label>
           <p style="margin:6px 0 0; font-size:0.8rem; color:var(--text-secondary);">
-            💡 <strong>Dica de proteção:</strong> Pressione <code>Shift + Esc</code> ou clique em <strong>🚪 Sair Rápido</strong> a qualquer momento para apagar todos os rastros da sessão e sair imediatamente da página.
+            💡 <strong>Dica de proteção:</strong> Pressione <code>Shift + Esc</code> ou clique em <strong>🚪 Sair
+              Rápido</strong> a qualquer momento para apagar todos os rastros da sessão e sair imediatamente da página.
           </p>
         </fieldset>
       </div>
@@ -1017,14 +1071,8 @@
        MODAL / CARTÃO DE RESUMO PARA IMPRIMIR / SALVAR PDF OU ENVIAR AO WHATSAPP
        (Checklist de Documentos + Relato no Papel + Endereço da Defensoria)
        ===================================================================== -->
-  <div
-    id="modal-resumo-carteira"
-    class="modal-backdrop"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="modal-resumo-titulo"
-    hidden
-  >
+  <div id="modal-resumo-carteira" class="modal-backdrop" role="dialog" aria-modal="true"
+    aria-labelledby="modal-resumo-titulo" hidden>
     <div class="modal-dialog modal-dialog-wide">
       <div class="modal-header no-print">
         <h2 id="modal-resumo-titulo">📄 Meu Resumo de Atendimento (Documentos + Endereço)</h2>
@@ -1056,4 +1104,5 @@
   <!-- Aplicação Principal (ES Module) -->
   <script type="module" src="js/app.js"></script>
 </body>
+
 </html>
