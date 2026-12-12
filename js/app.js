@@ -1394,12 +1394,7 @@ function renderizarViewObservatorios() {
       </select>
     </div>
 
-    <h3 style="margin:0 0 10px;">🌐 Observatórios Transversais (Valem para quase todos os grupos)</h3>
-    <div class="observatorios-grid" style="margin-bottom:18px;">
-      ${OBSERVATORIOS_DH_TRANSVERSAIS.map((obs) => renderizarCartaoObsDh(obs, false)).join('')}
-    </div>
-
-    <h3 style="margin:14px 0 10px;">👥 Observatórios por Grupo Social (${obsDhFiltrados.length})</h3>
+    <h3 style="margin:0 0 10px;">👥 Observatórios por Grupo Social (${obsDhFiltrados.length})</h3>
     <div class="observatorios-grid" style="margin-bottom:18px;">
       ${obsDhFiltrados
         .map((obs) => renderizarCartaoObsDh(obs, Boolean(pubAtual && obs.publicos.includes(pubAtual.id))))
@@ -1407,7 +1402,7 @@ function renderizarViewObservatorios() {
     </div>
 
     <h3 style="margin:14px 0 10px;">⚖️ Observatórios Institucionais das Defensorias Públicas (DPU e DPEs)</h3>
-    <div class="observatorios-grid">
+    <div class="observatorios-grid" style="margin-bottom:18px;">
       ${obsDpuDpe
         .map(
           (obs) => `
@@ -1432,6 +1427,11 @@ function renderizarViewObservatorios() {
       `
         )
         .join('')}
+    </div>
+
+    <h3 style="margin:14px 0 10px;">🌐 Observatórios Transversais (Valem para quase todos os grupos)</h3>
+    <div class="observatorios-grid">
+      ${OBSERVATORIOS_DH_TRANSVERSAIS.map((obs) => renderizarCartaoObsDh(obs, false)).join('')}
     </div>
   `;
 
