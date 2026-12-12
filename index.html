@@ -516,7 +516,8 @@
             </button>
           </div>
           <p class="section-help">
-            Selecione o público ou a natureza, para quem busca orientação jurídica e/ou canal de denúncia. A próxima etapa será montada apenas com base na sua escolha:
+            Selecione o público ou a natureza, para quem busca orientação jurídica e/ou canal de denúncia. A próxima
+            etapa será montada apenas com base na sua escolha:
           </p>
 
           <div id="grid-publicos" class="publicos-grid" role="listbox"
@@ -736,7 +737,7 @@
               <span class="legend-item"><i class="dot dot-amb"></i> <strong>Ambiental (IBAMA / ICMBio /
                   OEMAs)</strong></span>
               <span class="legend-item"><i class="dot dot-user"></i> 📍 Onde você está</span>
-              <span class="legend-item"><i class="dot dot-event"></i> ⚠️ Local do Evento Ambiental</span>
+              <span class="legend-item"><i class="dot dot-event"></i> ⚠️ Local do Evento</span>
             </div>
             <div id="mapa-defensorias" class="map-container" role="application"
               aria-label="Mapa interativo com a localização das Defensorias Públicas"></div>
@@ -1085,9 +1086,33 @@
         <!-- Preenchido dinamicamente via JS -->
       </div>
 
+      <div class="no-print" style="padding:10px 20px; background:var(--bg-surface-alt); border-top:1px solid var(--border-color);">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:4px;">
+          <label for="input-senha-pdf" style="font-size:0.84rem; font-weight:700;">
+            🔐 Senha opcional para criptografar o PDF (AES-128-CBC):
+          </label>
+          <input
+            type="password"
+            id="input-senha-pdf"
+            autocomplete="new-password"
+            placeholder="Deixe vazio para PDF sem senha..."
+            style="flex:1; min-width:190px; padding:6px 10px; border-radius:8px; border:1px solid var(--border-strong); background:var(--bg-surface); color:var(--text-primary); font-size:0.85rem;"
+          />
+          <button type="button" id="btn-toggle-senha-pdf" class="btn-secondary btn-sm" aria-label="Mostrar ou ocultar senha do PDF">
+            👁️
+          </button>
+        </div>
+        <p style="margin:0; font-size:0.78rem; color:var(--text-secondary); line-height:1.4;">
+          🛡️ <strong>Segurança da Informação:</strong> O PDF Seguro é gerado 100% no seu aparelho, <strong>sem metadados rastreáveis</strong> (sem URL, autor, data ou SO), <strong>sem JavaScript embutido</strong> e com nome neutro (<code>documento-resumo.pdf</code>). Use senha se estiver em aparelho compartilhado; deixe sem senha se for anexar em sistemas judiciais (PJe/eproc/e-SAJ/PROJUDI).
+        </p>
+      </div>
+
       <div class="modal-footer resumo-modal-footer no-print">
-        <button type="button" id="btn-resumo-print" class="btn-primary">
-          🖨️ Imprimir / Salvar como PDF
+        <button type="button" id="btn-resumo-pdf-seguro" class="btn-primary">
+          🔐 Baixar PDF Seguro
+        </button>
+        <button type="button" id="btn-resumo-print" class="btn-secondary">
+          🖨️ Imprimir em Papel
         </button>
         <button type="button" id="btn-resumo-whatsapp" class="btn-share share-whatsapp">
           💬 Enviar para meu WhatsApp

@@ -90,6 +90,7 @@ import {
   REDE_AMBIENTAL_ESTADUAL_ESPECIALIZADA,
   UNIDADES_ORGAOS_ESPECIALIZADOS_MAPA
 } from './data-orgaos-ambientais-brasil.js';
+import { baixarPdfSeguro } from './pdf-secure.js';
 
 const STORAGE_KEY = 'acesso_a_justica_prefs_v4';
 const fsm = new TriagemFSM();
@@ -4562,6 +4563,114 @@ function abrirModalResumoCarteira(processoIdOpcional = null, unidadeIdOpcional =
         : '(Espaço reservado para anotar à mão datas, fatos principais, nomes e dúvidas antes do atendimento)';
     }
   });
+
+  const inputSenhaPdf = document.getElementById('input-senha-pdf');
+  const btnToggleSenhaPdf = document.getElementById('btn-toggle-senha-pdf');
+  if (inputSenhaPdf) {
+    inputSenhaPdf.value = '';
+    inputSenhaPdf.type = 'password';
+  }
+  if (btnToggleSenhaPdf && inputSenhaPdf) {
+    btnToggleSenhaPdf.onclick = () => {
+      inputSenhaPdf.type = inputSenhaPdf.type === 'password' ? 'text' : 'password';
+    };
+  }
+
+  const btnPdfSeguro = document.getElementById('btn-resumo-pdf-seguro');
+  if (btnPdfSeguro) {
+    btnPdfSeguro.onclick = async () => {
+      const senha = inputSenhaPdf ? inputSenhaPdf.value.trim() : '';
+      const secoes = [
+        {
+          titulo: '1. Situacao, Base Legal e Orgao Competente',
+          linhas: [
+            pub ? `Publico-Alvo: ${pub.nome}` : '',
+            `Tipo de Acao: ${proc.titulo} (${proc.termoJuridico})`,
+            `Orgao Competente: ${esferaInfo.nome}`,
+            baseLegal ? `Leis Aplicaveis: ${baseLegal.leis}` : '',
+            baseLegal?.prazoLimite ? `Prazo-Limite: ${baseLegal.prazoLimite}` : '',
+            baseLegal?.esclarecimento ? `Orientacao: ${baseLegal.esclarecimento}` : ''
+          ].filter(Boolean)
+        },
+        {
+          titulo: '2. Unidade Localizada para Atendimento / Denuncia',
+          linhas: unidade
+            ? [
+                `Unidade: ${unidade.nome}${distTexto}`,
+                `Endereco: ${unidade.endereco} (${unidade.cidade} - ${unidade.uf})`,
+                `Telefone: ${unidade.telefone}`,
+                unidade.horario ? `Horario: ${unidade.horario}` : '',
+                linksInst?.siteInstituicao ? `Portal Oficial: ${linksInst.siteInstituicao}` : ''
+              ].filter(Boolean)
+            : ['Ligue gratuitamente para o Disque 129 (Defensoria Publica) ou 0800 644 4048 (DPU).']
+        }
+      ];
+
+      if (state.ocorrenciaAmbiental?.uf) {
+        secoes.push({
+          titulo: '2.1 Local do Evento Ambiental (Competencia LC 140/2011)',
+          linhas: [
+            `Local da Ocorrencia: ${state.ocorrenciaAmbiental.cidade || 'Municipio nao informado'} - ${state.ocorrenciaAmbiental.uf}`
+          ]
+        });
+      }
+
+      if (jusCaso) {
+        secoes.push({
+          titulo: '3. Opcao Autonoma (Sem Advogado): Jus Postulandi',
+          linhas: [
+            `Via Aplicavel: ${jusCaso.via}`,
+            jusCaso.orientacao,
+            jusCaso.exigeCertificado ? `Certificado/Cadastro: ${jusCaso.exigeCertificado}` : ''
+          ].filter(Boolean)
+        });
+      }
+
+      secoes.push({
+        titulo: `Checklist de Documentos (${prontos} de ${total} marcados como prontos)`,
+        linhas: [
+          ...itensJaTenho.map((d) => `[JA TENHO] ${d}`),
+          ...itensFaltaProvidenciar.map((d) => `[FALTA PROVIDENCIAR] ${d}`)
+        ]
+      });
+
+      secoes.push({
+        titulo: 'Rascunho do Relato do Cidadao / Cidada',
+        linhas: [
+          state.relatoRascunhoUsuario.trim() ||
+            '(Espaco reservado para anotar a mao datas, fatos principais, nomes e duvidas antes do atendimento.)'
+        ]
+      });
+
+      const originalLabel = btnPdfSeguro.textContent;
+      try {
+        btnPdfSeguro.disabled = true;
+        btnPdfSeguro.textContent = senha ? '🔐 Criptografando PDF (AES-128)...' : '📄 Gerando PDF Seguro...';
+        await baixarPdfSeguro({
+          titulo: 'Resumo para Atendimento — Acesso a Justica',
+          subtitulo: 'Atendimento 100% Gratuito (CF/88 art. 5o, LXXIV e art. 134 • Disque 129) • Gerado localmente sem metadados',
+          secoes,
+          senhaUsuario: senha,
+          nomeArquivo: 'documento-resumo.pdf'
+        });
+        // Limpa imediatamente a senha do campo da tela
+        if (inputSenhaPdf) {
+          inputSenhaPdf.value = '';
+          inputSenhaPdf.type = 'password';
+        }
+        btnPdfSeguro.textContent = senha ? '✅ PDF Criptografado Baixado!' : '✅ PDF Seguro Baixado!';
+        setTimeout(() => {
+          btnPdfSeguro.textContent = originalLabel;
+          btnPdfSeguro.disabled = false;
+        }, 2800);
+      } catch (err) {
+        console.error('Erro ao gerar PDF seguro:', err);
+        btnPdfSeguro.textContent = originalLabel;
+        btnPdfSeguro.disabled = false;
+        alert('Não foi possível gerar o PDF seguro neste navegador. Use o botão "Imprimir em Papel".');
+      }
+    };
+  }
 
   document.getElementById('btn-resumo-print').onclick = () => {
     window.print();
