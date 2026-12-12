@@ -905,246 +905,278 @@ function renderizarViewDireitos() {
       </button>
     </div>
 
-    <!-- 1. Jus Postulandi e Sistemas Judiciais por Estado -->
-    <section class="jus-postulandi-box" style="margin-bottom:18px;">
-      <h3 style="margin:0 0 8px;">${JUS_POSTULANDI_PJE_INFO.titulo}</h3>
-      <p style="margin:0 0 10px; font-size:0.9rem; color:var(--text-secondary);">${JUS_POSTULANDI_PJE_INFO.resumo}</p>
-
-      <div style="margin:0 0 12px; padding:12px 14px; background:var(--color-dpu-bg); border:1.5px solid var(--color-dpu); border-left:5px solid var(--color-dpu); border-radius:10px; font-size:0.89rem;">
-        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
-          <strong style="color:var(--color-dpu-text);">📍 Sistema Digital Judicial por Estado (PJe, eproc, e-SAJ e PROJUDI)</strong>
-          <label style="font-size:0.82rem; display:inline-flex; align-items:center; gap:6px;">
-            <span>Escolha seu Estado:</span>
-            <select id="select-uf-view-direitos" style="padding:4px 8px; border-radius:6px; border:1px solid var(--border-strong); background:var(--bg-surface); color:var(--text-primary);">
-              <option value="">Selecione um Estado...</option>
-              ${opcoesUf}
-            </select>
-          </label>
+    <!-- 1. Rede de Proteção Social (CRAS, CREAS e Casa da Mulher Brasileira) -->
+    <details class="clean-accordion" style="margin-bottom:12px;">
+      <summary>
+        <span><strong>1. ${REDE_PROTECAO_SOCIAL_INFO.titulo}</strong></span>
+        <span class="accordion-hint">Clique para expandir</span>
+      </summary>
+      <div class="cadunico-box" style="margin-top:8px;">
+        <p style="margin:0 0 12px; font-size:0.9rem;">${REDE_PROTECAO_SOCIAL_INFO.subtitulo}</p>
+        <div class="victim-rights-grid">
+          ${REDE_PROTECAO_SOCIAL_INFO.equipamentos
+            .map(
+              (eq) => `
+            <article class="victim-right-item">
+              <strong>${eq.icone} ${eq.nome}</strong>
+              <span>${eq.oQueFaz}</span>
+              <span style="font-size:0.82rem; color:var(--text-secondary);"><strong>Quem atende:</strong> ${eq.quemAtende}</span>
+              <span class="victim-right-law">📞 ${eq.comoAcessar}</span>
+              <a href="${eq.url}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm" style="margin-top:6px; align-self:flex-start;">
+                📍 ${eq.urlLabel} →
+              </a>
+            </article>
+          `
+            )
+            .join('')}
         </div>
-        ${
-          sysUf
-            ? `
-              <ul style="margin:0 0 8px; padding-left:18px; line-height:1.45;">
-                <li><strong>Justiça Estadual / Juizados (${sysUf.tjSigla}):</strong> ${sysUf.tjSistemas}</li>
-                <li><strong>Justiça Federal / JEF (${sysUf.trfSigla}):</strong> ${sysUf.trfSistema}</li>
-                <li><strong>Justiça do Trabalho (TRT):</strong> PJe-JT (100% dos Estados e DF)</li>
-              </ul>
-              <p style="margin:0 0 8px; font-size:0.84rem; color:var(--text-secondary);">💡 ${sysUf.dicaAcesso}</p>
-              <div style="display:flex; flex-wrap:wrap; gap:8px;">
-                <a href="${sysUf.tjUrl}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-primary btn-sm">🏛️ Portal ${sysUf.tjSigla} →</a>
-                <a href="${sysUf.trfUrl}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">🇧🇷 Portal ${sysUf.trfSigla} →</a>
-                <a href="${JUS_POSTULANDI_PJE_INFO.jusBrUrl}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">⚖️ Jus.br (CNJ) →</a>
+      </div>
+    </details>
+
+    <!-- 2. Juizados Especiais (Pequenas Causas): O que são e quando é válido procurar? -->
+    <details class="clean-accordion" style="margin-bottom:12px;">
+      <summary>
+        <span><strong>2. ${JUIZADOS_ESPECIAIS_INFO.titulo}</strong></span>
+        <span class="accordion-hint">Clique para expandir</span>
+      </summary>
+      <div class="cadunico-box" style="margin-top:8px;">
+        <p style="margin:0 0 12px; font-size:0.9rem;">${JUIZADOS_ESPECIAIS_INFO.subtitulo}</p>
+        <div class="victim-rights-grid" style="margin-bottom:12px;">
+          ${JUIZADOS_ESPECIAIS_INFO.modalidades
+            .map(
+              (m) => `
+            <article class="victim-right-item">
+              <strong>${m.icone} ${m.nome}</strong>
+              <span>${m.quandoValido}</span>
+              <span class="victim-right-law">📚 ${m.lei}</span>
+            </article>
+          `
+            )
+            .join('')}
+        </div>
+        <div style="margin:0 0 10px; padding:10px 14px; background:var(--bg-surface); border:1px solid var(--border-color); border-radius:8px;">
+          <strong style="display:block; margin-bottom:6px; font-size:0.89rem;">🚫 Quando NÃO cabe Juizado Especial:</strong>
+          <ul style="margin:0; padding-left:18px; font-size:0.85rem; line-height:1.5;">
+            ${JUIZADOS_ESPECIAIS_INFO.quandoNaoCabe.map((item) => `<li>${item}</li>`).join('')}
+          </ul>
+        </div>
+        <p style="margin:0; font-size:0.84rem; color:#92400e; background:#fffbeb; padding:9px 12px; border-left:4px solid #d97706; border-radius:8px;">
+          ⚠️ <strong>Atenção sobre recursos:</strong> ${JUIZADOS_ESPECIAIS_INFO.alertaRecursos}
+        </p>
+      </div>
+    </details>
+
+    <!-- 3. Situações em que a lei permite postular diretamente sem advogado -->
+    <details class="clean-accordion" style="margin-bottom:12px;">
+      <summary>
+        <span><strong>3. ${JUS_POSTULANDI_PJE_INFO.situacoesTitulo}</strong></span>
+        <span class="accordion-hint">Clique para expandir</span>
+      </summary>
+      <div class="cadunico-box" style="margin-top:8px;">
+        <div class="jus-situations-grid">
+          ${JUS_POSTULANDI_PJE_INFO.situacoes
+            .map(
+              (sit) => `
+            <article class="jus-situation-card">
+              <strong>${sit.icone} ${sit.titulo}</strong>
+              <span>${sit.texto}</span>
+              <span class="victim-right-law">📚 ${sit.lei}</span>
+            </article>
+          `
+            )
+            .join('')}
+        </div>
+      </div>
+    </details>
+
+    <!-- 4. Jus Postulandi e Sistemas Digitais (PJe, eproc, e-SAJ e PROJUDI): Quando agir SEM advogado -->
+    <details id="details-direitos-jus-sistemas" class="clean-accordion" style="margin-bottom:12px;" ${state.direitosJusAberto ? 'open' : ''}>
+      <summary>
+        <span><strong>4. ${JUS_POSTULANDI_PJE_INFO.titulo}</strong></span>
+        <span class="accordion-hint">Clique para expandir</span>
+      </summary>
+      <div class="cadunico-box" style="margin-top:8px;">
+        <p style="margin:0 0 10px; font-size:0.9rem; color:var(--text-secondary);">${JUS_POSTULANDI_PJE_INFO.resumo}</p>
+
+        <div style="margin:0 0 12px; padding:12px 14px; background:var(--color-dpu-bg); border:1.5px solid var(--color-dpu); border-left:5px solid var(--color-dpu); border-radius:10px; font-size:0.89rem;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+            <strong style="color:var(--color-dpu-text);">📍 Sistema Digital Judicial por Estado (PJe, eproc, e-SAJ e PROJUDI)</strong>
+            <label style="font-size:0.82rem; display:inline-flex; align-items:center; gap:6px;">
+              <span>Escolha seu Estado:</span>
+              <select id="select-uf-view-direitos" style="padding:4px 8px; border-radius:6px; border:1px solid var(--border-strong); background:var(--bg-surface); color:var(--text-primary);">
+                <option value="">Selecione um Estado...</option>
+                ${opcoesUf}
+              </select>
+            </label>
+          </div>
+          ${
+            sysUf
+              ? `
+                <ul style="margin:0 0 8px; padding-left:18px; line-height:1.45;">
+                  <li><strong>Justiça Estadual / Juizados (${sysUf.tjSigla}):</strong> ${sysUf.tjSistemas}</li>
+                  <li><strong>Justiça Federal / JEF (${sysUf.trfSigla}):</strong> ${sysUf.trfSistema}</li>
+                  <li><strong>Justiça do Trabalho (TRT):</strong> PJe-JT (100% dos Estados e DF)</li>
+                </ul>
+                <p style="margin:0 0 8px; font-size:0.84rem; color:var(--text-secondary);">💡 ${sysUf.dicaAcesso}</p>
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                  <a href="${sysUf.tjUrl}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-primary btn-sm">🏛️ Portal ${sysUf.tjSigla} →</a>
+                  <a href="${sysUf.trfUrl}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">🇧🇷 Portal ${sysUf.trfSigla} →</a>
+                  <a href="${JUS_POSTULANDI_PJE_INFO.jusBrUrl}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">⚖️ Jus.br (CNJ) →</a>
+                </div>
+              `
+              : `<p style="margin:0; font-size:0.85rem; color:var(--text-secondary);">Selecione seu Estado acima para ver exatamente se o Tribunal local utiliza <strong>PJe, eproc, e-SAJ ou PROJUDI</strong>.</p>`
+          }
+        </div>
+
+        ${renderizarAlertaRiscosJusPostulandi()}
+
+        ${renderizarCartoesSistemasECertificado()}
+      </div>
+    </details>
+
+    <!-- 5. Limite de Renda Familiar na Lei: DPU vs. Defensorias Estaduais (Diferenças por Estado) -->
+    <details class="clean-accordion" style="margin-bottom:12px;">
+      <summary>
+        <span><strong>5. ${CRITERIOS_RENDA_DEFENSORIAS.titulo}</strong></span>
+        <span class="accordion-hint">Clique para expandir</span>
+      </summary>
+      <div class="cadunico-box" style="margin-top:8px;">
+        <p style="margin:0 0 10px; font-size:0.9rem;">${CRITERIOS_RENDA_DEFENSORIAS.resumoLei}</p>
+        <div class="victim-rights-grid" style="margin-bottom:14px;">
+          ${CRITERIOS_RENDA_DEFENSORIAS.itens
+            .map(
+              (item) => `
+            <article class="victim-right-item">
+              <strong>${item.icone} ${item.titulo}</strong>
+              <span>${item.texto}</span>
+              <span class="victim-right-law">⚖️ ${item.regra}</span>
+            </article>
+          `
+            )
+            .join('')}
+        </div>
+
+        <details class="clean-accordion" style="margin-bottom:10px;">
+          <summary>
+            <span>🏛️ <strong>Entenda a diferença:</strong> Quando procurar a Defensoria Estadual (DPE/DF) ou a da União (DPU)?</span>
+            <span class="accordion-hint">Ler ou ouvir</span>
+          </summary>
+          <div class="esferas-banner" style="margin-top:8px;">
+            <div class="esfera-card esfera-dpe">
+              <div class="esfera-header">
+                <span class="badge badge-dpe">DPE / DPDF</span>
+                <h3>Defensoria Pública Estadual ou do DF</h3>
+                <button type="button" class="btn-listen-inline" data-tts-text="Defensoria Pública Estadual ou do Distrito Federal. Atua na Justiça Estadual em causas de Família como pensão, divórcio e guarda, saúde municipal e estadual, vagas em creche, moradia, violência doméstica, consumidor e defesa criminal estadual." aria-label="Ouvir explicação sobre Defensoria Estadual">
+                  🔊 Ouvir
+                </button>
               </div>
+              <p>
+                <strong>Quando procurar:</strong> Pensão alimentícia, divórcio, guarda, violência doméstica (Maria da Penha), remédios/cirurgias do Município ou Estado, vaga em creche/escola, despejo/moradia, água/luz e defesa criminal estadual.
+              </p>
+            </div>
+
+            <div class="esfera-card esfera-dpu">
+              <div class="esfera-header">
+                <span class="badge badge-dpu">DPU</span>
+                <h3>Defensoria Pública da União (Federal)</h3>
+                <button type="button" class="btn-listen-inline" data-tts-text="Defensoria Pública da União. Atua na Justiça Federal contra órgãos federais: INSS para aposentadoria, auxílio-doença e BPC LOAS de idoso ou pessoa com deficiência, Caixa Econômica Federal, Bolsa Família, FIES, ENEM, garimpo ilegal, trabalho escravo, tráfico de pessoas e imigração." aria-label="Ouvir explicação sobre Defensoria da União">
+                  🔊 Ouvir
+                </button>
+              </div>
+              <p>
+                <strong>Quando procurar:</strong> Benefícios negados pelo <strong>INSS</strong> (aposentadoria, auxílio-doença, <strong>BPC/LOAS</strong>, Seguro-Defeso), <strong>Caixa Econômica Federal</strong>, Bolsa Família, FGTS, FIES/ENEM/Cotas, trabalho escravo, tráfico de pessoas, povos indígenas/quilombolas e migração.
+              </p>
+            </div>
+          </div>
+          <div class="victim-rights-grid" style="margin-top:10px;">
+            ${Object.values(ESFERAS_INFO)
+              .map(
+                (esf) => `
+              <article class="victim-right-item">
+                <strong>${esf.sigla} — ${esf.nome}</strong>
+                <span>${esf.resumo}</span>
+                <span class="victim-right-law">💰 ${esf.criterioRenda}</span>
+              </article>
             `
-            : `<p style="margin:0; font-size:0.85rem; color:var(--text-secondary);">Selecione seu Estado acima para ver exatamente se o Tribunal local utiliza <strong>PJe, eproc, e-SAJ ou PROJUDI</strong>.</p>`
-        }
-      </div>
-
-      ${renderizarAlertaRiscosJusPostulandi()}
-
-      ${renderizarCartoesSistemasECertificado()}
-
-      <strong style="display:block; font-size:0.92rem; margin-bottom:6px;">${JUS_POSTULANDI_PJE_INFO.situacoesTitulo}</strong>
-      <div class="jus-situations-grid">
-        ${JUS_POSTULANDI_PJE_INFO.situacoes
-          .map(
-            (sit) => `
-          <article class="jus-situation-card">
-            <strong>${sit.icone} ${sit.titulo}</strong>
-            <span>${sit.texto}</span>
-            <span class="victim-right-law">📚 ${sit.lei}</span>
-          </article>
-        `
-          )
-          .join('')}
-      </div>
-    </section>
-
-    <!-- 2. Juizados Especiais: O que são e quando é válido procurar -->
-    <section class="intro-mission-box" style="border-left-color:#0284c7; margin-bottom:18px;" aria-labelledby="titulo-juizados-especiais">
-      <h3 id="titulo-juizados-especiais" style="margin:0 0 6px;">${JUIZADOS_ESPECIAIS_INFO.titulo}</h3>
-      <p style="margin:0 0 12px; font-size:0.9rem;">${JUIZADOS_ESPECIAIS_INFO.subtitulo}</p>
-      <div class="victim-rights-grid" style="margin-bottom:12px;">
-        ${JUIZADOS_ESPECIAIS_INFO.modalidades
-          .map(
-            (m) => `
-          <article class="victim-right-item">
-            <strong>${m.icone} ${m.nome}</strong>
-            <span>${m.quandoValido}</span>
-            <span class="victim-right-law">📚 ${m.lei}</span>
-          </article>
-        `
-          )
-          .join('')}
-      </div>
-      <div style="margin:0 0 10px; padding:10px 14px; background:var(--bg-surface); border:1px solid var(--border-color); border-radius:8px;">
-        <strong style="display:block; margin-bottom:6px; font-size:0.89rem;">🚫 Quando NÃO cabe Juizado Especial:</strong>
-        <ul style="margin:0; padding-left:18px; font-size:0.85rem; line-height:1.5;">
-          ${JUIZADOS_ESPECIAIS_INFO.quandoNaoCabe.map((item) => `<li>${item}</li>`).join('')}
-        </ul>
-      </div>
-      <p style="margin:0; font-size:0.84rem; color:#92400e; background:#fffbeb; padding:9px 12px; border-left:4px solid #d97706; border-radius:8px;">
-        ⚠️ <strong>Atenção sobre recursos:</strong> ${JUIZADOS_ESPECIAIS_INFO.alertaRecursos}
-      </p>
-    </section>
-
-    <!-- 3. Rede de Proteção Social (CRAS, CREAS e Casa da Mulher Brasileira) -->
-    <section class="intro-mission-box" style="border-left-color:#7c3aed; margin-bottom:18px;" aria-labelledby="titulo-rede-protecao-direitos">
-      <h3 id="titulo-rede-protecao-direitos" style="margin:0 0 6px;">${REDE_PROTECAO_SOCIAL_INFO.titulo}</h3>
-      <p style="margin:0 0 12px; font-size:0.9rem;">${REDE_PROTECAO_SOCIAL_INFO.subtitulo}</p>
-      <div class="victim-rights-grid">
-        ${REDE_PROTECAO_SOCIAL_INFO.equipamentos
-          .map(
-            (eq) => `
-          <article class="victim-right-item">
-            <strong>${eq.icone} ${eq.nome}</strong>
-            <span>${eq.oQueFaz}</span>
-            <span style="font-size:0.82rem; color:var(--text-secondary);"><strong>Quem atende:</strong> ${eq.quemAtende}</span>
-            <span class="victim-right-law">📞 ${eq.comoAcessar}</span>
-            <a href="${eq.url}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm" style="margin-top:6px; align-self:flex-start;">
-              📍 ${eq.urlLabel} →
-            </a>
-          </article>
-        `
-          )
-          .join('')}
-      </div>
-    </section>
-
-    <!-- 4. DPE x DPU x Atuação Conjunta -->
-    <section class="intro-mission-box" style="margin-bottom:18px;">
-      <h3 style="margin:0 0 8px;">🏛️ Diferença entre DPE (Estadual), DPU (Federal) e Atuação Conjunta</h3>
-      <details class="clean-accordion" open style="margin-bottom:12px;">
-        <summary>
-          <span>🏛️ <strong>Entenda a diferença:</strong> Quando procurar a Defensoria Estadual (DPE/DF) ou a da União (DPU)?</span>
-          <span class="accordion-hint">Ler ou ouvir</span>
-        </summary>
-        <div class="esferas-banner">
-          <div class="esfera-card esfera-dpe">
-            <div class="esfera-header">
-              <span class="badge badge-dpe">DPE / DPDF</span>
-              <h3>Defensoria Pública Estadual ou do DF</h3>
-              <button type="button" class="btn-listen-inline" data-tts-text="Defensoria Pública Estadual ou do Distrito Federal. Atua na Justiça Estadual em causas de Família como pensão, divórcio e guarda, saúde municipal e estadual, vagas em creche, moradia, violência doméstica, consumidor e defesa criminal estadual." aria-label="Ouvir explicação sobre Defensoria Estadual">
-                🔊 Ouvir
-              </button>
-            </div>
-            <p>
-              <strong>Quando procurar:</strong> Pensão alimentícia, divórcio, guarda, violência doméstica (Maria da Penha), remédios/cirurgias do Município ou Estado, vaga em creche/escola, despejo/moradia, água/luz e defesa criminal estadual.
-            </p>
+              )
+              .join('')}
           </div>
+        </details>
 
-          <div class="esfera-card esfera-dpu">
-            <div class="esfera-header">
-              <span class="badge badge-dpu">DPU</span>
-              <h3>Defensoria Pública da União (Federal)</h3>
-              <button type="button" class="btn-listen-inline" data-tts-text="Defensoria Pública da União. Atua na Justiça Federal contra órgãos federais: INSS para aposentadoria, auxílio-doença e BPC LOAS de idoso ou pessoa com deficiência, Caixa Econômica Federal, Bolsa Família, FIES, ENEM, garimpo ilegal, trabalho escravo, tráfico de pessoas e imigração." aria-label="Ouvir explicação sobre Defensoria da União">
-                🔊 Ouvir
-              </button>
-            </div>
-            <p>
-              <strong>Quando procurar:</strong> Benefícios negados pelo <strong>INSS</strong> (aposentadoria, auxílio-doença, <strong>BPC/LOAS</strong>, Seguro-Defeso), <strong>Caixa Econômica Federal</strong>, Bolsa Família, FGTS, FIES/ENEM/Cotas, trabalho escravo, tráfico de pessoas, povos indígenas/quilombolas e migração.
-            </p>
-          </div>
+        <details class="clean-accordion sem-sede-accordion" style="margin-bottom:10px;">
+          <summary>
+            <span>🏢 <strong>E se minha cidade não tiver prédio da Defensoria?</strong> Atendimento remoto e Convênio OAB</span>
+            <span class="accordion-hint">Ver opções</span>
+          </summary>
+          <div id="box-comarca-sem-sede-direitos" class="cadunico-box"></div>
+        </details>
+
+        <details class="clean-accordion cadunico-accordion">
+          <summary>
+            <span>🪪 <strong>Tem Cadastro Único (CadÚnico)?</strong> Veja como ele agiliza seu atendimento</span>
+            <span class="accordion-hint">Ver documentos e vantagens</span>
+          </summary>
+          <div id="box-cadunico-info" class="cadunico-box"></div>
+        </details>
+      </div>
+    </details>
+
+    <!-- 6. Litigância de Má-Fé: Uso Responsável do Acesso à Justiça -->
+    <details class="clean-accordion" style="margin-bottom:12px;">
+      <summary>
+        <span><strong>6. ${LITIGANCIA_MA_FE_INFO.titulo}</strong></span>
+        <span class="accordion-hint">Clique para expandir</span>
+      </summary>
+      <div class="cadunico-box" style="margin-top:8px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:8px; margin-bottom:6px;">
+          <button
+            type="button"
+            class="btn-listen-inline"
+            data-tts-text="${escaparHtml(`${LITIGANCIA_MA_FE_INFO.titulo}. ${LITIGANCIA_MA_FE_INFO.subtitulo} ${LITIGANCIA_MA_FE_INFO.diferencaBoaFe}`)}"
+            aria-label="Ouvir orientações sobre litigância de má-fé"
+          >
+            🔊 Ouvir aviso legal
+          </button>
         </div>
-      </details>
+        <p style="margin:0 0 6px; font-size:0.9rem;">${LITIGANCIA_MA_FE_INFO.subtitulo}</p>
+        <p style="margin:0 0 12px; font-size:0.82rem; color:var(--text-secondary);">
+          <strong>📚 Base Legal:</strong> ${LITIGANCIA_MA_FE_INFO.baseLegalResumo}
+        </p>
 
-      <div class="victim-rights-grid" style="margin-bottom:12px;">
-        ${Object.values(ESFERAS_INFO)
-          .map(
-            (esf) => `
-          <article class="victim-right-item">
-            <strong>${esf.sigla} — ${esf.nome}</strong>
-            <span>${esf.resumo}</span>
-            <span class="victim-right-law">💰 ${esf.criterioRenda}</span>
-          </article>
-        `
-          )
-          .join('')}
+        <div style="margin:0 0 12px; padding:10px 14px; background:var(--bg-surface); border:1px solid var(--border-color); border-radius:8px;">
+          <strong style="display:block; margin-bottom:6px; font-size:0.9rem;">📋 O que a lei considera Litigância de Má-Fé (CPC, art. 80):</strong>
+          <ul style="margin:0; padding-left:18px; font-size:0.85rem; line-height:1.5;">
+            ${LITIGANCIA_MA_FE_INFO.hipotesesArt80.map((h) => `<li>${h}</li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="victim-rights-grid" style="margin-bottom:12px;">
+          ${LITIGANCIA_MA_FE_INFO.penalidades
+            .map(
+              (p) => `
+            <article class="victim-right-item">
+              <strong>${p.icone} ${p.titulo}</strong>
+              <span>${p.texto}</span>
+              <span class="victim-right-law">⚖️ ${p.lei}</span>
+            </article>
+          `
+            )
+            .join('')}
+        </div>
+
+        <div style="padding:10px 12px; background:var(--color-dpe-bg); border-left:4px solid var(--color-dpe); border-radius:8px; font-size:0.85rem;">
+          💡 <strong>Boa-fé x Erro honesto:</strong> ${LITIGANCIA_MA_FE_INFO.diferencaBoaFe}
+        </div>
       </div>
-
-      <details class="clean-accordion sem-sede-accordion">
-        <summary>
-          <span>🏢 <strong>E se minha cidade não tiver prédio da Defensoria?</strong> Atendimento remoto e Convênio OAB</span>
-          <span class="accordion-hint">Ver opções</span>
-        </summary>
-        <div id="box-comarca-sem-sede-direitos" class="cadunico-box"></div>
-      </details>
-    </section>
-
-    <!-- 3. Limites de Renda por Estado + CadÚnico -->
-    <section class="intro-mission-box" style="border-left-color:var(--color-dpe); margin-bottom:18px;">
-      <h3 style="margin:0 0 8px;">${CRITERIOS_RENDA_DEFENSORIAS.titulo}</h3>
-      <p style="margin:0 0 10px; font-size:0.9rem;">${CRITERIOS_RENDA_DEFENSORIAS.resumoLei}</p>
-      <div class="victim-rights-grid" style="margin-bottom:12px;">
-        ${CRITERIOS_RENDA_DEFENSORIAS.itens
-          .map(
-            (item) => `
-          <article class="victim-right-item">
-            <strong>${item.icone} ${item.titulo}</strong>
-            <span>${item.texto}</span>
-            <span class="victim-right-law">⚖️ ${item.regra}</span>
-          </article>
-        `
-          )
-          .join('')}
-      </div>
-
-      <details class="clean-accordion cadunico-accordion">
-        <summary>
-          <span>🪪 <strong>Tem Cadastro Único (CadÚnico)?</strong> Veja como ele agiliza seu atendimento</span>
-          <span class="accordion-hint">Ver documentos e vantagens</span>
-        </summary>
-        <div id="box-cadunico-info" class="cadunico-box"></div>
-      </details>
-    </section>
-
-    <!-- 4. Litigância de Má-Fé e Uso Responsável da Justiça -->
-    <section class="intro-mission-box" style="border-left-color:#b91c1c;" aria-labelledby="titulo-litigancia-ma-fe">
-      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
-        <h3 id="titulo-litigancia-ma-fe" style="margin:0;">${LITIGANCIA_MA_FE_INFO.titulo}</h3>
-        <button
-          type="button"
-          class="btn-listen-inline"
-          data-tts-text="${escaparHtml(`${LITIGANCIA_MA_FE_INFO.titulo}. ${LITIGANCIA_MA_FE_INFO.subtitulo} ${LITIGANCIA_MA_FE_INFO.diferencaBoaFe}`)}"
-          aria-label="Ouvir orientações sobre litigância de má-fé"
-        >
-          🔊 Ouvir aviso legal
-        </button>
-      </div>
-      <p style="margin:0 0 6px; font-size:0.9rem;">${LITIGANCIA_MA_FE_INFO.subtitulo}</p>
-      <p style="margin:0 0 12px; font-size:0.82rem; color:var(--text-secondary);">
-        <strong>📚 Base Legal:</strong> ${LITIGANCIA_MA_FE_INFO.baseLegalResumo}
-      </p>
-
-      <div style="margin:0 0 12px; padding:10px 14px; background:var(--bg-surface); border:1px solid var(--border-color); border-radius:8px;">
-        <strong style="display:block; margin-bottom:6px; font-size:0.9rem;">📋 O que a lei considera Litigância de Má-Fé (CPC, art. 80):</strong>
-        <ul style="margin:0; padding-left:18px; font-size:0.85rem; line-height:1.5;">
-          ${LITIGANCIA_MA_FE_INFO.hipotesesArt80.map((h) => `<li>${h}</li>`).join('')}
-        </ul>
-      </div>
-
-      <div class="victim-rights-grid" style="margin-bottom:12px;">
-        ${LITIGANCIA_MA_FE_INFO.penalidades
-          .map(
-            (p) => `
-          <article class="victim-right-item">
-            <strong>${p.icone} ${p.titulo}</strong>
-            <span>${p.texto}</span>
-            <span class="victim-right-law">⚖️ ${p.lei}</span>
-          </article>
-        `
-          )
-          .join('')}
-      </div>
-
-      <div style="padding:10px 12px; background:var(--color-dpe-bg); border-left:4px solid var(--color-dpe); border-radius:8px; font-size:0.85rem;">
-        💡 <strong>Boa-fé x Erro honesto:</strong> ${LITIGANCIA_MA_FE_INFO.diferencaBoaFe}
-      </div>
-    </section>
+    </details>
   `;
 
   renderizarBoxComarcasSemSede();
   renderizarBoxCadUnico();
+
+  document.getElementById('details-direitos-jus-sistemas')?.addEventListener('toggle', (e) => {
+    state.direitosJusAberto = Boolean(e.target.open);
+  });
 
   container.querySelectorAll('[data-tts-text]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -1156,6 +1188,7 @@ function renderizarViewDireitos() {
   document.getElementById('select-uf-view-direitos')?.addEventListener('change', (e) => {
     const novaUf = e.target.value;
     if (novaUf) {
+      state.direitosJusAberto = true;
       state.ufSelecionada = novaUf;
       const selectUfMapa = document.getElementById('select-uf');
       if (selectUfMapa) selectUfMapa.value = novaUf;
