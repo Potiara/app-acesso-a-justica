@@ -30,6 +30,7 @@ import {
   JUIZADOS_ESPECIAIS_INFO,
   REDE_PROTECAO_SOCIAL_INFO,
   REDE_PROTECAO_POR_PUBLICO,
+  MEDIACAO_CONCILIACAO_TJ_INFO,
   ehPerfilNatureza,
   publicoCasaComLista
 } from './data-direitos.js';
@@ -1167,6 +1168,65 @@ function renderizarViewDireitos() {
         <div style="padding:10px 12px; background:var(--color-dpe-bg); border-left:4px solid var(--color-dpe); border-radius:8px; font-size:0.85rem;">
           💡 <strong>Boa-fé x Erro honesto:</strong> ${LITIGANCIA_MA_FE_INFO.diferencaBoaFe}
         </div>
+      </div>
+    </details>
+
+    <!-- 7. Mediação e Conciliação Gratuita nos Tribunais de Justiça (CEJUSCs) -->
+    <details class="clean-accordion" style="margin-bottom:12px;">
+      <summary>
+        <span><strong>7. ${MEDIACAO_CONCILIACAO_TJ_INFO.titulo}</strong></span>
+        <span class="accordion-hint">Clique para expandir</span>
+      </summary>
+      <div class="cadunico-box" style="margin-top:8px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:8px; margin-bottom:6px;">
+          <button
+            type="button"
+            class="btn-listen-inline"
+            data-tts-text="${escaparHtml(`${MEDIACAO_CONCILIACAO_TJ_INFO.titulo}. ${MEDIACAO_CONCILIACAO_TJ_INFO.subtitulo} ${MEDIACAO_CONCILIACAO_TJ_INFO.comoFuncionaGratuidade}`)}"
+            aria-label="Ouvir orientações sobre mediação gratuita nos Tribunais de Justiça"
+          >
+            🔊 Ouvir sobre mediação gratuita
+          </button>
+        </div>
+        <p style="margin:0 0 6px; font-size:0.9rem;">${MEDIACAO_CONCILIACAO_TJ_INFO.subtitulo}</p>
+        <p style="margin:0 0 10px; font-size:0.82rem; color:var(--text-secondary);">
+          <strong>📚 Base Legal:</strong> ${MEDIACAO_CONCILIACAO_TJ_INFO.baseLegal}
+        </p>
+        <div style="margin:0 0 12px; padding:10px 12px; background:var(--color-dpe-bg); border-left:4px solid var(--color-dpe); border-radius:8px; font-size:0.86rem;">
+          🆓 <strong>Quando é gratuita:</strong> ${MEDIACAO_CONCILIACAO_TJ_INFO.comoFuncionaGratuidade}
+        </div>
+
+        <strong style="display:block; margin-bottom:6px; font-size:0.9rem;">✅ Quando é válido e recomendado procurar a Mediação / CEJUSC:</strong>
+        <div class="victim-rights-grid" style="margin-bottom:12px;">
+          ${MEDIACAO_CONCILIACAO_TJ_INFO.quandoValido
+            .map(
+              (item) => `
+            <article class="victim-right-item">
+              <strong>${item.icone} ${item.titulo}</strong>
+              <span>${item.texto}</span>
+            </article>
+          `
+            )
+            .join('')}
+        </div>
+
+        <div style="margin:0 0 12px; padding:10px 14px; background:#fef2f2; border:1px solid #fecaca; border-left:4px solid #dc2626; border-radius:8px; color:#7f1d1d;">
+          <strong style="display:block; margin-bottom:6px; font-size:0.89rem;">🚫 Quando NÃO cabe mediação:</strong>
+          <ul style="margin:0; padding-left:18px; font-size:0.84rem; line-height:1.5;">
+            ${MEDIACAO_CONCILIACAO_TJ_INFO.quandoNaoCabe.map((item) => `<li>${item}</li>`).join('')}
+          </ul>
+        </div>
+
+        <div style="margin:0 0 12px; padding:10px 14px; background:var(--bg-surface); border:1px solid var(--border-color); border-radius:8px;">
+          <strong style="display:block; margin-bottom:6px; font-size:0.89rem;">📋 Como solicitar a mediação gratuita no Tribunal de Justiça:</strong>
+          <ul style="margin:0; padding-left:18px; font-size:0.85rem; line-height:1.5;">
+            ${MEDIACAO_CONCILIACAO_TJ_INFO.comoSolicitar.map((passo) => `<li>${passo}</li>`).join('')}
+          </ul>
+        </div>
+
+        <a href="${MEDIACAO_CONCILIACAO_TJ_INFO.urlOficial}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">
+          🌐 ${MEDIACAO_CONCILIACAO_TJ_INFO.urlLabel} →
+        </a>
       </div>
     </details>
   `;

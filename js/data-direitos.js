@@ -1719,3 +1719,56 @@ export const REDE_PROTECAO_POR_PUBLICO = {
       'O CRAS orienta sobre regularização gratuita de documentação civil básica (CPF, certidões) para famílias de baixa renda e inscrição no CadÚnico.'
   }
 };
+
+/**
+ * Guia sobre Mediação e Conciliação Gratuita dentro dos Tribunais de Justiça (CEJUSCs)
+ * Base Legal: Lei de Mediação (Lei nº 13.140/2015), CPC (arts. 3º § 3º, 165 a 175 e 334) e Resolução CNJ nº 125/2010.
+ */
+export const MEDIACAO_CONCILIACAO_TJ_INFO = {
+  titulo: '🕊️ Mediação e Conciliação Gratuita nos Tribunais de Justiça (CEJUSCs): Como e quando usar',
+  subtitulo:
+    'Você não precisa necessariamente enfrentar um processo demorado para resolver um conflito: os Tribunais de Justiça (TJs) e a Justiça Federal mantêm os CEJUSCs (Centros Judiciários de Solução de Conflitos e Cidadania), que oferecem mediação e conciliação gratuitas — inclusive ANTES de existir qualquer ação judicial (via pré-processual).',
+  baseLegal:
+    'Lei de Mediação (Lei nº 13.140/2015, art. 4º § 2º) • CPC (Lei nº 13.105/2015, arts. 3º § 3º, 165 a 175 e 334) • Resolução CNJ nº 125/2010',
+  comoFuncionaGratuidade:
+    'A mediação nos CEJUSCs públicos dos Tribunais de Justiça é 100% gratuita para pessoas em situação de vulnerabilidade econômica (basta declarar insuficiência de recursos — Lei nº 13.140/2015, art. 4º § 2º e CPC, art. 98). Um(a) mediador(a) imparcial ajuda as partes a construírem um acordo equilibrado, que é homologado por um juiz e passa a ter a mesma força de uma sentença judicial.',
+  quandoValido: [
+    {
+      icone: '👨‍👩‍👧',
+      titulo: 'Conflitos de Família (vínculos contínuos)',
+      texto:
+        'Pensão alimentícia, guarda de filhos, regime de convivência/visitas, divórcio consensual, reconhecimento de união estável e partilha amigável — a mediação reduz o desgaste emocional e protege crianças e adolescentes.'
+    },
+    {
+      icone: '🏘️',
+      titulo: 'Vizinhança, Aluguel e Moradia',
+      texto:
+        'Acordos sobre barulho, limites de terreno, infiltrações/reparos em imóveis e renegociação de aluguéis atrasados antes que vire ação de despejo.'
+    },
+    {
+      icone: '💳',
+      titulo: 'Dívidas, Consumo e Superendividamento',
+      texto:
+        'Renegociação de dívidas com bancos, operadoras, água/luz, escolas e planos de pagamento em bloco (Lei do Superendividamento nº 14.181/2021).'
+    },
+    {
+      icone: '🤝',
+      titulo: 'Atendimento Pré-Processual (sem processo aberto)',
+      texto:
+        'Mesmo sem advogado e sem ação judicial, você pode pedir ao CEJUSC do fórum que envie uma carta-convite à outra parte para tentar um acordo rápido, sigiloso e com validade judicial.'
+    }
+  ],
+  quandoNaoCabe: [
+    'Violência doméstica e familiar contra a mulher (Lei Maria da Penha — Lei nº 11.340/2006): NÃO se faz mediação nem conciliação com o agressor para negociar ou "perdoar" violência;',
+    'Crimes graves ou situações em que haja ameaça, medo, coação ou grave desequilíbrio de poder que impeça uma das partes de negociar em condições de igualdade;',
+    'Direitos indisponíveis que a lei não permite negociar (ex.: abrir mão totalmente do direito a alimentos de criança/adolescente).'
+  ],
+  comoSolicitar: [
+    '1. Procure o CEJUSC no fórum da sua cidade ou no portal do Tribunal de Justiça do seu Estado (muitos TJs permitem pedido online e sessão por videoconferência);',
+    '2. Você também pode pedir apoio gratuito à Defensoria Pública (Disque 129), que possui núcleos próprios de mediação e pode acompanhar você na sessão do CEJUSC;',
+    '3. Leve RG, CPF, comprovante de residência, documentos relacionados ao problema e o nome/endereço ou telefone da outra parte para envio do convite;',
+    '4. Ninguém é obrigado a aceitar um acordo injusto: a mediação é voluntária e, se não houver acordo, seu direito de buscar a Defensoria Pública ou o juiz continua intacto.'
+  ],
+  urlOficial: 'https://www.cnj.jus.br/programas-e-acoes/conciliacao-e-mediacao/',
+  urlLabel: 'Portal de Conciliação e Mediação do CNJ (CEJUSCs)'
+};
