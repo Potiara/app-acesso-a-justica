@@ -1099,6 +1099,7 @@ function renderizarViewObservatorios() {
   });
 
   const opcoesGruposDh = PUBLICOS_ALVO.filter((p) => !ehPerfilNatureza(p.id))
+    .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR', { sensitivity: 'base' }))
     .map(
       (p) =>
         `<option value="${p.id}" ${filtroGrupo === p.id ? 'selected' : ''}>${p.icone} ${p.nome}</option>`
@@ -1444,7 +1445,9 @@ function renderizarPublicos() {
   }
 
   const perfisNatureza = PUBLICOS_ALVO.filter((p) => ehPerfilNatureza(p.id));
-  const perfisPessoas = PUBLICOS_ALVO.filter((p) => !ehPerfilNatureza(p.id));
+  const perfisPessoas = PUBLICOS_ALVO.filter((p) => !ehPerfilNatureza(p.id)).sort((a, b) =>
+    a.nome.localeCompare(b.nome, 'pt-BR', { sensitivity: 'base' })
+  );
 
   const renderCard = (p, extraClass = '') => {
     const selecionado = p.id === state.publicoSelecionadoId;
