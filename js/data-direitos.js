@@ -717,7 +717,7 @@ export const TIPOS_PROCESSOS = [
     titulo: 'Quilombolas, Ciganos, Caiçaras e Povos de Terreiro: Titulação no INCRA, Território e INSS (GTCT)',
     termoJuridico: 'Defesa dos Territórios Tradicionais (Decreto 6.040/2007 e Portaria DIRBEN/INSS nº 1.209/2024)',
     esfera: 'DPU',
-    publicos: ['comunidades_tradicionais', 'politicas_etnorraciais', 'moradia_terra', 'trabalhador_inss', 'natureza_meio_ambiente'],
+    publicos: ['comunidades_tradicionais', 'politicas_etnorraciais', 'moradia_terra', 'trabalhador_inss'],
     area: 'Comunidades Tradicionais e Quilombolas',
     urgente: true,
     quandoProcurar:
@@ -912,7 +912,6 @@ export const PRIORIDADE_ACOES_POR_PUBLICO = {
     'denuncia_desmatamento_garimpo_queimadas',
     'poluicao_agua_ar_agrotoxicos_residuos',
     'direitos_povos_indigenas_territorio',
-    'direitos_comunidades_tradicionais_quilombolas',
     'licenciamento_obras_impacto_ambiental',
     'desastres_barragens_racismo_ambiental',
     'poluicao_sonora_arborizacao_esgoto_urbano',
@@ -928,8 +927,7 @@ export const PRIORIDADE_ACOES_POR_PUBLICO = {
     'maus_tratos_animais_trafico_fauna',
     'direitos_catadores_materiais_reciclaveis',
     'seguranca_alimentar_desastres_calamidades',
-    'direitos_povos_indigenas_territorio',
-    'direitos_comunidades_tradicionais_quilombolas'
+    'direitos_povos_indigenas_territorio'
   ],
   natureza_meio_ambiente: [
     'denuncia_desmatamento_garimpo_queimadas',
@@ -939,7 +937,6 @@ export const PRIORIDADE_ACOES_POR_PUBLICO = {
     'desastres_barragens_racismo_ambiental',
     'poluicao_sonora_arborizacao_esgoto_urbano',
     'direitos_povos_indigenas_territorio',
-    'direitos_comunidades_tradicionais_quilombolas',
     'direitos_catadores_materiais_reciclaveis',
     'seguranca_alimentar_desastres_calamidades'
   ],

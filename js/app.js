@@ -2185,7 +2185,7 @@ function renderizarProcessos() {
             <p><strong>Como os órgãos atuam:</strong> ${proc.comoFunciona}</p>
             ${
               ORGAOS_POR_ACAO_AMBIENTAL[proc.id]
-                ? `<div class="env-organs-tag"><strong>🎯 Órgãos Jurídicos e Ambientais Indicados:</strong> ${ORGAOS_POR_ACAO_AMBIENTAL[proc.id]}</div>`
+                ? `<div class="env-organs-tag"><strong>🎯 Órgãos indicados:</strong> ${ORGAOS_POR_ACAO_AMBIENTAL[proc.id]}</div>`
                 : ''
             }
             ${BASE_LEGAL_POR_PROCESSO[proc.id]
