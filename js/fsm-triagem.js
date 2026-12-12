@@ -195,8 +195,8 @@ export const SISTEMAS_JUDICIAIS_INFO = [
     estadosUso:
       'Justiça Estadual/Juizados: AP, BA (convivência), CE (transição), DF (TJDFT), ES, MA, MG (convivência com eproc), MT, PA, PB, PE, PI, RJ (convivência com eproc), RN, RO e SE. Justiça Federal (JEF): TRF1 (AC, AM, AP, BA, DF, GO, MA, MT, PA, PI, RO, RR, TO), TRF3 (SP, MS) e TRF5 (AL, CE, PB, PE, RN, SE). Justiça do Trabalho: todos os 27 Estados + DF (PJe-JT).',
     comoAcessar:
-      'Requer cadastro prévio validado no tribunal competente (ou conta Gov.br Prata/Ouro quando habilitada) ou Certificado Digital ICP-Brasil (e-CPF) com o assinador PJeOffice Pro. Sem certificado digital, use a Atermação Gratuita (online ou presencial) no Juizado Especial.',
-    exigeCertificado: 'Opcional via Atermação/Gov.br; exige e-CPF ICP-Brasil + PJeOffice Pro para peticionamento direto sem atermação.',
+      'Permite login por senha em certos cenários, mas o acesso sem certificado digital costuma ter restrições (como não visualizar autos em segredo de justiça ou exigir validação prévia). A exigência de certificado digital (e-CPF + PJeOffice Pro) para assinatura e peticionamento varia conforme a configuração de cada tribunal.',
+    exigeCertificado: 'Varia por tribunal: login por senha tem restrições; assinatura/peticionamento costuma exigir e-CPF ICP-Brasil (ou validação/atermação conforme regra local).',
     urlAcessoDownload: 'https://www.pje.jus.br/wiki/index.php/PJeOffice',
     labelAcessoDownload: '⬇️ Download PJeOffice Pro / Acesso PJe',
     urlAjuda: 'https://docs.pje.jus.br/',
@@ -208,10 +208,10 @@ export const SISTEMAS_JUDICIAIS_INFO = [
     icone: '⚡',
     esferaResumo: 'TRF2 (RJ/ES), TRF4 (RS/SC/PR) e TRF6 (MG) • TJs do Sul, TO e grandes tribunais em implantação/transição',
     estadosUso:
-      'Justiça Estadual/Juizados: RS (TJRS), SC (TJSC), TO (TJTO), MG (TJMG — convivência com PJe), SP (TJSP — implantação gradual com e-SAJ), RJ (TJRJ — transição com PJe), PR (TJPR — transição com PROJUDI), AC (TJAC — transição com e-SAJ) e acordos de implantação em AL, BA, MS e SE. Justiça Federal (JEF): TRF2 (RJ, ES), TRF4 (RS, SC, PR) e TRF6 (MG).',
+      'Justiça Estadual/Juizados: RS (TJRS), SC (TJSC), TO (TJTO), MG (TJMG — 1º e 2º Grau em convivência com PJe), SP (TJSP — implantação gradual com e-SAJ), RJ (TJRJ — transição com PJe), PR (TJPR — transição com PROJUDI), AC (TJAC — transição com e-SAJ) e acordos de implantação em AL, BA, MS e SE. Justiça Federal (JEF): TRF2 (RJ, ES), TRF4 (RS, SC, PR) e TRF6 (MG).',
     comoAcessar:
-      'Funciona 100% direto no navegador (não precisa baixar programa nem Java!). O cidadão em Jus Postulandi pode se cadastrar no portal eproc do Tribunal/TRF (ou via Gov.br quando habilitado) ou pedir Atermação Online/Presencial gratuita nos Juizados Especiais.',
-    exigeCertificado: 'Não exige obrigatoriamente no Jus Postulandi (aceita login/senha validado, Gov.br ou Atermação; sem Java).',
+      'Em várias implementações, permite acesso com login e senha (muitas vezes com autenticação em dois fatores) e cadastro como parte sem advogado quando o tribunal habilita essa modalidade — sempre com regras próprias de cadastro e acesso conforme o perfil do usuário (ex.: eproc do TJMG, TRF2, TRF4, TRF6 e TJSP).',
+    exigeCertificado: 'Depende do tribunal e perfil: várias implementações aceitam login/senha (com 2FA) quando o tribunal habilita cadastro como parte/sem advogado.',
     urlAcessoDownload: 'https://eproc.trf4.jus.br/eproc2trf4/',
     labelAcessoDownload: '🌐 Acesso Web eproc (sem download)',
     urlAjuda: 'https://www.trf4.jus.br/trf4/controlador.php?acao=pagina_visualizar&id_pagina=2144',
@@ -225,8 +225,8 @@ export const SISTEMAS_JUDICIAIS_INFO = [
     estadosUso:
       'Justiça Estadual/Juizados: SP (TJSP — acervo e Juizados em convivência com eproc), AM (TJAM — varas cíveis), AC (TJAC — transição com eproc), AL (TJAL — transição), CE (TJCE — convivência com PJe) e MS (TJMS — transição com eproc).',
     comoAcessar:
-      'Acessado pelo portal esaj.tj<uf>.jus.br (ex.: esaj.tjsp.jus.br) com Certificado Digital ICP-Brasil e extensão Web Signer. Para quem não tem certificado digital, use o formulário próprio de Atermação Online / Juizado Especial Digital do Tribunal.',
-    exigeCertificado: 'Exige e-CPF ICP-Brasil + Web Signer no portal e-SAJ; NÃO exige via Atermação Online / Juizado Especial Digital.',
+      'O peticionamento eletrônico em muitos tribunais exige certificado digital (e-CPF/e-CNPJ) com extensão Web Signer, embora o acesso e as regras para a parte sem advogado dependam do tribunal e da via utilizada (como portais específicos de Juizado Especial / peticionamento JEC).',
+    exigeCertificado: 'Em muitos tribunais exige e-CPF/e-CNPJ no peticionamento eletrônico; regras para parte sem advogado variam conforme o tribunal e o portal de Juizado Especial.',
     urlAcessoDownload: 'https://esaj.tjsp.jus.br/esaj/portal.do?servico=740000',
     labelAcessoDownload: '🌐 Portal e-SAJ / Web Signer (TJSP)',
     urlAjuda: 'https://www.tjsp.jus.br/PeticionamentoEletronico',
@@ -240,8 +240,8 @@ export const SISTEMAS_JUDICIAIS_INFO = [
     estadosUso:
       'Justiça Estadual/Juizados: PR (TJPR — amplamente usado nos Juizados, em transição para eproc), GO (TJGO — sistema principal dos Juizados e 1º grau), RR (TJRR — 1º grau e Juizados), AM (TJAM — Juizados Especiais) e BA (TJBA — Juizados Especiais).',
     comoAcessar:
-      'Acessado pelo portal projudi.tj<uf>.jus.br (ex.: projudi.tjpr.jus.br ou projudi.tjgo.jus.br). Para cidadãos sem advogado (Jus Postulandi), basta realizar a Atermação Gratuita (online ou presencial no fórum/Juizado Especial), que cria o processo no PROJUDI sem exigir certificado digital.',
-    exigeCertificado: 'Não exige via Atermação Gratuita; acesso direto como parte usa cadastro validado pelo fórum/tribunal.',
+      'Muito usado em Juizados Especiais, o PROJUDI costuma exigir cadastro presencial prévio na secretaria do fórum/juizado OU certificado digital (e-CPF) para acesso e assinatura, conforme a regra de cada tribunal.',
+    exigeCertificado: 'Costuma exigir cadastro presencial na secretaria do fórum/juizado OU certificado digital para acesso e assinatura, conforme regra do tribunal.',
     urlAcessoDownload: 'https://projudi.tjpr.jus.br/projudi/',
     labelAcessoDownload: '🌐 Acesso Web PROJUDI (ex.: TJPR)',
     urlAjuda: 'https://www.tjpr.jus.br/projudi',
@@ -255,21 +255,21 @@ export const SISTEMAS_JUDICIAIS_INFO = [
 export const GUIA_CERTIFICADO_DIGITAL_SISTEMAS = {
   titulo: '🔐 Certificado Digital: Cada sistema exige? Passo a passo para emitir e relação com o seu local',
   resumo:
-    'Para a maioria dos cidadãos em Jus Postulandi, NÃO é obrigatório comprar certificado digital pago: você pode usar a Atermação Gratuita do Juizado Especial ou a conta Gov.br (Prata/Ouro). A necessidade do certificado depende diretamente do sistema judicial adotado no seu Estado (TJ e TRF). Veja abaixo o guia completo:',
+    'Atenção: NÃO é possível abrir uma ação sem advogado e sem certificado digital em todos esses 4 sistemas indiscriminadamente. Isso depende tanto da regra legal do tipo de ação (como o Jus Postulandi nos Juizados Especiais dentro dos tetos legais e na Justiça do Trabalho) quanto da configuração específica de cada tribunal para cada sistema. Veja como funciona na prática:',
   porSistema: [
-    { sistema: 'PJe', exige: 'Opcional via Atermação / Gov.br', detalhe: 'Peticionamento direto sem atermação costuma pedir e-CPF ICP-Brasil + PJeOffice Pro (ou Gov.br Prata/Ouro nos tribunais habilitados).' },
-    { sistema: 'eproc', exige: 'Não exige no Jus Postulandi', detalhe: 'Funciona direto no navegador sem Java/assinador; aceita cadastro validado no tribunal, Gov.br ou Atermação.' },
-    { sistema: 'e-SAJ', exige: 'Exige no portal direto; NÃO na Atermação', detalhe: 'Portal e-SAJ exige e-CPF ICP-Brasil + Web Signer, mas a Atermação Online / Juizado Especial Digital dispensa certificado.' },
-    { sistema: 'PROJUDI', exige: 'Não exige via Atermação', detalhe: 'Basta procurar a Atermação gratuita (online/presencial) ou validar cadastro de parte no fórum.' }
+    { sistema: 'eproc', exige: 'Depende do tribunal (login/senha + 2FA em vários)', detalhe: 'Em várias implementações, permite acesso com login e senha (muitas vezes com autenticação em dois fatores) e cadastro como parte sem advogado quando o tribunal habilita essa modalidade (ex.: TJMG no 1º e 2º Grau com regras próprias por perfil).' },
+    { sistema: 'PJe', exige: 'Varia por tribunal (senha tem restrições)', detalhe: 'Permite login por senha em certos cenários, mas o acesso sem certificado digital costuma ter restrições (como não visualizar autos em segredo de justiça ou exigir validação prévia), e a exigência de certificado para assinatura/peticionamento varia conforme o tribunal.' },
+    { sistema: 'e-SAJ', exige: 'Exige em muitos tribunais (varia por via/JEC)', detalhe: 'O peticionamento eletrônico em muitos tribunais exige certificado digital (e-CPF/e-CNPJ), embora o acesso e as regras para a parte sem advogado dependam do tribunal e da via utilizada (como portais específicos de Juizado Especial).' },
+    { sistema: 'PROJUDI', exige: 'Cadastro presencial na secretaria OU certificado', detalhe: 'Muito usado em Juizados Especiais, costuma exigir cadastro presencial na secretaria ou certificado digital para acesso e assinatura, conforme a regra do tribunal.' }
   ],
   relacaoLocalUsuario: {
     titulo: '📍 Qual é a relação entre o Certificado Digital e o local onde você mora?',
     pontos: [
       {
         icone: '🗺️',
-        titulo: '1. O sistema do Tribunal do seu Estado (UF) define a exigência',
+        titulo: '1. Cada Tribunal (TJ/TRF) define suas próprias regras de acesso',
         texto:
-          'Cada Estado (TJ) e Região Federal (TRF) usa um sistema diferente (PJe, eproc, e-SAJ ou PROJUDI). Estados que usam eproc (como RS, SC, TO, TRF4, TRF2 e TRF6) ou PROJUDI (como PR e GO) normalmente NÃO exigem certificado pago no Jus Postulandi. Já Estados com PJe ou e-SAJ só pedem e-CPF se você quiser protocolar sozinho fora da Atermação Gratuita.'
+          'Mesmo quando um sistema permite entrar sem certificado digital, abrir ação sem advogado só é cabível nos casos permitidos em lei (Juizados Especiais dentro do teto legal, Justiça do Trabalho nos limites do jus postulandi, etc.) e conforme a configuração do tribunal do seu Estado (ex.: cadastro presencial no PROJUDI, habilitação de perfil no eproc, restrições do PJe sem certificado ou portais específicos de JEC no e-SAJ).'
       },
       {
         icone: '🇧🇷',
@@ -281,12 +281,12 @@ export const GUIA_CERTIFICADO_DIGITAL_SISTEMAS = {
         icone: '🏘️',
         titulo: '3. Cidades pequenas, zona rural ou sem posto presencial (AR)',
         texto:
-          'Você NÃO precisa viajar para a capital para emitir um certificado digital: se possuir CNH ou biometria cadastrada na Justiça Eleitoral (TSE), a validação é feita 100% online por videoconferência de qualquer lugar com internet. Se não tiver biometria no TSE/CNH, será necessário comparecer a uma Autoridade de Registro (AR) presencial (presente em cartórios, associações comerciais ou escritórios contábeis da região) — ou optar pela Atermação Gratuita no fórum da sua comarca sem precisar de certificado.'
+          'Se o tribunal do seu Estado exigir certificado digital e você morar longe da capital: caso possua CNH ou biometria cadastrada na Justiça Eleitoral (TSE), a validação pode ser feita 100% online por videoconferência. Se não tiver biometria no TSE/CNH, será necessário comparecer a uma Autoridade de Registro (AR) presencial (em cartórios, associações comerciais ou escritórios contábeis) — ou buscar atendimento gratuito na Defensoria Pública (Disque 129) ou no balcão/atermação do fórum da sua comarca.'
       }
     ]
   },
   passoAPassoEmissao: [
-    '1. Confirme se realmente precisa de certificado pago: verifique o sistema do seu Estado (TJ/TRF). Se puder usar Atermação Gratuita ou Gov.br Prata/Ouro, você não precisa gastar nada.',
+    '1. Verifique a regra do Tribunal do seu Estado (TJ/TRF) e se a sua ação admite Jus Postulandi em lei: confirme se o tribunal exige certificado digital, cadastro presencial na secretaria ou se aceita login/senha ou portal próprio de Juizado Especial.',
     '2. Escolha o tipo de e-CPF: prefira o modelo A1 (arquivo digital instalado no computador ou celular, validade de 1 ano, mais barato e simples) ou A3 (token USB/cartão/nuvem, validade de 1 a 3 anos).',
     '3. Separe os documentos obrigatórios: CPF regular na Receita Federal, documento oficial com foto (RG, CNH ou CIN) e comprovante de residência atualizado (caso solicitado).',
     '4. Contrate uma Autoridade Certificadora (AC) credenciada na ICP-Brasil e agende a validação de identidade: por videoconferência (se tiver CNH ou biometria no TSE) ou presencialmente em uma Autoridade de Registro (AR) próxima à sua cidade.',
@@ -295,17 +295,17 @@ export const GUIA_CERTIFICADO_DIGITAL_SISTEMAS = {
   comoConseguir: [
     {
       icone: '🆓',
-      titulo: '1. Alternativa 100% Gratuita — Conta Gov.br (Nível Prata ou Ouro)',
+      titulo: '1. Conta Gov.br (Nível Prata ou Ouro — Gratuito, onde habilitado)',
       texto:
-        'A conta Gov.br Prata ou Ouro oferece assinatura eletrônica avançada gratuita (Lei nº 14.063/2020), aceita no Portal Jus.br (CNJ), em diversos sistemas de Atermação Online e tribunais integrados. Basta validar pelo aplicativo Gov.br usando reconhecimento facial (CNH/TSE) ou conta bancária credenciada.',
+        'A conta Gov.br Prata ou Ouro oferece assinatura eletrônica avançada gratuita (Lei nº 14.063/2020), aceita no Portal Jus.br (CNJ) e nos tribunais que habilitam essa integração (verifique se o tribunal do seu Estado aceita para o tipo de peticionamento desejado).',
       url: 'https://www.gov.br/governodigital/pt-br/identidade/conta-gov-br',
       urlLabel: 'Criar / Elevar conta Gov.br (Gratuito)'
     },
     {
       icone: '🏛️',
-      titulo: '2. Sem Certificado Digital — Atermação Gratuita no Juizado Especial',
+      titulo: '2. Atendimento Presencial / Atermação no Juizado ou Defensoria Pública',
       texto:
-        'Em todos os 4 sistemas (PJe, eproc, e-SAJ e PROJUDI), você pode abrir sua ação sem advogado e sem certificado digital pelo serviço gratuito de Atermação (online no site do Tribunal ou presencial no fórum): um servidor reduz seu relato a termo e protocola o processo gratuitamente.',
+        'Quando a lei permite atuar sem advogado mas o sistema do tribunal exige certificado digital ou cadastro presencial na secretaria (como ocorre em vários portais e-SAJ, PJe e PROJUDI), procure a secretaria/atermação do Juizado Especial da sua comarca ou a Defensoria Pública gratuita (Disque 129).',
       url: 'https://www.jus.br/',
       urlLabel: 'Acessar Portal Unificado Jus.br (CNJ)'
     },
@@ -313,7 +313,7 @@ export const GUIA_CERTIFICADO_DIGITAL_SISTEMAS = {
       icone: '💳',
       titulo: '3. Certificado Digital ICP-Brasil (e-CPF A1 ou A3 — Pago) e Cadeias Oficiais',
       texto:
-        'Se precisar peticionar diretamente em portais que exigem ICP-Brasil: escolha uma Autoridade Certificadora credenciada, emita o e-CPF A1 (1 ano, arquivo digital) ou A3 (1 a 3 anos, token/nuvem), faça a validação por videoconferência (com CNH/TSE) ou presencial em uma AR, e consulte o repositório oficial do ITI para baixar as Cadeias da ICP-Brasil.',
+        'Para peticionar diretamente em portais que exigem ICP-Brasil: escolha uma Autoridade Certificadora credenciada, emita o e-CPF A1 (1 ano, arquivo digital) ou A3 (1 a 3 anos, token/nuvem), faça a validação por videoconferência (com CNH/TSE) ou presencial em uma AR, e consulte o repositório oficial do ITI para baixar as Cadeias da ICP-Brasil.',
       url: 'https://www.gov.br/iti/pt-br/assuntos/repositorio/cadeias-da-icp-brasil',
       urlLabel: 'Repositório Oficial — Cadeias da ICP-Brasil (ITI)'
     }
