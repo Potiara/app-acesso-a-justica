@@ -77,6 +77,7 @@ import {
 } from './data-mp.js';
 import {
   MATRIZ_COMPETENCIA_AMBIENTAL,
+  TUTELA_JURIDICA_SUJEITOS_NATUREZA,
   DEFENSORIAS_ATUACAO_AMBIENTAL,
   PRODUCAO_PROVAS_CIENTIFICAS_AMBIENTAIS,
   ORGAOS_POR_ACAO_AMBIENTAL,
@@ -1853,6 +1854,29 @@ function renderizarPublicos() {
                   </div>
                 </div>
               </details>
+
+              <details class="clean-accordion">
+                <summary>
+                  <span>${TUTELA_JURIDICA_SUJEITOS_NATUREZA.titulo}</span>
+                  <span class="accordion-hint">Ver 8 sujeitos e leis</span>
+                </summary>
+                <div class="cadunico-box">
+                  <p style="margin:0 0 8px; font-size:0.84rem; color:var(--text-secondary);">${TUTELA_JURIDICA_SUJEITOS_NATUREZA.resumo}</p>
+                  <div class="victim-rights-grid">
+                    ${TUTELA_JURIDICA_SUJEITOS_NATUREZA.itens
+                      .map(
+                        (it) => `
+                      <article class="victim-right-item">
+                        <strong>${it.icone} ${it.sujeito}</strong>
+                        <span><strong>Principais vetores de degradação:</strong> ${it.vetores}</span>
+                        <span class="victim-right-law">⚖️ <strong>Instrumentos jurídicos:</strong> ${it.instrumentos}</span>
+                      </article>
+                    `
+                      )
+                      .join('')}
+                  </div>
+                </div>
+              </details>
             </div>
           </div>`
         : ''
@@ -2214,6 +2238,42 @@ function renderizarProcessos() {
                         </details>`
                       : ''
                   }
+                  ${(() => {
+                    const itensTutela =
+                      subAtiva && pubObj.id === 'natureza_sujeito_direitos'
+                        ? TUTELA_JURIDICA_SUJEITOS_NATUREZA.itens.filter((it) =>
+                            it.subdivisoesNatureza.includes(subAtiva.id)
+                          )
+                        : TUTELA_JURIDICA_SUJEITOS_NATUREZA.itens;
+                    return `
+                      <details class="clean-accordion" ${subAtiva && pubObj.id === 'natureza_sujeito_direitos' ? 'open' : ''} style="margin-top:8px;">
+                        <summary>
+                          <span>⚖️ <strong>Instrumentos Jurídicos e Processuais de Tutela</strong>${
+                            subAtiva && pubObj.id === 'natureza_sujeito_direitos'
+                              ? ` — ${subAtiva.icone} ${subAtiva.titulo} (${itensTutela.length})`
+                              : ` (${itensTutela.length} Sujeitos de Direito da Natureza)`
+                          }</span>
+                          <span class="accordion-hint">Ver leis e precedentes</span>
+                        </summary>
+                        <div class="cadunico-box">
+                          <p style="margin:0 0 8px; font-size:0.84rem; color:var(--text-secondary);">${TUTELA_JURIDICA_SUJEITOS_NATUREZA.resumo}</p>
+                          <div class="victim-rights-grid">
+                            ${itensTutela
+                              .map(
+                                (it) => `
+                              <article class="victim-right-item">
+                                <strong>${it.icone} ${it.sujeito}</strong>
+                                <span><strong>Principais vetores:</strong> ${it.vetores}</span>
+                                <span class="victim-right-law">⚖️ <strong>Tutela jurídica:</strong> ${it.instrumentos}</span>
+                              </article>
+                            `
+                              )
+                              .join('')}
+                          </div>
+                        </div>
+                      </details>
+                    `;
+                  })()}
                   <details class="clean-accordion" style="margin-top:8px;">
                     <summary>
                       <span>${DEFENSORIAS_ATUACAO_AMBIENTAL.titulo}</span>

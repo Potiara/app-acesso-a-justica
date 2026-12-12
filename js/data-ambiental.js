@@ -50,6 +50,99 @@ export const MATRIZ_COMPETENCIA_AMBIENTAL = {
 };
 
 /**
+ * Matriz Jurídico-Ecológica: Sujeitos de Direito da Natureza × Vetores de Degradação × Instrumentos Jurídicos de Tutela
+ * Vinculada aos 6 elementos do perfil "Natureza" (nat_agua, nat_animais, nat_atmosfera_clima_luz,
+ * nat_ecossistemas_relacoes, nat_plantas_fungos, nat_solo_minerios).
+ */
+export const TUTELA_JURIDICA_SUJEITOS_NATUREZA = {
+  titulo: '⚖️ Sujeitos de Direito da Natureza: Vetores de Degradação e Instrumentos Jurídicos de Tutela',
+  resumo:
+    'Correlação técnica entre cada sujeito ecológico da Natureza, seus principais vetores de degradação e os instrumentos legais, constitucionais e processuais cabíveis no Brasil (leis federais e precedentes do STF e STJ):',
+  itens: [
+    {
+      id: 'rios_bacias_nascentes',
+      icone: '🏞️',
+      sujeito: 'Rios, Bacias Hidrográficas e Nascentes',
+      subdivisoesNatureza: ['nat_agua'],
+      vetores:
+        'Assoreamento, lançamento de efluentes domésticos/industriais, drenagem de várzeas, barramentos hidrelétricos, garimpo com mercúrio e rompimento de barragens de rejeitos.',
+      instrumentos:
+        'Ação Civil Pública (ACP); Ação Popular; enquadramento de corpos hídricos e outorga (Lei nº 9.433/1997); tutela de Áreas de Preservação Permanente (APPs) marginais; leis municipais de reconhecimento como sujeito de direito (ex.: precedentes nos rios Lajeado, Paquequer e Rio Doce / jurisprudência do STJ sobre personalidade jurídica ecocêntrica).'
+    },
+    {
+      id: 'aquiferos_aguas_subterraneas',
+      icone: '💧',
+      sujeito: 'Aquíferos e Águas Subterrâneas',
+      subdivisoesNatureza: ['nat_agua', 'nat_solo_minerios'],
+      vetores:
+        'Contaminação por agrotóxicos, nitratos, chorume de lixões e hidrocarbonetos; superexploração por poços tubulares irregulares; rebaixamento de lençol freático por mineração e intrusão salina.',
+      instrumentos:
+        'Ação Civil Pública com pedido de tutela inibitória e remediação de áreas contaminadas (Resolução CONAMA nº 420/2009); planos de recursos hídricos subterrâneos; zoneamento ecológico-econômico (ZEE); responsabilidade civil objetiva e propter rem pelo passivo ambiental.'
+    },
+    {
+      id: 'oceanos_zonas_costeiras_manguezais',
+      icone: '🌊',
+      sujeito: 'Oceanos, Zonas Costeiras e Manguezais',
+      subdivisoesNatureza: ['nat_agua', 'nat_ecossistemas_relacoes'],
+      vetores:
+        'Derramamentos de petróleo, poluição por microplásticos e petrechos fantasma, eutrofização (zonas mortas), acidificação oceânica, especulação imobiliária sobre restingas e aquicultura predatória.',
+      instrumentos:
+        'Convenção das Nações Unidas sobre o Direito do Mar (CNUDM); Lei do Gerenciamento Costeiro (Lei nº 7.661/1988); proteção integral de manguezais como APPs (Código Florestal); ACP ambiental; aplicação do princípio da precaução e reparação integral (in integrum).'
+    },
+    {
+      id: 'solos_subsolos_carsticas',
+      icone: '🪨',
+      sujeito: 'Solos, Subsolos e Formações Cársticas',
+      subdivisoesNatureza: ['nat_solo_minerios'],
+      vetores:
+        'Erosão laminar e voçorocas, compactação por maquinário, salinização, contaminação por metais pesados e POPs, impermeabilização urbana e supressão de cavidades naturais subterrâneas (cavernas).',
+      instrumentos:
+        'Política Nacional de Resíduos Sólidos (Lei nº 12.305/2010); Decreto nº 99.556/1990 (proteção do patrimônio espeleológico); exigência de EIA/RIMA e Planos de Recuperação de Áreas Degradadas (PRAD); responsabilidade penal e administrativa (Lei nº 9.605/1998).'
+    },
+    {
+      id: 'florestas_biomas_flora',
+      icone: '🌳',
+      sujeito: 'Florestas, Biomas e Flora Nativa',
+      subdivisoesNatureza: ['nat_plantas_fungos', 'nat_ecossistemas_relacoes'],
+      vetores:
+        'Desmatamento por corte raso, incêndios criminosos, grilagem, fragmentação de habitats, extração ilegal de madeira nobre e substituição por monoculturas clonais.',
+      instrumentos:
+        'Código Florestal (Lei nº 12.651/2012) — Reserva Legal e APP; Lei da Mata Atlântica (Lei nº 11.428/2006); Sistema Nacional de Unidades de Conservação (SNUC — Lei nº 9.985/2000); Ação Direta de Inconstitucionalidade (ADI) / ADPF em defesa de biomas (ex.: ADPF 760 / Fundo Clima); embargos administrativos e perdimento de bens.'
+    },
+    {
+      id: 'fauna_silvestre_aquatica_polinizadores',
+      icone: '🐾',
+      sujeito: 'Fauna Silvestre, Aquática e Polinizadores',
+      subdivisoesNatureza: ['nat_animais'],
+      vetores:
+        'Caça e tráfico ilegal, pesca de arrasto, atropelamento em rodovias, colapso de colônias por neonicotinoides, poluição sonora subaquática e introdução de espécies exóticas invasoras.',
+      instrumentos:
+        'Art. 225, § 1º, VII da CF/88 (vedação à crueldade — precedente STF na ADI 4.983); Lei de Crimes Ambientais (arts. 29 a 37); planos de ação nacional para conservação de espécies ameaçadas (PANs/ICMBio); Habeas Corpus ou ações ordinárias em favor de animais não humanos (reconhecimento de senciência e dignidade animal).'
+    },
+    {
+      id: 'atmosfera_sistema_climatico',
+      icone: '🌤️',
+      sujeito: 'Atmosfera e Sistema Climático',
+      subdivisoesNatureza: ['nat_atmosfera_clima_luz'],
+      vetores:
+        'Emissões massivas de Gases de Efeito Estufa (CO2, CH4, N2O), material particulado (MP2.5), chuva ácida (SOx/NOx) e destruição de sumidouros florestais de carbono.',
+      instrumentos:
+        'Acordo de Paris (status supralegal / direitos humanos reconhecido pelo STF na ADPF 708); Política Nacional sobre Mudança do Clima (Lei nº 12.187/2009); litigância climática via ACP e Ação Popular exigindo inventários de emissões e avaliação de impacto climático no licenciamento ambiental.'
+    },
+    {
+      id: 'corredores_ecologicos_processos_evolutivos',
+      icone: '🧬',
+      sujeito: 'Corredores Ecológicos e Processos Evolutivos',
+      subdivisoesNatureza: ['nat_ecossistemas_relacoes', 'nat_plantas_fungos', 'nat_atmosfera_clima_luz'],
+      vetores:
+        'Barreiras físicas lineares (rodovias, ferrovias, linhas de transmissão sem mitigação), isolamento genético de populações, poluição luminosa e escapes transgênicos.',
+      instrumentos:
+        'Lei do SNUC (instituição de mosaicos e corredores ecológicos); Lei de Biossegurança (Lei nº 11.105/2005); condicionantes de licenciamento ambiental (passagens de fauna e planos de manejo); tutela coletiva estrutural voltada à manutenção da resiliência e conectividade ecossistêmica.'
+    }
+  ]
+};
+
+/**
  * Guia de Acesso às Defensorias Públicas na Questão Ambiental (DPEs e DPU)
  * Legitimidade Constitucional confirmada pelo STF na ADI 3.943 (Ação Civil Pública Ambiental)
  */
