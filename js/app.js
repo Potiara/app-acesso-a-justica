@@ -32,6 +32,8 @@ import {
   REDE_PROTECAO_POR_PUBLICO,
   MEDIACAO_CONCILIACAO_TJ_INFO,
   FUNAI_SEDES_CONTATOS_INFO,
+  SUBDIVISOES_NATUREZA_ETAPA2,
+  COMPETENCIA_FEDERATIVA_POR_ACAO_AMBIENTAL,
   ehPerfilNatureza,
   publicoCasaComLista
 } from './data-direitos.js';
@@ -119,6 +121,7 @@ const state = {
 
   // Seleções das etapas (Progressive Disclosure)
   publicoSelecionadoId: null, // Determina conclusão do Passo 1
+  subdivisaoNaturezaId: '',
   processoSelecionadoId: null, // Determina conclusão do Passo 2 (desbloqueando Passos 3, 4 e 5)
 
   // Filtros do Passo 2 e Passo 4
@@ -224,6 +227,7 @@ function limparTodosOsRastrosLGPD() {
 
   // Reseta completamente o estado em memória e a Máquina de Estados Finitos
   state.publicoSelecionadoId = null;
+  state.subdivisaoNaturezaId = '';
   state.processoSelecionadoId = null;
   state.activeMainView = 'fluxo';
   state.mostrarObservatoriosPasso32 = false;
@@ -1802,6 +1806,15 @@ function renderizarPublicos() {
                   <p style="margin:0 0 8px; font-size:0.84rem; color:var(--text-secondary);">
                     <strong>Base Legal:</strong> ${MATRIZ_COMPETENCIA_AMBIENTAL.baseLegal}
                   </p>
+                  ${
+                    MATRIZ_COMPETENCIA_AMBIENTAL.exemploPraticoEstado
+                      ? `<div style="margin:0 0 10px; padding:10px 12px; background:#fffbeb; border:1px solid #f59e0b; border-left:4px solid #d97706; border-radius:8px; font-size:0.83rem; color:#78350f; line-height:1.45;">
+                          <strong>${MATRIZ_COMPETENCIA_AMBIENTAL.exemploPraticoEstado.titulo}</strong><br />
+                          ✅ ${MATRIZ_COMPETENCIA_AMBIENTAL.exemploPraticoEstado.aceitaEstado}<br />
+                          🚫 ${MATRIZ_COMPETENCIA_AMBIENTAL.exemploPraticoEstado.naoAceitaEstado}
+                        </div>`
+                      : ''
+                  }
                   <div class="victim-rights-grid">
                     ${MATRIZ_COMPETENCIA_AMBIENTAL.regras
                       .map(
@@ -1895,6 +1908,9 @@ function renderizarPublicos() {
 function selecionarPublico(id) {
   const mudouPublico = state.publicoSelecionadoId !== id;
   state.publicoSelecionadoId = id;
+  if (mudouPublico) {
+    state.subdivisaoNaturezaId = '';
+  }
 
   if (mudouPublico && state.processoSelecionadoId) {
     const procAtual = TIPOS_PROCESSOS.find((p) => p.id === state.processoSelecionadoId);
@@ -2141,32 +2157,99 @@ function renderizarProcessos() {
         </p>
         ${
           isNatureza
-            ? `<details class="clean-accordion" style="margin-top:10px;">
-                <summary>
-                  <span>${DEFENSORIAS_ATUACAO_AMBIENTAL.titulo}</span>
-                  <span class="accordion-hint">Ver núcleos ambientais da DPE e DPU</span>
-                </summary>
-                <div class="cadunico-box">
-                  <p style="margin:0 0 8px; font-size:0.86rem;">${DEFENSORIAS_ATUACAO_AMBIENTAL.resumo}</p>
-                  <div class="victim-rights-grid">
-                    ${DEFENSORIAS_ATUACAO_AMBIENTAL.nucleos
-                      .map(
-                        (n) => `
-                      <div class="victim-right-item">
-                        <strong>🏛️ ${n.esfera} — ${n.nome}</strong>
-                        <span>${n.atuacao}</span>
-                        <span class="victim-right-law">📞 ${n.acesso}</span>
-                      </div>
-                    `
-                      )
-                      .join('')}
+            ? (() => {
+                const subOpcoes = SUBDIVISOES_NATUREZA_ETAPA2[pubObj.id] || [];
+                const subAtiva = subOpcoes.find((s) => s.id === state.subdivisaoNaturezaId) || null;
+                return `
+                  <div style="margin:10px 0 8px; padding:12px 14px; background:var(--bg-surface); border:1.5px solid var(--color-dpe); border-radius:10px;">
+                    <strong style="display:block; margin-bottom:6px; font-size:0.92rem; color:var(--color-dpe-text);">
+                      ${
+                        pubObj.id === 'natureza_sujeito_direitos'
+                          ? '🌎 Escolha o elemento da Natureza (ordem alfabética):'
+                          : '🚨 Escolha o grupo de Vetor de Degradação / Problema Ambiental:'
+                      }
+                    </strong>
+                    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                      <button
+                        type="button"
+                        class="btn-sm ${!subAtiva ? 'btn-primary' : 'btn-secondary'}"
+                        data-subdiv-nat=""
+                      >
+                        🌿 Ver todos (${subOpcoes.length})
+                      </button>
+                      ${subOpcoes
+                        .map(
+                          (sub) => `
+                        <button
+                          type="button"
+                          class="btn-sm ${subAtiva && subAtiva.id === sub.id ? 'btn-primary' : 'btn-secondary'}"
+                          data-subdiv-nat="${sub.id}"
+                        >
+                          ${sub.icone} ${sub.titulo}
+                        </button>
+                      `
+                        )
+                        .join('')}
+                    </div>
+                    ${
+                      subAtiva
+                        ? `<div style="padding:9px 12px; background:var(--color-dpe-bg); border-left:4px solid var(--color-dpe); border-radius:8px; font-size:0.84rem; line-height:1.45;">
+                            <strong>${subAtiva.icone} ${subAtiva.titulo}:</strong> ${subAtiva.resumo}<br />
+                            <span style="display:inline-block; margin-top:4px;"><strong>⚖️ Responsabilidade (Município / Estado / Federal):</strong> ${subAtiva.competencia}</span>
+                          </div>`
+                        : `<p style="margin:0; font-size:0.82rem; color:var(--text-secondary);">Clique em uma das opções acima para destacar primeiro as ações mais diretamente ligadas a ela — todos os demais resultados da Natureza continuam visíveis logo abaixo.</p>`
+                    }
                   </div>
-                </div>
-              </details>`
+                  ${
+                    MATRIZ_COMPETENCIA_AMBIENTAL.exemploPraticoEstado
+                      ? `<details class="clean-accordion" style="margin-top:8px;">
+                          <summary>
+                            <span>⚖️ <strong>Quem recebe a denúncia? Município, Estado ou Governo Federal</strong> (ex.: o que o SISEMA-MG aceita e o que NÃO aceita)</span>
+                            <span class="accordion-hint">Ver divisão prática</span>
+                          </summary>
+                          <div class="cadunico-box" style="font-size:0.84rem; line-height:1.45;">
+                            <p style="margin:0 0 6px;">✅ ${MATRIZ_COMPETENCIA_AMBIENTAL.exemploPraticoEstado.aceitaEstado}</p>
+                            <p style="margin:0; padding:8px 10px; background:#fffbeb; border-left:4px solid #d97706; border-radius:6px; color:#78350f;">🚫 ${MATRIZ_COMPETENCIA_AMBIENTAL.exemploPraticoEstado.naoAceitaEstado}</p>
+                          </div>
+                        </details>`
+                      : ''
+                  }
+                  <details class="clean-accordion" style="margin-top:8px;">
+                    <summary>
+                      <span>${DEFENSORIAS_ATUACAO_AMBIENTAL.titulo}</span>
+                      <span class="accordion-hint">Ver núcleos ambientais da DPE e DPU</span>
+                    </summary>
+                    <div class="cadunico-box">
+                      <p style="margin:0 0 8px; font-size:0.86rem;">${DEFENSORIAS_ATUACAO_AMBIENTAL.resumo}</p>
+                      <div class="victim-rights-grid">
+                        ${DEFENSORIAS_ATUACAO_AMBIENTAL.nucleos
+                          .map(
+                            (n) => `
+                          <div class="victim-right-item">
+                            <strong>🏛️ ${n.esfera} — ${n.nome}</strong>
+                            <span>${n.atuacao}</span>
+                            <span class="victim-right-law">📞 ${n.acesso}</span>
+                          </div>
+                        `
+                          )
+                          .join('')}
+                      </div>
+                    </div>
+                  </details>
+                `;
+              })()
             : ''
         }
       </div>
     `;
+
+    statusEl.querySelectorAll('[data-subdiv-nat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.getAttribute('data-subdiv-nat') || '';
+        state.subdivisaoNaturezaId = state.subdivisaoNaturezaId === val ? '' : val;
+        renderizarProcessos();
+      });
+    });
   } else {
     statusEl.innerHTML = 'Selecione primeiro um público-alvo na Etapa 1.';
   }
@@ -2190,84 +2273,139 @@ function renderizarProcessos() {
     return;
   }
 
-  container.innerHTML = filtrados
-    .map((proc, idx) => {
-      const esferaInfo = ESFERAS_INFO[proc.esfera] || ESFERAS_INFO.DPE;
-      const selecionado = proc.id === state.processoSelecionadoId;
-      const isMaisPrioritario = idx === 0 && Boolean(state.publicoSelecionadoId) && !state.termoBuscaProcesso.trim();
+  const renderizarCardProcesso = (proc, idx, isGrupoDireto = true) => {
+    const esferaInfo = ESFERAS_INFO[proc.esfera] || ESFERAS_INFO.DPE;
+    const selecionado = proc.id === state.processoSelecionadoId;
+    const isMaisPrioritario = isGrupoDireto && idx === 0 && Boolean(state.publicoSelecionadoId) && !state.termoBuscaProcesso.trim();
+    const compFed = COMPETENCIA_FEDERATIVA_POR_ACAO_AMBIENTAL[proc.id];
 
-      const publicosNomes = proc.publicos
-        .map((pid) => {
-          const p = PUBLICOS_ALVO.find((item) => item.id === pid);
-          return p ? `${p.icone} ${p.nome}` : '';
-        })
-        .filter(Boolean);
+    const publicosNomes = proc.publicos
+      .map((pid) => {
+        const p = PUBLICOS_ALVO.find((item) => item.id === pid);
+        return p ? `${p.icone} ${p.nome}` : '';
+      })
+      .filter(Boolean);
 
-      return `
-        <article class="processo-card ${selecionado ? 'selected' : ''}" data-processo-card="${proc.id}">
-          <div class="processo-header">
-            <div class="processo-badges">
-              ${isMaisPrioritario ? '<span class="badge badge-dpe">⭐ Mais Prioritário para este Perfil</span>' : ''}
-              <span class="badge ${esferaInfo.badgeClass}" title="${esferaInfo.nome}">
-                🏛️ Indicado: ${esferaInfo.sigla} (${proc.esfera === 'DPU' ? 'Justiça Federal' : proc.esfera === 'DPE' ? 'Justiça Estadual/DF' : 'Estadual ou Federal'})
-              </span>
-              <span class="badge badge-neutral">📂 Área: ${proc.area}</span>
-              ${proc.urgente ? '<span class="badge badge-urgente">⚡ Aceita Pedido Liminar de Urgência</span>' : ''}
-            </div>
-
-            <button
-              type="button"
-              class="btn-listen-inline"
-              data-tts-processo="${proc.id}"
-              aria-label="Ouvir explicação da ação ${proc.titulo}"
-            >
-              🔊 Ouvir
-            </button>
-          </div>
-
-          <h3 class="processo-title">${proc.titulo}</h3>
-          <p class="processo-legal-term">Nome técnico da ação: ${proc.termoJuridico}</p>
-
-          <div class="processo-body">
-            <p><strong>Quando procurar orientação/denúncia:</strong> ${proc.quandoProcurar}</p>
-            <p><strong>Como os órgãos atuam:</strong> ${proc.comoFunciona}</p>
+    return `
+      <article class="processo-card ${selecionado ? 'selected' : ''}" data-processo-card="${proc.id}">
+        <div class="processo-header">
+          <div class="processo-badges">
+            ${isMaisPrioritario ? '<span class="badge badge-dpe">⭐ Mais Prioritário para este Perfil</span>' : ''}
+            <span class="badge ${esferaInfo.badgeClass}" title="${esferaInfo.nome}">
+              🏛️ Indicado: ${esferaInfo.sigla} (${proc.esfera === 'DPU' ? 'Justiça Federal' : proc.esfera === 'DPE' ? 'Justiça Estadual/DF' : 'Estadual ou Federal'})
+            </span>
             ${
-              ORGAOS_POR_ACAO_AMBIENTAL[proc.id]
-                ? `<div class="env-organs-tag"><strong>🎯 Órgãos indicados:</strong> ${ORGAOS_POR_ACAO_AMBIENTAL[proc.id]}</div>`
+              compFed
+                ? compFed.esferas.map((esf) => `<span class="badge badge-dpe" style="background:#0f766e; color:#fff;">${esf}</span>`).join('')
                 : ''
             }
-            ${BASE_LEGAL_POR_PROCESSO[proc.id]
-          ? `<div class="legal-basis-tag">
-                    <div><strong>⚖️ Base Legal:</strong> ${BASE_LEGAL_POR_PROCESSO[proc.id].leis}</div>
-                    ${BASE_LEGAL_POR_PROCESSO[proc.id].prazoLimite
-            ? `<div style="margin-top:4px;"><strong>⏳ Prazo-Limite:</strong> ${BASE_LEGAL_POR_PROCESSO[proc.id].prazoLimite}</div>`
-            : ''
+            <span class="badge badge-neutral">📂 Área: ${proc.area}</span>
+            ${proc.urgente ? '<span class="badge badge-urgente">⚡ Aceita Pedido Liminar de Urgência</span>' : ''}
+          </div>
+
+          <button
+            type="button"
+            class="btn-listen-inline"
+            data-tts-processo="${proc.id}"
+            aria-label="Ouvir explicação da ação ${proc.titulo}"
+          >
+            🔊 Ouvir
+          </button>
+        </div>
+
+        <h3 class="processo-title">${proc.titulo}</h3>
+        <p class="processo-legal-term">Nome técnico da ação: ${proc.termoJuridico}</p>
+
+        <div class="processo-body">
+          <p><strong>Quando procurar orientação/denúncia:</strong> ${proc.quandoProcurar}</p>
+          <p><strong>Como os órgãos atuam:</strong> ${proc.comoFunciona}</p>
+          ${
+            compFed
+              ? `<div style="margin:6px 0; padding:8px 10px; background:var(--color-dpu-bg); border-left:4px solid var(--color-dpu); border-radius:6px; font-size:0.84rem;">
+                  <strong>⚖️ Responsabilidade (Município / Estado / Federal):</strong> ${compFed.detalhe}
+                </div>`
+              : ''
           }
-                  </div>`
+          ${
+            ORGAOS_POR_ACAO_AMBIENTAL[proc.id]
+              ? `<div class="env-organs-tag"><strong>🎯 Órgãos indicados:</strong> ${ORGAOS_POR_ACAO_AMBIENTAL[proc.id]}</div>`
+              : ''
+          }
+          ${BASE_LEGAL_POR_PROCESSO[proc.id]
+        ? `<div class="legal-basis-tag">
+                  <div><strong>⚖️ Base Legal:</strong> ${BASE_LEGAL_POR_PROCESSO[proc.id].leis}</div>
+                  ${BASE_LEGAL_POR_PROCESSO[proc.id].prazoLimite
+          ? `<div style="margin-top:4px;"><strong>⏳ Prazo-Limite:</strong> ${BASE_LEGAL_POR_PROCESSO[proc.id].prazoLimite}</div>`
           : ''
         }
-          </div>
+                </div>`
+        : ''
+      }
+        </div>
 
-          <div class="unidade-servicos" aria-label="Públicos beneficiados nesta ação">
-            ${publicosNomes.map((nome) => `<span class="servico-tag">${nome}</span>`).join('')}
-          </div>
+        <div class="unidade-servicos" aria-label="Públicos beneficiados nesta ação">
+          ${publicosNomes.map((nome) => `<span class="servico-tag">${nome}</span>`).join('')}
+        </div>
 
-          <div class="processo-actions">
-            <span style="font-size:0.82rem; color:var(--text-muted);">
-              Critério: ${esferaInfo.criterioRenda} • 📋 Lista de documentos disponível no Passo 4
-            </span>
-            <button
-              type="button"
-              class="btn-primary btn-sm"
-              data-selecionar-processo="${proc.id}"
-            >
-              ${selecionado ? '✅ Ação selecionada • Ver Mapa (Passo 3.1) e Documentos (Passo 4) →' : '🗺️ Selecionar ação e avançar para 3.1 Localização →'}
-            </button>
-          </div>
-        </article>
-      `;
-    })
-    .join('');
+        <div class="processo-actions">
+          <span style="font-size:0.82rem; color:var(--text-muted);">
+            Critério: ${esferaInfo.criterioRenda} • 📋 Lista de documentos disponível no Passo 4
+          </span>
+          <button
+            type="button"
+            class="btn-primary btn-sm"
+            data-selecionar-processo="${proc.id}"
+          >
+            ${selecionado ? '✅ Ação selecionada • Ver Mapa (Passo 3.1) e Documentos (Passo 4) →' : '🗺️ Selecionar ação e avançar para 3.1 Localização →'}
+          </button>
+        </div>
+      </article>
+    `;
+  };
+
+  if (pubObj && ehPerfilNatureza(pubObj.id)) {
+    const subOpcoes = SUBDIVISOES_NATUREZA_ETAPA2[pubObj.id] || [];
+    const subAtiva = subOpcoes.find((s) => s.id === state.subdivisaoNaturezaId) || null;
+    const idsDiretos = subAtiva
+      ? subAtiva.processosDiretos
+      : (PRIORIDADE_ACOES_POR_PUBLICO[pubObj.id] || []).slice(0, 4);
+
+    const grupoDireto = filtrados
+      .filter((p) => idsDiretos.includes(p.id))
+      .sort((a, b) => idsDiretos.indexOf(a.id) - idsDiretos.indexOf(b.id));
+    const grupoMenorCorrelacao = filtrados.filter((p) => !idsDiretos.includes(p.id));
+
+    container.innerHTML = `
+      <div style="grid-column:1 / -1; margin:4px 0 2px;">
+        <h3 style="margin:0 0 4px; font-size:1.02rem; color:var(--color-dpe-text);">
+          🎯 Mais diretamente ligados à sua escolha (${grupoDireto.length})
+        </h3>
+        <p style="margin:0; font-size:0.83rem; color:var(--text-secondary);">
+          ${subAtiva ? `Resultados prioritários para <strong>${subAtiva.icone} ${subAtiva.titulo}</strong>:` : `Resultados mais diretamente ligados a <strong>${pubObj.nome}</strong>:`}
+        </p>
+      </div>
+      ${grupoDireto.map((proc, idx) => renderizarCardProcesso(proc, idx, true)).join('')}
+      ${
+        grupoMenorCorrelacao.length > 0
+          ? `
+            <div style="grid-column:1 / -1; margin:16px 0 2px; padding-top:12px; border-top:2px dashed var(--border-color);">
+              <h3 style="margin:0 0 4px; font-size:0.98rem; color:var(--text-secondary);">
+                🌿 Outros resultados relacionados à Natureza — menor correlação direta (${grupoMenorCorrelacao.length})
+              </h3>
+              <p style="margin:0; font-size:0.82rem; color:var(--text-secondary);">
+                Todas as demais ações ambientais disponíveis (incluindo temas complementares de ambos os perfis de Natureza):
+              </p>
+            </div>
+            ${grupoMenorCorrelacao.map((proc, idx) => renderizarCardProcesso(proc, idx, false)).join('')}
+          `
+          : ''
+      }
+    `;
+  } else {
+    container.innerHTML = filtrados
+      .map((proc, idx) => renderizarCardProcesso(proc, idx, true))
+      .join('');
+  }
 
   // Eventos de áudio (TTS)
   container.querySelectorAll('[data-tts-processo]').forEach((btn) => {

@@ -92,11 +92,11 @@ export function publicoCasaComLista(listaPublicos, publicoId) {
 export const PUBLICOS_ALVO = [
   {
     id: 'natureza_sujeito_direitos',
-    nome: 'Sujeito de Direitos da Natureza — Brasil',
+    nome: 'Natureza',
     icone: '🌎',
-    descricaoCurta: 'Biomas, florestas, rios, nascentes, mangues, oceanos, fauna silvestre, animais domésticos, Unidades de Conservação e territórios vivos.',
+    descricaoCurta: 'Água, Animais, Atmosfera/Clima & Luz, Ecossistemas Terrestres, Plantas & Fungos, Solo & Minérios — sujeitos de direitos próprios (CF/88 art. 225).',
     explicacaoSimples:
-      'A natureza é sujeito de direitos próprios, com personalidade jurídica. Tem valor intrínseco, coletivo, atemporal. Dê sua voz a ela. Este subperfil protege diretamente biomas, águas, fauna e ecossistemas brasileiros (CF/88 art. 225), acionando IBAMA, ICMBio, MPF (4ª CCR), MPEs (CAOMA/GAEMA), Defensorias (ADI 3.943/STF) e OEMAs — de forma gratuita, sem limite de renda e com opção de anonimato.',
+      'A natureza é sujeito de direitos próprios, com personalidade jurídica. Tem valor intrínseco, coletivo, atemporal. Dê sua voz a ela. Escolha abaixo qual elemento da Natureza precisa de proteção (Água, Animais, Atmosfera/Clima & Luz, Ecossistemas Terrestres, Plantas & Fungos ou Solo & Minérios) e veja claramente se a responsabilidade é do Município, do Estado ou do Governo Federal.',
     destaque: true
   },
   {
@@ -1811,4 +1811,209 @@ export const FUNAI_SEDES_CONTATOS_INFO = {
   ],
   canaisApoioIndigena:
     'Apoio jurídico e emergencial complementar: DPU — GT Povos Indígenas (0800 644 4048 • WhatsApp (61) 3318-7617 • OGES Garimpo: oges.dpu.def.br) • MPF 6ª Câmara (apps.mpf.mp.br/ouvidoria) • Saúde Indígena SESAI/DSEI (Disque 136) • Invasão/garimpo em flagrante: Polícia Federal (194), IBAMA (0800 061 8080) e Disque 100.'
+};
+
+/**
+ * Subdivisões Clicáveis da Etapa 2 para os 2 Perfis Ambientais:
+ * - "Natureza" (6 opções em ordem alfabética: Água, Animais, Atmosfera/Clima & Luz, Ecossistemas Terrestres, Plantas & Fungos, Solo & Minérios)
+ * - "Vetores de Degradação e Problemas Ambientais" (5 grandes grupos simplificados)
+ */
+export const SUBDIVISOES_NATUREZA_ETAPA2 = {
+  natureza_sujeito_direitos: [
+    {
+      id: 'nat_agua',
+      icone: '💧',
+      titulo: 'Água',
+      resumo: 'Rios, córregos, nascentes, lagoas, aquíferos, poços, mangues, oceanos, pesca e lançamento de esgoto/efluentes.',
+      competencia: 'Município (esgoto local/drenagem) • Estado (rios estaduais, outorga/IGAM/OEMA) • Governo Federal (rios federais/ANA, mar/Marinha, IBAMA)',
+      processosDiretos: [
+        'poluicao_agua_ar_agrotoxicos_residuos',
+        'poluicao_sonora_arborizacao_esgoto_urbano',
+        'desastres_barragens_racismo_ambiental'
+      ]
+    },
+    {
+      id: 'nat_animais',
+      icone: '🐾',
+      titulo: 'Animais',
+      resumo: 'Fauna silvestre (tráfico, cativeiro ilegal, caça predatória, pesca no defeso) e animais domésticos (maus-tratos, abandono).',
+      competencia: 'Município (domésticos/CCZ) • Estado (OEMA/IEF/CETAS, PM Ambiental, Polícia Civil 197) • Governo Federal (IBAMA, ICMBio, Polícia Federal)',
+      processosDiretos: [
+        'maus_tratos_animais_trafico_fauna',
+        'denuncia_desmatamento_garimpo_queimadas'
+      ]
+    },
+    {
+      id: 'nat_atmosfera_clima_luz',
+      icone: '🌤️',
+      titulo: 'Atmosfera, Clima & Luz',
+      resumo: 'Poluição do ar (MP2.5/MP10, fumaça, chuva ácida), gases de efeito estufa (GEE), poluição luminosa, sonora e eventos climáticos extremos.',
+      competencia: 'Município (poluição sonora/luminosa urbana) • Estado (emissões industriais/OEMA) • Governo Federal (IBAMA, Defesa Civil/CEMADEN, MPF)',
+      processosDiretos: [
+        'poluicao_agua_ar_agrotoxicos_residuos',
+        'poluicao_sonora_arborizacao_esgoto_urbano',
+        'desastres_barragens_racismo_ambiental',
+        'seguranca_alimentar_desastres_calamidades'
+      ]
+    },
+    {
+      id: 'nat_ecossistemas_relacoes',
+      icone: '🌳',
+      titulo: 'Ecossistemas Terrestres & Relações Ecológicas',
+      resumo: 'Biomas, APPs, Reserva Legal, Unidades de Conservação, corredores ecológicos, espécies exóticas invasoras e equilíbrio ecológico.',
+      competencia: 'Município (áreas verdes urbanas) • Estado (UCs estaduais, APP/RL, OEMA/IEF) • Governo Federal (UCs federais/ICMBio, TIs/FUNAI, IBAMA)',
+      processosDiretos: [
+        'denuncia_desmatamento_garimpo_queimadas',
+        'licenciamento_obras_impacto_ambiental',
+        'direitos_povos_indigenas_territorio',
+        'maus_tratos_animais_trafico_fauna'
+      ]
+    },
+    {
+      id: 'nat_plantas_fungos',
+      icone: '🍄',
+      titulo: 'Plantas & Fungos',
+      resumo: 'Florestas nativas, supressão vegetal, corte de árvores, carvoarias/madeira ilegal, queimadas, biopirataria e fungos/patógenos.',
+      competencia: 'Município (poda/corte de árvores urbanas — SEMMA) • Estado (zona rural/APP/RL/carvão — OEMA/IEF) • Governo Federal (IBAMA/DOF, ICMBio, MAPA)',
+      processosDiretos: [
+        'denuncia_desmatamento_garimpo_queimadas',
+        'poluicao_sonora_arborizacao_esgoto_urbano',
+        'licenciamento_obras_impacto_ambiental'
+      ]
+    },
+    {
+      id: 'nat_solo_minerios',
+      icone: '🪨',
+      titulo: 'Solo & Minérios',
+      resumo: 'Mineração e garimpo ilegais, barragens de rejeitos, contaminação do solo, erosão/voçorocas, lixões e resíduos sólidos.',
+      competencia: 'Município (lixo urbano/entulho/lava-jato local) • Estado (licenciamento mineral/aterros/OEMA/FEAM) • Governo Federal (ANM, IBAMA, PF, DPU/OGES)',
+      processosDiretos: [
+        'denuncia_desmatamento_garimpo_queimadas',
+        'desastres_barragens_racismo_ambiental',
+        'poluicao_agua_ar_agrotoxicos_residuos',
+        'direitos_catadores_materiais_reciclaveis'
+      ]
+    }
+  ],
+  natureza_vetores_degradacao: [
+    {
+      id: 'vet_poluicao_quimica',
+      icone: '☣️',
+      titulo: 'Poluição Química e Toxicológica',
+      resumo:
+        'Agrotóxicos e biocidas (herbicidas, inseticidas/neonicotinoides, fungicidas, rodenticidas); metais pesados (mercúrio, chumbo, cádmio, arsênio, cromo, zinco); POPs/PCBs/PFAS; hidrocarbonetos/petróleo/COVs; fármacos e desreguladores endócrinos; fertilizantes sintéticos (nitratos/fosfatos e eutrofização).',
+      competencia: 'Estado (OEMA + Defesa Agropecuária/IMA para agrotóxicos) • Governo Federal (IBAMA, ANP, Marinha, ANVISA, MAPA, ANM, ANA)',
+      processosDiretos: [
+        'poluicao_agua_ar_agrotoxicos_residuos',
+        'desastres_barragens_racismo_ambiental',
+        'denuncia_desmatamento_garimpo_queimadas'
+      ]
+    },
+    {
+      id: 'vet_poluicao_fisica_radiacao',
+      icone: '☢️',
+      titulo: 'Poluição Física, Resíduos Sólidos e Radiação',
+      resumo:
+        'Plásticos/microplásticos/redes fantasma; resíduos industriais e urbanos (lixões, chorume, entulho, lixo eletrônico/REEE, rejeitos de barragens); material particulado (MP2.5, MP10, SOx, NOx, chuva ácida); poluição térmica; poluição sonora/vibracional (inclusive subaquática); poluição luminosa; contaminação radioativa.',
+      competencia: 'Município (poluição sonora/luminosa urbana, lixo/entulho, lava-jato local) • Estado (OEMA/aterros/MTR) • Governo Federal (CNEN para radiação, IBAMA, Marinha, ANEEL, SINIR)',
+      processosDiretos: [
+        'poluicao_agua_ar_agrotoxicos_residuos',
+        'poluicao_sonora_arborizacao_esgoto_urbano',
+        'direitos_catadores_materiais_reciclaveis',
+        'desastres_barragens_racismo_ambiental'
+      ]
+    },
+    {
+      id: 'vet_alteracoes_territorio_solo',
+      icone: '⛰️',
+      titulo: 'Alterações Físicas do Território e Uso do Solo',
+      resumo:
+        'Fogo e queimadas antrópicas (incêndios florestais, pastagens, turfeiras); desmatamento, corte raso e grilagem; mineração e extrativismo predatório (lavra, dragagem, rebaixamento de lençol, ruptura de barragens); impermeabilização, erosão, voçorocas e desertificação; alterações hidrológicas artificiais (hidrelétricas, transposição, aquíferos/intrusão salina).',
+      competencia: 'Município (parcelamento/erosão urbana) • Estado (APP/RL/estradas rurais/poços — OEMA/IEF/IGAM) • Governo Federal (IBAMA, ANM, ANA, ANEEL, SFB, FUNAI, Defesa Civil)',
+      processosDiretos: [
+        'denuncia_desmatamento_garimpo_queimadas',
+        'licenciamento_obras_impacto_ambiental',
+        'desastres_barragens_racismo_ambiental',
+        'direitos_povos_indigenas_territorio'
+      ]
+    },
+    {
+      id: 'vet_perturbacoes_climaticas',
+      icone: '🌡️',
+      titulo: 'Perturbações Climáticas e Atmosféricas',
+      resumo:
+        'Emissões de Gases de Efeito Estufa — GEE (CO2, metano CH4, óxido nitroso N2O e gases fluorados); acidificação oceânica (corais e moluscos); eventos climáticos extremos induzidos (ondas de calor, secas prolongadas, tempestades severas e elevação do nível do mar).',
+      competencia: 'Município (Defesa Civil local) • Estado (OEMA/emissões industriais, MPE) • Governo Federal (IBAMA, ICMBio, CEMADEN/Defesa Civil 199, MPF, DPU)',
+      processosDiretos: [
+        'desastres_barragens_racismo_ambiental',
+        'seguranca_alimentar_desastres_calamidades',
+        'poluicao_agua_ar_agrotoxicos_residuos'
+      ]
+    },
+    {
+      id: 'vet_pressoes_biologicas_geneticas',
+      icone: '🧬',
+      titulo: 'Pressões Biológicas e Genéticas',
+      resumo:
+        'Espécies exóticas invasoras (ex.: javali, mexilhão-dourado, capim-gordura); superexploração de espécies (caça ilegal, tráfico de animais silvestres, pesca de arrasto, extração de madeira nobre); poluição genética e patógenos (escapes de OGMs sem contenção, monoculturas clonais, zoonoses e fungos como quitridiomicose).',
+      competencia: 'Município (CCZ/zoonoses locais) • Estado (OEMA/IEF + Defesa Agropecuária) • Governo Federal (IBAMA, ICMBio, MAPA, CTNBio para OGMs, MPA, ANVISA, PF)',
+      processosDiretos: [
+        'maus_tratos_animais_trafico_fauna',
+        'denuncia_desmatamento_garimpo_queimadas',
+        'poluicao_agua_ar_agrotoxicos_residuos'
+      ]
+    }
+  ]
+};
+
+/**
+ * Competência Federativa Explícita (Município vs. Estado vs. Governo Federal — LC nº 140/2011)
+ * para cada ação ambiental exibida na Etapa 2
+ */
+export const COMPETENCIA_FEDERATIVA_POR_ACAO_AMBIENTAL = {
+  denuncia_desmatamento_garimpo_queimadas: {
+    esferas: ['🏛️ Estado', '🇧🇷 Governo Federal'],
+    detalhe:
+      'Estado (OEMA/IEF/SISEMA): zona rural, APP, Reserva Legal, carvoarias e UCs estaduais. Governo Federal (IBAMA/ICMBio/ANM/FUNAI/PF): Parques Nacionais, Terras Indígenas, garimpo ilegal, fronteiras e florestas da União.'
+  },
+  poluicao_agua_ar_agrotoxicos_residuos: {
+    esferas: ['🏙️ Município', '🏛️ Estado', '🇧🇷 Governo Federal'],
+    detalhe:
+      'Município (SEMMA): esgoto local, lixo urbano e lava-jato fora de posto. Estado (OEMA/FEAM/IGAM): indústrias, aterros, efluentes e poços; atenção: aplicação irregular de agrotóxicos vai para a Defesa Agropecuária (ex.: IMA-MG) e MAPA (não ao SISEMA). Governo Federal (IBAMA/ANA/ANP/ANVISA/CNEN): rios federais, petróleo, radiação e poluição interestadual.'
+  },
+  maus_tratos_animais_trafico_fauna: {
+    esferas: ['🏙️ Município', '🏛️ Estado', '🇧🇷 Governo Federal'],
+    detalhe:
+      'Município/Polícia (190/197): maus-tratos a animais domésticos. Estado (OEMA/IEF/PM Ambiental): cativeiro, caça e maus-tratos no território estadual. Governo Federal (IBAMA/ICMBio/PF/PRF): tráfico interestadual/internacional de fauna silvestre e pesca ilegal em águas federais.'
+  },
+  licenciamento_obras_impacto_ambiental: {
+    esferas: ['🏙️ Município', '🏛️ Estado', '🇧🇷 Governo Federal'],
+    detalhe:
+      'Município (SEMMA): obras e empreendimentos de impacto local. Estado (OEMA/SISEMA): estradas rurais, indústrias, mineração/abatedouros licenciados pelo Estado. Governo Federal (IBAMA/ANM/ANEEL): grandes obras interestaduais, hidrelétricas federais, rodovias BR e áreas da União.'
+  },
+  desastres_barragens_racismo_ambiental: {
+    esferas: ['🏙️ Município', '🏛️ Estado', '🇧🇷 Governo Federal'],
+    detalhe:
+      'Município: Defesa Civil local e áreas de risco urbanas. Estado (OEMA/FEAM/MPE/DPE): licenciamento e fiscalização de barragens e reparação estadual. Governo Federal (ANM/ANA/IBAMA/Defesa Civil Nacional/MPF/DPU): barragens de mineração, rios federais e calamidades de grande porte.'
+  },
+  poluicao_sonora_arborizacao_esgoto_urbano: {
+    esferas: ['🏙️ Município (Prioritário)'],
+    detalhe:
+      'Responsabilidade primária do Município (Prefeitura / SEMMA / Guarda Municipal / PM 190): poda e corte de árvores urbanas, poluição sonora urbana, lava-jato fora de posto de combustível e esgoto/entulho local. Atenção: órgãos estaduais como o SISEMA-MG NÃO aceitam essas denúncias municipais.'
+  },
+  direitos_povos_indigenas_territorio: {
+    esferas: ['🇧🇷 Governo Federal (Prioritário)'],
+    detalhe:
+      'Governo Federal (FUNAI, Polícia Federal, IBAMA, MPF 6ª CCR e DPU/OGES): proteção de Terras Indígenas contra invasões, garimpo e crimes ambientais.'
+  },
+  direitos_catadores_materiais_reciclaveis: {
+    esferas: ['🏙️ Município', '🏛️ Estado', '🇧🇷 Governo Federal'],
+    detalhe:
+      'Município: coleta seletiva e gestão de resíduos urbanos. Estado (OEMA/MPE/DPE): encerramento de lixões e MTR. Governo Federal (SINIR/MMA, MPT e DPU): Política Nacional de Resíduos Sólidos e logística reversa.'
+  },
+  seguranca_alimentar_desastres_calamidades: {
+    esferas: ['🏙️ Município', '🏛️ Estado', '🇧🇷 Governo Federal'],
+    detalhe:
+      'Município (CRAS/Defesa Civil 199): acolhimento imediato e benefícios eventuais. Estado (Defesa Civil Estadual/DPE/MPE) e Governo Federal (MIDR/CEMADEN/DPU): resposta a secas, enchentes e desastres climáticos.'
+  }
 };

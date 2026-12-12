@@ -12,31 +12,38 @@
  * Fundamentada na CF/88 (arts. 23 e 225), Lei Complementar nº 140/2011, Lei nº 9.605/1998 e LACP (Lei nº 7.347/1985).
  */
 export const MATRIZ_COMPETENCIA_AMBIENTAL = {
-  titulo: '⚖️ Qual órgão jurídico ou ambiental deve receber cada tipo de denúncia?',
+  titulo: '⚖️ Quem tem o dever de responder? Município, Estado ou Governo Federal (LC nº 140/2011)',
   baseLegal: 'CF/88 arts. 23 e 225 • Lei Complementar nº 140/2011 • Lei de Crimes Ambientais nº 9.605/1998 • LACP nº 7.347/1985',
+  exemploPraticoEstado: {
+    titulo: '📌 Exemplo Prático de Divisão de Competências (ex.: SISEMA-MG — SEMAD/IEF/IGAM/FEAM)',
+    aceitaEstado:
+      'O que o órgão estadual (como o SISEMA em MG) ACEITA: abertura de estradas em zona rural, fabricação/comércio de carvão vegetal, atividades agrárias (pecuária, plantações, criações), intervenção em APP e Reserva Legal, fauna doméstica e silvestre (cativeiro/maus-tratos), extração/beneficiamento mineral, indústrias siderúrgicas/metalúrgicas/químicas/alimentícias, aterro sanitário, abatedouro/matadouro, intervenção em recursos hídricos e lançamento de efluentes/esgoto.',
+    naoAceitaEstado:
+      'O que o SISEMA-MG NÃO ACEITA (e quem recebe no lugar): (1) Aplicação irregular de agrotóxicos → Órgão Estadual de Defesa Agropecuária (ex.: IMA-MG) e MAPA; (2) Poluição sonora urbana → Prefeitura/SEMMA e Polícia Militar (190); (3) Lava-jato que não esteja em posto de combustível → Prefeitura/SEMMA; (4) Poda ou corte de árvores urbanas → Prefeitura/SEMMA (ou Bombeiros 193 se houver risco iminente de queda).'
+  },
   regras: [
     {
-      icone: '🌲',
-      tipoDenuncia: 'Desmatamento em áreas federais, Parques Nacionais, fronteiras, mar territorial ou Terras Indígenas',
-      orgaos: 'IBAMA (0800 061 8080 / Fala.BR), ICMBio, FUNAI, Polícia Federal e MPF (4ª e 6ª CCR)',
-      quandoDefensoria: 'Acione também a DPU (OGES e GT Povos Indígenas) quando houver comunidades tradicionais ou indígenas afetadas.'
+      icone: '🏙️',
+      tipoDenuncia: 'MUNICÍPIO (Prefeitura / SEMMA / Guarda Municipal) — Impacto estritamente local',
+      orgaos: 'Secretaria Municipal de Meio Ambiente (SEMMA), Posturas Municipais, Vigilância Sanitária e PM (190): poda/supressão de árvores urbanas, poluição sonora e luminosa urbana, lava-jato fora de posto de combustível, entulho/lixo doméstico e esgoto local.',
+      quandoDefensoria: 'Se a Prefeitura se omitir diante de poluição ou área de risco urbano, acione o Ministério Público Estadual (Disque 127) e a DPE.'
     },
     {
-      icone: '⛏️',
-      tipoDenuncia: 'Garimpo ilegal, mineração clandestina e risco/rompimento de barragens de rejeitos',
-      orgaos: 'ANM, OGES/DPU (oges.dpu.def.br), MPF (4ª CCR), Polícia Federal, IBAMA e ANA (segurança de barragens)',
-      quandoDefensoria: 'DPU e Núcleos de Desastres das DPEs atuam na reparação, auxílio emergencial e reassentamento das famílias atingidas (Lei nº 14.755/2023).'
+      icone: '🏛️',
+      tipoDenuncia: 'ESTADO (OEMA: SISEMA-MG, CETESB-SP, INEA-RJ, FEPAM-RS, INEMA-BA, etc.) + Defesa Agropecuária',
+      orgaos: 'OEMA Estadual: zona rural, APP/Reserva Legal, estradas rurais, carvoarias, indústrias, mineração/abatedouros estaduais, aterros, efluentes, outorga de água/poços e UCs estaduais. Para aplicação de agrotóxicos: Defesa Agropecuária Estadual (IMA, CDA, ADAPAR, etc.).',
+      quandoDefensoria: 'Acione os Núcleos Ambientais / Tutela Coletiva da DPE e o MPE (CAOMA/GAEMA — Disque 127) quando houver omissão ou atingidos vulneráveis.'
     },
     {
-      icone: '🏭',
-      tipoDenuncia: 'Poluição de rios locais, ar, esgoto, lixo clandestino, agrotóxicos ou obras sem licença no Estado/Município',
-      orgaos: 'Órgão Ambiental Estadual (OEMA: CETESB, INEA, SEMAD, FEPAM, INEMA, etc.), Secretaria Municipal e Ministério Público Estadual (CAOMA/GAEMA — Disque 127)',
-      quandoDefensoria: 'Acione os Núcleos Ambientais / Tutela Coletiva da DPE quando moradores de baixa renda sofrem intoxicação, enchentes ou racismo ambiental.'
+      icone: '🇧🇷',
+      tipoDenuncia: 'GOVERNO FEDERAL (IBAMA, ICMBio, ANM, ANA, FUNAI, CNEN, Marinha, PF e MPF)',
+      orgaos: 'IBAMA (0800 061 8080 / Fala.BR), ICMBio (Parques Nacionais/RESEX), FUNAI (Terras Indígenas), ANM (garimpo e barragens de mineração), ANA (rios federais), CNEN (radiação), Marinha (185 — mar/óleo), Polícia Federal (194) e MPF (4ª e 6ª CCR).',
+      quandoDefensoria: 'Acione também a DPU (OGES — oges.dpu.def.br — e GTs Socioambientais) para reparação, auxílio emergencial e defesa de comunidades atingidas.'
     },
     {
       icone: '🐾',
       tipoDenuncia: 'Maus-tratos a animais domésticos vs. Caça ilegal e tráfico de fauna silvestre',
-      orgaos: 'Domésticos: Polícia Militar (190), Polícia Civil (197) e MPE. Silvestres/Pesca predatória: IBAMA (0800 061 8080), ICMBio, Polícia Federal e MPF/MPE',
+      orgaos: 'Domésticos: Polícia Militar (190), Polícia Civil (197), Prefeitura/CCZ e MPE. Silvestres/Pesca predatória: IBAMA (0800 061 8080), ICMBio, OEMA/IEF, PM Ambiental, Polícia Federal e MPF/MPE.',
       quandoDefensoria: 'Em flagrante, priorize 190/197 e IBAMA; o Ministério Público (Disque 127) promove a responsabilização penal (Lei Sansão nº 14.064/2020).'
     }
   ]
