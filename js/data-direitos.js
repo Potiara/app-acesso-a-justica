@@ -1769,3 +1769,46 @@ export const MEDIACAO_CONCILIACAO_TJ_INFO = {
   urlOficial: 'https://www.cnj.jus.br/programas-e-acoes/conciliacao-e-mediacao/',
   urlLabel: 'Portal de Conciliação e Mediação do CNJ (CEJUSCs)'
 };
+
+/**
+ * Sedes, Coordenações Regionais e Contatos Oficiais da FUNAI
+ * Exibido na seção "Destinatário selecionado" para o perfil Povos Indígenas (Etapa 2)
+ */
+export const FUNAI_SEDES_CONTATOS_INFO = {
+  titulo: '🪶 FUNAI — Sede Nacional, Coordenações Regionais (CRs) e Contatos Oficiais',
+  resumo:
+    'A Fundação Nacional dos Povos Indígenas (FUNAI) conta com a Sede Nacional em Brasília, 39 Coordenações Regionais (CRs) e mais de 240 Coordenações Técnicas Locais (CTLs) distribuídas nos territórios indígenas do Brasil.',
+  sedeNacional: {
+    nome: 'Sede Nacional da FUNAI (Brasília — DF)',
+    endereco: 'Setor Bancário Sul (SBS), Quadra 2, Lote 14, Edifício Cleto Meireles — Brasília/DF (CEP 70070-120)',
+    telefone: '(61) 3247-6000',
+    email: 'ouvidoria@funai.gov.br',
+    urlPortal: 'https://www.gov.br/funai/pt-br',
+    urlRegionais: 'https://www.gov.br/funai/pt-br/acesso-a-informacao/institucional/quem-e-quem/coordenacoes-regionais',
+    urlFalaBr: 'https://falabr.cgu.gov.br/web/home'
+  },
+  regionaisPorMacrorregiao: [
+    {
+      regiao: '🌳 Região Norte (Amazônia)',
+      unidades:
+        'CR Manaus (AM), CR Alto Solimões / Tabatinga (AM), CR Rio Negro / São Gabriel da Cachoeira (AM), CR Médio Purus / Lábrea (AM), CR Vale do Javari / Atalaia do Norte (AM), CR Roraima / Boa Vista (RR), CR Baixo Tocantins / Belém e Marabá (PA), CR Tapajós / Itaituba (PA), CR Kayapó Sul / Redenção (PA), CR Alto Purus / Rio Branco (AC), CR Juruá / Cruzeiro do Sul (AC), CR Guajará-Mirim e CR Cacoal (RO), CR Amapá e Norte do Pará / Macapá (AP), CR Araguaia / Palmas (TO).'
+    },
+    {
+      regiao: '🌾 Região Centro-Oeste',
+      unidades:
+        'CR Cuiabá (MT), CR Xingu / Canarana (MT), CR Xavante / Barra do Garças e Ribeirão Cascalheira (MT), CR Noroeste do Mato Grosso / Juína (MT), CR Norte de Mato Grosso / Colíder (MT), CR Campo Grande (MS), CR Dourados (MS), CR Ponta Porã (MS).'
+    },
+    {
+      regiao: '☀️ Região Nordeste',
+      unidades:
+        'CR Nordeste I / Maceió (AL, PE e SE), CR Nordeste II / Fortaleza (CE, PB, RN e PI), CR Baixo São Francisco / Paulo Afonso (BA), CR Sul da Bahia / Ilhéus (BA), CR Maranhão / Imperatriz e São Luís (MA).'
+    },
+    {
+      regiao: '⛰️ Regiões Sudeste e Sul',
+      unidades:
+        'CR Minas Gerais e Espírito Santo / Governador Valadares (MG e ES), CR Litoral Sudeste / Itanhaém (SP e RJ), CR Interior Sul / Chapecó (SC, PR e RS), CR Litoral Sul / São José (SC e PR), CR Passo Fundo (RS).'
+    }
+  ],
+  canaisApoioIndigena:
+    'Apoio jurídico e emergencial complementar: DPU — GT Povos Indígenas (0800 644 4048 • WhatsApp (61) 3318-7617 • OGES Garimpo: oges.dpu.def.br) • MPF 6ª Câmara (apps.mpf.mp.br/ouvidoria) • Saúde Indígena SESAI/DSEI (Disque 136) • Invasão/garimpo em flagrante: Polícia Federal (194), IBAMA (0800 061 8080) e Disque 100.'
+};

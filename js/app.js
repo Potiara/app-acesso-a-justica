@@ -31,6 +31,7 @@ import {
   REDE_PROTECAO_SOCIAL_INFO,
   REDE_PROTECAO_POR_PUBLICO,
   MEDIACAO_CONCILIACAO_TJ_INFO,
+  FUNAI_SEDES_CONTATOS_INFO,
   ehPerfilNatureza,
   publicoCasaComLista
 } from './data-direitos.js';
@@ -2081,6 +2082,53 @@ function renderizarProcessos() {
                         .join('')}
                     </div>
                   </div>
+                  ${
+                    pubObj.id === 'povos_indigenas'
+                      ? `
+                        <details class="clean-accordion" open style="margin:8px 0 6px;">
+                          <summary>
+                            <span><strong>${FUNAI_SEDES_CONTATOS_INFO.titulo}</strong></span>
+                            <span class="accordion-hint">Ver sedes e contatos</span>
+                          </summary>
+                          <div class="cadunico-box" style="margin-top:8px;">
+                            <p style="margin:0 0 8px; font-size:0.85rem;">${FUNAI_SEDES_CONTATOS_INFO.resumo}</p>
+                            <div style="margin:0 0 10px; padding:9px 11px; background:var(--color-dpe-bg); border-left:4px solid var(--color-dpe); border-radius:8px; font-size:0.84rem;">
+                              <strong>🏛️ ${FUNAI_SEDES_CONTATOS_INFO.sedeNacional.nome}</strong><br />
+                              📍 <strong>Endereço:</strong> ${FUNAI_SEDES_CONTATOS_INFO.sedeNacional.endereco}<br />
+                              📞 <strong>Telefone:</strong> <a href="tel:6132476000">${FUNAI_SEDES_CONTATOS_INFO.sedeNacional.telefone}</a> &nbsp;|&nbsp;
+                              ✉️ <strong>Ouvidoria:</strong> ${FUNAI_SEDES_CONTATOS_INFO.sedeNacional.email}
+                              <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;">
+                                <a href="${FUNAI_SEDES_CONTATOS_INFO.sedeNacional.urlRegionais}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-primary btn-sm">
+                                  🗺️ Lista Completa das 39 Coordenações Regionais (FUNAI) →
+                                </a>
+                                <a href="${FUNAI_SEDES_CONTATOS_INFO.sedeNacional.urlPortal}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">
+                                  🌐 Portal Oficial FUNAI →
+                                </a>
+                                <a href="${FUNAI_SEDES_CONTATOS_INFO.sedeNacional.urlFalaBr}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn-secondary btn-sm">
+                                  🔒 Denúncia / Ouvidoria Anônima (Fala.BR) →
+                                </a>
+                              </div>
+                            </div>
+                            <div class="victim-rights-grid" style="margin-bottom:8px;">
+                              ${FUNAI_SEDES_CONTATOS_INFO.regionaisPorMacrorregiao
+                                .map(
+                                  (r) => `
+                                <article class="victim-right-item">
+                                  <strong>${r.regiao}</strong>
+                                  <span>${r.unidades}</span>
+                                </article>
+                              `
+                                )
+                                .join('')}
+                            </div>
+                            <p style="margin:0; font-size:0.81rem; color:var(--text-secondary);">
+                              🛡️ ${FUNAI_SEDES_CONTATOS_INFO.canaisApoioIndigena}
+                            </p>
+                          </div>
+                        </details>
+                      `
+                      : ''
+                  }
                 `;
               })()
         }
