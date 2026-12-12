@@ -4360,7 +4360,7 @@ function renderizarPasso5Documentos() {
     <div class="resumo-section-box">
       <h3 style="margin:0 0 6px; font-size:1.02rem;">4. 📝 Rascunho Opcional do seu Relato (para levar no papel ou no WhatsApp)</h3>
       <p style="margin:0 0 6px; font-size:0.84rem; color:var(--text-secondary);">
-        Se preferir, escreva abaixo os fatos principais, datas e o que você gostaria de dizer ao Defensor Público. Este texto sai junto no seu WhatsApp/PDF e <strong>nunca é enviado a nenhum servidor</strong>.
+        Se preferir, escreva abaixo os fatos principais, datas e o que você gostaria de dizer ao Defensor Público. Este texto sai junto no seu WhatsApp/PDF. Procure pensar também sobre quais seriam possíveis soluções, como tornar mais exatamente verdadeiro e facilitar a agilidade sem ignorar o que importar.
       </p>
       <textarea
         id="textarea-relato-passo5"
