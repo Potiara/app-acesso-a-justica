@@ -2704,7 +2704,7 @@ function obterConfigOrgaosRecomendadosParaAcao() {
     esferasPermitidas.add('AMBIENTAL');
   }
 
-  const textoIndicado = normalizarTexto(
+  const textoIndicado = normalizarTextoBusca(
     `${ORGAOS_POR_ACAO_AMBIENTAL[proc.id] || ''} ${proc.titulo} ${proc.categoria || ''}`
   );
   const termosIndicados = [
@@ -2729,7 +2729,7 @@ function pontuarUnidadeParaAcao(u, config) {
   }
   if (u.esfera === 'MP') score += 2;
 
-  const textoUnidade = normalizarTexto(
+  const textoUnidade = normalizarTextoBusca(
     `${u.nome || ''} ${u.siglaCurta || ''} ${u.instituicao || ''} ${u.ramoMp || ''} ${u.categoriaOrgao || ''}`
   );
   if (config.termosIndicados.some((t) => textoUnidade.includes(t))) {
@@ -3199,10 +3199,10 @@ function renderizarLocalizadorOrgaosAmbientais() {
   }
 
   box.hidden = false;
-  const termo = normalizarTexto(state.buscaOrgaoAmbiental || '');
+  const termo = normalizarTextoBusca(state.buscaOrgaoAmbiental || '');
   const eixosFiltrados = termo
     ? TAXONOMIA_PROBLEMAS_AMBIENTAIS.filter((eixo) => {
-        const blob = normalizarTexto(
+        const blob = normalizarTextoBusca(
           `${eixo.titulo} ${eixo.resumo} ${eixo.palavrasChave.join(' ')} ${eixo.subproblemas
             .map((s) => `${s.titulo} ${s.descricao}`)
             .join(' ')}`
