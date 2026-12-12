@@ -3640,110 +3640,120 @@ function renderizarObservatoriosEDenuncias() {
       `;
 
     boxJus.innerHTML = `
-      <section class="jus-postulandi-box" aria-labelledby="titulo-jus-postulandi-p4">
-        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
-          <h3 id="titulo-jus-postulandi-p4" style="margin:0;">${JUS_POSTULANDI_PJE_INFO.titulo}</h3>
-          <button type="button" id="btn-tts-jus-postulandi-p4" class="btn-listen-inline" aria-label="Ouvir explicação sobre Jus Postulandi, PJe, eproc, e-SAJ e PROJUDI">
-            🔊 Ouvir sobre Jus Postulandi e Sistemas
-          </button>
-        </div>
+      <details id="details-jus-postulandi-p4" class="clean-accordion jus-postulandi-box" ${state.jusPostulandiPasso32Aberto ? 'open' : ''}>
+        <summary>
+          <span><strong>${JUS_POSTULANDI_PJE_INFO.titulo}</strong>${jusDoCaso ? ' <span class="badge badge-dpe" style="margin-left:6px;">✅ Aplicável a esta ação</span>' : ''}</span>
+          <span class="accordion-hint">Clique para ver</span>
+        </summary>
+        <div style="padding-top:12px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:8px; margin-bottom:8px;">
+            <button type="button" id="btn-tts-jus-postulandi-p4" class="btn-listen-inline" aria-label="Ouvir explicação sobre Jus Postulandi, PJe, eproc, e-SAJ e PROJUDI">
+              🔊 Ouvir sobre Jus Postulandi e Sistemas
+            </button>
+          </div>
 
-        ${cardGeoSistema}
+          ${cardGeoSistema}
 
-        ${jusDoCaso
-        ? `<div style="margin:0 0 12px; padding:10px 12px; background:var(--color-success-bg); border:1px solid var(--color-success); border-left:5px solid var(--color-success); border-radius:8px; font-size:0.9rem;">
-                <strong>✅ A ação selecionada no Passo 2 admite resolução pelo Jus Postulandi (sem advogado)!</strong>
-                <div style="margin-top:4px;"><strong>Via legal:</strong> ${jusDoCaso.via}</div>
-                <div style="margin-top:4px;">${jusDoCaso.orientacao}</div>
-                <div style="margin-top:4px; font-size:0.82rem; color:var(--text-secondary);">📄 Esta orientação (incluindo o sistema judicial do seu Estado) será incluída automaticamente no seu PDF e resumo do Passo 4.</div>
-              </div>`
-        : `<p style="margin:0 0 10px; font-size:0.88rem; color:var(--text-secondary);">
-                ℹ️ Para a ação escolhida no Passo 2, recomenda-se a representação técnica gratuita da Defensoria Pública. Ainda assim, conheça abaixo quando você pode postular diretamente sem advogado (<strong>Jus Postulandi</strong>) no PJe, eproc, e-SAJ ou PROJUDI:
-              </p>`
-      }
+          ${jusDoCaso
+          ? `<div style="margin:0 0 12px; padding:10px 12px; background:var(--color-success-bg); border:1px solid var(--color-success); border-left:5px solid var(--color-success); border-radius:8px; font-size:0.9rem;">
+                  <strong>✅ A ação selecionada no Passo 2 admite resolução pelo Jus Postulandi (sem advogado)!</strong>
+                  <div style="margin-top:4px;"><strong>Via legal:</strong> ${jusDoCaso.via}</div>
+                  <div style="margin-top:4px;">${jusDoCaso.orientacao}</div>
+                  <div style="margin-top:4px; font-size:0.82rem; color:var(--text-secondary);">📄 Esta orientação (incluindo o sistema judicial do seu Estado) será incluída automaticamente no seu PDF e resumo do Passo 4.</div>
+                </div>`
+          : `<p style="margin:0 0 10px; font-size:0.88rem; color:var(--text-secondary);">
+                  ℹ️ Para a ação escolhida no Passo 2, recomenda-se a representação técnica gratuita da Defensoria Pública. Ainda assim, conheça abaixo quando você pode postular diretamente sem advogado (<strong>Jus Postulandi</strong>) no PJe, eproc, e-SAJ ou PROJUDI:
+                </p>`
+        }
 
-        <p style="margin:0 0 10px; font-size:0.9rem; color:var(--text-secondary);">
-          ${JUS_POSTULANDI_PJE_INFO.resumo}
-        </p>
+          <p style="margin:0 0 10px; font-size:0.9rem; color:var(--text-secondary);">
+            ${JUS_POSTULANDI_PJE_INFO.resumo}
+          </p>
 
-        <details class="clean-accordion" ${jusDoCaso ? 'open' : ''}>
-          <summary>
-            <span>📂 <strong>Ver guia completo: PJe, eproc, e-SAJ e PROJUDI por Estado/TRF + processos permitidos</strong></span>
-            <span class="accordion-hint">Expandir guia</span>
-          </summary>
-          <div style="padding-top:10px;">
-            <strong style="display:block; font-size:0.92rem; margin-bottom:6px;">💻 Sistemas Judiciais no Brasil (Acesso/Download, Ajuda Documentada e Certificado Digital):</strong>
-            ${renderizarCartoesSistemasECertificado()}
+          <details class="clean-accordion">
+            <summary>
+              <span>📂 <strong>Ver guia completo: PJe, eproc, e-SAJ e PROJUDI por Estado/TRF + processos permitidos</strong></span>
+              <span class="accordion-hint">Expandir guia</span>
+            </summary>
+            <div style="padding-top:10px;">
+              <strong style="display:block; font-size:0.92rem; margin-bottom:6px;">💻 Sistemas Judiciais no Brasil (Acesso/Download, Ajuda Documentada e Certificado Digital):</strong>
+              ${renderizarCartoesSistemasECertificado()}
 
-            <strong style="display:block; font-size:0.9rem; margin-bottom:6px;">${JUS_POSTULANDI_PJE_INFO.situacoesTitulo}</strong>
-            <div class="jus-situations-grid">
-              ${JUS_POSTULANDI_PJE_INFO.situacoes
-        .map(
-          (sit) => `
-                <article class="jus-situation-card">
-                  <strong>${sit.icone} ${sit.titulo}</strong>
-                  <span>${sit.texto}</span>
-                  <span class="victim-right-law">📚 ${sit.lei}</span>
-                </article>
-              `
-        )
-        .join('')}
-            </div>
+              <strong style="display:block; font-size:0.9rem; margin-bottom:6px;">${JUS_POSTULANDI_PJE_INFO.situacoesTitulo}</strong>
+              <div class="jus-situations-grid">
+                ${JUS_POSTULANDI_PJE_INFO.situacoes
+          .map(
+            (sit) => `
+                  <article class="jus-situation-card">
+                    <strong>${sit.icone} ${sit.titulo}</strong>
+                    <span>${sit.texto}</span>
+                    <span class="victim-right-law">📚 ${sit.lei}</span>
+                  </article>
+                `
+          )
+          .join('')}
+              </div>
 
-            <div class="pje-requirements-box">
-              <strong>${JUS_POSTULANDI_PJE_INFO.pjeProcessosTitulo}</strong>
-              <ul>
-                ${JUS_POSTULANDI_PJE_INFO.pjeProcessosLista.map((item) => `<li>${item}</li>`).join('')}
-              </ul>
+              <div class="pje-requirements-box">
+                <strong>${JUS_POSTULANDI_PJE_INFO.pjeProcessosTitulo}</strong>
+                <ul>
+                  ${JUS_POSTULANDI_PJE_INFO.pjeProcessosLista.map((item) => `<li>${item}</li>`).join('')}
+                </ul>
 
-              <p style="margin:10px 0 8px; padding:8px 10px; background:var(--bg-surface-alt); border-radius:6px; border:1px solid var(--border-color);">
-                <strong>${JUS_POSTULANDI_PJE_INFO.pjeDiferencaEstadosTitulo}</strong><br />
-                ${JUS_POSTULANDI_PJE_INFO.pjeDiferencaEstadosTexto}
-              </p>
+                <p style="margin:10px 0 8px; padding:8px 10px; background:var(--bg-surface-alt); border-radius:6px; border:1px solid var(--border-color);">
+                  <strong>${JUS_POSTULANDI_PJE_INFO.pjeDiferencaEstadosTitulo}</strong><br />
+                  ${JUS_POSTULANDI_PJE_INFO.pjeDiferencaEstadosTexto}
+                </p>
 
-              <strong>${JUS_POSTULANDI_PJE_INFO.pjeTitulo}</strong>
-              <ul>
-                ${JUS_POSTULANDI_PJE_INFO.pjeRequisitos.map((req) => `<li>${req}</li>`).join('')}
-              </ul>
+                <strong>${JUS_POSTULANDI_PJE_INFO.pjeTitulo}</strong>
+                <ul>
+                  ${JUS_POSTULANDI_PJE_INFO.pjeRequisitos.map((req) => `<li>${req}</li>`).join('')}
+                </ul>
 
-              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
-                <a
-                  href="${JUS_POSTULANDI_PJE_INFO.pjeAjudaUrl}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  referrerpolicy="no-referrer"
-                  class="btn-primary btn-sm"
-                >
-                  📖 Ajuda e Manuais do PJe (docs.pje.jus.br) →
-                </a>
-                <a
-                  href="${JUS_POSTULANDI_PJE_INFO.jusBrUrl}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  referrerpolicy="no-referrer"
-                  class="btn-secondary btn-sm"
-                >
-                  ⚖️ Portal Unificado Jus.br (Gov.br) →
-                </a>
-                <a
-                  href="${JUS_POSTULANDI_PJE_INFO.pjeUrlOficial}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  referrerpolicy="no-referrer"
-                  class="btn-secondary btn-sm"
-                >
-                  💻 Página do PJe no CNJ →
-                </a>
+                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+                  <a
+                    href="${JUS_POSTULANDI_PJE_INFO.pjeAjudaUrl}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    referrerpolicy="no-referrer"
+                    class="btn-primary btn-sm"
+                  >
+                    📖 Ajuda e Manuais do PJe (docs.pje.jus.br) →
+                  </a>
+                  <a
+                    href="${JUS_POSTULANDI_PJE_INFO.jusBrUrl}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    referrerpolicy="no-referrer"
+                    class="btn-secondary btn-sm"
+                  >
+                    ⚖️ Portal Unificado Jus.br (Gov.br) →
+                  </a>
+                  <a
+                    href="${JUS_POSTULANDI_PJE_INFO.pjeUrlOficial}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    referrerpolicy="no-referrer"
+                    class="btn-secondary btn-sm"
+                  >
+                    💻 Página do PJe no CNJ →
+                  </a>
+                </div>
               </div>
             </div>
-          </div>
-        </details>
-      </section>
+          </details>
+        </div>
+      </details>
     `;
+
+    document.getElementById('details-jus-postulandi-p4')?.addEventListener('toggle', (e) => {
+      state.jusPostulandiPasso32Aberto = Boolean(e.target.open);
+    });
 
     document.getElementById('select-uf-judicial-passo4')?.addEventListener('change', (e) => {
       const novaUf = e.target.value;
       if (novaUf) {
+        state.jusPostulandiPasso32Aberto = true;
         state.ufSelecionada = novaUf;
         const selectUfMapa = document.getElementById('select-uf');
         if (selectUfMapa) selectUfMapa.value = novaUf;
