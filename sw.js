@@ -1,8 +1,13 @@
-const CACHE_NAME = 'acesso-a-justica-v53';
+const CACHE_NAME = 'acesso-a-justica-v54';
 const ASSETS = [
   './',
   './index.html',
   './css/styles.css',
+  './vendor/leaflet/leaflet.css',
+  './vendor/leaflet/leaflet.js',
+  './vendor/leaflet/images/marker-icon.png',
+  './vendor/leaflet/images/marker-icon-2x.png',
+  './vendor/leaflet/images/marker-shadow.png',
   './js/app.js',
   './js/fsm-triagem.js',
   './js/data-direitos.js',

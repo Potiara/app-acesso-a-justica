@@ -46,6 +46,7 @@ import {
   buscarLocalizacaoPorCEP,
   obterGeolocalizacaoUsuario,
   limparCachesGeolocalizacao,
+  definirModoSigiloMaximo,
   GerenciadorMapa
 } from './map-service.js';
 import { SOCIAL_ICONS_SVG } from './social-icons.js';
@@ -106,6 +107,7 @@ const state = {
   highContrast: false,
   reduceMotion: false,
   autoTts: false,
+  modoSigiloMaximo: false,
 
   // Seleções das etapas (Progressive Disclosure)
   publicoSelecionadoId: null, // Determina conclusão do Passo 1
@@ -172,6 +174,10 @@ function carregarPreferencias() {
     if (typeof saved.highContrast === 'boolean') state.highContrast = saved.highContrast;
     if (typeof saved.reduceMotion === 'boolean') state.reduceMotion = saved.reduceMotion;
     if (typeof saved.autoTts === 'boolean') state.autoTts = saved.autoTts;
+    if (typeof saved.modoSigiloMaximo === 'boolean') {
+      state.modoSigiloMaximo = saved.modoSigiloMaximo;
+      definirModoSigiloMaximo(state.modoSigiloMaximo);
+    }
   } catch (e) {
     console.warn('Não foi possível ler preferências salvas:', e);
   }
@@ -187,7 +193,8 @@ function salvarPreferencias() {
         fontScale: state.fontScale,
         highContrast: state.highContrast,
         reduceMotion: state.reduceMotion,
-        autoTts: state.autoTts
+        autoTts: state.autoTts,
+        modoSigiloMaximo: state.modoSigiloMaximo
       })
     );
   } catch (e) {
@@ -221,11 +228,22 @@ function limparTodosOsRastrosLGPD() {
   state.cepDigitado = '';
   state.posicaoReferencia = null;
   state.ocorrenciaAmbiental = null;
+  state.eventoAmbientalUf = '';
+  state.buscaOrgaoAmbiental = '';
   gerenciadorMapa?.limparLocalOcorrenciaAmbiental();
   state.unidadesExtrasOSM = [];
   state.unidadeDestacadaId = null;
   state.checklistMarcados = {};
   state.relatoRascunhoUsuario = '';
+
+  // Remove qualquer hash ou parâmetro eventual da URL sem gravar nova entrada no histórico
+  try {
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, document.title, window.location.pathname);
+    }
+  } catch {
+    // ignora
+  }
 
   // Limpa campos de formulário na tela
   const inputBusca = document.getElementById('input-busca-processo');
@@ -4779,7 +4797,9 @@ function configurarEventos() {
     if (checkMotion) checkMotion.checked = state.reduceMotion;
 
     const checkTts = document.getElementById('check-auto-tts');
+    const checkSigilo = document.getElementById('check-modo-sigilo');
     if (checkTts) checkTts.checked = state.autoTts;
+    if (checkSigilo) checkSigilo.checked = state.modoSigiloMaximo;
 
     modal.hidden = false;
     btnCloseModal?.focus();
@@ -4798,11 +4818,46 @@ function configurarEventos() {
     if (e.target === modal) fecharModalConfiguracoes();
   });
 
+  function executarSaidaRapidaSeguranca() {
+    limparTodosOsRastrosLGPD();
+    // Substitui imediatamente a entrada atual do histórico por uma página neutra
+    window.location.replace('https://www.google.com');
+  }
+
+  document.getElementById('btn-quick-exit')?.addEventListener('click', executarSaidaRapidaSeguranca);
+
   document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && e.shiftKey) {
+      e.preventDefault();
+      executarSaidaRapidaSeguranca();
+      return;
+    }
     if (e.key === 'Escape' && modal && !modal.hidden) {
       fecharModalConfiguracoes();
     }
   });
+
+  // Interceptor global de saída (Egress Guard): garante noopener + noreferrer + no-referrer em 100% dos links externos
+  document.addEventListener(
+    'click',
+    (e) => {
+      const link = e.target?.closest?.('a[href]');
+      if (!link) return;
+      const href = link.getAttribute('href') || '';
+      if (/^https?:\/\//i.test(href)) {
+        try {
+          const destino = new URL(href, window.location.href);
+          if (destino.origin !== window.location.origin) {
+            link.setAttribute('rel', 'noopener noreferrer');
+            link.setAttribute('referrerpolicy', 'no-referrer');
+          }
+        } catch {
+          // ignora URLs malformadas
+        }
+      }
+    },
+    true
+  );
 
   // Menu Principal Persistente (5 entradas: Fluxo guiado, Entender meus direitos, Observatórios, Sobre o projeto, Meus documentos)
   document.querySelectorAll('#main-persistent-nav [data-nav-view]').forEach((btn) => {
@@ -4838,11 +4893,17 @@ function configurarEventos() {
     state.highContrast = Boolean(document.getElementById('check-high-contrast')?.checked);
     state.reduceMotion = Boolean(document.getElementById('check-reduce-motion')?.checked);
     state.autoTts = Boolean(document.getElementById('check-auto-tts')?.checked);
+    state.modoSigiloMaximo = Boolean(document.getElementById('check-modo-sigilo')?.checked);
+    definirModoSigiloMaximo(state.modoSigiloMaximo);
 
     salvarPreferencias();
     aplicarAcessibilidadeVisual();
     fecharModalConfiguracoes();
-    anunciarAria('Preferências de acessibilidade salvas.');
+    anunciarAria(
+      state.modoSigiloMaximo
+        ? 'Preferências salvas. Modo Sigilo Máximo ativado: nenhuma consulta externa será enviada.'
+        : 'Preferências de acessibilidade e segurança salvas.'
+    );
   });
 }
 

@@ -32,41 +32,32 @@ const NOMINATIM_MIN_INTERVAL_MS = 1150; // > 1 segundo entre requisições confo
 let ultimaRequisicaoNominatimTs = 0;
 let filaNominatimPromise = Promise.resolve();
 
-// Cache em memória para evitar qualquer requisição duplicada aos servidores voluntários do OSM, IBGE e ViaCEP
+// Cache estritamente em memória RAM (nunca grava CEPs/endereços em sessionStorage/localStorage)
 const cacheMunicipiosUF = new Map();
 const cacheNominatim = new Map();
 const cacheViaCep = new Map();
+let modoSigiloMaximo = false;
 
-/**
- * Lê do cache de sessão (sessionStorage + Map em memória) para o Nominatim
- */
-function lerCacheNominatim(chave) {
-  if (cacheNominatim.has(chave)) {
-    return cacheNominatim.get(chave);
-  }
-  try {
-    const raw = sessionStorage.getItem(`osm_nom_cache_${chave}`);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      cacheNominatim.set(chave, parsed);
-      return parsed;
-    }
-  } catch {
-    // sessionStorage indisponível
-  }
-  return null;
+export function definirModoSigiloMaximo(ativo) {
+  modoSigiloMaximo = Boolean(ativo);
+}
+
+export function obterModoSigiloMaximo() {
+  return modoSigiloMaximo;
 }
 
 /**
- * Grava no cache de sessão para não repetir consultas ao servidor voluntário do Nominatim
+ * Lê do cache em memória RAM para o Nominatim
+ */
+function lerCacheNominatim(chave) {
+  return cacheNominatim.has(chave) ? cacheNominatim.get(chave) : null;
+}
+
+/**
+ * Grava apenas em memória RAM para não repetir consultas ao Nominatim e não persistir rastros em disco
  */
 function salvarCacheNominatim(chave, valor) {
   cacheNominatim.set(chave, valor);
-  try {
-    sessionStorage.setItem(`osm_nom_cache_${chave}`, JSON.stringify(valor));
-  } catch {
-    // ignora quota
-  }
 }
 
 /**
@@ -75,6 +66,7 @@ function salvarCacheNominatim(chave, valor) {
 export function limparCachesGeolocalizacao() {
   cacheNominatim.clear();
   cacheViaCep.clear();
+  cacheMunicipiosUF.clear();
 }
 
 /**
@@ -83,6 +75,9 @@ export function limparCachesGeolocalizacao() {
  * cabeçalho Referer de origem (`strict-origin`) exigido pela política da OSMF.
  */
 function consultarNominatimComRateLimit(query, limit = 1, addressdetails = 0) {
+  if (modoSigiloMaximo) {
+    return Promise.resolve([]);
+  }
   const chaveCache = `${query.toLowerCase().trim()}|l=${limit}|a=${addressdetails}`;
   const emCache = lerCacheNominatim(chaveCache);
   if (emCache !== null) {
@@ -177,6 +172,12 @@ export async function carregarMunicipiosIBGE(uf) {
   const sigla = uf.toUpperCase();
   if (cacheMunicipiosUF.has(sigla)) {
     return cacheMunicipiosUF.get(sigla);
+  }
+
+  if (modoSigiloMaximo) {
+    return Array.from(
+      new Set(UNIDADES_DEFENSORIA.filter((u) => u.uf === sigla).map((u) => u.cidade))
+    ).map((nome, idx) => ({ id: idx, nome, uf: sigla }));
   }
 
   try {
@@ -278,6 +279,11 @@ export async function buscarCoordenadasEDefensoriasCidade(cidade, uf) {
  * e a fila de 1 req/s do Nominatim.
  */
 export async function buscarLocalizacaoPorCEP(cepBruto) {
+  if (modoSigiloMaximo) {
+    throw new Error(
+      'Modo Sigilo Máximo ativo: a consulta externa de CEP (ViaCEP) está bloqueada para impedir qualquer saída de dados. Selecione seu Estado e Cidade diretamente na lista offline.'
+    );
+  }
   const cepLimpo = String(cepBruto || '').replace(/\D/g, '');
   if (!/^\d{8}$/.test(cepLimpo)) {
     throw new Error('Digite um CEP válido com 8 números (ex.: 01014-000).');
@@ -410,13 +416,15 @@ export class GerenciadorMapa {
       scrollWheelZoom: true
     }).setView([-14.235, -51.9253], 4);
 
-    // Endpoint padrão recomendado pela OSMF Tile Usage Policy (sem subdomínios obsoletos {s} e com atribuição ODbL explícita)
-    window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      referrerPolicy: 'strict-origin',
-      attribution:
-        'Dados do mapa &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Contribuidores do OpenStreetMap</a> (ODbL)'
-    }).addTo(this.map);
+    // No Modo Sigilo Máximo, não carrega tiles externos do OpenStreetMap (zero pacotes de rede saindo do dispositivo)
+    if (!modoSigiloMaximo) {
+      window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        referrerPolicy: 'strict-origin',
+        attribution:
+          'Dados do mapa &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Contribuidores do OpenStreetMap</a> (ODbL)'
+      }).addTo(this.map);
+    }
 
     this.markersLayer = window.L.layerGroup().addTo(this.map);
 
