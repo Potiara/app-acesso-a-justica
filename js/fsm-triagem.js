@@ -253,14 +253,44 @@ export const SISTEMAS_JUDICIAIS_INFO = [
  * Guia Colapsável: Como conseguir seu Certificado Digital e se cada sistema o exige
  */
 export const GUIA_CERTIFICADO_DIGITAL_SISTEMAS = {
-  titulo: '🔐 Certificado Digital: Cada sistema exige? Como conseguir gratuitamente ou pago?',
+  titulo: '🔐 Certificado Digital: Cada sistema exige? Passo a passo para emitir e relação com o seu local',
   resumo:
-    'Para a maioria dos cidadãos em Jus Postulandi, NÃO é obrigatório comprar certificado digital pago: você pode usar a Atermação Gratuita do Juizado Especial ou a conta Gov.br (Prata/Ouro). Veja abaixo a exigência em cada sistema e o passo a passo para obter um certificado caso precise:',
+    'Para a maioria dos cidadãos em Jus Postulandi, NÃO é obrigatório comprar certificado digital pago: você pode usar a Atermação Gratuita do Juizado Especial ou a conta Gov.br (Prata/Ouro). A necessidade do certificado depende diretamente do sistema judicial adotado no seu Estado (TJ e TRF). Veja abaixo o guia completo:',
   porSistema: [
     { sistema: 'PJe', exige: 'Opcional via Atermação / Gov.br', detalhe: 'Peticionamento direto sem atermação costuma pedir e-CPF ICP-Brasil + PJeOffice Pro (ou Gov.br Prata/Ouro nos tribunais habilitados).' },
     { sistema: 'eproc', exige: 'Não exige no Jus Postulandi', detalhe: 'Funciona direto no navegador sem Java/assinador; aceita cadastro validado no tribunal, Gov.br ou Atermação.' },
     { sistema: 'e-SAJ', exige: 'Exige no portal direto; NÃO na Atermação', detalhe: 'Portal e-SAJ exige e-CPF ICP-Brasil + Web Signer, mas a Atermação Online / Juizado Especial Digital dispensa certificado.' },
     { sistema: 'PROJUDI', exige: 'Não exige via Atermação', detalhe: 'Basta procurar a Atermação gratuita (online/presencial) ou validar cadastro de parte no fórum.' }
+  ],
+  relacaoLocalUsuario: {
+    titulo: '📍 Qual é a relação entre o Certificado Digital e o local onde você mora?',
+    pontos: [
+      {
+        icone: '🗺️',
+        titulo: '1. O sistema do Tribunal do seu Estado (UF) define a exigência',
+        texto:
+          'Cada Estado (TJ) e Região Federal (TRF) usa um sistema diferente (PJe, eproc, e-SAJ ou PROJUDI). Estados que usam eproc (como RS, SC, TO, TRF4, TRF2 e TRF6) ou PROJUDI (como PR e GO) normalmente NÃO exigem certificado pago no Jus Postulandi. Já Estados com PJe ou e-SAJ só pedem e-CPF se você quiser protocolar sozinho fora da Atermação Gratuita.'
+      },
+      {
+        icone: '🇧🇷',
+        titulo: '2. Emissão regional, mas validade nacional',
+        texto:
+          'O certificado digital e-CPF ICP-Brasil tem validade em todo o Brasil (MP nº 2.200-2/2001). Não importa em qual cidade ou Estado você emitiu — ele funciona em qualquer Tribunal (TJ, TRF ou TRT) do país.'
+      },
+      {
+        icone: '🏘️',
+        titulo: '3. Cidades pequenas, zona rural ou sem posto presencial (AR)',
+        texto:
+          'Você NÃO precisa viajar para a capital para emitir um certificado digital: se possuir CNH ou biometria cadastrada na Justiça Eleitoral (TSE), a validação é feita 100% online por videoconferência de qualquer lugar com internet. Se não tiver biometria no TSE/CNH, será necessário comparecer a uma Autoridade de Registro (AR) presencial (presente em cartórios, associações comerciais ou escritórios contábeis da região) — ou optar pela Atermação Gratuita no fórum da sua comarca sem precisar de certificado.'
+      }
+    ]
+  },
+  passoAPassoEmissao: [
+    '1. Confirme se realmente precisa de certificado pago: verifique o sistema do seu Estado (TJ/TRF). Se puder usar Atermação Gratuita ou Gov.br Prata/Ouro, você não precisa gastar nada.',
+    '2. Escolha o tipo de e-CPF: prefira o modelo A1 (arquivo digital instalado no computador ou celular, validade de 1 ano, mais barato e simples) ou A3 (token USB/cartão/nuvem, validade de 1 a 3 anos).',
+    '3. Separe os documentos obrigatórios: CPF regular na Receita Federal, documento oficial com foto (RG, CNH ou CIN) e comprovante de residência atualizado (caso solicitado).',
+    '4. Contrate uma Autoridade Certificadora (AC) credenciada na ICP-Brasil e agende a validação de identidade: por videoconferência (se tiver CNH ou biometria no TSE) ou presencialmente em uma Autoridade de Registro (AR) próxima à sua cidade.',
+    '5. Instale o certificado e as Cadeias da ICP-Brasil: após a aprovação, baixe seu certificado e, se o navegador ou assinador pedir os certificados raiz, instale as cadeias oficiais no repositório do ITI (cadeias-da-icp-brasil) junto com o assinador do sistema do seu Estado (ex.: PJeOffice Pro no PJe ou Web Signer no e-SAJ).'
   ],
   comoConseguir: [
     {
@@ -281,11 +311,11 @@ export const GUIA_CERTIFICADO_DIGITAL_SISTEMAS = {
     },
     {
       icone: '💳',
-      titulo: '3. Certificado Digital ICP-Brasil (e-CPF A1 ou A3 — Pago)',
+      titulo: '3. Certificado Digital ICP-Brasil (e-CPF A1 ou A3 — Pago) e Cadeias Oficiais',
       texto:
-        'Se quiser peticionar diretamente em portais que exigem ICP-Brasil: (a) escolha uma Autoridade Certificadora (AC) credenciada pelo ITI/ICP-Brasil; (b) prefira o modelo A1 (arquivo digital instalado no computador/celular, validade de 1 ano, mais barato e prático) ou A3 (token USB/cartão, validade de 1 a 3 anos); (c) faça a validação de identidade por videoconferência (com CNH/biometria TSE) ou presencialmente com RG e CPF.',
-      url: 'https://www.gov.br/iti/pt-br/assuntos/repositorio/autoridades-certificadoras',
-      urlLabel: 'Lista Oficial de Autoridades Certificadoras (ITI / ICP-Brasil)'
+        'Se precisar peticionar diretamente em portais que exigem ICP-Brasil: escolha uma Autoridade Certificadora credenciada, emita o e-CPF A1 (1 ano, arquivo digital) ou A3 (1 a 3 anos, token/nuvem), faça a validação por videoconferência (com CNH/TSE) ou presencial em uma AR, e consulte o repositório oficial do ITI para baixar as Cadeias da ICP-Brasil.',
+      url: 'https://www.gov.br/iti/pt-br/assuntos/repositorio/cadeias-da-icp-brasil',
+      urlLabel: 'Repositório Oficial — Cadeias da ICP-Brasil (ITI)'
     }
   ]
 };

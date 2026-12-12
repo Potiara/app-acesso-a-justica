@@ -730,6 +730,12 @@ function renderizarAccordionFalhaDefensoria() {
 
 function renderizarCartoesSistemasECertificado() {
   const cert = GUIA_CERTIFICADO_DIGITAL_SISTEMAS;
+  const unidadeAtual = state.unidadeDestacadaId ? obterUnidadeParaResumo(state.unidadeDestacadaId) : null;
+  const ufLocal =
+    (state.ufSelecionada && SISTEMA_JUDICIAL_POR_UF[state.ufSelecionada] ? state.ufSelecionada : '') ||
+    (unidadeAtual?.uf && SISTEMA_JUDICIAL_POR_UF[unidadeAtual.uf] ? unidadeAtual.uf : '');
+  const sysLocal = ufLocal ? SISTEMA_JUDICIAL_POR_UF[ufLocal] : null;
+
   return `
     <div class="jus-situations-grid" style="margin-bottom:12px;">
       ${SISTEMAS_JUDICIAIS_INFO.map(
@@ -756,10 +762,22 @@ function renderizarCartoesSistemasECertificado() {
     <details class="clean-accordion" style="margin-bottom:14px;">
       <summary>
         <span><strong>${cert.titulo}</strong></span>
-        <span class="accordion-hint">Ver exigência por sistema e como obter</span>
+        <span class="accordion-hint">Ver exigência, passo a passo e relação com seu Estado</span>
       </summary>
       <div class="cadunico-box" style="margin-top:8px;">
         <p style="margin:0 0 10px; font-size:0.88rem;">${cert.resumo}</p>
+
+        ${
+          sysLocal
+            ? `<div style="margin:0 0 12px; padding:10px 12px; background:var(--color-dpe-bg); border:1.5px solid var(--color-dpe); border-left:5px solid var(--color-dpe); border-radius:8px; font-size:0.86rem;">
+                <strong>📍 Para a sua localização atual (${sysLocal.estado} — ${ufLocal}):</strong><br />
+                • <strong>Justiça Estadual (${sysLocal.tjSigla}):</strong> ${sysLocal.tjSistemas}<br />
+                • <strong>Justiça Federal (${sysLocal.trfSigla}):</strong> ${sysLocal.trfSistema}<br />
+                • <strong>Orientação local:</strong> ${sysLocal.dicaAcesso}
+              </div>`
+            : ''
+        }
+
         <div style="overflow-x:auto; margin-bottom:12px;">
           <table style="width:100%; border-collapse:collapse; font-size:0.83rem; background:var(--bg-surface); border:1px solid var(--border-color);">
             <thead>
@@ -784,6 +802,28 @@ function renderizarCartoesSistemasECertificado() {
             </tbody>
           </table>
         </div>
+
+        <strong style="display:block; margin:10px 0 6px; font-size:0.92rem;">${cert.relacaoLocalUsuario.titulo}</strong>
+        <div class="victim-rights-grid" style="margin-bottom:12px;">
+          ${cert.relacaoLocalUsuario.pontos
+            .map(
+              (pt) => `
+            <article class="victim-right-item">
+              <strong>${pt.icone} ${pt.titulo}</strong>
+              <span>${pt.texto}</span>
+            </article>
+          `
+            )
+            .join('')}
+        </div>
+
+        <div style="margin:0 0 12px; padding:10px 12px; background:var(--bg-surface); border:1px solid var(--border-color); border-radius:8px;">
+          <strong style="display:block; margin-bottom:6px; font-size:0.9rem;">📋 Passo a passo completo para emitir seu Certificado Digital (e-CPF ICP-Brasil):</strong>
+          <ul style="margin:0; padding-left:18px; font-size:0.84rem; line-height:1.5;">
+            ${cert.passoAPassoEmissao.map((passo) => `<li>${passo}</li>`).join('')}
+          </ul>
+        </div>
+
         <div class="victim-rights-grid">
           ${cert.comoConseguir
             .map(
