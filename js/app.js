@@ -439,10 +439,21 @@ function renderizarIntroducao() {
     : 'Iniciar Triagem Gratuita →';
 
   container.innerHTML = `
-    <div class="intro-badge-row">
-      <span class="badge badge-dpe">${INTRODUCAO_PROJETO.selo}</span>
+    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:16px; margin-bottom:10px;">
+      <img
+        src="assets/icon-192.png"
+        alt="Emblema oficial do projeto Acesso à Justiça"
+        width="88"
+        height="88"
+        style="border-radius:16px; object-fit:cover; border:2px solid var(--border-color); background:#fff; box-shadow:0 4px 12px rgba(15,118,110,0.14); flex-shrink:0;"
+      />
+      <div style="flex:1; min-width:220px;">
+        <div class="intro-badge-row" style="margin-bottom:6px;">
+          <span class="badge badge-dpe">${INTRODUCAO_PROJETO.selo}</span>
+        </div>
+        <h2 id="titulo-intro" class="intro-title" tabindex="-1" style="margin:0;">${INTRODUCAO_PROJETO.titulo}</h2>
+      </div>
     </div>
-    <h2 id="titulo-intro" class="intro-title" tabindex="-1">${INTRODUCAO_PROJETO.titulo}</h2>
     <p class="intro-lead">${INTRODUCAO_PROJETO.subtitulo}</p>
 
     <div class="intro-cta-row">
@@ -1252,9 +1263,18 @@ function renderizarViewSobre() {
 
   container.innerHTML = `
     <div class="section-header">
-      <div>
-        <span class="section-kicker">${INTRODUCAO_PROJETO.selo}</span>
-        <h2 id="titulo-view-sobre" class="section-title" tabindex="-1">🌍 Informações sobre este projeto e ODS da ONU</h2>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <img
+          src="assets/icon-192.png"
+          alt="Emblema oficial do projeto Acesso à Justiça"
+          width="64"
+          height="64"
+          style="border-radius:14px; object-fit:cover; border:2px solid var(--border-color); background:#fff; flex-shrink:0;"
+        />
+        <div>
+          <span class="section-kicker">${INTRODUCAO_PROJETO.selo}</span>
+          <h2 id="titulo-view-sobre" class="section-title" tabindex="-1">🌍 Informações sobre este projeto e ODS da ONU</h2>
+        </div>
       </div>
       <button type="button" class="btn-primary btn-sm" data-goto-fluxo="true">
         🧭 Iniciar Fluxo Guiado →
