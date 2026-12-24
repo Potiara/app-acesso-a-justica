@@ -12,6 +12,7 @@ Thumbs.db
 # Node / Capacitor build
 node_modules/
 www/
+dist-apk/
 
 # Android / Gradle build artifacts
 android/build/

@@ -1,0 +1,78 @@
+name: Compilar APK Android (Acesso à Justiça)
+
+on:
+  push:
+    branches:
+      - android-app
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Configurar Java 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Instalar dependências do Capacitor
+        run: npm install
+
+      - name: Sincronizar pacote web limpo (www/)
+        run: npm run sync:web
+
+      - name: Gerar e configurar projeto Android nativo
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          node scripts/configure-android-project.mjs
+          npx cap sync android
+
+      - name: Compilar APK de teste (Debug)
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Renomear APK para distribuição em edital
+        run: |
+          mkdir -p dist-apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk dist-apk/Acesso-a-Justica-Android.apk
+
+      - name: Anexar APK nos artefatos do workflow
+        uses: actions/upload-artifact@v4
+        with:
+          name: Acesso-a-Justica-Android-APK
+          path: dist-apk/Acesso-a-Justica-Android.apk
+
+      - name: Publicar APK na aba Releases do GitHub
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-prototipo-atual
+          name: "Acesso à Justiça — Protótipo Android (APK)"
+          body: |
+            Protótipo acadêmico/comunitário **Acesso à Justiça** (Curso Defensoras Populares) empacotado como aplicativo Android offline para avaliação em edital.
+
+            ### Como instalar no celular Android
+            1. Baixe o arquivo **`Acesso-a-Justica-Android.apk`** abaixo.
+            2. Abra o arquivo baixado no celular e, se solicitado, permita a instalação de fontes desconhecidas (este protótipo não é publicado na Play Store).
+            3. O app funciona **100% offline** após instalado, não exige cadastro e não coleta dados pessoais (LGPD).
+          files: dist-apk/Acesso-a-Justica-Android.apk
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

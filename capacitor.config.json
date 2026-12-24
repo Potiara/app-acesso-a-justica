@@ -1,0 +1,16 @@
+{
+  "appId": "br.org.defensoraspopulares.acessoajustica",
+  "appName": "Acesso à Justiça",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "backgroundColor": "#3B0764",
+  "android": {
+    "backgroundColor": "#3B0764",
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

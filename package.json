@@ -1,0 +1,20 @@
+{
+  "name": "acesso-a-justica-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aplicativo Android (Capacitor) do protótipo acadêmico/comunitário Acesso à Justiça — Curso Defensoras Populares",
+  "scripts": {
+    "sync:web": "node scripts/sync-web-to-android.mjs",
+    "android:init": "npm run sync:web && npx cap add android && node scripts/configure-android-project.mjs && npx cap sync android",
+    "android:sync": "npm run sync:web && node scripts/configure-android-project.mjs && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/app": "^6.0.2",
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0",
+    "sharp": "^0.33.5"
+  }
+}
