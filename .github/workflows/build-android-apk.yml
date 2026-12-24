@@ -66,11 +66,11 @@ jobs:
           tag_name: android-prototipo-atual
           name: "Acesso à Justiça — Protótipo Android (APK)"
           body: |
-            Protótipo acadêmico/comunitário **Acesso à Justiça** (Curso Defensoras Populares) empacotado como aplicativo Android offline para avaliação em edital.
+            **Protótipo privado em desenvolvimento** (acadêmico/comunitário — Curso Defensoras Populares), empacotado como aplicativo Android offline exclusivamente para demonstração técnica e avaliação em edital. Não é publicado na Google Play Store.
 
             ### Como instalar no celular Android
             1. Baixe o arquivo **`Acesso-a-Justica-Android.apk`** abaixo.
-            2. Abra o arquivo baixado no celular e, se solicitado, permita a instalação de fontes desconhecidas (este protótipo não é publicado na Play Store).
+            2. Abra o arquivo baixado no celular e, se solicitado, permita a instalação de fontes desconhecidas (por se tratar de um protótipo fora da Play Store).
             3. O app funciona **100% offline** após instalado, não exige cadastro e não coleta dados pessoais (LGPD).
           files: dist-apk/Acesso-a-Justica-Android.apk
           make_latest: true
