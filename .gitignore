@@ -8,3 +8,31 @@ Thumbs.db
 .idea/
 *.swp
 *~
+
+# Node / Capacitor build
+node_modules/
+www/
+
+# Android / Gradle build artifacts
+android/build/
+android/app/build/
+android/.gradle/
+android/captures/
+android/local.properties
+android/app/release/
+android/app/debug/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Chaves de assinatura e segredos (NUNCA enviar ao GitHub)
+*.keystore
+*.jks
+*.p12
+*.pem
+keystore.properties
+google-services.json
+.env
+.env.*
