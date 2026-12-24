@@ -88,7 +88,7 @@ fs.writeFileSync(
   'utf8'
 );
 
-// 2. Cores oficiais Defensoras Populares
+// 2. Cores oficiais Defensoras Populares (sem duplicar ic_launcher_background já criado pelo template)
 const valuesDir = path.join(ANDROID_APP, 'res', 'values');
 fs.mkdirSync(valuesDir, { recursive: true });
 fs.writeFileSync(
@@ -98,6 +98,14 @@ fs.writeFileSync(
     <color name="colorPrimary">#3B0764</color>
     <color name="colorPrimaryDark">#260442</color>
     <color name="colorAccent">#7E22CE</color>
+</resources>
+`,
+  'utf8'
+);
+fs.writeFileSync(
+  path.join(valuesDir, 'ic_launcher_background.xml'),
+  `<?xml version="1.0" encoding="utf-8"?>
+<resources>
     <color name="ic_launcher_background">#3B0764</color>
 </resources>
 `,
