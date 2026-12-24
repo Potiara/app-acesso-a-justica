@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.AcessoAJustica" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#3B0764</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+    </style>
+</resources>

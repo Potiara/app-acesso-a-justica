@@ -1,0 +1,60 @@
+name: Compilar APK Android Kotlin (Acesso à Justiça)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-kotlin-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar código Kotlin do repositório
+        uses: actions/checkout@v5
+
+      - name: Configurar Java 17 (Temurin)
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Configurar Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Compilar APK Android 100% Kotlin (Debug)
+        run: gradle assembleDebug --stacktrace
+
+      - name: Preparar APK para distribuição em edital
+        run: |
+          mkdir -p dist-apk
+          cp app/build/outputs/apk/debug/app-debug.apk dist-apk/Acesso-a-Justica-Android.apk
+
+      - name: Anexar APK nos artefatos do workflow
+        uses: actions/upload-artifact@v4
+        with:
+          name: Acesso-a-Justica-Android-Kotlin-APK
+          path: dist-apk/Acesso-a-Justica-Android.apk
+
+      - name: Atualizar APK na aba Releases (mesmo link /releases/latest)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-prototipo-atual
+          name: "Acesso à Justiça — Protótipo Android em Kotlin (APK)"
+          body: |
+            **Protótipo privado em desenvolvimento** (acadêmico/comunitário — Curso Defensoras Populares), desenvolvido **100% em Kotlin + Jetpack Compose (Material 3, MVVM)** para demonstração técnica e avaliação em edital. Não é publicado na Google Play Store.
+
+            ### Como instalar no celular Android
+            1. Baixe o arquivo **`Acesso-a-Justica-Android.apk`** abaixo.
+            2. Abra o arquivo baixado no celular e, se solicitado, permita a instalação de fontes desconhecidas (por se tratar de um protótipo fora da Play Store).
+            3. O app funciona **100% offline** após instalado, não exige cadastro e não coleta dados pessoais (LGPD).
+          files: dist-apk/Acesso-a-Justica-Android.apk
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
