@@ -39,6 +39,7 @@ class AcessoJusticaRepository(private val context: Context) {
                 baseLegal = o.optString("baseLegal"),
                 liminar = o.optBoolean("liminar", false),
                 jusPostulandi = o.optBoolean("jusPostulandi", false),
+                exigeComprovacaoRenda = o.optBoolean("exigeComprovacaoRenda", true),
                 publicos = o.optJSONArray("publicos").toStringList(),
                 documentos = o.optJSONArray("documentos").toStringList()
             )
@@ -163,7 +164,8 @@ class AcessoJusticaRepository(private val context: Context) {
             listOf(
                 "DPU (União — INSS, SUS federal, indígenas, quilombolas): referência de renda familiar mensal de até R$ 2.000 (com deduções por dependentes e saúde).",
                 "DPEs (Estados/DF): geralmente até 3 salários mínimos (varia por estado; casos de violência doméstica e urgências podem ter atendimento imediato).",
-                "CadÚnico: levar a Folha Resumo agiliza a comprovação de hipossuficiência.",
+                "CadÚnico: levar a Folha Resumo agiliza a comprovação de hipossuficiência ao mover ação judicial individual na Defensoria.",
+                "Denúncias não exigem comprovação de renda: para denunciar na Defensoria, MP, Polícia ou Órgãos Ambientais, NÃO é necessário comprovar baixa renda nem apresentar CadÚnico.",
                 "Comarca sem prédio da Defensoria: atendimento remoto estadual ou advogado dativo via convênio OAB/Estado."
             )
         ),

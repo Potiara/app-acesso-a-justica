@@ -507,6 +507,28 @@ private fun Passo4DocumentosERelato(
         item {
             Text("Checklist de Documentos e Relato", fontSize = 20.sp, fontWeight = FontWeight.ExtraBold, color = PurpleDeep)
             Text("Marque os documentos que você já separou:", fontSize = 13.sp, color = TextMuted)
+            if (state.acaoSelecionada?.exigeComprovacaoRenda == false) {
+                Spacer(modifier = Modifier.height(8.dp))
+                Card(
+                    shape = RoundedCornerShape(12.dp),
+                    colors = CardDefaults.cardColors(containerColor = TealLight)
+                ) {
+                    Column(modifier = Modifier.padding(12.dp)) {
+                        Text(
+                            "✅ Denúncia não exige comprovação de renda nem CadÚnico",
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 13.sp,
+                            color = TealAccent
+                        )
+                        Spacer(modifier = Modifier.height(3.dp))
+                        Text(
+                            "Para denunciar na Defensoria Pública, Ministério Público, Polícia ou Órgãos Ambientais, não é necessário comprovar baixa renda. A comprovação de renda só é pedida se você precisar mover ação judicial individual gratuita pela Defensoria.",
+                            fontSize = 12.sp,
+                            color = TextDark
+                        )
+                    }
+                }
+            }
         }
 
         items(state.checklistAtual) { doc ->

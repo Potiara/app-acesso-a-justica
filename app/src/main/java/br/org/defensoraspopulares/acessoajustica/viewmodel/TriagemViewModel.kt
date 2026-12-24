@@ -66,12 +66,15 @@ data class TriagemUiState(
     val checklistAtual: List<String>
         get() {
             val base = acaoSelecionada?.documentos.orEmpty()
-            val padrao = listOf(
-                "Documento de identidade com foto (RG, CNH ou CTPS) e CPF",
-                "Comprovante de residência atualizado (ou declaração de residência)",
-                "Comprovante de renda ou Folha Resumo do CadÚnico (para gratuidade)",
-                "Provas dos fatos (fotos, vídeos, boletins, laudos, protocolos ou mensagens)"
-            )
+            val exigeRenda = acaoSelecionada?.exigeComprovacaoRenda ?: true
+            val padrao = buildList {
+                add("Documento de identidade com foto (RG, CNH ou CTPS) e CPF")
+                add("Comprovante de residência atualizado (ou declaração de residência)")
+                if (exigeRenda) {
+                    add("Para mover ação judicial individual gratuita na Defensoria: comprovante de renda ou Folha Resumo do CadÚnico (não exigido para fazer denúncias)")
+                }
+                add("Provas dos fatos (fotos, vídeos, boletins, laudos, protocolos ou mensagens)")
+            }
             return (base + padrao).distinct()
         }
 
@@ -101,6 +104,9 @@ data class TriagemUiState(
         }
         sb.appendLine()
         sb.appendLine("4. CHECKLIST DE DOCUMENTOS (${documentosMarcados.size}/${checklistAtual.size} prontos):")
+        if (acaoSelecionada?.exigeComprovacaoRenda == false) {
+            sb.appendLine("   [SEM EXIGÊNCIA DE RENDA] Para denunciar na Defensoria, MP, Polícia ou Órgãos Ambientais, NÃO é necessário comprovar baixa renda nem apresentar CadÚnico.")
+        }
         checklistAtual.forEach { doc ->
             val mark = if (doc in documentosMarcados) "[JÁ TENHO]" else "[PROVIDENCIAR]"
             sb.appendLine("   $mark $doc")

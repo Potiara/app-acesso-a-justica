@@ -20,6 +20,7 @@ data class TipoAcao(
     val baseLegal: String,
     val liminar: Boolean,
     val jusPostulandi: Boolean,
+    val exigeComprovacaoRenda: Boolean = true,
     val publicos: List<String>,
     val documentos: List<String>
 )
