@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import java.text.Normalizer
+import kotlin.math.*
 
 data class TriagemUiState(
     val abaPrincipal: Int = 0, // 0=Fluxo, 1=Direitos, 2=Observatórios, 3=Sobre
@@ -26,6 +27,12 @@ data class TriagemUiState(
     val ufFiltro: String = "TODAS",
     val buscaUnidade: String = "",
     val unidadeSelecionada: UnidadeAtendimento? = null,
+    val unidadeFocadaNoMapa: UnidadeAtendimento? = null,
+    val mapaVisivel: Boolean = true,
+    val userLat: Double? = null,
+    val userLng: Double? = null,
+    val eventoLat: Double? = null,
+    val eventoLng: Double? = null,
     val documentosMarcados: Set<String> = emptySet(),
     val relatoUsuario: String = ""
 ) {
@@ -54,14 +61,32 @@ data class TriagemUiState(
         get() {
             val ehAmbiental = perfilSelecionado?.categoria == "natureza"
             val termo = normalizar(buscaUnidade)
-            return unidades.filter { u ->
+            val filtradas = unidades.filter { u ->
                 val passaTipo = ehAmbiental || !u.tipo.contains("Ambiental", ignoreCase = true)
                 val passaUf = ufFiltro == "TODAS" || u.uf.equals(ufFiltro, ignoreCase = true)
                 val passaTexto = termo.isBlank() ||
                     normalizar("${u.nome} ${u.cidade} ${u.uf} ${u.tipo} ${u.endereco}").contains(termo)
                 passaTipo && passaUf && passaTexto
-            }.take(60)
+            }
+            val refLat = eventoLat ?: userLat
+            val refLng = eventoLng ?: userLng
+            val ordenadas = if (refLat != null && refLng != null) {
+                filtradas.sortedBy { u ->
+                    if (u.lat == 0.0 && u.lng == 0.0) Double.MAX_VALUE
+                    else distanciaKm(refLat, refLng, u.lat, u.lng)
+                }
+            } else {
+                filtradas
+            }
+            return ordenadas.take(60)
         }
+
+    fun distanciaParaUnidadeKm(u: UnidadeAtendimento): Double? {
+        val refLat = eventoLat ?: userLat ?: return null
+        val refLng = eventoLng ?: userLng ?: return null
+        if (u.lat == 0.0 && u.lng == 0.0) return null
+        return distanciaKm(refLat, refLng, u.lat, u.lng)
+    }
 
     val checklistAtual: List<String>
         get() {
@@ -102,6 +127,10 @@ data class TriagemUiState(
             if (it.telefone.isNotBlank()) sb.appendLine("   Telefone: ${it.telefone}")
             if (it.site.isNotBlank()) sb.appendLine("   Site: ${it.site}")
         }
+        if (eventoLat != null && eventoLng != null) {
+            sb.appendLine()
+            sb.appendLine("   LOCAL DO EVENTO AMBIENTAL (GPS): %.5f, %.5f".format(eventoLat, eventoLng))
+        }
         sb.appendLine()
         sb.appendLine("4. CHECKLIST DE DOCUMENTOS (${documentosMarcados.size}/${checklistAtual.size} prontos):")
         if (acaoSelecionada?.exigeComprovacaoRenda == false) {
@@ -127,6 +156,15 @@ data class TriagemUiState(
         fun normalizar(s: String): String =
             Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD)
                 .replace(Regex("\\p{InCombiningDiacriticalMarks}+"), "")
+
+        fun distanciaKm(lat1: Double, lng1: Double, lat2: Double, lng2: Double): Double {
+            val r = 6371.0
+            val dLat = Math.toRadians(lat2 - lat1)
+            val dLng = Math.toRadians(lng2 - lng1)
+            val a = sin(dLat / 2).pow(2) +
+                cos(Math.toRadians(lat1)) * cos(Math.toRadians(lat2)) * sin(dLng / 2).pow(2)
+            return 2 * r * atan2(sqrt(a), sqrt(1 - a))
+        }
     }
 }
 
@@ -187,15 +225,35 @@ class TriagemViewModel(application: Application) : AndroidViewModel(application)
     }
 
     fun atualizarUfFiltro(uf: String) {
-        _uiState.update { it.copy(ufFiltro = uf) }
+        _uiState.update { it.copy(ufFiltro = uf, unidadeFocadaNoMapa = null) }
     }
 
     fun atualizarBuscaUnidade(texto: String) {
-        _uiState.update { it.copy(buscaUnidade = texto) }
+        _uiState.update { it.copy(buscaUnidade = texto, unidadeFocadaNoMapa = null) }
+    }
+
+    fun focarUnidadeNoMapa(unidade: UnidadeAtendimento?) {
+        _uiState.update { it.copy(unidadeFocadaNoMapa = unidade, mapaVisivel = true) }
+    }
+
+    fun alternarMapaVisivel() {
+        _uiState.update { it.copy(mapaVisivel = !it.mapaVisivel) }
+    }
+
+    fun definirLocalizacaoUsuario(lat: Double, lng: Double) {
+        _uiState.update { it.copy(userLat = lat, userLng = lng, unidadeFocadaNoMapa = null) }
+    }
+
+    fun definirLocalEventoAmbiental(lat: Double, lng: Double) {
+        _uiState.update { it.copy(eventoLat = lat, eventoLng = lng, unidadeFocadaNoMapa = null) }
+    }
+
+    fun limparLocalEventoAmbiental() {
+        _uiState.update { it.copy(eventoLat = null, eventoLng = null) }
     }
 
     fun selecionarUnidade(unidade: UnidadeAtendimento) {
-        _uiState.update { it.copy(unidadeSelecionada = unidade, passoAtual = 4) }
+        _uiState.update { it.copy(unidadeSelecionada = unidade, unidadeFocadaNoMapa = unidade, passoAtual = 4) }
     }
 
     fun alternarDocumento(doc: String) {
@@ -221,6 +279,11 @@ class TriagemViewModel(application: Application) : AndroidViewModel(application)
                 ufFiltro = "TODAS",
                 buscaUnidade = "",
                 unidadeSelecionada = null,
+                unidadeFocadaNoMapa = null,
+                userLat = null,
+                userLng = null,
+                eventoLat = null,
+                eventoLng = null,
                 documentosMarcados = emptySet(),
                 relatoUsuario = ""
             )

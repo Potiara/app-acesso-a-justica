@@ -1,6 +1,13 @@
 package br.org.defensoraspopulares.acessoajustica.ui.screens
 
+import android.Manifest
+import android.annotation.SuppressLint
+import android.content.Context
+import android.content.pm.PackageManager
+import android.location.LocationManager
 import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -24,7 +31,9 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.content.ContextCompat
 import br.org.defensoraspopulares.acessoajustica.R
+import br.org.defensoraspopulares.acessoajustica.ui.components.MapaUnidadesOsm
 import br.org.defensoraspopulares.acessoajustica.ui.components.abrirMapa
 import br.org.defensoraspopulares.acessoajustica.ui.components.abrirUrl
 import br.org.defensoraspopulares.acessoajustica.ui.components.discarTelefone
@@ -397,12 +406,41 @@ private fun Passo2TipoAcao(
     }
 }
 
+@SuppressLint("MissingPermission")
+private fun obterUltimaLocalizacao(context: Context): Pair<Double, Double>? {
+    val lm = context.getSystemService(Context.LOCATION_SERVICE) as? LocationManager ?: return null
+    val providers = listOf(LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER, LocationManager.PASSIVE_PROVIDER)
+    for (p in providers) {
+        val loc = runCatching { lm.getLastKnownLocation(p) }.getOrNull()
+        if (loc != null) return loc.latitude to loc.longitude
+    }
+    return null
+}
+
 @Composable
 private fun Passo3Localizador(
     state: TriagemUiState,
     viewModel: TriagemViewModel
 ) {
     val context = LocalContext.current
+    val ehAmbiental = state.perfilSelecionado?.categoria == "natureza"
+    val permissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestMultiplePermissions()
+    ) { grants ->
+        val granted = grants[Manifest.permission.ACCESS_FINE_LOCATION] == true ||
+            grants[Manifest.permission.ACCESS_COARSE_LOCATION] == true
+        if (granted) {
+            val pos = obterUltimaLocalizacao(context)
+            if (pos != null) {
+                viewModel.definirLocalizacaoUsuario(pos.first, pos.second)
+                Toast.makeText(context, "Unidades ordenadas pela sua localização!", Toast.LENGTH_SHORT).show()
+            } else {
+                Toast.makeText(context, "GPS sem sinal no momento. Use o filtro por UF ou cidade.", Toast.LENGTH_SHORT).show()
+            }
+        } else {
+            Toast.makeText(context, "Sem problema! Você pode buscar por UF ou cidade.", Toast.LENGTH_SHORT).show()
+        }
+    }
 
     LazyColumn(
         modifier = Modifier
@@ -412,8 +450,124 @@ private fun Passo3Localizador(
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         item {
-            Text("Localizador Offline (${state.unidades.size} unidades)", fontSize = 20.sp, fontWeight = FontWeight.ExtraBold, color = PurpleDeep)
-            Text("Filtre por estado (UF) ou digite sua cidade para selecionar a Defensoria, MP ou Órgão Ambiental:", fontSize = 13.sp, color = TextMuted)
+            Text("Mapa e Localizador (${state.unidades.size} unidades)", fontSize = 20.sp, fontWeight = FontWeight.ExtraBold, color = PurpleDeep)
+            Text("Toque nos pinos do mapa ou filtre por UF/cidade para selecionar a Defensoria, MP ou Órgão Ambiental:", fontSize = 13.sp, color = TextMuted)
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(
+                    onClick = { viewModel.alternarMapaVisivel() },
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text(if (state.mapaVisivel) "🗺️ Ocultar Mapa" else "🗺️ Mostrar Mapa", fontSize = 12.sp)
+                }
+                Button(
+                    onClick = {
+                        val hasFine = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+                        val hasCoarse = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
+                        if (hasFine || hasCoarse) {
+                            val pos = obterUltimaLocalizacao(context)
+                            if (pos != null) {
+                                viewModel.definirLocalizacaoUsuario(pos.first, pos.second)
+                                Toast.makeText(context, "Unidades ordenadas pela sua localização!", Toast.LENGTH_SHORT).show()
+                            } else {
+                                Toast.makeText(context, "GPS sem sinal no momento. Use o filtro por UF ou cidade.", Toast.LENGTH_SHORT).show()
+                            }
+                        } else {
+                            permissionLauncher.launch(
+                                arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION)
+                            )
+                        }
+                    },
+                    colors = ButtonDefaults.buttonColors(containerColor = PurpleMain),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text("📍 Usar meu GPS", fontSize = 12.sp)
+                }
+            }
+
+            if (state.mapaVisivel) {
+                Spacer(modifier = Modifier.height(8.dp))
+                MapaUnidadesOsm(
+                    unidades = state.unidadesFiltradas,
+                    unidadeFocada = state.unidadeFocadaNoMapa,
+                    userLat = state.userLat,
+                    userLng = state.userLng,
+                    eventoLat = state.eventoLat,
+                    eventoLng = state.eventoLng,
+                    permitirMarcarEvento = ehAmbiental,
+                    altura = 270.dp,
+                    onSelecionarNoMapa = { viewModel.focarUnidadeNoMapa(it) },
+                    onMarcarEventoAmbiental = { lat, lng ->
+                        viewModel.definirLocalEventoAmbiental(lat, lng)
+                        Toast.makeText(context, "Local do evento ambiental marcado no mapa!", Toast.LENGTH_SHORT).show()
+                    }
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = if (ehAmbiental) {
+                        "🟣 Defensoria  •  🔵 MP  •  🟢 Ambiental  •  🔴 Segure no mapa para marcar o Local do Evento"
+                    } else {
+                        "🟣 Defensoria Pública  •  🔵 Ministério Público  •  Toque em um pino para ver detalhes"
+                    },
+                    fontSize = 11.sp,
+                    color = TextMuted
+                )
+
+                if (state.eventoLat != null && state.eventoLng != null) {
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Card(colors = CardDefaults.cardColors(containerColor = Color(0xFFFEF2F2)), shape = RoundedCornerShape(10.dp)) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 10.dp, vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = "🔴 Evento Ambiental: %.4f, %.4f".format(state.eventoLat, state.eventoLng),
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = DangerRed,
+                                modifier = Modifier.weight(1f)
+                            )
+                            TextButton(onClick = { viewModel.limparLocalEventoAmbiental() }) {
+                                Text("Limpar", fontSize = 11.sp)
+                            }
+                        }
+                    }
+                }
+
+                state.unidadeFocadaNoMapa?.let { focada ->
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Card(
+                        shape = RoundedCornerShape(12.dp),
+                        colors = CardDefaults.cardColors(containerColor = PurpleLight)
+                    ) {
+                        Column(modifier = Modifier.padding(12.dp)) {
+                            Text("📍 Selecionada no mapa:", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = PurpleMain)
+                            Text(focada.nome, fontWeight = FontWeight.Bold, fontSize = 14.sp, color = PurpleDeep)
+                            Text("${focada.tipo} • ${focada.cidade.ifBlank { "Sede" }} / ${focada.uf}", fontSize = 12.sp, color = TealAccent)
+                            if (focada.endereco.isNotBlank()) {
+                                Text(focada.endereco, fontSize = 12.sp, color = TextDark)
+                            }
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Button(
+                                    onClick = { viewModel.selecionarUnidade(focada) },
+                                    colors = ButtonDefaults.buttonColors(containerColor = TealAccent),
+                                    modifier = Modifier.weight(1f)
+                                ) {
+                                    Text("✅ Usar esta Unidade", fontSize = 12.sp)
+                                }
+                                OutlinedButton(onClick = { abrirMapa(context, focada.lat, focada.lng, focada.nome) }) {
+                                    Text("Rota", fontSize = 12.sp)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
             Spacer(modifier = Modifier.height(8.dp))
             OutlinedTextField(
                 value = state.buscaUnidade,
@@ -449,6 +603,7 @@ private fun Passo3Localizador(
 
         items(state.unidadesFiltradas) { u ->
             val selecionada = state.unidadeSelecionada == u
+            val distKm = state.distanciaParaUnidadeKm(u)
             Card(
                 shape = RoundedCornerShape(14.dp),
                 colors = CardDefaults.cardColors(containerColor = if (selecionada) PurpleLight else Color.White),
@@ -456,7 +611,8 @@ private fun Passo3Localizador(
             ) {
                 Column(modifier = Modifier.padding(14.dp)) {
                     Text(u.nome, fontWeight = FontWeight.Bold, fontSize = 14.5.sp, color = PurpleDeep)
-                    Text("${u.tipo} • ${u.cidade.ifBlank { "Sede" }} / ${u.uf}", fontSize = 12.sp, color = TealAccent, fontWeight = FontWeight.SemiBold)
+                    val distLabel = if (distKm != null) " • %.1f km".format(distKm) else ""
+                    Text("${u.tipo} • ${u.cidade.ifBlank { "Sede" }} / ${u.uf}$distLabel", fontSize = 12.sp, color = TealAccent, fontWeight = FontWeight.SemiBold)
                     if (u.endereco.isNotBlank()) {
                         Text(u.endereco, fontSize = 12.sp, color = TextDark, modifier = Modifier.padding(top = 4.dp))
                     }
@@ -464,7 +620,7 @@ private fun Passo3Localizador(
                         Text("📞 ${u.telefone}", fontSize = 12.sp, color = TextMuted)
                     }
                     Spacer(modifier = Modifier.height(8.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         Button(
                             onClick = { viewModel.selecionarUnidade(u) },
                             colors = ButtonDefaults.buttonColors(containerColor = TealAccent),
@@ -472,18 +628,18 @@ private fun Passo3Localizador(
                         ) {
                             Text("✅ Selecionar", fontSize = 12.sp)
                         }
+                        if (u.lat != 0.0 && u.lng != 0.0) {
+                            OutlinedButton(onClick = { viewModel.focarUnidadeNoMapa(u) }) {
+                                Text("🎯 Mapa", fontSize = 11.sp)
+                            }
+                        }
                         if (u.telefone.isNotBlank()) {
                             OutlinedButton(onClick = { discarTelefone(context, u.telefone) }) {
                                 Icon(Icons.Default.Call, contentDescription = "Ligar", modifier = Modifier.size(16.dp))
                             }
                         }
                         OutlinedButton(onClick = { abrirMapa(context, u.lat, u.lng, "${u.nome} ${u.cidade} ${u.uf}") }) {
-                            Icon(Icons.Default.Place, contentDescription = "Mapa", modifier = Modifier.size(16.dp))
-                        }
-                        if (u.site.isNotBlank()) {
-                            OutlinedButton(onClick = { abrirUrl(context, u.site) }) {
-                                Icon(Icons.Default.Language, contentDescription = "Site", modifier = Modifier.size(16.dp))
-                            }
+                            Icon(Icons.Default.Directions, contentDescription = "Rota", modifier = Modifier.size(16.dp))
                         }
                     }
                 }

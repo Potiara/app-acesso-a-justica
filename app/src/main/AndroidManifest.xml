@@ -3,6 +3,10 @@
 
     <!-- Privacidade mínima (LGPD): sem coleta de dados, sem câmera, sem microfone, sem contatos e sem armazenamento amplo -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Localização estritamente opcional (somente se a pessoa tocar em "Usar meu GPS" no mapa) -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
 
     <application
         android:allowBackup="false"
